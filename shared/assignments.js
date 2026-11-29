@@ -93,7 +93,9 @@ window.CLASS_CLEARED = {
   // same as World History's Divide Africa, so the whole page matches. U.S. History Unit 1 was exempt before; now Completed in class.
   "us-history":    { unit: 1, throughDay: 4, label: "Completed in class" },
   "sociology":     { unit: 1, throughDay: 4, label: "Completed in class" },
-  "government":    { unit: 1, throughDay: 4, label: "Completed in class" },
+  // Fynn 11-29: Gov U1 Days 5–9 bell ringers + online Fixing the Flaws show "Completed in class" on the student page too (they were teacher-only in CLASS_DONE_FOR_ALL).
+  "government":    { unit: 1, throughDay: 4, label: "Completed in class",
+                     ids: ["gov-u1-d5-bell-articles", "gov-u1-d6-bell", "gov-u1-d7-bell-checks", "gov-u1-d8-bell", "gov-u1-d9-bell", "gov-u1-d5-fixing-flaws-online"] },
   "world-history": { ids: ["divide-africa-day1"], label: "Completed in class" },  // Scramble for Africa: everyone did it
   "civics":        { ids: ["civics-test-s1-presentation", "civics-test-s1-founders-defense", "civics-f2-presentation", "civics-f2-government-arcade",
                            "civics-f3-presentation", "civics-f3-pixel-town", "civics-f4-presentation", "civics-f4-1776-files",

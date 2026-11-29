@@ -833,7 +833,8 @@ const missing = sortItems(online.filter(isMissing));
   let testCard = "";
   if (daysToTest >= 0 && daysToTest <= 2) {
     const inUnit = online.filter(a => unitKey(a) === nowKey);
-    const review = inUnit.filter(a => /review/i.test(a.title || ""));
+    // Only real review games/projects (Fynn, 11-29): "Judicial Review" in a Gov bell ringer title showed Tuesday's work on Monday.
+    const review = inUnit.filter(a => { const t = (a.title || "").replace(/^Days? [\d–-]+ · /, ""); return !/bell ringer/i.test(t) && /^review\b|unit \d+ review|review (game|project|activity)|\(review/i.test(t); });
     const when = daysToTest === 0 ? "today" : daysToTest === 1 ? "tomorrow" : new Date(testDay + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" });
     testCard = `<section class="testcard" aria-label="Test coming up"><h2>📅 ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} test ${esc(when)}${daysToTest === 0 ? "! Good luck." : ". Get ready!"}</h2>` +
       (review.length ? `<div class="qlabel">Review game</div>${review.map(a => quick(a, "Play")).join("")}` : "") +
