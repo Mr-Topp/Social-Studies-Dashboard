@@ -332,7 +332,7 @@
   function endView() {
     solveFn = null;
     app.innerHTML = `<section class="scene"><p class="kicker">${esc(G.end.kicker)}</p><h2>${esc(G.end.title)}</h2>${G.end.html(st)}
-      <div class="rowend"><span class="lock" id="nlock"></span><button type="button" class="next" id="nextBtn">Last step: write it →</button></div></section>`;
+      <div class="rowend"><span class="lock" id="nlock"></span><button type="button" class="next" id="nextBtn">${W ? "Last step: write it →" : "Last step: turn in →"}</button></div></section>`;
     $("nextBtn").onclick = goNext;
     countdown(readFor(G.end.html(st), 6), off => { const b = $("nextBtn"); if (b) b.disabled = off; }, $("nlock"), "Look it over. Next opens in");
   }
@@ -341,6 +341,14 @@
   const W = G.write;
   function writeView() {
     solveFn = null;
+    if (!W) {  // No written answer on this page (Fynn 11-28, Douglass): just the turn-in button.
+      app.innerHTML = `<section class="scene write"><p class="kicker">Last step · ${esc(st.name)}</p><h2>Turn in your work</h2>
+      <div class="rowend"><button type="button" class="big" id="sendBtn"${st.turnedIn ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "Turn in"}</button></div>
+      <p id="sendMsg" class="msg" role="status" aria-live="polite"></p>
+      ${st.turnedIn ? `<p class="turned" id="turnedTag">✓ Turned in</p>` : ""}</section>`;
+      $("sendBtn").onclick = send;
+      return;
+    }
     app.innerHTML = `<section class="scene write"><p class="kicker">Last step · ${esc(st.name)}</p><h2>${esc(W.heading || "Write it")}</h2>
       <label for="w1">${esc(W.label)}</label><p class="help">${esc(W.help)}</p>
       <p class="stem"><b>Start like this:</b> ${esc(W.stem)}</p>
@@ -353,7 +361,7 @@
   }
   const plain = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   function writingProblem() {
-    if (isT()) return "";
+    if (isT() || !W) return "";
     const box = $("w1"), v = (box.value || "").trim();
     if (window.classJunkStop) { const junk = window.classJunkStop(box, { starter: W.stem, source: "from today" }); if (junk) return junk; }
     if (v.length < W.min) return "Write a little more (2–3 full sentences).";
@@ -384,7 +392,7 @@
         a[s.label + " · shaped them most"] = o.top >= 0 && o.rows[o.top] && o.rows[o.top].a ? o.rows[o.top].a : "—";
       }
     });
-    a["Writing: " + W.short] = ($("w1").value || "").trim();
+    if (W) a["Writing: " + W.short] = ($("w1").value || "").trim();
     return a;
   }
   async function send() {
@@ -445,7 +453,7 @@
     (window.classTestHooks = window.classTestHooks || []).push({
       count: () => TOTAL + 1,
       index: () => st.step < 0 ? 0 : Math.min(st.step, TOTAL - 1) + 1,
-      label: i => i === 0 ? "Title" : i <= N ? (G.stepWord || "Step") + " " + i + ": " + STEPS[i - 1].label : i === N + 1 ? "Wrap-up" : "Writing + turn in",
+      label: i => i === 0 ? "Title" : i <= N ? (G.stepWord || "Step") + " " + i + ": " + STEPS[i - 1].label : i === N + 1 ? "Wrap-up" : (W ? "Writing + turn in" : "Turn in"),
       go: i => {
         if (!st.name) st.name = "Test T.";
         const t = i - 1;
