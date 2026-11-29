@@ -263,7 +263,8 @@ window.CLASS_ASSIGNMENTS = {
   // ---- U.S. History · Unit 2 (World War II) ----
   "wwii-graphic-reading-day1":   { course: "us-history", unit: 2, day: 1, title: "Day 1 · Maus I (Reading)", path: "wwii-graphic-reading/#day1", std: ["SS.9-12.US.29", "SS.9-12.US.30"] },
   "wwii-graphic-reading-day2":   { course: "us-history", unit: 2, day: 2, title: "Day 2 · Maus II (Reading)", path: "wwii-graphic-reading/#day2", std: ["SS.9-12.US.29", "SS.9-12.US.30"] },
-  "wwii-graphic-reading-day3":   { course: "us-history", unit: 2, day: 3, title: "Day 3 · Anne Frank’s Diary (Reading)", path: "wwii-graphic-reading/#day3", std: ["SS.9-12.US.30"] },
+  "wwii-graphic-reading-day3":   { course: "us-history", unit: 2, day: 3, pick: "ush-u2-d3", title: "Day 3 · Pick One: Anne Frank’s Diary (Reading)", path: "wwii-graphic-reading/#day3", std: ["SS.9-12.US.30"] },
+  "ush-u2-d3-nazi-invasion":     { course: "us-history", unit: 2, day: 3, pick: "ush-u2-d3", title: "Day 3 · Pick One: I Survived: The Nazi Invasion, 1944 (Reading)", path: "us-history/u2-d3-nazi-invasion/", std: ["SS.9-12.US.30"] },  // Fynn 11-28: students pick this or Anne Frank (pick = only one of the group is needed). Graphic novel, Fynn's own copy.
   "wwii-graphic-reading-day4":   { course: "us-history", unit: 2, day: 4, title: "Day 4 · America Joins the War: Fight on the Home Front (Reading)", path: "wwii-graphic-reading/#day4", std: ["SS.9-12.US.29", "SS.9-12.US.31", "SS.9-12.US.33"] },
   "wwii-graphic-reading-day5":   { course: "us-history", unit: 2, day: 5, title: "Day 5 · Japanese American Incarceration Comics (Reading)", path: "wwii-graphic-reading/#day5", std: ["SS.9-12.US.31", "SS.9-12.US.33"] },
 

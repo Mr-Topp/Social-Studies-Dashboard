@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Teacher Dashboard · All Classes</title>
-<script src="../shared/assignments.js?v=20261128t3"></script>
+<script src="../shared/assignments.js?v=20261128nz"></script>
    <script src="part1-schoology.js?v=20261105a"></script>
 <script src="videos.js?v=20261124wh2"></script>
 <script src="video-channels.js?v=20261124wh2"></script>
@@ -437,7 +437,10 @@ const mkKey = (course, id, s) => course + "|" + id + "|" + s;
 const markOf = (course, id, s) => { const k = mkKey(course, id, s); return k in pend ? pend[k] : ((MARKS[k] || {}).v || ""); };
 // Completed-in-class activities (doneAll) are never exempt: Fynn chose "Completed in class" over EX for them (11-03).
 const colEx = (course, id) => !!COLEX[course + "|" + id] && !doneAll(course, id);
-const isEx = (course, id, s) => !doneAll(course, id) && (colEx(course, id) || markOf(course, id, s) === "EX");
+// "Pick one" readings (pick: group id, Fynn 11-28): a student who turned in another reading in the group doesn't need this one.
+const ownTurnIn = (course, id, s) => rows.some(r => r.course === course && r.studentName === s && r.assignmentId === id && r.kind !== "mark");
+const pickedOther = (course, id, s) => { const g = (REG[id] || {}).pick; return !!g && !ownTurnIn(course, id, s) && rows.some(r => r.course === course && r.studentName === s && r.assignmentId !== id && r.kind !== "mark" && (REG[r.assignmentId] || {}).pick === g); };
+const isEx = (course, id, s) => !doneAll(course, id) && (colEx(course, id) || markOf(course, id, s) === "EX" || pickedOther(course, id, s));
 const counted = list => list.filter(r => !isEx(r.course, r.assignmentId, r.studentName));
 // Turn-ins + one pretend "turn-in" per paper grade (so averages, standards and CSVs treat paper work like any other day).
 function rebuildRows() {
@@ -1617,6 +1620,7 @@ function renderGrid(list) {
       return `<td class="paper ${boxCls(v)}"><input class="pg" data-s="${safe(s)}" data-a="${safe(id)}" value="${safe(v)}" maxlength="2" autocomplete="off" inputmode="text" aria-label="${safe(s)} · ${safe(titleOf({ assignmentId: id }))}: type 1 to 4, EX or M" title="Type 1–4 · EX = exempt · M = missing"></td>`;
     }
     if (colEx(tab, id)) return `<td class="ex" title="Everyone is exempt from this (column menu ⋮ to undo)"><span class="box"><b class="grade">EX</b><span class="lvl">Whole class</span><span class="when">&nbsp;</span></span></td>`;
+    if (pickedOther(tab, id, s) && !doneAll(tab, id) && !/^[1-4]$|^M$|^IC$/.test(markOf(tab, id, s))) return `<td class="ex"><span class="box" title="They picked the other reading for this day, so this one isn't needed."><b class="grade">—</b><span class="lvl">Picked the other</span><span class="when">&nbsp;</span></span></td>`;
     if (markOf(tab, id, s) === "EX" && !doneAll(tab, id)) return `<td class="ex"><button class="mk box" data-s="${safe(s)}" data-a="${safe(id)}" title="Exempt. Click to change."><b class="grade">EX</b><span class="lvl">Exempt</span><span class="when">&nbsp;</span></button></td>`;
     // Your hand grades come from the marks themselves, so a new or changed grade shows the moment you tap it (Fynn, 11-04: "it didn't work").
     const hits = list.filter(r => r.studentName === s && r.assignmentId === id && r.kind !== "mark"), hand = markOf(tab, id, s);

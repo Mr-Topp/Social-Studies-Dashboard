@@ -160,7 +160,7 @@ footer a{color:var(--muted)}
 </style>
 <script src="shared/theme.js?v=20261111dark1"></script>
 <script>window.HUB_PAGE = true;   // student home page: feedback card pops up here, name boxes are not auto-filled</script>
-<script src="shared/assignments.js?v=20261128t3"></script>
+<script src="shared/assignments.js?v=20261128nz"></script>
 <script src="shared/recaps.js?v=20261115soc89"></script>
 <script src="shared/targets.js?v=20261122cmb"></script>
 <script src="teacher-submissions/presentations.js?v=20261124wh2"></script>
@@ -421,7 +421,7 @@ const unitOrder = k => (k.startsWith("p1|") ? 0 : 1000) + (+k.split("|").pop() |
 // shows "✓ Turned in" and the teacher's feedback tip. No "Fix it" offers on past work (Fynn, 11-05).
 function gradeOf(w) {
   if (!w) return null;
-  if (w.exempt) return { exempt: true };
+  if (w.exempt) return w.picked ? { exempt: true, picked: true } : { exempt: true };
   if (w.cleared) return { cleared: true, label: w.label || "" };
   if (w.flagged) return { talk: true };
   return { done: true, fix: !!w.fix };
@@ -429,6 +429,7 @@ function gradeOf(w) {
 function gradePill(g) {
   if (!g) return "";
   if (g.talk) return `<span class="pill p-talk">Talk with your teacher</span>`;
+  if (g.picked) return `<span class="pill p-in">You picked the other reading</span>`;
   if (g.exempt) return `<span class="pill p-in">Exempt · you don't need to do this</span>`;
   return `<span class="pill p-in">✓ ${g.cleared ? esc(g.label || "Done") : "Turned in"}</span>`;
 }
@@ -696,6 +697,8 @@ function homeBody(course, work) {
   const exempt = new Set([...(work.exemptAll || []), ...(work.exempt || [])]);
   // "Completed in class" (CLASS_CLEARED with a label) wins over EX, same as the teacher dashboard (Fynn, 11-03).
   online.forEach(a => { if (exempt.has(a.id) && !(clr.label && isCleared(a))) mine[a.id] = { id: a.id, exempt: true }; });
+  // "Pick one" readings (pick: group id, Fynn 11-28): once a student turns in one, the others in the group aren't needed.
+  online.forEach(a => { if (a.pick && !mine[a.id] && online.some(b => b.id !== a.id && b.pick === a.pick && mine[b.id] && !mine[b.id].exempt && !mine[b.id].picked)) mine[a.id] = { id: a.id, exempt: true, picked: true }; });
   // Test T. (the teacher) is always caught up: anything due before today counts as done unless really turned in.
   // Shown the way a caught-up student sees it (Fynn, 11-05): "✓ Turned in", not "Completed in class" / "Done".
   // Counts whether this device used the ?teacher-test link or someone just typed the name "Test T.".
