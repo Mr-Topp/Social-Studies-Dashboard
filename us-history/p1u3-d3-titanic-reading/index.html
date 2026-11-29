@@ -40,7 +40,8 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 .pg-bottom span{font-weight:700;color:var(--muted);font-size:.95rem}
 
 </style>
-<script src="../../shared/assignments.js?v=20261128t3"></script><script src="../../shared/turnin.js?v=20261128t3"></script></head><body>
+<script src="../../shared/assignments.js?v=20261128t3"></script><script src="../../shared/turnin.js?v=20261128t3"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script>
+</head><body>
 <!-- U.S. History Part 1 Unit 3 Day 3 (US.10, US.9). Fynn 11/28/26: uploaded his PDF of I Survived the Sinking of the Titanic, 1912: The Graphic Novel; chose this day, said use up to 35-40 pages since it's an easy read, made it the main Day 3 reading, and kept The Golden Door (1953 comic) as the alternative. Book pages used: 11-13, 15-18, 63-66, 73-76 and 81-96, 140-142, and the two "More Titanic Facts" pages. Skipped: the mummy subplot and the drowning scenes. -->
 <header class="gr-head" data-years="1912"><div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 3 Day 3 · Westward &amp; Industrial Expansion</div>
@@ -66,7 +67,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel · 36 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
-<p class="login-help" id="loginHelp" hidden>Can't see the page? These pages only open for Linn-Mar Google accounts. Log into your school Google account in this browser, then reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
 <div class="flip-stage"><img id="flipImg" alt="" src="https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmzYx&sz=w1600" referrerpolicy="no-referrer"></div>
 <div class="pg-bottom"><span id="pgBotPos"></span><button type="button" class="secondary" id="flipNext3">Next page →</button></div>
 </section>
@@ -390,15 +391,6 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
   document.getElementById("flipCards").addEventListener("click",e=>{if(!e.target.closest(".choice"))return;
     setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].find(x=>x.textContent.trim());
       if(f){const r=f.getBoundingClientRect();if(r.bottom>innerHeight-80||r.top<0)f.scrollIntoView({behavior:"smooth",block:"center"})}},120)});
-})();
-</script>
-<script>
-// Book pages live in Mr. Toppert's school Google Drive (Linn-Mar accounts only), not on this public site.
-(function(){
-  const im=document.getElementById("flipImg"),box=document.getElementById("loginHelp"),link=document.getElementById("loginLink");
-  const idOf=s=>{const m=/[?&]id=([^&]+)/.exec(s||"");return m?m[1]:""};
-  im.addEventListener("error",()=>{const id=idOf(im.src);if(id)link.href="https://drive.google.com/file/d/"+id+"/view";box.hidden=false});
-  im.addEventListener("load",()=>{box.hidden=true});
 })();
 </script>
 </body></html>

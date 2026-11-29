@@ -23,7 +23,8 @@
 .login-help a{font-weight:800}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 </style>
-<script src="../../shared/assignments.js?v=20261105fb1"></script><script src="../../shared/turnin.js?v=20261105fb1"></script></head><body>
+<script src="../../shared/assignments.js?v=20261105fb1"></script><script src="../../shared/turnin.js?v=20261105fb1"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script>
+</head><body>
 <header class="gr-head" data-years="1945"><div class="gr-wrap">
 <div class="kicker">U.S. History · Unit 2 · Day 7 · How the War with Japan Ended</div>
 <h1>I Saw It: A Survivor Draws Hiroshima</h1>
@@ -52,7 +53,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from I Saw It by Keiji Nakazawa">
 <div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>I Saw It (1972, English 1982) · 10 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
-<p class="login-help" id="loginHelp" hidden>Can't see the page? These pages only open for Linn-Mar Google accounts. Log into your school Google account in this browser, then reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
 <div class="flip-stage"><img id="flipImg" alt="" src="https://drive.google.com/thumbnail?id=1uvNt29ACkJFn98Ro9diStg8fOhduR8bc&sz=w1600" referrerpolicy="no-referrer"></div>
 <p class="flip-cap">Click the page to make it bigger.</p>
 </section>
@@ -227,14 +228,6 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
       if(f){const r=f.getBoundingClientRect();if(r.bottom>innerHeight-80||r.top<0)f.scrollIntoView({behavior:"smooth",block:"center"})}
       const a=document.querySelector(".flip-part:not([hidden]) textarea:not([disabled])");
       if(a&&f&&f.classList.contains("ok")){const r=a.getBoundingClientRect();if(r.bottom>innerHeight-80)a.scrollIntoView({behavior:"smooth",block:"center"})}},120)});
-})();
-// Book pages live in Mr. Toppert's school Google Drive (Linn-Mar accounts only), not on this public site.
-// If a page can't load, the student is probably not logged in: show how to fix it + a direct Drive link.
-(function(){
-  const im=document.getElementById("flipImg"),box=document.getElementById("loginHelp"),link=document.getElementById("loginLink");
-  const idOf=s=>{const m=/[?&]id=([^&]+)/.exec(s||"");return m?m[1]:""};
-  im.addEventListener("error",()=>{const id=idOf(im.src);if(id)link.href="https://drive.google.com/file/d/"+id+"/view";box.hidden=false});
-  im.addEventListener("load",()=>{box.hidden=true});
 })();
 </script>
 </body></html>

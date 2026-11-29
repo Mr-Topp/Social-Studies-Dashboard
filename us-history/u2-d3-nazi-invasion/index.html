@@ -37,6 +37,7 @@
 <script src="../../shared/assignments.js?v=20261128nz"></script>
 <script src="../../shared/turnin.js?v=20261105fb1"></script>
 <script src="../../shared/lang.js?v=20261103c"></script>
+<script src="../../shared/drive-pages.js?v=20261128rp"></script>
 </head><body>
 <script>
 // U.S. History Unit 2 Day 3 · I Survived: The Nazi Invasion, 1944 (Reading) (SS.9-12.US.30).
@@ -90,11 +91,5 @@ window.U3GAME = Object.assign({"key": "ush-u2-d3-nazi-invasion-v1", "pace": 230,
 })();
 </script>
 <script src="../../sociology/u3-engine/engine.js?v=20261121nr"></script>
-<div id="loginHelp" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;max-width:640px;background:#fff8e6;border:2px solid #e6bd64;border-radius:12px;padding:12px 14px;font-weight:650;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.15)">Can't see the book pages? They only open for Linn-Mar Google accounts. Log into your school Google account in this browser, then reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener" style="font-weight:800">Open the page in Google Drive</a>.</div>
-<script>
-// Book pages live in Mr. Toppert's school Google Drive (Linn-Mar accounts only), not on this public site.
-document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG")return;const m=/drive\.google\.com\/thumbnail\?id=([^&]+)/.exec(t.src||"");if(!m)return;
-  document.getElementById("loginLink").href="https://drive.google.com/file/d/"+m[1]+"/view";document.getElementById("loginHelp").hidden=false},true);
-document.addEventListener("load",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&/drive\.google\.com\/thumbnail/.test(t.src||""))document.getElementById("loginHelp").hidden=true},true);
-</script>
+<div id="loginHelp" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;max-width:640px;background:#fff8e6;border:2px solid #e6bd64;border-radius:12px;padding:12px 14px;font-weight:650;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.15)">Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener" style="font-weight:800">Open the page in Google Drive</a>.</div>
 </body></html>
