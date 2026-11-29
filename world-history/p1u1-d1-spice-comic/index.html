@@ -30,13 +30,15 @@
 .gr-head{padding-top:18px;padding-bottom:16px}.gr-head h1{margin:6px 0 6px}.gr-head .hook{margin-bottom:8px}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 @media (max-height:780px) and (min-width:700px){.gr-head{padding:10px 0 8px}.gr-head .kicker{font-size:.68rem;padding:2px 8px}.gr-head h1{font-size:1.9rem;margin:5px 0 4px}.gr-head .hook{font-size:.95rem;margin:0 0 6px;max-width:none}.gr-head .goal{padding:6px 12px;font-size:.93rem}.gr-head .std-details{display:inline-block;margin:6px 22px 0 0;vertical-align:top}.gr-head .std-details[open]{display:block}.gr-head nav{display:inline-block}.gr-head .back{margin-top:6px}.gr-main{padding-top:6px}.gr-main>.card:first-child{padding:10px 16px;margin:6px 0 10px}.gr-main>.card:first-child .intro-line{margin:0 0 4px}}
+.declass .bs{display:block;padding:5px 9px;background:#fdecea}.declass .bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.login-help{background:#fff8e6;border:2px solid #e6bd64;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:650;line-height:1.45}.login-help a{font-weight:800}
 </style>
-<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script></head><body>
+<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script></head><body>
 <header class="gr-head" data-years="1498">
 <div class="gr-wrap">
 <div class="kicker">World History · Part 1 · Unit 1 Day 1 · Exploration &amp; Global Trade</div>
 <h1>The Road to the Spice Coast</h1>
-<p class="hook"><span class="dime">1271–1502</span>Europeans risked months at sea, storms, and their own crews turning on them, all for pepper. Read real 1940s comics about Marco Polo and Vasco da Gama, then check what they got wrong. 9 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1271–1502</span>Europeans risked months at sea, storms, and their own crews turning on them, all for pepper. Read real 1940s comics about Marco Polo and Vasco da Gama, then check what they got wrong. 11 pages · 4 checks · 3 short answers. <b>About 25 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain why Portugal wanted its own sea route to Asia, and how people in India saw the Portuguese.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.3</b> — Analyze the interactions between Europeans and peoples of other regions around the world, considering multiple perspectives from 1450 - 1750.</p>
@@ -57,9 +59,10 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 </section>
 
 <div class="flip-layout">
-<section class="flip-reader reading" id="flipReader" aria-label="Pages from 1940s Real Life Comics stories about Marco Polo and Vasco da Gama">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>Real 1940s comics · 9 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<section class="flip-reader reading" id="flipReader" aria-label="Pages from 1940s Real Life Comics stories about Marco Polo and Vasco da Gama, and the book Colonial America">
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>Real 1940s comics + a book · 11 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
 <div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="flip-cap">Click the page to make it bigger.</p>
@@ -74,19 +77,20 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Comics: <i>Real Life Comics</i> no. 16 (1944, Marco Polo) and no. 10 (1943, Vasco da Gama), Nedor Publishing, true-history comics of the 1940s. Public domain. Page images from Comic Book Plus (comicbookplus.com). Cropped to today's reading.</p>
+<p class="credits">Comics: <i>Real Life Comics</i> no. 16 (1944, Marco Polo) and no. 10 (1943, Vasco da Gama), Nedor Publishing, true-history comics of the 1940s. Public domain. Page images from Comic Book Plus (comicbookplus.com). Cropped to today's reading. Book pages: <i>Colonial America</i> by Michael Burgan. They are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
 <script>
 window.FLIP={
-title:"Pages from 1940s Real Life Comics stories about Marco Polo and Vasco da Gama",prefix:"wh-p1u1d1-spice-comic-",pages:9,readSeconds:8,lockSeconds:8,
-alts:["Reader page 1. A box says: Merchants followed, among them Marco Polo's father and uncle, seeking the silks and precious stones borne to the ports from innermost Asia! But in 1255, tribal wars began! One brother says: We are cut off from Constantinople, Nicolo! What shall we do? The other says: We shall push farther east, into Asia itself! A box says: For twelve years, the two Polo brothers traded in the kingdom of Kublai Khan! One says: Our profits are beyond count, Maffeo! The other says: We shall be twice as rich in another year!", "Reader page 2. A box says: And at last, the holy city of Peking! The voyagers had traversed half the world! Kublai Khan says: I regret that you brought no friars, but you three shall be my guests of honor! A box says: Marco commenced a life no European could have imagined! The Khan says: Your son Marco has already learned three dialects! I plan to send him on a mission!", "Reader page 3. A box says: His deeds might never have been recorded, had not Genoa declared war on Venice in 1296! A sailor shouts: Marco! They are boarding our ship! A box says: Marco was taken prisoner and sent to Genoa, where his cellmate was Rustician the writer! Marco says: And that is only one wonder I have seen! And now these four walls! The writer says: And you have never put these wondrous facts down on paper! A box says: While Marco dictated, Rustician penned the famous Book of Marco Polo! For three long years, the legend of empires of wealth and strange civilizations was unfolded in the Genoese prison.", "Reader page 4. A box says: Bartholomew Diaz returned to Portugal in 1488 with exciting news. Diaz says: Tremendous! There is a way around Africa! The sea road to India is open! A man asks: What luck, Bartholomew? A box says: Jealousy reared its head, and Diaz and da Gama faced many enemies! Da Gama says: Let me pass, knave! I must see the king! A guard says: Covilhao has already reached India through the Red Sea and the Indian Ocean! Your long route around Africa is worthless!", "Reader page 5. A sailor says: If only your men had your confidence, Captain! Da Gama says: We must inspire their confidence! Portugal's greatness is upon our shoulders! A box says: On July 9, 1497, the historic armada set sail! A box says: Tropical storms were the first hazards confronting the mariners! A sailor says: The men want to turn back, Captain! Da Gama says: Not until I have set foot upon India!", "Reader page 6. A box says: Vasco da Gama's strength and confidence united to convince his men, and Natal, Quelimane, and Mozambique were added to Portugal's empire! A box says: At Malindi, on the east coast of Africa. Da Gama says: We seek a pilot to take us across the eastern sea to India! A man says: There is an Indian from Gujarat here! He will go!", "Reader page 7. A box says: Four and one half months later they reached the Malabar coast of India! The pilot says: This is Calicut, sahib! A sailor says: The riches of the Indies shall be ours! A box says: Trade was so brisk that it inspired the hatred of Mohammedan merchants! A Portuguese man says: This marble pillar and our flag are marks of Portuguese conquest! Merchants say: These foreigners will return with an army to plunder us!", "Reader page 8. Fighting on the docks at night. Attackers shout: Kill the foreigners! A Portuguese man shouts: Strike hard, Portugal! Another says: They have taken our gold, now they would have our lives! A box says: That night, as the Portuguese fleet set out for home, attack!", "Reader page 9. An Indian man says: Your raid has stirred our people! A Portuguese man says: We are peaceful merchants! We would rather trade silks and spices than sword-play any time! A box says: After the bombardment of Calicut, da Gama's fleet set out for other Indian ports! A man says: These goods are from the stores of a Rajah! A Portuguese man says: We want your trade! Our gold is good and our prices are fair! A box says: His trading posts sprang up throughout Malabar and Cochin!"],
+title:"Pages from 1940s Real Life Comics stories about Marco Polo and Vasco da Gama",prefix:"wh-p1u1d1-spice-comic-v2-",pages:11,readSeconds:8,lockSeconds:8,
+pageUrls:["pages/p-01.jpg", "pages/p-02.jpg", "pages/p-03.jpg", "pages/p-04.jpg", "pages/p-05.jpg", "https://drive.google.com/thumbnail?id=10RR4UQq6VKCY0BawkxI5p0jTi-U4iaaP&sz=w1600", "https://drive.google.com/thumbnail?id=1KFC3xDGtpbLb9hhUEm8zwp0FacYAW4ya&sz=w1600", "pages/p-06.jpg", "pages/p-07.jpg", "pages/p-08.jpg", "pages/p-09.jpg"],
+alts:["Reader page 1. A box says: Merchants followed, among them Marco Polo's father and uncle, seeking the silks and precious stones borne to the ports from innermost Asia! But in 1255, tribal wars began! One brother says: We are cut off from Constantinople, Nicolo! What shall we do? The other says: We shall push farther east, into Asia itself! A box says: For twelve years, the two Polo brothers traded in the kingdom of Kublai Khan! One says: Our profits are beyond count, Maffeo! The other says: We shall be twice as rich in another year!", "Reader page 2. A box says: And at last, the holy city of Peking! The voyagers had traversed half the world! Kublai Khan says: I regret that you brought no friars, but you three shall be my guests of honor! A box says: Marco commenced a life no European could have imagined! The Khan says: Your son Marco has already learned three dialects! I plan to send him on a mission!", "Reader page 3. A box says: His deeds might never have been recorded, had not Genoa declared war on Venice in 1296! A sailor shouts: Marco! They are boarding our ship! A box says: Marco was taken prisoner and sent to Genoa, where his cellmate was Rustician the writer! Marco says: And that is only one wonder I have seen! And now these four walls! The writer says: And you have never put these wondrous facts down on paper! A box says: While Marco dictated, Rustician penned the famous Book of Marco Polo! For three long years, the legend of empires of wealth and strange civilizations was unfolded in the Genoese prison.", "Reader page 4. A box says: Bartholomew Diaz returned to Portugal in 1488 with exciting news. Diaz says: Tremendous! There is a way around Africa! The sea road to India is open! A man asks: What luck, Bartholomew? A box says: Jealousy reared its head, and Diaz and da Gama faced many enemies! Da Gama says: Let me pass, knave! I must see the king! A guard says: Covilhao has already reached India through the Red Sea and the Indian Ocean! Your long route around Africa is worthless!", "Reader page 5. A sailor says: If only your men had your confidence, Captain! Da Gama says: We must inspire their confidence! Portugal's greatness is upon our shoulders! A box says: On July 9, 1497, the historic armada set sail! A box says: Tropical storms were the first hazards confronting the mariners! A sailor says: The men want to turn back, Captain! Da Gama says: Not until I have set foot upon India!", "Reader page 6, a page from the book Colonial America. Titled A Race for Riches. During the 1400s and 1500s, better ships and sailing methods made it easier to travel farther than ever before. European rulers sent settlers to start colonies, hoping the colonies would bring them great riches. Each country hoped to find valuable colonies before the others did. A map shows the first colonies of Spain, Portugal, France, England, and the Netherlands around the Atlantic Ocean.", "Reader page 7, from the same book. Titled Colonies in the New World. Spain and Portugal started the first colonies in the Americas, looking for gold and silver. The Spanish forced Native Americans to work as slaves, and Native Americans fought back to defend their lands. In the 1600s, the French and British started colonies along the Atlantic coast. A photo shows the old Spanish fort at St. Augustine, Florida, founded in 1565.", "Reader page 8. A box says: Vasco da Gama's strength and confidence united to convince his men, and Natal, Quelimane, and Mozambique were added to Portugal's empire! A box says: At Malindi, on the east coast of Africa. Da Gama says: We seek a pilot to take us across the eastern sea to India! A man says: There is an Indian from Gujarat here! He will go!", "Reader page 9. A box says: Four and one half months later they reached the Malabar coast of India! The pilot says: This is Calicut, sahib! A sailor says: The riches of the Indies shall be ours! A box says: Trade was so brisk that it inspired the hatred of Mohammedan merchants! A Portuguese man says: This marble pillar and our flag are marks of Portuguese conquest! Merchants say: These foreigners will return with an army to plunder us!", "Reader page 10. Fighting on the docks at night. Attackers shout: Kill the foreigners! A Portuguese man shouts: Strike hard, Portugal! Another says: They have taken our gold, now they would have our lives! A box says: That night, as the Portuguese fleet set out for home, attack!", "Reader page 11. An Indian man says: Your raid has stirred our people! A Portuguese man says: We are peaceful merchants! We would rather trade silks and spices than sword-play any time! A box says: After the bombardment of Calicut, da Gama's fleet set out for other Indian ports! A man says: These goods are from the stores of a Rajah! A Portuguese man says: We want your trade! Our gold is good and our prices are fair! A box says: His trading posts sprang up throughout Malabar and Cochin!"],
 assignmentId:"wh-p1u1-d1-spice-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 3 checks and 3 answers. You are done.",
+successText:"Turned in! Your teacher got your 4 checks and 3 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -138,14 +142,35 @@ parts:[
 "placeholder": "Portugal paid for the voyage because ___."
 },
 {
-"short": "Calicut",
-"ref": "Reader pages 6–9",
-"title": "3. Calicut's side of the story",
+"short": "The race",
+"ref": "Reader pages 6–7",
+"title": "3. A race for riches",
 "from": 6,
-"to": 9,
+"to": 7,
+"noWrite": true,
 "check": {
 "page": 6,
-"tag": "Reading check · Reader page 6",
+"tag": "Reading check · Reader page 6 (book)",
+"q": "The book says European countries were in a race. What were they racing for?",
+"right": "To find riches before the other countries",
+"wrong": [
+"To share new lands with each other",
+"To bring sailors home faster",
+"To stop other countries from sailing"
+],
+"why": "✓ Right. Better ships made long trips possible, and every ruler wanted to get rich first. Portugal raced around Africa to India. A sea route let them skip the middlemen who raised the price of spices.",
+"hint": "Read the paragraph under A RACE FOR RICHES."
+}
+},
+{
+"short": "Calicut",
+"ref": "Reader pages 8–11",
+"title": "4. Calicut's side of the story",
+"from": 8,
+"to": 11,
+"check": {
+"page": 8,
+"tag": "Reading check · Reader page 8",
 "q": "At Malindi, da Gama finds a pilot to guide him to India. What does that show about Indian Ocean trade before 1498?",
 "right": "It already linked Africa and India",
 "wrong": [
@@ -164,17 +189,21 @@ parts:[
 ],
 questions:["Marco Polo's book told Europeans about Asia's huge riches. Why would stories like that make Europeans want to reach Asia themselves?", "Why would Portugal pay for a long, dangerous voyage around Africa? Use the word middlemen.", "The comic calls the Portuguese \"peaceful merchants.\" How would people in Calicut tell this story differently, and why? Use one fact."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1, 2, 3].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const ma=[1, 2, 3].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1, 2, 3]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const a={Standard:"SS.9-12.WH.3","First-try correct":[1, 2, 3].filter(i=>(s.tries(i)||1)===1).length+" of 3"};
- this.questions.forEach((q,i)=>a[q]=s.answer(i+1));a["Reading checks"]="3 of 3 correct · tries: "+[1, 2, 3].map(i=>s.tries(i)||1).join(", ");return a}
+ const mc=[1, 2, 3, 4].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const m2=[].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ const ma=[1, 2, 4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [1, 2, 4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const P=[1, 2, 3, 4],C2=[],W=[1, 2, 4];const ft=t=>(t||1)===1;
+ const a={Standard:"SS.9-12.WH.3","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 4"};let k=0;
+ P.forEach(i=>{if(C2.includes(i)){const t=s.tries2(i)||1;a[this.questions[k++]]=t===1?"Right on first try":"Right after "+(t-1)+" wrong"}else if(W.includes(i))a[this.questions[k++]]=s.answer(i)});
+ a["Reading checks"]="4 of 4 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
+
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
-(function(){const caps=["<b>1260s.</b> The Polo brothers head for Asia.", "<b>1275.</b> Marco Polo reaches the court of Kublai Khan.", "<b>1298.</b> A prisoner tells his story.", "<b>1488.</b> Dias brings big news.", "<b>1497.</b> Da Gama sets sail.", "<b>1498.</b> A pilot at Malindi, East Africa.", "<b>May 1498.</b> Calicut, India.", "<b>1498.</b> Trouble in Calicut.", "<b>1502.</b> Da Gama comes back with cannons."];
+(function(){const caps=["<b>1260s.</b> The Polo brothers head for Asia.", "<b>1275.</b> Marco Polo reaches the court of Kublai Khan.", "<b>1298.</b> A prisoner tells his story.", "<b>1488.</b> Dias brings big news.", "<b>1497.</b> Da Gama sets sail.", "<b>1400s–1500s.</b> A book page: better ships start a race for riches.", "<b>1500s.</b> A book page: Spain and Portugal start the first colonies.", "<b>1498.</b> A pilot at Malindi, East Africa.", "<b>May 1498.</b> Calicut, India.", "<b>1498.</b> Trouble in Calicut.", "<b>1502.</b> Da Gama comes back with cannons."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
