@@ -38,7 +38,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 2 Day 2 · Civil War &amp; Reconstruction</div>
 <h1>How the Union Won</h1>
-<p class="hook"><span class="dime">1861–1865</span>Four years, four battles, one 1953 comic, and one unlucky farmer the war followed from start to finish. Decide what really won it. 6 pages · 7 checks · 3 short answers. <b>About 30 minutes.</b></p>
+<p class="hook"><span class="dime">1861–1865</span>Four years, four battles, one 1953 comic, and one unlucky farmer the war followed from start to finish. Decide what really won it. 6 pages · 6 checks · 3 short answers. <b>About 25 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the war began, what each side had going for it, and how the Union won.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.4</b> — Evaluate the multiple causes and effects of the Civil War.</p><p><b>Standard SS.9-12.US.7</b> — Assess the impact of exemplary Americans and Iowans who displayed civic virtues in the Civil War and Reconstruction.</p>
@@ -84,13 +84,13 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
 <script>
 window.FLIP={
-title:"Pages from a 1953 comic and the book Shocking Secrets of American History",prefix:"ush-p1u2d2-union-comic-v2-",pages:6,readSeconds:8,lockSeconds:8,
+title:"Pages from a 1953 comic and the book Shocking Secrets of American History",prefix:"ush-p1u2d2-union-comic-v3-",pages:6,readSeconds:8,lockSeconds:8,
 pageUrls:["pages/p-01.jpg","pages/p-02.jpg","https://drive.google.com/thumbnail?id=1ujNQJxtl9KfZeRFOlA7BPGT45H9cuL4o&sz=w1600","pages/p-03.jpg","pages/p-04.jpg","https://drive.google.com/thumbnail?id=1-RVJnkLgovcVMD1h27DvJ9Lw0wSlZ5Zw&sz=w1600"],
 alts:["Reader page 1. A map shows the 11 Confederate States of America. A box says many in the South opposed slavery and secession, but loyalty to their states came first. On April 12, 1861, Confederate troops fired on Fort Sumter in Charleston Harbor. War had begun.", "Reader page 2. The first battle was at Bull Run. Union troops say they're being beaten back. Confederate General Thomas Jackson stands like a stone wall, and the Confederates rout the Union forces. A box says Stonewall Jackson, killed in a later battle, has become a hero of the reunited nation.", "Reader page 3, a page from the book Shocking Secrets of American History. Titled From Bull Run to Appomattox. A drawing shows army forts at Manassas Junction, Virginia. The text says Wilmer McLean owned a 1,400-acre farm along Bull Run. In July 1861 the Confederates used his house as their headquarters in the first big battle of the war. Afterward, McLean sold his farm and moved his family away from the fighting.", "Reader page 4. In spring 1863, Lee leads a Confederate army north into Pennsylvania. At Gettysburg, on the third day, 15,000 Southern soldiers charge across an open field into Northern guns. Pickett's Charge fails. It was the turning point of the war.", "Reader page 5. General Sherman leads an army across Georgia, capturing Atlanta. An officer says: What a glorious victory! Sherman answers: There is no glory in war. War is hell. Lee abandons Richmond and surrenders at Appomattox on April 9, 1865. Grant tells him his men may take their horses home for spring plowing.", "Reader page 6, from the same book. Battles went on for four years. In April 1865, Lee's and Grant's armies met near McLean's new home at Appomattox Court House, and on April 9 Lee surrendered to Grant inside McLean's house. A photo shows the house at Appomattox."],
 assignmentId:"ush-p1u2-d2-union-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 7 checks and 3 answers. You are done.",
+successText:"Turned in! Your teacher got your 6 checks and 3 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -119,10 +119,10 @@ parts:[
 },
 {
 "short": "Strengths",
-"ref": "Reader page 2",
+"ref": "Reader pages 2–3",
 "title": "2. Who had the edge?",
 "from": 2,
-"to": 2,
+"to": 3,
 "check": {
 "page": 2,
 "tag": "Reading check · Reader page 2",
@@ -142,30 +142,9 @@ parts:[
 "placeholder": "The North had the edge because ___. The South's best hope was ___."
 },
 {
-"short": "His farm",
-"ref": "Reader page 3",
-"title": "3. A battle in his yard",
-"from": 3,
-"to": 3,
-"noWrite": true,
-"check": {
-"page": 3,
-"tag": "Reading check · Reader page 3 (book)",
-"q": "This page is from a book, not the comic. Why was Wilmer McLean caught in the middle of the first big battle?",
-"right": "His farm sat right on Bull Run",
-"wrong": [
-"He was a general for the South",
-"He sold horses to both armies",
-"He was hiding Union deserters"
-],
-"why": "✓ Correct. Bull Run is a creek that ran through his 1,400-acre farm, and the Confederates made his house their headquarters. So McLean moved his family away to escape the war.",
-"hint": "Read the paragraph that starts \"Wilmer McLean was one of.\""
-}
-},
-{
 "short": "1863",
 "ref": "Reader page 4",
-"title": "4. The turning point",
+"title": "3. The turning point",
 "from": 4,
 "to": 4,
 "check": {
@@ -197,7 +176,7 @@ parts:[
 {
 "short": "The end",
 "ref": "Reader page 5",
-"title": "5. What won the war?",
+"title": "4. What won the war?",
 "from": 5,
 "to": 5,
 "check": {
@@ -221,35 +200,35 @@ parts:[
 {
 "short": "Surrender",
 "ref": "Reader page 6",
-"title": "6. Where it ended",
+"title": "5. Where it ended",
 "from": 6,
 "to": 6,
 "noWrite": true,
 "check": {
 "page": 6,
 "tag": "Reading check · Reader page 6 (book)",
-"q": "Back to McLean. Where did Lee surrender to Grant in April 1865?",
-"right": "In McLean's new house near Appomattox",
+"q": "Back to McLean's house. On April 9, 1865, who surrendered to whom in his parlor?",
+"right": "Lee surrendered to Grant",
 "wrong": [
-"On McLean's old farm at Bull Run",
-"In the Confederate capital, Richmond",
-"At a Union fort near Washington, D.C."
+"Grant surrendered to Lee",
+"Lee surrendered to Sherman",
+"Jefferson Davis surrendered to Lincoln"
 ],
-"why": "✓ Correct. The war started in his yard and ended in his parlor, almost four years later. Right after the surrender, Union officers carried off his furniture as souvenirs. Some paid him, and some just took it. The war reached ordinary families everywhere.",
+"why": "✓ Correct. Grant accepted Lee's surrender and let Lee's hungry soldiers go home with food. It happened in McLean's parlor, almost four years after the war started in his yard at Bull Run.",
 "hint": "Read the paragraph that starts \"On April 9, 1865.\""
 }
 }
 ],
 questions:["The comic says many Southerners opposed slavery but stayed loyal to their states. What were Southern leaders fighting to protect?", "The South won the first big battle. Why did the North still have the edge in a long war?", "(Check) Why did winning Vicksburg matter so much to the Union?", "Evaluate: what mattered most for the Union win: more people and factories, the battles of 1863, or total war? Explain why, with one piece of evidence."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1, 2, 3, 4, 5, 6].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const m2=[4].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
- const ma=[1, 2, 5].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1, 2, 5]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const P=[1, 2, 3, 4, 5, 6],C2=[4],W=[1, 2, 5];const ft=t=>(t||1)===1;
- const a={Standard:"SS.9-12.US.4, SS.9-12.US.7","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 7"};let k=0;
+ const mc=[1, 2, 3, 4, 5].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const m2=[3].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ const ma=[1, 2, 4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [1, 2, 4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const P=[1, 2, 3, 4, 5],C2=[3],W=[1, 2, 4];const ft=t=>(t||1)===1;
+ const a={Standard:"SS.9-12.US.4, SS.9-12.US.7","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 6"};let k=0;
  P.forEach(i=>{if(C2.includes(i)){const t=s.tries2(i)||1;a[this.questions[k++]]=t===1?"Right on first try":"Right after "+(t-1)+" wrong"}else if(W.includes(i))a[this.questions[k++]]=s.answer(i)});
- a["Reading checks"]="7 of 7 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
+ a["Reading checks"]="6 of 6 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
 
 };
 </script>

@@ -38,7 +38,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 2 Day 5 · Civil War &amp; Reconstruction</div>
 <h1>United, Free?</h1>
-<p class="hook"><span class="dime">1876–1900</span>First, the wild story of the 1876 election and the deal that ended Reconstruction. Then the 1953 comic throws a party: "united, free." Check what was really happening. 4 pages · 4 checks · 2 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1876–1900</span>First, the wild story of the 1876 election and the deal that ended Reconstruction. Then the 1953 comic throws a party: "united, free." Check what was really happening. 4 pages · 3 checks · 1 short answer. <b>About 15 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how violence and politics ended Reconstruction, and how the South took rights away.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.5</b> — Analyze the consequences of the Civil War and Reconstruction.</p><p><b>Standard SS.9-12.US.7</b> — Assess the impact of exemplary Americans and Iowans who displayed civic virtues in the Civil War and Reconstruction.</p>
@@ -84,13 +84,13 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
 <script>
 window.FLIP={
-title:"Pages from a 1953 comic and the book Shocking Secrets of American History",prefix:"ush-p1u2d5-end-comic-v2-",pages:4,readSeconds:8,lockSeconds:8,
+title:"Pages from a 1953 comic and the book Shocking Secrets of American History",prefix:"ush-p1u2d5-end-comic-v3-",pages:4,readSeconds:8,lockSeconds:8,
 pageUrls:["https://drive.google.com/thumbnail?id=1BO7R1CPKBK-cTpb4zblRI5kR3ngzspZF&sz=w1600","https://drive.google.com/thumbnail?id=1RGk_xSxvRNMfYY4ee6mL3bt0v2BCOzvz&sz=w1600","pages/p-01.jpg","pages/p-02.jpg"],
 alts:["Reader page 1, a page from the book Shocking Secrets of American History. Titled Did Florida Foul the Election? Portraits of Rutherford B. Hayes and Samuel J. Tilden. The text says the 1876 election was very close. Republican Hayes and Democrat Tilden each needed the 19 electoral votes in dispute in Louisiana, South Carolina, and Florida. Congress set up a special commission of 15 members from the Senate, the House, and the Supreme Court to decide.", "Reader page 2, from the same book. The commission gave South Carolina and Louisiana to Hayes. The book says Florida officials offered to deliver the state to Tilden for 200,000 dollars, and Tilden turned them down. The commission gave Florida, and the election, to Hayes. Tilden won the popular vote by about 247,000 votes, but Hayes won the Electoral College 185 to 184.", "Reader page 3. Titled The Reunited Nation Has a Birthday. A box says the 100th anniversary of the United States was marked in 1876 by a great exhibition in Philadelphia, and poet John Greenleaf Whittier wrote: We meet today, united, free, to thank Thee for the era done, and trust Thee for the opening one. Visitors see Alexander Graham Bell's telephone and an electric arc light.", "Reader page 4. Booker T. Washington, a self-educated former slave, says: My people must be taught to fulfill their rights as citizens. A white man answers: That is why I am asking you to start a university for them at Tuskegee in Alabama."],
 assignmentId:"ush-p1u2-d5-end-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 4 checks and 2 answers. You are done.",
+successText:"Turned in! Your teacher got your 3 checks and 1 answer. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -102,12 +102,12 @@ parts:[
 "check": {
 "page": 2,
 "tag": "Reading check · Reader page 2 (book)",
-"q": "Tilden won more of the popular vote. Why did Hayes become President anyway?",
-"right": "A commission gave him every disputed state",
+"q": "Tilden won more of the popular vote. Who became President, and how?",
+"right": "Hayes, after a commission gave him the disputed states",
 "wrong": [
-"Tilden quit the race after the bribe offer",
-"The Supreme Court ordered a brand-new election",
-"Florida's voters picked Hayes in a recount"
+"Tilden, after he turned down the bribe offer",
+"Hayes, after Florida held a brand-new election",
+"Grant, who stayed on for a third term"
 ],
 "why": "✓ Correct. The commission gave Florida, Louisiana, and South Carolina to Hayes, so he won the Electoral College 185 to 184.",
 "hint": "Read the last paragraph on reader page 2."
@@ -126,34 +126,10 @@ parts:[
 }
 },
 {
-"short": "1876 party",
-"ref": "Reader page 3",
+"short": "After 1877",
+"ref": "Reader pages 3–4",
 "title": "2. United and free?",
 "from": 3,
-"to": 3,
-"check": {
-"page": 3,
-"tag": "Reading check · Reader page 3",
-"q": "Back to the comic. This party was in 1876, the same year as that election. What was the country celebrating?",
-"right": "The country's 100th birthday",
-"wrong": [
-"The end of the Civil War",
-"Hayes winning the election",
-"Freedpeople winning the vote"
-],
-"why": "✓ Correct. The Centennial Exhibition in Philadelphia showed off new inventions like Bell's telephone. But that same year, the election fight was splitting the country again.",
-"hint": "Read the yellow box on the left side of the page."
-},
-"prompt": "The 1876 poem says the country was \"united, free.\" Was it free for everyone? Use one fact.",
-"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">\"We meet today, united, free.\"</span><span class=\"rl\">In 1876, white gangs used violence to scare Black men away from voting in South Carolina and Louisiana. After 1877, no troops were left to stop them.</span></span><b class=\"kf\">Know this</b><span class=\"line\">Frederick Douglass, 1876: <b>\"You turned us loose to the wrath of our infuriated masters.\"</b></span></span>Write 1–2 sentences. Start like this: <i>In 1876, the country was not free for everyone because ___.</i>",
-"stemText": "In 1876, the country was not free for everyone because ___.",
-"placeholder": "In 1876, the country was not free for everyone because ___."
-},
-{
-"short": "After 1877",
-"ref": "Reader page 4",
-"title": "3. Rights taken away",
-"from": 4,
 "to": 4,
 "check": {
 "page": 4,
@@ -169,21 +145,21 @@ parts:[
 "hint": "Washington's bubble is about being taught to read and learn. Think of today's Jim Crow slide: what tests did voters have to pass?"
 },
 "prompt": "Analyze the results: did the Civil War and Reconstruction really bring freedom? Explain why, with one fact from the comic or the fact file.",
-"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">Washington was \"self-educated.\"</span><span class=\"rl\">He studied at Hampton Institute in Virginia, a school for freedpeople, then opened Tuskegee in 1881.</span></span><b class=\"kf\">Know this</b><span class=\"line\"><b>Sharecropping</b> kept many families in debt, farming someone else's land.</span><span class=\"line\">The 14th Amendment stayed in the Constitution. In 1954, lawyers used it to win <b>Brown v. Board of Education</b>.</span></span>Write 1–2 sentences. Start like this: <i>The war and Reconstruction brought (full / partial / no) freedom because ___. One fact is ___.</i>",
+"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">Page 3: the nation is \"united, free\" in 1876.</span><span class=\"rl\">After 1877, no troops were left in the South to protect Black voters.</span></span><span class=\"fix\"><span class=\"cs\">Washington was \"self-educated.\"</span><span class=\"rl\">He studied at Hampton Institute in Virginia, a school for freedpeople, then opened Tuskegee in 1881.</span></span><b class=\"kf\">Know this</b><span class=\"line\"><b>Sharecropping</b> kept many families in debt, farming someone else's land.</span><span class=\"line\">The 14th Amendment stayed in the Constitution. In 1954, lawyers used it to win <b>Brown v. Board of Education</b>.</span></span>Write 1–2 sentences. Start like this: <i>The war and Reconstruction brought (full / partial / no) freedom because ___. One fact is ___.</i>",
 "stemText": "The war and Reconstruction brought (full / partial / no) freedom because ___. One fact is ___.",
 "placeholder": "The war and Reconstruction brought (full / partial / no) freedom because ___. One fact is ___."
 }
 ],
-questions:["(Check) What did Southern Democrats get in the Compromise of 1877?", "The 1876 poem says the country was \"united, free.\" Was it free for everyone? Use one fact.", "Analyze the results: did the Civil War and Reconstruction really bring freedom? Explain why, with one fact from the comic or the fact file."],
+questions:["(Check) What did Southern Democrats get in the Compromise of 1877?", "Analyze the results: did the Civil War and Reconstruction really bring freedom? Explain why, with one fact from the comic or the fact file."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1, 2, 3].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const mc=[1, 2].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
  const m2=[1].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
- const ma=[2, 3].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [2, 3]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const P=[1, 2, 3],C2=[1],W=[2, 3];const ft=t=>(t||1)===1;
- const a={Standard:"SS.9-12.US.5, SS.9-12.US.7","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 4"};let k=0;
+ const ma=[2].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [2]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const P=[1, 2],C2=[1],W=[2];const ft=t=>(t||1)===1;
+ const a={Standard:"SS.9-12.US.5, SS.9-12.US.7","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 3"};let k=0;
  P.forEach(i=>{if(C2.includes(i)){const t=s.tries2(i)||1;a[this.questions[k++]]=t===1?"Right on first try":"Right after "+(t-1)+" wrong"}else if(W.includes(i))a[this.questions[k++]]=s.answer(i)});
- a["Reading checks"]="4 of 4 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
+ a["Reading checks"]="3 of 3 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
 
 };
 </script>
