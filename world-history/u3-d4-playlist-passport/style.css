@@ -83,15 +83,18 @@ input[type=text],input:not([type]){font:inherit;padding:10px 12px;border:2px sol
 .rootpic{width:130px;height:92px;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,var(--purple2),var(--pink))}
 .rootpic img{width:130px;height:92px;object-fit:cover;display:block}
 .root p{margin:0;font-size:.9rem}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.tile{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);padding:6px 10px;border-radius:14px;color:var(--ink)}
-.tile .fl{font-size:1.8rem;text-align:center}
-.tile b{display:block;font-size:1rem}
-.tile small{display:block;color:var(--muted);font-size:.8rem;line-height:1.25}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}
+.tile{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);padding:5px 8px;border-radius:12px;color:var(--ink);min-height:50px}
+.tile .fl{font-size:1.45rem;text-align:center}
+.tile b i{font-style:normal;font-size:.9rem}
+.tile b{display:block;font-size:.95rem;line-height:1.2}
+.tile small{display:block;color:var(--muted);font-size:.76rem;line-height:1.2}
 .tile:hover{border-color:var(--purple)}
 .tile.on{border-color:var(--purple);background:#efe8ff;box-shadow:inset 0 0 0 2px var(--purple)}
 .pickn{font-weight:800;color:var(--purple)}
-.songrow{margin-top:10px}
+.songrow{margin-top:8px}
+.songrow label{font-weight:700;font-size:.92rem}
+.songrow input,#ownWhy{width:100%;margin-top:4px}
 
 /* ---------- mix board ---------- */
 .chips{display:grid;gap:6px;margin:0 0 6px}
@@ -177,3 +180,10 @@ textarea{width:100%;font:inherit;font-size:.98rem;padding:9px 11px;border:2px so
 .opt .oy{display:inline-block;min-width:92px}
 .boss .bigbot{font-size:5rem;margin:10px 0}
 .boss .say{font-size:1.25rem;text-align:center}
+
+/* 11-29 pick-your-passport fixes */
+body[data-step="build"] .screen{grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr)}
+.legend{margin:2px 0 8px;font-size:.84rem;font-weight:700;color:var(--purple2);background:#f3eeff;border-radius:8px;padding:3px 8px;display:inline-block}
+.pstamp .pfact{display:block;font-size:.74rem;line-height:1.25;color:var(--ink);margin-top:4px;text-align:left}
+.pstamp .pfact b{display:inline;font-size:inherit}
+.dots li.done{padding:0}
