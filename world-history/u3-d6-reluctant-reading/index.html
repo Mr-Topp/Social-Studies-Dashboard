@@ -27,6 +27,8 @@
 .dime{display:inline-block;background:#e6bd64;color:#0f2433;border-radius:999px;font-weight:850;padding:0 9px;margin-right:4px}
 .credits{font-size:.8rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
 .pg-cap{margin:8px 2px 0;font-size:.95rem;line-height:1.35;background:#fff;border:1px solid #e6dcc8;border-left:4px solid #e6bd64;border-radius:8px;padding:6px 10px}.pg-cap:empty{display:none}
+.cap-photo{display:flex;gap:10px;align-items:center;margin:7px 0 2px;padding-top:7px;border-top:1px solid #eee3cf}.cap-photo img{width:150px;max-width:38%;height:96px;object-fit:cover;border-radius:6px;flex:none;cursor:zoom-in}.cap-photo figcaption{font-size:.9rem;line-height:1.3}
+.cap-photo.big img{width:100%;max-width:100%;height:auto}.cap-photo.big{flex-direction:column;align-items:flex-start}
 .gr-head{padding-top:18px;padding-bottom:16px}.gr-head h1{margin:6px 0 6px}.gr-head .hook{margin-bottom:8px}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 @media (max-height:780px) and (min-width:700px){.gr-head{padding:10px 0 8px}.gr-head .kicker{font-size:.68rem;padding:2px 8px}.gr-head h1{font-size:1.9rem;margin:5px 0 4px}.gr-head .hook{font-size:.95rem;margin:0 0 6px;max-width:none}.gr-head .goal{padding:6px 12px;font-size:.93rem}.gr-head .std-details{display:inline-block;margin:6px 22px 0 0;vertical-align:top}.gr-head .std-details[open]{display:block}.gr-head nav{display:inline-block}.gr-head .back{margin-top:6px}.gr-main{padding-top:6px}.gr-main>.card:first-child{padding:10px 16px;margin:6px 0 10px}.gr-main>.card:first-child .intro-line{margin:0 0 4px}}
@@ -38,7 +40,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">World History · Unit 3 · Day 6 · Fighting Terror: Safety or Freedom?</div>
 <h1>Safety or Freedom?</h1>
-<p class="hook"><span class="dime">2001</span>Changez is a young man from Pakistan with a great job in New York. Then 9/11 happens, and the way people look at him changes overnight. Read his story and decide: safety or freedom? 5 pages · 3 checks · 1 short answer. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">2001</span>Changez is a young man from Pakistan with a great job in New York. Then 9/11 happens, and the way people look at him changes overnight. Read his story and decide: safety or freedom? 7 pages · 4 checks · 1 short answer. <b>About 25 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the U.S. and other countries fought terrorism after 9/11, and what it cost ordinary people.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.43</b> — Analyze the development of terrorist organizations and the efforts to combat them.</p>\n</details>
@@ -49,15 +51,15 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the book pages → get each check right → write 1–2 sentences at the end. Done = all parts green, then turn in at the bottom.</p><p class="intro-line"><b>Who's who:</b> this is a novel (a made-up story) set during real events. <b>Changez</b> (CHAHN-gez) is from Pakistan and works in New York. <b>Jim</b> is his boss. One line on page 4 is covered on purpose.</p>
+<p class="intro-line"><b>How it works:</b> read the book pages → get each check right → write 1–2 sentences at the end. Done = all parts green, then turn in at the bottom.</p><p class="intro-line"><b>Who's who:</b> this is a novel (a made-up story) set during real events. <b>Changez</b> (CHAHN-gez) is from Pakistan and works in New York. <b>Jim</b> is his boss. Two words on page 4 and one sentence on page 6 are covered on purpose.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
-<ul class="words" aria-label="Word help"><li><b>Terrorism</b> = violence against regular people to spread fear for a political goal</li><li><b>Taliban</b> = the group that ruled Afghanistan and let al-Qaeda hide there</li><li><b>Suspicion</b> = thinking someone might be guilty</li><li><b>Immigration</b> = the line where officers check people coming into a country</li><li><b>Detention</b> = being held by the police or the government</li><li><b>NATO</b> = a group of countries that promise to defend each other</li></ul></details>
+<ul class="words" aria-label="Word help"><li><b>Terrorism</b> = violence against regular people to spread fear for a political goal</li><li><b>Taliban</b> = the group that ruled Afghanistan and let al-Qaeda hide there</li><li><b>Slur</b> = a hateful name for a group of people</li><li><b>Suspicion</b> = thinking someone might be guilty</li><li><b>Immigration</b> = the line where officers check people coming into a country</li><li><b>Detention</b> = being held by the police or the government</li><li><b>NATO</b> = a group of countries that promise to defend each other</li></ul></details>
 <p class="welcome" id="welcome" role="status"></p>
 </section>
 
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from the novel The Reluctant Fundamentalist">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A novel · 5 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A novel · 7 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
 <div class="flip-stage"><img id="flipImg" alt="" src="https://drive.google.com/thumbnail?id=10UkdfS_1LNy8OcmoLQRKmD59m6B238p5&sz=w1600" referrerpolicy="no-referrer"></div>
@@ -74,20 +76,20 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Book pages: <i>The Reluctant Fundamentalist</i> (2007) by Mohsin Hamid, from the Linn-Mar High School library copy. They are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. One sentence on page 4 is covered.</p>
+<p class="credits">Book pages: <i>The Reluctant Fundamentalist</i> (2007) by Mohsin Hamid, from the Linn-Mar High School library copy. They are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. A slur on page 4 and one sentence on page 6 are covered.</p><p class="credits">Photos (public domain, via Wikimedia Commons): U.S. Army, U.S. Customs and Border Protection, U.S. Navy, the National Archives (White House photo office), and the Department of Defense.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
 <script>
 window.FLIP={
-title:"Pages from the novel The Reluctant Fundamentalist",prefix:"wh-u3d6-reluctant-",pages:5,readSeconds:8,lockSeconds:8,
-pageUrls:["https://drive.google.com/thumbnail?id=10UkdfS_1LNy8OcmoLQRKmD59m6B238p5&sz=w1600", "https://drive.google.com/thumbnail?id=1u-S5JeA5IeV4aHf_Axzk0hPBT8CmlV6F&sz=w1600", "https://drive.google.com/thumbnail?id=1XYHG58tfTZhZHwP_ceiRoUEFWVg6ybI9&sz=w1600", "https://drive.google.com/thumbnail?id=18FVu_UBw9Npjdgs013Y2BEZ7CPTPO6nE&sz=w1600", "https://drive.google.com/thumbnail?id=1yBvom8f5J1JGzKVVInhlchA73RD2ej0t&sz=w1600"],
-alts:["Reader page 1, from the novel The Reluctant Fundamentalist, book page 74. Changez is in Manila on a business trip with his American team when 9/11 happens. Flights are canceled for days. At the airport, armed guards take him to a room and make him strip down to his shorts, and he is the last person to board the plane. On the flight to New York he feels watched and guilty, even though he has done nothing wrong.", "Reader page 2, book page 75. At immigration in New York, Changez is separated from his team and joins the line for foreigners. An officer asks again and again about the purpose of his trip. He says he lives here. He is sent to a second inspection room and sits next to a man in handcuffs. His team leaves without him, and he rides into Manhattan alone.", "Reader page 3, book page 94. In the weeks after 9/11, America is gripped by anger. Changez's family in Pakistan is worried. He hears rumors at a Pakistani deli: Pakistani cab drivers being beaten, the FBI raiding mosques, shops, and homes, and Muslim men disappearing into detention centers for questioning. He tells himself the stories are exaggerated.", "Reader page 4, book page 99. One sentence is covered with a black bar. In late October 2001, the U.S. has been bombing Afghanistan for two weeks. Changez avoids the news, which shows American bombers against poorly armed Afghan fighters. Late one night he turns on the TV and sees night-vision images of American troops dropping into Afghanistan.", "Reader page 5, book page 100. The troops are raiding a Taliban command post. Changez is surprised by how angry he feels, because Afghanistan is Pakistan's neighbor and a fellow Muslim nation. The next morning he is late to work for the first time and finds it hard to focus."],
+title:"Pages from the novel The Reluctant Fundamentalist",prefix:"wh-u3d6-reluctant-v2-",pages:7,readSeconds:8,lockSeconds:8,
+pageUrls:["https://drive.google.com/thumbnail?id=10UkdfS_1LNy8OcmoLQRKmD59m6B238p5&sz=w1600", "https://drive.google.com/thumbnail?id=1u-S5JeA5IeV4aHf_Axzk0hPBT8CmlV6F&sz=w1600", "https://drive.google.com/thumbnail?id=1XYHG58tfTZhZHwP_ceiRoUEFWVg6ybI9&sz=w1600", "https://drive.google.com/thumbnail?id=12H_5uNIFNbgivNggBJJamOI5mGDW6M8A&sz=w1600", "https://drive.google.com/thumbnail?id=1nV1AuUbaRB4wn184dZZ4vJPOgJVhU-Zt&sz=w1600", "https://drive.google.com/thumbnail?id=18FVu_UBw9Npjdgs013Y2BEZ7CPTPO6nE&sz=w1600", "https://drive.google.com/thumbnail?id=1yBvom8f5J1JGzKVVInhlchA73RD2ej0t&sz=w1600"],
+alts:["Reader page 1, from the novel The Reluctant Fundamentalist, book page 74. Changez is in Manila on a business trip with his American team when 9/11 happens. Flights are canceled for days. At the airport, armed guards take him to a room and make him strip down to his shorts, and he is the last person to board the plane. On the flight to New York he feels watched and guilty, even though he has done nothing wrong.", "Reader page 2, book page 75. At immigration in New York, Changez is separated from his team and joins the line for foreigners. An officer asks again and again about the purpose of his trip. He says he lives here. He is sent to a second inspection room and sits next to a man in handcuffs. His team leaves without him, and he rides into Manhattan alone.", "Reader page 3, book page 94. In the weeks after 9/11, America is gripped by anger. Changez's family in Pakistan is worried. He hears rumors at a Pakistani deli: Pakistani cab drivers being beaten, the FBI raiding mosques, shops, and homes, and Muslim men disappearing into detention centers for questioning. He tells himself the stories are exaggerated.", "Reader page 4, book page 117. Two words are covered with a black bar. Changez is walking to his rental car in a parking lot when a man he does not know comes up, makes strange noises, and pushes his face close. Changez gets ready to defend himself. A second man pulls the first one away, and the first man yells a hateful slur calling Changez an Arab. Changez is not Arab; he is from Pakistan. Angry, he calls out to the man.", "Reader page 5, book page 118. Changez dares the man to say it to his face and grabs a tire iron from his car. They stand still for a few seconds, then the man's friend pulls him away again. Changez's hands shake, and it takes minutes before he can drive. He says he can't remember what the man looked like, but the main story is true.", "Reader page 6, book page 99. One sentence is covered with a black bar. In late October 2001, the U.S. has been bombing Afghanistan for two weeks. Changez avoids the news, which shows American bombers against poorly armed Afghan fighters. Late one night he turns on the TV and sees night-vision images of American troops dropping into Afghanistan.", "Reader page 7, book page 100. The troops are raiding a Taliban command post. Changez is surprised by how angry he feels, because Afghanistan is Pakistan's neighbor and a fellow Muslim nation. The next morning he is late to work for the first time and finds it hard to focus."],
 assignmentId:"wh-u3-d6-reluctant-reading",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 3 checks and 1 answer. You are done.",
+successText:"Turned in! Your teacher got your 4 checks and 1 answer. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -133,14 +135,35 @@ parts:[
 }
 },
 {
-"short": "Afghanistan",
+"short": "Parking lot",
 "ref": "Reader pages 4–5",
-"title": "3. War in Afghanistan",
+"title": "3. A stranger's attack",
 "from": 4,
 "to": 5,
+"noWrite": true,
 "check": {
-"page": 5,
-"tag": "Reading check · Reader pages 4–5 + fact",
+"page": 4,
+"tag": "Reading check · Reader page 4",
+"q": "What happened to Changez in the parking lot?",
+"right": "A stranger yelled a slur and came at him",
+"wrong": [
+"His boss fired him in front of everyone",
+"Police stopped him and took his car",
+"A coworker told him to go back home"
+],
+"why": "✓ Right. The man thought Changez was Arab and called him a hateful name. After 9/11, hate crimes against Muslim, Arab, and South Asian Americans jumped.",
+"hint": "Read the paragraph that starts \"Yet even at Underwood Samson.\""
+}
+},
+{
+"short": "Afghanistan",
+"ref": "Reader pages 6–7",
+"title": "4. War in Afghanistan",
+"from": 6,
+"to": 7,
+"check": {
+"page": 7,
+"tag": "Reading check · Reader pages 6–7 + fact",
 "q": "<span class=\"declass\"><b>Fact file</b><span class=\"line\">The <b>Taliban</b> ruled Afghanistan. They let al-Qaeda run training camps there and would not hand over Osama bin Laden.</span></span>Changez sees U.S. troops raid a Taliban post. Why did the U.S. go to war in Afghanistan?",
 "right": "The Taliban hid al-Qaeda and bin Laden",
 "wrong": [
@@ -159,23 +182,25 @@ parts:[
 ],
 questions:["Safety or freedom? After 9/11, people were searched, held for questioning, and the U.S. went to war in Afghanistan. Did fighting terror make the world safer, or did it cost too much? Use Changez's story and one fact."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1, 2, 3].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const mc=[1, 2, 3, 4].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
  const m2=[].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
- const ma=[3].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [3]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const P=[1, 2, 3],C2=[],W=[3];const ft=t=>(t||1)===1;
- const a={Standard:"SS.9-12.WH.43","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 3"};let k=0;
+ const ma=[4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const P=[1, 2, 3, 4],C2=[],W=[4];const ft=t=>(t||1)===1;
+ const a={Standard:"SS.9-12.WH.43","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 4"};let k=0;
  P.forEach(i=>{if(C2.includes(i)){const t=s.tries2(i)||1;a[this.questions[k++]]=t===1?"Right on first try":"Right after "+(t-1)+" wrong"}else if(W.includes(i))a[this.questions[k++]]=s.answer(i)});
- a["Reading checks"]="3 of 3 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
+ a["Reading checks"]="4 of 4 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
 
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
-(function(){const caps=["<b>Manila, Philippines, September 2001.</b> Right after 9/11, Changez tries to fly home to New York.", "<b>New York.</b> Changez reaches the immigration line at the airport.", "<b>New York, fall 2001.</b> Changez hears rumors about Pakistani and Muslim men.", "<b>October 2001.</b> The U.S. has been bombing Afghanistan for two weeks.", "<b>October 2001.</b> Changez sees U.S. troops on the TV news."];
+(function(){const photos=[["https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/U.S._Army_reservists_at_Luis_Munoz_Airport%2C_Puerto_Rico%2C_October_2001.jpg/960px-U.S._Army_reservists_at_Luis_Munoz_Airport%2C_Puerto_Rico%2C_October_2001.jpg", "Soldiers in uniform walk through an airport terminal.", "<b>Real photo, Oct. 2001:</b> After 9/11, soldiers guarded U.S. airports, and security checks got much stricter."], ["https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/161129-Dulles-OFO-Ops-GF-369_%2830534092503%29.jpg/960px-161129-Dulles-OFO-Ops-GF-369_%2830534092503%29.jpg", "Border officers at booths check travelers arriving at an airport.", "<b>Real photo (2016):</b> U.S. officers check the passports of people flying in from other countries."], ["https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/010915-N-3995K-024_Old_Glory_at_ground_zero.jpg/960px-010915-N-3995K-024_Old_Glory_at_ground_zero.jpg", "An American flag hangs over the ruins of the World Trade Center.", "<b>Real photo, Sept. 15, 2001:</b> Ground Zero in New York, where the Twin Towers stood. Many Americans felt grief and anger."], ["https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/911-_President_George_W._Bush_at_Islamic_Center%2C_09-17-2001._%286124777178%29.jpg/960px-911-_President_George_W._Bush_at_Islamic_Center%2C_09-17-2001._%286124777178%29.jpg", "President George W. Bush speaks at the Islamic Center of Washington.", "<b>Real photo, Sept. 17, 2001:</b> President Bush visits a mosque in Washington, D.C. He told Americans not to take out their anger on Muslims."], ["https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/911-_President_George_W._Bush_at_Islamic_Center%2C_09-17-2001._%286124777178%29.jpg/960px-911-_President_George_W._Bush_at_Islamic_Center%2C_09-17-2001._%286124777178%29.jpg", "President George W. Bush speaks at the Islamic Center of Washington.", "<b>Real photo, Sept. 17, 2001:</b> President Bush visits a mosque in Washington, D.C. He told Americans not to take out their anger on Muslims."], ["https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Defense.gov_News_Photo_011007-N-6520M-029.jpg/960px-Defense.gov_News_Photo_011007-N-6520M-029.jpg", "A Navy fighter jet launches from an aircraft carrier.", "<b>Real photo, Oct. 7, 2001:</b> A Navy jet takes off to strike Taliban and al-Qaeda targets in Afghanistan. The war has begun."], ["https://upload.wikimedia.org/wikipedia/commons/9/9f/US_Special_Forces_on_horseback%2C_Afghanistan%2C_2001.jpg", "U.S. soldiers ride horses with Afghan fighters in the mountains.", "<b>Real photo, Nov. 2001:</b> U.S. Special Forces ride horses with Afghan allies who are fighting the Taliban."]];
+ const caps=["<b>Manila, Philippines, September 2001.</b> Right after 9/11, Changez tries to fly home to New York.", "<b>New York.</b> Changez reaches the immigration line at the airport.", "<b>New York, fall 2001.</b> Changez hears rumors about Pakistani and Muslim men.", "<b>Back at work, after 9/11.</b> Changez walks to his rental car in a parking lot.", "<b>Seconds later.</b> Changez decides whether to fight back.", "<b>October 2001.</b> The U.S. has been bombing Afghanistan for two weeks.", "<b>October 2001.</b> Changez sees U.S. troops on the TV news."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
- const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
+ cap.addEventListener("click",e=>{const f=e.target.closest(".cap-photo");if(f)f.classList.toggle("big")});
+ const sync=()=>{const m=pos.textContent.match(/page (\d+)/);const i=m?+m[1]-1:-1,f=photos[i];cap.innerHTML=m?(caps[i]||"")+(f?'<figure class="cap-photo"><img src="'+f[0]+'" alt="'+f[1]+'" loading="lazy" onerror="this.parentNode.remove()"><figcaption>'+f[2]+'</figcaption></figure>':""):""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
 // Choices wait for the read timer, and "Not quite" scrolls into view (same as the other readings).
 (function(){
