@@ -93,8 +93,10 @@ window.CLASS_MUST_WATCH = {
     "5|2": [["KzmrxK3BOSA","Ronald Reagan"],["EeyGdy_SdhQ","Here's Why Reaganomics is so Controversial"]],
     "6|1": [["xl_lctDXHuQ","What Happened in the Persian Gulf War?"],["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"]],
     "6|2": [["yM0uonkloXY","Here's What Caused the Great Recession"],["EqcogBeAsuw","A Brief History Of Facebook"]],
-    "p1|4|6": [["6UmERSpTtJc","How WWI Changed America: Women in WWI"]],
-    "p1|4|7": [["YIiPRfjIzdE","How WWI Changed America: African Americans in WWI"],["s_CKhzqamEo","How WWI Changed America: Immigrants and WWI"]],
+    "p1|5|1": [["C2bjjwv4134","The Dark History of the Overthrow of Hawaii"],["5oZ104tr8gM","How the Media Started the Spanish-American War"]],
+    "p1|5|2": [["GBkQJPCoviE","Resistance to American Imperialism in the Philippines"],["uE_UuHRtXCY","Demolition, Disease, and Death: Building the Panama Canal"]],
+    "p1|5|3": [["aRtW171kzto","The Secrets of the Zimmermann Telegram"],["YIiPRfjIzdE","How WWI Changed America: African Americans in WWI"]],
+    "p1|5|4": [["6UmERSpTtJc","How WWI Changed America: Women in WWI"],["s_CKhzqamEo","How WWI Changed America: Immigrants and WWI"]],
   },
   "world-history": {
     "1|1": [["DduN1cU2p9U","What was the 'Scramble for Africa'?"],["MU4vua2kNQY","History's Deadliest King"]],

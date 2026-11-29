@@ -32,7 +32,7 @@ window.CLASS_TARGETS = {
    "t": [
     "I can identify the leaders who wrote the Constitution, like James Madison, George Washington, and Benjamin Franklin.",
     "I can analyze who won and who lost in the Great Compromise and the Three-Fifths Compromise.",
-    "I can explain how Federalists and Anti-Federalists argued over whether to ratify the Constitution."
+    "I can explain how Washington, Madison, and Franklin showed civic virtue at the Convention."
    ],
    "g3": "I can analyze how individuals contributed to the founding of the United States."
   },
@@ -40,7 +40,7 @@ window.CLASS_TARGETS = {
    "t": [
     "I can explain the Constitution's principles, like separation of powers, checks and balances, and federalism.",
     "I can analyze how the Bill of Rights was added to protect people from government abuse of power.",
-    "I can explain how real events in early U.S. history, like the Sedition Act, tested the Constitution's limits on power."
+    "I can explain how Federalists and Anti-Federalists argued over ratifying the Constitution."
    ],
    "g3": "I can analyze ideas found in key founding documents and explain their importance."
   },
@@ -188,7 +188,7 @@ window.CLASS_TARGETS = {
    "t": [
     "I can explain what trusts were and why some Americans thought big business had too much power.",
     "I can analyze how Theodore Roosevelt's Square Deal regulated big business and protected consumers.",
-    "I can explain how The Jungle led to the Meat Inspection Act and the Pure Food and Drug Act."
+    "I can explain how Wilson's reforms and the 16th and 17th Amendments changed government."
    ],
    "g3": "I can analyze the goals and outcomes of Progressive Era reforms."
   },
