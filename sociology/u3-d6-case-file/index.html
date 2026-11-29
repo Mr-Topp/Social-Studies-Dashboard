@@ -8,6 +8,68 @@
 <script src="../../shared/turnin.js?v=20261105fb1"></script>
 <script src="../../shared/lang.js?v=20261103c"></script>
 <script src="data.js?v=20261115b"></script>
+<style id="chromebook-fit">/* Fynn 11-29: fit every screen on a Chromebook (1366x768 with browser bars) with no scrolling. Layout only, short screens only. */
+@media (max-height: 820px) and (min-width: 1000px){
+  html body #wrap{max-width:1330px}
+  html body .scene{padding-top:8px;padding-bottom:8px}
+  html body .scene .secbadge{margin-bottom:2px}
+  html body .entryhead{margin-top:0;margin-bottom:0}
+  html body .scene p.mute{margin-bottom:4px}
+  html body .fields{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px}
+  html body .fields .stage{margin-bottom:6px;padding:7px 9px}
+  html body .fields #fs_write{grid-column:auto;grid-row:span 2}
+  html body .fields #fs_who, html body .fields #fs_theory{grid-row:span 2}
+  html body .fields .optional{grid-column:1;grid-row:2}
+  html body .fields .terms{display:flex;flex-wrap:wrap;gap:5px}
+  html body .fields .terms > *{margin:0;padding:5px 9px;font-size:15px}
+  html body .fields textarea[id$="_write"]{height:150px}
+
+  html body .rowend{margin-top:4px}
+  html body .grid .panel{padding:10px}
+
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .entryhead .mini-face{width:40px;height:40px;font-size:22px}
+  html body .entryhead h2{font-size:22px}
+  html body .scene p.mute{font-size:15px}
+  html body .fields h3{margin-bottom:3px}
+  html body .fields textarea[id$="_write"]{height:104px}
+  html body .scene:has(.posterwrap){display:flex;flex-direction:column}
+  html body .scene .posteractions{order:-1;margin:0 0 6px}
+  html body .posterwrap{zoom:.34;align-self:center}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .fields #fs_push{grid-column:2 / span 2}
+  html body .fields #fs_push .terms{display:grid;grid-template-columns:1fr 1fr}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .fields textarea.ftext{height:58px;min-height:0}
+  html body .fields textarea[id$="_write"]{height:92px}
+  html body .scene .secbadge{padding-top:1px;padding-bottom:1px}
+  html body .rowend button{padding-top:9px;padding-bottom:9px}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .fields:has(#fs_primary){grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body .fields:has(#fs_primary) #fs_write{grid-column:5;grid-row:1 / span 2}
+  html body .fields:has(#fs_primary) #fs_push{grid-column:2 / span 3}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body main#wrap{padding-top:2px}
+  html body .scene{margin-top:2px}
+  html body .fields textarea.ftext{height:50px}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .rowend{padding-right:170px}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .fields .optional .pprev{width:64px;height:64px;font-size:26px;border-radius:12px}
+  html body .fields .optional .plabel{font-size:15px;margin-bottom:4px}
+  html body .fields .optional .photobtn{padding:5px 10px;font-size:14px}
+  html body .fields .optional .photobox{gap:8px}
+
+}
+</style>
+<script src="../../shared/fit-screen.js?v=1129" defer></script>
 </head><body>
 <script src="case-file.js?v=20261121nr"></script>
 </body></html>

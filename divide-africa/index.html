@@ -229,7 +229,65 @@ main{padding-top:14px}
 .map-workspace{scroll-margin-top:6px}
 @media(max-width:850px){.map-card .map-svg{max-height:none!important}}
 </style>
-<script src="../shared/assignments.js?v=20261105fb1"></script><script src="../shared/turnin.js?v=20261105fb1"></script></head>
+<script src="../shared/assignments.js?v=20261105fb1"></script><script src="../shared/turnin.js?v=20261105fb1"></script>
+<style id="chromebook-fit">/* Fynn 11-29: fit every screen on a Chromebook (1366x768 with browser bars) with no scrolling. Layout only, short screens only. */
+@media (max-height: 820px) and (min-width: 900px){
+  html body .map-card .map-svg{max-height:calc(100vh - 400px)!important;width:auto!important}
+  html body .map-card:not(:has(+ .assign-card)) .map-svg{max-height:calc(100vh - 215px)!important}
+  html body .map-workspace{padding:10px;gap:12px}
+  html body .map-key{padding:6px 10px 8px;gap:6px}
+  html body .turn-in{padding:8px 14px}
+  html body .top-row{margin-bottom:6px}
+  html body main#activity{padding-top:8px}
+}
+@media (max-height: 820px) and (min-width: 900px){
+  html body .top-row .std-line{padding:5px 10px;line-height:1.3}
+  html body .top-row .name-card{padding:6px 10px}
+  html body .top-row .name-card label{margin-bottom:2px}
+  html body .phase-banner{padding-top:4px;padding-bottom:4px}
+  html body .phase-directions{padding-top:4px;padding-bottom:4px}
+  html body .solve-layout{padding-top:8px;padding-bottom:8px}
+  html body .solve-layout .clue-box{padding:10px 14px}
+  html body #clue-text.clue-text{padding:6px 10px;margin-bottom:8px}
+  html body #clue-prompt{margin-bottom:6px}
+  html body #clue-choices .choice, html body #clue-choices button{padding-top:6px;padding-bottom:6px}
+}
+@media (max-height: 820px) and (min-width: 900px){
+  html body #clue-text.clue-text{font-size:16px;line-height:1.35}
+  html body .solve-layout .clue-box h3{margin-bottom:2px}
+  html body .site-header{padding-top:6px;padding-bottom:6px}
+}
+@media (max-height: 820px) and (min-width: 900px){
+  html body #phase-two.map-phase{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);column-gap:12px;align-items:start}
+  html body #phase-two > .phase-banner, html body #phase-two > .phase-directions{grid-column:1}
+  html body #phase-two .map-workspace{display:contents}
+  html body #phase-two .map-card{grid-column:1;grid-row:3;margin:10px 0 0 10px}
+  html body #phase-two .assign-card{grid-column:2;grid-row:3;margin:10px 10px 0 0}
+  html body #phase-two .turn-in{grid-column:2;grid-row:1 / span 2;margin:6px 10px 0 0;grid-template-columns:minmax(0,1fr) auto;align-self:stretch}
+}
+@media (max-height: 820px) and (min-width: 900px){
+  html body #phase-two .card-head{padding:5px 10px;min-height:0}
+  html body #phase-two .card-head h3, html body #phase-two .card-head h2{font-size:16px}
+  html body #phase-two .card-head .card-icon, html body #phase-two .card-head [class*=icon]{width:26px;height:26px}
+  html body #phase-two .assign-body{min-height:0;padding:8px 10px}
+  html body #phase-two .transfer-list{padding:6px}
+  html body #phase-two .transfer-list button{padding-top:4px;padding-bottom:4px}
+  html body #phase-two .phase-banner h2{font-size:20px}
+}
+@media (max-height: 820px) and (min-width: 900px){
+  html body #phase-two .map-key{gap:4px;padding:4px 8px}
+  html body #phase-two .map-key > *{font-size:13px;padding:2px 7px}
+  html body #phase-two .source-note{padding-bottom:4px}
+}
+@media (max-height: 820px) and (min-width: 900px){
+  html body #phase-two .turn-in{padding:6px 12px;gap:2px 12px}
+  html body #phase-two .turn-in h3{font-size:16px}
+  html body #phase-two .turn-in p{font-size:13.5px;margin-top:2px}
+  html body #phase-two .turn-in-status{min-height:0}
+  html body #phase-two .phase-directions{font-size:14px}
+}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#activity">Skip to the map and questions</a>
 <header class="site-header"><div class="header-inner"><h1>DIVIDE AFRICA <span aria-hidden="true">|</span> READ, SOLVE &amp; COLOR</h1><div class="work-note"><span class="work-dot" aria-hidden="true"></span>Work on your own</div></div></header>

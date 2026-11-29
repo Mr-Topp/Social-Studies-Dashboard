@@ -6,6 +6,30 @@
 <script src="../../shared/assignments.js?v=20261105fb1"></script>
 <script src="../../shared/turnin.js?v=20261105fb1"></script>
 <script src="../../shared/arena.js?v=20261103c"></script>
+<script src="../../shared/fit-screen.js?v=1129" defer></script>
+<style id="chromebook-fit">/* Fynn 11-29: fit every screen on a Chromebook (1366x768 with browser bars) with no scrolling. Layout only, short screens only. */
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .src img{max-height:calc(100vh - 290px)}
+  html body .rtop{padding-top:6px;padding-bottom:6px}
+  html body .body{padding:10px 16px 12px}
+  html body .opts{gap:6px}
+  html body .opt{padding:7px 12px;font-size:16.5px;line-height:1.25}
+  html body main#wrap{padding-top:8px}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .split:has(.qside .row){grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:12px}
+  html body .qside > div:has(> .row){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+  html body .qside > div:has(> .row) > :not(.row){grid-column:1/-1;justify-self:end}
+  html body .qside .row{margin-bottom:0;grid-template-columns:28px 1fr;padding:8px 10px;font-size:16px}
+  html body .qside .row .chip{font-size:15px;padding:5px 10px;min-height:34px}
+}
+@media (max-height: 820px) and (min-width: 1000px){
+  html body .qside > div:has(> .row:nth-of-type(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body .qside .row .chips{display:flex;flex-direction:column;align-items:stretch}
+  html body .qside .opts{grid-template-columns:1fr 1fr}
+  html body main#wrap{max-width:1300px}
+}
+</style>
 </head><body>
 <header class="hud" id="hud" hidden aria-label="Your Showdown">
   <div class="hud-in">

@@ -7,6 +7,19 @@
   <title>Escape from Seahaven | Sociology Game</title>
   <meta name="description" content="A story-driven sociology review game inspired by The Truman Show.">
   <link rel="stylesheet" href="styles.css?v=5">
+<script src="../shared/fit-screen.js?v=1129" defer></script>
+<style id="chromebook-fit">/* Fynn 11-29: fit every screen on a Chromebook (1366x768 with browser bars) with no scrolling. Layout only, short screens only. */
+@media (max-height: 820px) and (min-width: 1000px){
+  html body #end-screen.end-screen{padding:16px 24px}
+  html body #end-screen .end-card{padding:20px 28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:28px;align-items:start;max-width:1250px}
+  html body #end-screen .end-card > *{grid-column:1}
+  html body #end-screen .end-card > #turnin-box{grid-column:2;grid-row:1 / span 6;margin:0}
+  html body #end-screen .end-card h1{font-size:56px;margin:0 0 10px}
+  html body #end-screen .end-card .final-stats{margin:16px 0}
+  html body #end-screen #turnin-box .ti-answer{margin:6px 0;padding:7px 10px}
+  html body #end-screen #turnin-box #turnInBtn{margin-top:8px}
+}
+</style>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
