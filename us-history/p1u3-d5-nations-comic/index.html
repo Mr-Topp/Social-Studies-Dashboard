@@ -30,13 +30,15 @@
 .gr-head{padding-top:18px;padding-bottom:16px}.gr-head h1{margin:6px 0 6px}.gr-head .hook{margin-bottom:8px}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 @media (max-height:780px) and (min-width:700px){.gr-head{padding:10px 0 8px}.gr-head .kicker{font-size:.68rem;padding:2px 8px}.gr-head h1{font-size:1.9rem;margin:5px 0 4px}.gr-head .hook{font-size:.95rem;margin:0 0 6px;max-width:none}.gr-head .goal{padding:6px 12px;font-size:.93rem}.gr-head .std-details{display:inline-block;margin:6px 22px 0 0;vertical-align:top}.gr-head .std-details[open]{display:block}.gr-head nav{display:inline-block}.gr-head .back{margin-top:6px}.gr-main{padding-top:6px}.gr-main>.card:first-child{padding:10px 16px;margin:6px 0 10px}.gr-main>.card:first-child .intro-line{margin:0 0 4px}}
+.declass .bs{display:block;padding:5px 9px;background:#fdecea}.declass .bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.login-help{background:#fff8e6;border:2px solid #e6bd64;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:650;line-height:1.45}.login-help a{font-weight:800}
 </style>
-<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script></head><body>
+<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script></head><body>
 <header class="gr-head" data-years="1890">
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 3 Day 5 · Westward &amp; Industrial Expansion</div>
 <h1>Collided With Whom?</h1>
-<p class="hook"><span class="dime">1830–1890</span>A crowd cheers Andrew Jackson. A map shows the West with nobody on it. Both leave out the same people. Find the nations the 1953 comic never names, and the Iowa nation that bought back its home. 2 pages · 2 checks · 2 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1830–1890</span>A crowd cheers Andrew Jackson. A map shows the West with nobody on it. Both leave out the same people. Find out who, and how one Iowa nation bought back its home. 4 pages · 3 checks · 2 short answers. <b>About 20 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how Native nations lost most of their land, how they fought back, and how one nation in Iowa kept its home.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.11</b> — Evaluate the causes and effects of Native American displacement and changing settlement patterns in the West during the period of westward expansion (1870–1900).</p><p><b>Standard SS.9-12.US.12</b> — Analyze diverse ideologies through primary and secondary sources, noting the impact on social, economic, and political institutions during western and industrial expansion.</p>
@@ -48,7 +50,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the comic and book pages → answer the question about today's big idea → see what the comic or book got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Removal</b> = forcing a people to leave their land</li><li><b>Reservation</b> = land set aside for a Native nation</li><li><b>Sovereign</b> = governs itself</li><li><b>Allotment</b> = a small farm split off from a reservation</li><li><b>Collided</b> = crashed into</li><li><b>1953 comic</b> = made by the U.S. government to tell America's story in other countries. It shows one point of view.</li>
@@ -57,9 +59,10 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 </section>
 
 <div class="flip-layout">
-<section class="flip-reader reading" id="flipReader" aria-label="Pages from the 1953 comic A Picture Story of the United States">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A real 1953 comic · 2 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<section class="flip-reader reading" id="flipReader" aria-label="Pages from the 1953 comic A Picture Story of the United States and the book Westward to the Pacific">
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A 1953 comic + a book · 4 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
 <div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="flip-cap">Click the page to make it bigger.</p>
@@ -74,19 +77,20 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Comic: <i>A Picture Story of the United States</i> (1953), made for the United States Information Service, a U.S. government agency. Public domain. Scan: University of Nebraska–Lincoln Libraries, educational comics collection, via the Internet Archive.</p>
+<p class="credits">Comic: <i>A Picture Story of the United States</i> (1953), made for the United States Information Service, a U.S. government agency. Public domain. Scan: University of Nebraska–Lincoln Libraries, educational comics collection, via the Internet Archive. Book pages: <i>Westward to the Pacific</i> by Ted Schaefer. They are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
 <script>
 window.FLIP={
-title:"Pages from the 1953 comic A Picture Story of the United States",prefix:"ush-p1u3d5-nations-comic-",pages:2,readSeconds:8,lockSeconds:8,
-alts:["Reader page 1. A box says the country elected a new president, Andrew Jackson, the first to come from a humble backwoods background. A crowd cheers: Hooray for the hero of New Orleans! Hooray for Old Hickory!", "Reader page 2. A map shows the United States, Canada, Texas, and the Oregon, California, and New Mexico territories. A box says: Westward expansion soon collided with British Canada to the north, with Mexico to the south."],
+title:"Pages from a 1953 comic and the book Westward to the Pacific",prefix:"ush-p1u3d5-nations-comic-v2-",pages:4,readSeconds:8,lockSeconds:8,
+pageUrls:["pages/p-01.jpg", "https://drive.google.com/thumbnail?id=1smtvg2gRgt-pJtYMwf0fZmeeYs-KwzTq&sz=w1600", "https://drive.google.com/thumbnail?id=1GPhG37izEmEmvpL1MccLirps1NyLPgix&sz=w1600", "pages/p-02.jpg"],
+alts:["Reader page 1. A box says the country elected a new president, Andrew Jackson, the first to come from a humble backwoods background. A crowd cheers: Hooray for the hero of New Orleans! Hooray for Old Hickory!", "Reader page 2, a page from the book Westward to the Pacific. Titled Taking Native American Land. A pattern happened again and again: settlers moved onto Native land, some Native Americans resisted, they were blamed for the violence, the government sent soldiers, and a treaty ended the fighting. The Cherokee were pushed into a smaller and smaller area and pleaded with the government to keep its promises. A picture shows The Case of the Cherokee Nation against the State of Georgia, a formal protest. A box called Broken promises says the U.S. signed dozens of treaties with the Cherokee between 1789 and 1835, and each one took more land.", "Reader page 3, from the same book. Titled Forced Out. By 1838 about 16,000 Cherokee were left in the East, mostly in Georgia. The government sent the army to remove them and made them move west. It was a harsh journey without enough food or clothing, in winter, and people died every night from sickness and cold. It became known as the Trail of Tears. A map shows several removal trails to Indian Territory.", "Reader page 4. A map shows the United States, Canada, Texas, and the Oregon, California, and New Mexico territories. A box says: Westward expansion soon collided with British Canada to the north, with Mexico to the south."],
 assignmentId:"ush-p1u3-d5-nations-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 2 checks and 2 answers. You are done.",
+successText:"Turned in! Your teacher got your 3 checks and 2 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -98,59 +102,84 @@ parts:[
 "check": {
 "page": 1,
 "tag": "Reading check · Reader page 1",
-"q": "The crowd cheers Jackson, who forced Native nations west in the 1830s. Treaties later pushed the Meskwaki out of Iowa too. How did the Meskwaki get a home in Iowa back?",
-"right": "They paid for 80 acres in Tama County",
+"q": "The crowd cheers Jackson. In the 1830s, he forced Native nations to move west. Later, treaties pushed the Meskwaki out of Iowa. How did the Meskwaki get a home back?",
+"right": "They bought 80 acres in Tama County",
 "wrong": [
-"Congress gave them a new reservation",
-"They won it back in the Black Hawk War",
-"The Dawes Act gave each family a farm"
+"Congress gave them new land",
+"They won it back in a war",
+"The Dawes Act gave them farms"
 ],
-"why": "✓ Correct. In 1857 they paid $1,000 in gold for the land. Because they bought it themselves, it's a settlement, not a reservation. Today it's over 8,100 acres.",
-"hint": "Think of today's Meskwaki slide. Why is their land called a settlement, not a reservation?"
+"why": "✓ Right. In 1857 they paid $1,000 in gold. Because they bought it, it's called a settlement, not a reservation.",
+"hint": "Think of today's Meskwaki slide. Why is their land called a settlement?"
 },
-"prompt": "Name one way a Native nation resisted or survived, like the Meskwaki, the Lakota, or the Nez Perce.",
-"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">Jackson came from a humble background.</span><span class=\"rl\">He was born poor. But by 1829 he was a rich planter who enslaved many people.</span></span><b class=\"kf\">Know this</b><span class=\"line\">The Lakota (luh-KOH-tuh) refused to sell the <b>Black Hills</b>. In 1876, Lakota and Cheyenne fighters beat Custer at the Little Bighorn.</span><span class=\"line\">The Nez Perce (nez PURS) fled about 1,170 miles toward Canada, fighting off the Army.</span></span>Write 1–2 sentences. Start like this: <i>The ___ survived by ___. This mattered because ___.</i>",
-"stemText": "The ___ survived by ___. This mattered because ___.",
-"placeholder": "The ___ survived by ___. This mattered because ___."
+"noWrite": true
+},
+{
+"short": "Forced out",
+"ref": "Reader pages 2–3",
+"title": "2. The same pattern, again and again",
+"from": 2,
+"to": 3,
+"check": {
+"page": 2,
+"tag": "Reading check · Reader page 2 (book)",
+"q": "The book says one pattern happened \"again and again.\" What was it?",
+"right": "Settlers moved in, fighting started, then a treaty took land",
+"wrong": [
+"Native nations sold land and moved by choice",
+"The Army came first, then settlers followed",
+"Treaties came first, and settlers kept them"
+],
+"why": "✓ Right. A treaty is an agreement between nations. The U.S. signed treaties, then broke them when settlers wanted more land. It happened again to the Lakota: an 1868 treaty promised them the Black Hills. Then gold was found, and the U.S. took it.",
+"hint": "Read the first paragraph under TAKING NATIVE AMERICAN LAND."
+},
+"prompt": "How did one Native nation fight back or survive? Pick the Cherokee, Meskwaki, Lakota, or Nez Perce.",
+"stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\"><b>Cherokee:</b> went to court to try to save their land.</span><span class=\"line\"><b>Meskwaki:</b> bought land in Tama County, Iowa.</span><span class=\"line\"><b>Lakota:</b> refused to sell the Black Hills. In 1876 they beat Custer at the Little Bighorn.</span><span class=\"line\"><b>Nez Perce</b> (nez PURS): ran about 1,170 miles toward Canada, fighting off the Army.</span></span>Write 1–2 sentences. Start like this: <i>The ___ fought back or survived by ___. This mattered because ___.</i>",
+"stemText": "The ___ fought back or survived by ___. This mattered because ___.",
+"placeholder": "The ___ fought back or survived by ___. This mattered because ___."
 },
 {
 "short": "Collided",
-"ref": "Reader page 2",
-"title": "2. Collided with whom?",
-"from": 2,
-"to": 2,
+"ref": "Reader page 4",
+"title": "3. Collided with whom?",
+"from": 4,
+"to": 4,
 "check": {
-"page": 2,
-"tag": "Reading check · Reader page 2",
-"q": "The box says the West \"collided\" with (crashed into) Canada and Mexico. Who already lived on that western land?",
+"page": 4,
+"tag": "Reading check · Reader page 4",
+"q": "The box says the West \"collided\" (crashed) with Canada and Mexico. Who already lived on that land?",
 "right": "Native nations, like the Lakota",
 "wrong": [
-"Hardly anyone, because the West was empty",
-"Mostly British and Mexican soldiers",
-"Mostly settlers from back East"
+"Almost no one; the land was empty",
+"British and Mexican soldiers",
+"Settlers from back East"
 ],
-"why": "✓ Correct. The map shows no Native nations at all. But the West was already their home.",
-"hint": "Read the box under the map. Then look at the map: whose names are missing?"
+"why": "✓ Right. The map shows no Native nations at all. But the West was already their home.",
+"hint": "Read the box under the map. Whose names are missing?"
 },
-"prompt": "What hurt Plains nations the most: losing the bison, losing land, or boarding schools? Explain the effect it had, using one fact.",
-"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">The Oregon deal was a treaty with Canada.</span><span class=\"rl\">It was with Britain. Canada wasn't its own country until 1867.</span></span><b class=\"kf\">Know this</b><span class=\"line\"><b>Bison:</b> hide hunters killed millions. By 1889, only about 1,000 were left.</span><span class=\"line\"><b>Land:</b> the 1887 <b>Dawes Act</b> cut Native land from about 138 million acres to 48 million by 1934.</span></span>Write 1–2 sentences. Start like this: <i>___ hurt Plains nations the most because ___. As a result, ___.</i>",
+"prompt": "What hurt Plains nations the most: losing the bison, losing land, or boarding schools? Give one fact.",
+"stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\"><b>Bison:</b> hunters killed millions. By 1889, only about 1,000 were left.</span><span class=\"line\"><b>Land:</b> the <b>Dawes Act</b> (1887) split up Native land. It fell from 138 million acres to 48 million.</span><span class=\"line\"><b>Boarding schools:</b> children were taken from their families and punished for speaking their own language.</span></span>Write 1–2 sentences. Start like this: <i>___ hurt Plains nations the most because ___. As a result, ___.</i>",
 "stemText": "___ hurt Plains nations the most because ___. As a result, ___.",
 "placeholder": "___ hurt Plains nations the most because ___. As a result, ___."
 }
 ],
-questions:["Name one way a Native nation resisted or survived, like the Meskwaki, the Lakota, or the Nez Perce.", "What hurt Plains nations the most: losing the bison, losing land, or boarding schools? Explain the effect it had, using one fact."],
+questions:["How did one Native nation fight back or survive? Pick the Cherokee, Meskwaki, Lakota, or Nez Perce.", "What hurt Plains nations the most: losing the bison, losing land, or boarding schools? Give one fact."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1, 2].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const ma=[1, 2].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1, 2]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const a={Standard:"SS.9-12.US.11, SS.9-12.US.12","First-try correct":[1, 2].filter(i=>(s.tries(i)||1)===1).length+" of 2"};
- this.questions.forEach((q,i)=>a[q]=s.answer(i+1));a["Reading checks"]="2 of 2 correct · tries: "+[1, 2].map(i=>s.tries(i)||1).join(", ");return a}
+ const mc=[1, 2, 3].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const m2=[].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ const ma=[2, 3].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [2, 3]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const P=[1, 2, 3],C2=[],W=[2, 3];const ft=t=>(t||1)===1;
+ const a={Standard:"SS.9-12.US.11, SS.9-12.US.12","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 3"};let k=0;
+ P.forEach(i=>{if(C2.includes(i)){const t=s.tries2(i)||1;a[this.questions[k++]]=t===1?"Right on first try":"Right after "+(t-1)+" wrong"}else if(W.includes(i))a[this.questions[k++]]=s.answer(i)});
+ a["Reading checks"]="3 of 3 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+(C2.length?" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", "):"");return a}
+
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
-(function(){const caps=["<b>1829.</b> Andrew Jackson becomes president.", "<b>1840s.</b> The United States pushes west."];
+(function(){const caps=["<b>1829.</b> Andrew Jackson becomes president.", "<b>1789–1835.</b> A book page: treaty after treaty takes Cherokee land.", "<b>1838.</b> A book page: the army forces the Cherokee west on the Trail of Tears.", "<b>1840s.</b> The United States pushes west."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
