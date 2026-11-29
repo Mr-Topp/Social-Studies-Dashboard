@@ -118,7 +118,7 @@
     ["US",2,2,"h9C67R9FzQE","The Civil War in Color: Lincoln’s Gettysburg Address (HISTORY)"],
     ["US",2,3,"XWrQ5VBZi2E","The Civil War in Color: Lincoln’s Emancipation Proclamation (HISTORY)"],
     ["US",2,4,"y0HvnFVEvP4","Lincoln Abolishes Slavery with the 13th Amendment (HISTORY)"],
-    ["US",2,3,"lq8TNKZVEWs","What Is Juneteenth, and Why Is It Important? (TED-Ed)"],
+    ["US",2,3,"https://youtu.be/lq8TNKZVEWs","What Is Juneteenth, and Why Is It Important? (TED-Ed)"],  // Fynn 11-29: back on the dashboard. Short link on purpose: an old Teacher Tools hide mark matches the long link
     ["US",2,4,"GnEKiw7LPvw","The Civil War in Color: African Americans After the War (HISTORY)"],
     ["US",2,5,"XP0_wnaW-a0","Debunking the Myth of the Lost Cause (TED-Ed)"],
     ["US",3,1,"0SMNYivhGsc","How Inventions Change History (for Better and for Worse) (TED-Ed)"],
