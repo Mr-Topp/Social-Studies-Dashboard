@@ -1221,7 +1221,8 @@ window.CLASS_TARGETS = {
   "2|4": {
    "t": [
     "I can analyze how interest groups, media, campaigns, and political parties influence the government.",
-    "I can explain how linkage institutions connect citizens to political leaders."
+    "I can explain how linkage institutions connect citizens to political leaders.",
+    "I can explain how citizens show civic virtue by putting the common good ahead of themselves."
    ],
    "g3": "I can analyze how political parties, interest groups, and media connect citizens to the government."
   },
@@ -1297,7 +1298,8 @@ window.CLASS_TARGETS = {
   "5|3": {
    "t": [
     "I can analyze the difference between formal and informal presidential powers.",
-    "I can explain the role of the bureaucracy and executive departments."
+    "I can explain the role of the bureaucracy and executive departments.",
+    "I can compare the governor's job in Iowa to the president's job in the nation."
    ],
    "g3": "I can analyze how laws are made, how the president enforces laws, and how courts interpret laws."
   },
@@ -1317,7 +1319,8 @@ window.CLASS_TARGETS = {
    "t": [
     "I can identify the structure of Iowa’s state government.",
     "I can identify different types of local governments in Iowa.",
-    "I can explain the responsibilities of local governments and school boards."
+    "I can explain the responsibilities of local governments and school boards.",
+    "I can explain how the Meskwaki Nation governs itself as a sovereign tribal nation in Iowa."
    ],
    "g3": "I can analyze how power is divided between national, state, and local governments."
   },

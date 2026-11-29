@@ -36,7 +36,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 2 Day 2 · Civil War &amp; Reconstruction</div>
 <h1>How the Union Won</h1>
-<p class="hook"><span class="dime">1861–1865</span>Four years, four battles, one 1953 comic. Follow the war from the first shots to the surrender, and decide what really won it. 4 pages · 4 checks · 4 short answers. <b>About 25 minutes.</b></p>
+<p class="hook"><span class="dime">1861–1865</span>Four years, four battles, one 1953 comic. Follow the war from the first shots to the surrender, and decide what really won it. 4 pages · 5 checks · 3 short answers. <b>About 25 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the war began, what each side had going for it, and how the Union won.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.4</b> — Evaluate the multiple causes and effects of the Civil War.</p><p><b>Standard SS.9-12.US.7</b> — Assess the impact of exemplary Americans and Iowans who displayed civic virtues in the Civil War and Reconstruction.</p>
@@ -48,7 +48,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences or answer a second check. Done = all parts green, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Confederacy</b> = the 11 Southern states that left the U.S.</li><li><b>Union</b> = the United States (the North)</li><li><b>Siege</b> = surrounding a place until it gives up</li><li><b>Total war</b> = attacking everything the enemy needs to keep fighting</li><li><b>Surrender</b> = give up</li><li><b>1953 comic</b> = made by the U.S. government to tell America's story in other countries. It shows one point of view.</li>
@@ -86,7 +86,7 @@ alts:["Reader page 1. A map shows the 11 Confederate States of America. A box sa
 assignmentId:"ush-p1u2-d2-union-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 4 checks and 4 answers. You are done.",
+successText:"Turned in! Your teacher got your 5 checks and 3 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -122,15 +122,15 @@ parts:[
 "check": {
 "page": 2,
 "tag": "Reading check · Reader page 2",
-"q": "Bull Run was the first big battle. What did its result show both sides?",
-"right": "The war would not be short or easy",
+"q": "The South won the first big battle, at Bull Run, with General \"Stonewall\" Jackson. Which Southern strength does this page show?",
+"right": "Skilled generals who led well in battle",
 "wrong": [
-"The South had more soldiers and factories",
-"Britain would soon join the South's side",
-"The North would give up and go home"
+"More factories to make guns and cannons",
+"More people to fill up its armies",
+"More railroads to move its soldiers"
 ],
-"why": "✓ Correct. Many Northerners expected one quick win. After the Union was badly beaten at Bull Run, both sides saw a long war ahead. In a long war, the North's people and factories counted most.",
-"hint": "Read the bubble \"They're beating us back\" and the caption at the bottom of the page."
+"why": "✓ Correct. The South had skilled generals like Jackson and Lee, and it only had to defend its own land. The North had more people, about 90% of the factory goods, and most of the railroads. In a long war, those counted most.",
+"hint": "Look at General Jackson standing \"like a stone wall\" while the Union troops are beaten back."
 },
 "prompt": "The South won the first big battle. Why did the North still have the edge in a long war?",
 "stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">Stonewall Jackson became \"a hero of the reunited nation.\"</span><span class=\"rl\">He was a skilled general, but he fought for a side that wanted to keep slavery. In 2020, Richmond, Virginia, took down its statue of him.</span></span><b class=\"kf\">Know this</b><span class=\"line\">North: about <b>22 million</b> people and 90% of factory goods. South: about 9 million people, more than a third of them enslaved.</span></span>Write 1–2 sentences. Start like this: <i>The North had the edge because ___. The South's best hope was ___.</i>",
@@ -156,10 +156,18 @@ parts:[
 "why": "✓ Correct. Pickett's Charge failed, and Lee never invaded the North again. The next day, Vicksburg surrendered too.",
 "hint": "Read the pink box at the bottom."
 },
-"prompt": "Gettysburg or Vicksburg: which 1863 Union win mattered more? Why?",
-"stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\"><b>Vicksburg</b> surrendered July 4, 1863. The Union soon held the whole Mississippi River and split the South in two.</span><span class=\"line\">About <b>51,000</b> soldiers were killed, wounded, captured, or missing at Gettysburg.</span></span>Write 1–2 sentences. Start like this: <i>___ mattered more because ___.</i>",
-"stemText": "___ mattered more because ___.",
-"placeholder": "___ mattered more because ___."
+"check2": {
+"tag": "Second check · Use the fact file",
+"q": "<span class=\"declass\"><b>Fact file</b><span class=\"line\"><b>Vicksburg</b>, Mississippi, surrendered on July 4, 1863, the day after Gettysburg. It was the South's last big fort on the Mississippi River.</span></span>Why did winning Vicksburg matter so much to the Union?",
+"right": "The Union soon held the whole Mississippi",
+"wrong": [
+"Sherman captured Atlanta's railroads",
+"Lee surrendered his whole army there",
+"The Mississippi became the new border"
+],
+"why": "✓ Correct. Holding the Mississippi split the South in two, just like the Anaconda Plan wanted. Gettysburg and Vicksburg together turned the tide.",
+"hint": "Read the fact file: Vicksburg was the South's last big fort on which river?"
+}
 },
 {
 "short": "The end",
@@ -186,13 +194,14 @@ parts:[
 "placeholder": "___ mattered most because ___. One piece of evidence is ___."
 }
 ],
-questions:["The comic says many Southerners opposed slavery but stayed loyal to their states. What were Southern leaders fighting to protect?", "The South won the first big battle. Why did the North still have the edge in a long war?", "Gettysburg or Vicksburg: which 1863 Union win mattered more? Why?", "Evaluate: what mattered most for the Union win: more people and factories, the battles of 1863, or total war? Explain why, with one piece of evidence."],
+questions:["The comic says many Southerners opposed slavery but stayed loyal to their states. What were Southern leaders fighting to protect?", "The South won the first big battle. Why did the North still have the edge in a long war?", "(Check) Why did winning Vicksburg matter so much to the Union?", "Evaluate: what mattered most for the Union win: more people and factories, the battles of 1863, or total war? Explain why, with one piece of evidence."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  const mc=[1, 2, 3, 4].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const ma=[1, 2, 3, 4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1, 2, 3, 4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const a={Standard:"SS.9-12.US.4, SS.9-12.US.7","First-try correct":[1, 2, 3, 4].filter(i=>(s.tries(i)||1)===1).length+" of 4"};
- this.questions.forEach((q,i)=>a[q]=s.answer(i+1));a["Reading checks"]="4 of 4 correct · tries: "+[1, 2, 3, 4].map(i=>s.tries(i)||1).join(", ");return a}
+ const m2=[3].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ const ma=[1, 2, 4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [1, 2, 4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const a={Standard:"SS.9-12.US.4, SS.9-12.US.7","First-try correct":([1, 2, 3, 4].filter(i=>(s.tries(i)||1)===1).length+((s.tries2(3)||1)===1?1:0))+" of 5"};
+ this.questions.forEach((q,i)=>a[q]=i===2?((s.tries2(3)||1)===1?"Right on first try":"Right after "+((s.tries2(3)||1)-1)+" wrong"):s.answer(i+1));a["Reading checks"]="5 of 5 correct · tries: "+[1, 2, 3, 4].map(i=>s.tries(i)||1).join(", ")+" · second check: "+(s.tries2(3)||1);return a}
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>

@@ -98,18 +98,18 @@ parts:[
 "check": {
 "page": 1,
 "tag": "Reading check · Reader page 1",
-"q": "The crowd cheers Jackson as a hero. Which people would NOT cheer him?",
-"right": "Native nations he forced west",
+"q": "The crowd cheers Jackson, who forced Native nations west in the 1830s. Treaties later pushed the Meskwaki out of Iowa too. How did the Meskwaki get a home in Iowa back?",
+"right": "They paid for 80 acres in Tama County",
 "wrong": [
-"Soldiers who fought for him in 1815",
-"Poor farmers from the backwoods",
-"Voters who wanted a common man"
+"Congress gave them a new reservation",
+"They won it back in the Black Hawk War",
+"The Dawes Act gave each family a farm"
 ],
-"why": "✓ Correct. In 1830, Jackson signed the Indian Removal Act. The U.S. forced tens of thousands of Native people off their homelands.",
-"hint": "Read the crowd's speech bubbles. Who is cheering, and who is not in the picture?"
+"why": "✓ Correct. In 1857 they paid $1,000 in gold for the land. Because they bought it themselves, it's a settlement, not a reservation. Today it's over 8,100 acres.",
+"hint": "Think of today's Meskwaki slide. Why is their land called a settlement, not a reservation?"
 },
-"prompt": "Name one way a Native nation resisted or survived, like the Meskwaki in Iowa.",
-"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">Jackson came from a humble background.</span><span class=\"rl\">He was born poor. But by 1829 he was a rich planter who enslaved many people.</span></span><b class=\"kf\">Know this</b><span class=\"line\">After the <b>Black Hawk War</b> (1832), the Sauk and Meskwaki (mes-KWAH-kee) were forced to give up land in Iowa.</span><span class=\"line\">In 1857, the Meskwaki <b>bought</b> 80 acres in Tama County. Today their settlement is over 8,100 acres.</span></span>Write 1–2 sentences. Start like this: <i>The ___ survived by ___. This mattered because ___.</i>",
+"prompt": "Name one way a Native nation resisted or survived, like the Meskwaki, the Lakota, or the Nez Perce.",
+"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">Jackson came from a humble background.</span><span class=\"rl\">He was born poor. But by 1829 he was a rich planter who enslaved many people.</span></span><b class=\"kf\">Know this</b><span class=\"line\">The Lakota (luh-KOH-tuh) refused to sell the <b>Black Hills</b>. In 1876, Lakota and Cheyenne fighters beat Custer at the Little Bighorn.</span><span class=\"line\">The Nez Perce (nez PURS) fled about 1,170 miles toward Canada, fighting off the Army.</span></span>Write 1–2 sentences. Start like this: <i>The ___ survived by ___. This mattered because ___.</i>",
 "stemText": "The ___ survived by ___. This mattered because ___.",
 "placeholder": "The ___ survived by ___. This mattered because ___."
 },
@@ -138,7 +138,7 @@ parts:[
 "placeholder": "___ hurt Plains nations the most because ___. As a result, ___."
 }
 ],
-questions:["Name one way a Native nation resisted or survived, like the Meskwaki in Iowa.", "What hurt Plains nations the most: losing the bison, losing land, or boarding schools? Explain the effect it had, using one fact."],
+questions:["Name one way a Native nation resisted or survived, like the Meskwaki, the Lakota, or the Nez Perce.", "What hurt Plains nations the most: losing the bison, losing land, or boarding schools? Explain the effect it had, using one fact."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  const mc=[1, 2].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
  const ma=[1, 2].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};

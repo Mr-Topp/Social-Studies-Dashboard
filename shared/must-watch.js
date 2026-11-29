@@ -58,7 +58,6 @@ window.CLASS_MUST_WATCH = {
     "2|1": [["L72h7bk6HZs","Social institutions - government, economy, health and medicine"]],
     "2|2": [["kGrVhM_Gi8k","Symbols, Values & Norms"]],
     "2|4": [["fKnAJCSGSdk","Urbanization and the future of cities"],["DESE8x3p8Z0","Understanding Globalisation with a Smartphone"]],
-    "2|5": [["-gYl3nfChEM","What are Social Institutions?"]],
     "3|1": [["2K-zTQRdGCU","Introduction to Sociology: Socialization"],["wo5eb7BjCec","Are Serial Killers Born or Made?"]],
     "3|2": [["PF7m1fFr2eQ","Agents of socialization"],["XHIhkM1cAv4","Social Learning Theory: Bandura's Bobo Beatdown Experiments"]],
     "3|3": [["BGq9zW9w3Fw","Deviance"]],
@@ -67,8 +66,8 @@ window.CLASS_MUST_WATCH = {
     "4|1": [["D9N7QaIOkG8","Why is it so hard to escape poverty?"],["2KlmvmuxzYE","Students Learn A Powerful Lesson About Privilege"]],
     "4|2": [["c8PEv5SV4sU","Social Class & Poverty in the US"],["kQVk9RYARIc","Charlie's Birthday Chocolate Bar (movie scene)"],["1YXmZvEdv6k","Charlie Finds the Last Golden Ticket (movie scene)"]],   // the two story-slide scenes, so the day still has a pick with the first one removed (Fynn, 11-22)
     "4|3": [["6rts_PWIVTU","Global Stratification & Poverty"]],
-    "4|4": [["HoKkasEyDOI","The school-to-prison pipeline, explained"],["hZZmMrFQzVs","How Our Criminal Justice System Targets Communities"]],
-    "4|5": [["9diZJks95Ko","How America Created Its Shameful Wealth Gap"],["13XU4fMlN3w","What people miss about the gender wage gap"]],
+    "4|4": [["HoKkasEyDOI","The school-to-prison pipeline, explained"]],
+    "4|5": [["13XU4fMlN3w","What people miss about the gender wage gap"]],
     "4|6": [["TwVuQ_Llh4k","Do protests actually work?"],["zySKwvQCpXE","Why Do Young People Get Involved in Social Movements?"]],
   },
   "us-history": {
