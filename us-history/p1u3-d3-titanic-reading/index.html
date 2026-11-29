@@ -25,6 +25,7 @@
 .declass .kf{display:block;margin-top:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#18364a}
 .declass .note{display:block;margin-top:5px;font-weight:600;font-size:.9rem;color:#5b4632}
 .dime{display:inline-block;background:#e6bd64;color:#0f2433;border-radius:999px;font-weight:850;padding:0 9px;margin-right:4px}
+.login-help{background:#fff8e6;border:2px solid #e6bd64;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:650;line-height:1.45}.login-help a{font-weight:800}
 .credits{font-size:.8rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
 .pg-cap{margin:8px 2px 0;font-size:.95rem;line-height:1.35;background:#fff;border:1px solid #e6dcc8;border-left:4px solid #e6bd64;border-radius:8px;padding:6px 10px}.pg-cap:empty{display:none}
 .gr-head{padding-top:18px;padding-bottom:16px}.gr-head h1{margin:6px 0 6px}.gr-head .hook{margin-bottom:8px}
@@ -65,7 +66,8 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel · 36 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
-<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
+<p class="login-help" id="loginHelp" hidden>Can't see the page? These pages only open for Linn-Mar Google accounts. Log into your school Google account in this browser, then reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
+<div class="flip-stage"><img id="flipImg" alt="" src="https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmzYx&sz=w1600" referrerpolicy="no-referrer"></div>
 <div class="pg-bottom"><span id="pgBotPos"></span><button type="button" class="secondary" id="flipNext3">Next page →</button></div>
 </section>
 <div class="qcol">
@@ -75,13 +77,14 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Pages from <i>I Survived the Sinking of the Titanic, 1912: The Graphic Novel</i>, based on the novel by Lauren Tarshis, adapted by Georgia Ball, art by Haus Studio (Scholastic, 2020). Used for classroom teaching. Fact files: Encyclopedia Titanica; National Park Service (Ellis Island); British and U.S. Titanic inquiries, 1912; survival figures from the British inquiry as compiled by Sandra Takis.</p>
+<p class="credits">Pages from <i>I Survived the Sinking of the Titanic, 1912: The Graphic Novel</i>, based on the novel by Lauren Tarshis, adapted by Georgia Ball, art by Haus Studio (Scholastic, 2020). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. Fact files: Encyclopedia Titanica; National Park Service (Ellis Island); British and U.S. Titanic inquiries, 1912; survival figures from the British inquiry as compiled by Sandra Takis.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
-<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
+<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page" referrerpolicy="no-referrer"></div>
 <script>
 window.FLIP={
+pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmzYx&sz=w1600", "https://drive.google.com/thumbnail?id=1PEo404q11gDdr0DAIEuyvtYehdVxOmBV&sz=w1600", "https://drive.google.com/thumbnail?id=1CX8AiB023VpRR823jJBKSt-f4g1cXnri&sz=w1600", "https://drive.google.com/thumbnail?id=1VT9phBwWhcJVPXLpOV4f7Qh9nxDYCrHX&sz=w1600", "https://drive.google.com/thumbnail?id=1rKl4zvnPpdUwV2g68BH4JRANnjsLFgCb&sz=w1600", "https://drive.google.com/thumbnail?id=1OffTZQn8BMsz1E8oAh1pRZvWzpTWcbQg&sz=w1600", "https://drive.google.com/thumbnail?id=1kSeBS2A591DOMxw0YXH6bXo6bkmWKGho&sz=w1600", "https://drive.google.com/thumbnail?id=1U-QpoMRW5UVSGFesMgkBq6Nxzv3uy6J9&sz=w1600", "https://drive.google.com/thumbnail?id=1ADSmJJ-zQkmTbHcYTP0afeMQVZgimU65&sz=w1600", "https://drive.google.com/thumbnail?id=1tFRH1n42TxQyKUPPS5ZQb-Hg39DSTEp5&sz=w1600", "https://drive.google.com/thumbnail?id=1ZAQMKMtkt5t49ZKnkaCfSalDcOL31EP1&sz=w1600", "https://drive.google.com/thumbnail?id=1EYv9RHGGCoaNKmav3LduZ0CVlp9hixlj&sz=w1600", "https://drive.google.com/thumbnail?id=1hMjfXnd7DsYP90SZpS3EIOoJa9lrwmDx&sz=w1600", "https://drive.google.com/thumbnail?id=1sGmj_0jQifjKjNPC0iizSGtirqvttngU&sz=w1600", "https://drive.google.com/thumbnail?id=1pGaTpx9LmTCmluDp_orSsmVOHpQ6qt15&sz=w1600", "https://drive.google.com/thumbnail?id=1yuA0BvjeDZ9COew0xDuQSxnC4IJB9UWE&sz=w1600", "https://drive.google.com/thumbnail?id=1b3-SJEvQzoEkzkh-UODAci2IGrwuj4V1&sz=w1600", "https://drive.google.com/thumbnail?id=1GXmV32S9di1s6YhkR1KYLNyiLl_kHaXC&sz=w1600", "https://drive.google.com/thumbnail?id=1UbnC4pJW4qawxWTBGMFwmW0yT76dKJQF&sz=w1600", "https://drive.google.com/thumbnail?id=1fW2FB60LIuz4EoBeoKzP7nmMw0mjVlxz&sz=w1600", "https://drive.google.com/thumbnail?id=1ja-ShEJDvexU9ltPmOPGLSSm-aOmwd3K&sz=w1600", "https://drive.google.com/thumbnail?id=1Oun-78meb_DbM-2NT65My8Uvree1EVlG&sz=w1600", "https://drive.google.com/thumbnail?id=1Ry4iLXroxaZdsWCbn6teR9LxsQSnqBe1&sz=w1600", "https://drive.google.com/thumbnail?id=1jYPOkQ9V0nGXWeuclODqsiFtUWRpoaPd&sz=w1600", "https://drive.google.com/thumbnail?id=1fF6mRrlpI54AQ_0Lz1nr744ozXgiE7eU&sz=w1600", "https://drive.google.com/thumbnail?id=1dhWIhFLozcsb5iMs0LwfUFht02W5vhM-&sz=w1600", "https://drive.google.com/thumbnail?id=1H_Wc0X7_dARMTsTVAcG_ONEznFtOH8U0&sz=w1600", "https://drive.google.com/thumbnail?id=1lXVXid8mYKCs906LZT97TxV662d3Iwzv&sz=w1600", "https://drive.google.com/thumbnail?id=1OyeYhutQ5FyeDuSFt-P2jw247W5-Ncua&sz=w1600", "https://drive.google.com/thumbnail?id=1tcKKZi1aoabx6e2uTBawS6BtdFkV0FOk&sz=w1600", "https://drive.google.com/thumbnail?id=18U0UMgcY6lNNH8HXJRD9hqFTNPXhQMOp&sz=w1600", "https://drive.google.com/thumbnail?id=1gFoXms5W27fRoLm2VLhLqKwAHI8bimyO&sz=w1600", "https://drive.google.com/thumbnail?id=1z4y3gl7-X4h5Fp0ZLP0ZrG9hvErn0m1s&sz=w1600", "https://drive.google.com/thumbnail?id=1Hz4qrHB5xMI7GWcuJAaFt1b2Mh2mzwUo&sz=w1600", "https://drive.google.com/thumbnail?id=1V1kn3rd9I7GKISZaLAWUgVp1-sLHziyD&sz=w1600", "https://drive.google.com/thumbnail?id=148socrwJJyCU05sHn8BNBppMWmEmSWOw&sz=w1600"],
 "title": "Pages from I Survived the Sinking of the Titanic, 1912: The Graphic Novel",
 "prefix": "ush-p1u3d3-titanic-",
 "pages": 36,
@@ -387,6 +390,15 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
   document.getElementById("flipCards").addEventListener("click",e=>{if(!e.target.closest(".choice"))return;
     setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].find(x=>x.textContent.trim());
       if(f){const r=f.getBoundingClientRect();if(r.bottom>innerHeight-80||r.top<0)f.scrollIntoView({behavior:"smooth",block:"center"})}},120)});
+})();
+</script>
+<script>
+// Book pages live in Mr. Toppert's school Google Drive (Linn-Mar accounts only), not on this public site.
+(function(){
+  const im=document.getElementById("flipImg"),box=document.getElementById("loginHelp"),link=document.getElementById("loginLink");
+  const idOf=s=>{const m=/[?&]id=([^&]+)/.exec(s||"");return m?m[1]:""};
+  im.addEventListener("error",()=>{const id=idOf(im.src);if(id)link.href="https://drive.google.com/file/d/"+id+"/view";box.hidden=false});
+  im.addEventListener("load",()=>{box.hidden=true});
 })();
 </script>
 </body></html>
