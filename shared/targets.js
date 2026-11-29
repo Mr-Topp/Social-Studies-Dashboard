@@ -212,6 +212,44 @@ window.CLASS_TARGETS = {
    "test": 1,
    "g3": "I can analyze the goals and outcomes of Progressive Era reforms."
   },
+  // 2026-11-29: Part 1 Unit 5 (Imperialism & WWI) had no goals. "I can" targets drafted from the deck's own lessons;
+  // Level 3 lines copied word for word from the Proficient row of his U.S. History Scales doc (US.19–22).
+  "p1|5|1": {
+   "t": [
+    "I can explain why American leaders wanted land overseas in the 1890s, like new buyers for factories and Navy bases.",
+    "I can analyze how Hawaii's queen lost her throne and how Hawaii was annexed.",
+    "I can explain how the USS Maine and yellow journalism led to the Spanish-American War and what the U.S. gained."
+   ],
+   "g3": "I can analyze the causes and effects of imperialism and World War I."
+  },
+  "p1|5|2": {
+   "t": [
+    "I can explain why Filipinos fought the U.S. after the Spanish-American War.",
+    "I can compare what imperialists and anti-imperialists like Mark Twain said about ruling the Philippines.",
+    "I can explain how the U.S. got land for the Panama Canal."
+   ],
+   "g3": "I can analyze different perspectives from this time period."
+  },
+  "p1|5|3": {
+   "t": [
+    "I can explain how World War I started in Europe in 1914.",
+    "I can analyze how the Lusitania, U-boats, and the Zimmermann Telegram pulled the U.S. into the war in 1917.",
+    "I can identify how individuals like Merle Hay and Henry Johnson contributed to the war."
+   ],
+   "g3": "I can analyze the causes and effects of imperialism and World War I."
+  },
+  "p1|5|4": {
+   "t": [
+    "I can explain how the government ran the war at home, with Liberty Bonds, propaganda, and Hoover's food savings.",
+    "I can analyze how the war changed jobs for women and started the Great Migration.",
+    "I can evaluate whether the Sedition Act, Schenck, and Iowa's Babel Proclamation limited Americans' rights."
+   ],
+   "g3": "I can analyze how government actions influenced society and the economy."
+  },
+  "p1|5|5": {
+   "test": 1,
+   "g3": "I can analyze the causes and effects of imperialism and World War I."
+  },
   "1|1": {
    "t": [
     "I can identify new technologies of the 1920s, like cars, radios, and movies, and how they changed daily life.",
@@ -466,7 +504,7 @@ window.CLASS_TARGETS = {
    "t": [
     "I can explain how the Atlantic slave trade connected Europe, Africa, and the Americas.",
     "I can analyze Olaudah Equiano's words to understand what enslaved Africans suffered during the Middle Passage.",
-    "I can explain how enslaved people resisted and fought back, from ship revolts to the Haitian Revolution."
+    "I can explain how enslaved people resisted and fought back, from ship revolts to free communities like Palmares."
    ],
    "g3": "I can analyze the causes and effects of Early Modern trade systems."
   },

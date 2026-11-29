@@ -84,7 +84,7 @@
     ["WH",2,3,"v580zy82rcE","Is This the Most Beautiful Building in the World? (Taj Mahal)"],
     ["WH",2,5,"OxeTFB84e2k","How One of the Most Profitable Companies in History Rose to Power"],
     ["WH",2,5,"5ckmXwx2n88","Zumbi: The Last King of Palmares"],
-    ["WH",3,1,"GOjBbkGiwq0","Exploring the Renaissance"],
+    ["WH",3,2,"GOjBbkGiwq0","Exploring the Renaissance"],
     ["WH",3,1,"xTDVz4y6f5Q","How Renaissance Artists Were Trained"],
     ["WH",3,1,"xFcF_qfLHeQ","Why Babies in Medieval Paintings Look Like Ugly Old Men"],
     ["WH",3,3,"FhGGjRjvq7w","A Fun, Animated History of the Reformation and the Man Who Started It All"],
@@ -150,7 +150,7 @@
     ["WH",2,4,"uJ_d-UD0xPE","History vs. Russia’s Most Infamous Empress (Catherine the Great) (TED-Ed)"],
     ["WH",3,1,"o9Kum_Jijdk","The Many Meanings of Michelangelo’s Statue of David (TED-Ed)"],
     ["WH",3,2,"_YqYtdPUis4","The Evolution of the Book (TED-Ed)"],
-    ["WH",3,3,"xdZcqAss92w","History vs. Henry VIII (TED-Ed)"],
+    ["WH",3,4,"xdZcqAss92w","History vs. Henry VIII (TED-Ed)"],
     ["WH",3,4,"zmcKS47BsAo","Ugly History: The Spanish Inquisition (TED-Ed)"],
     ["WH",4,1,"1cT_Z0KGhP8","The Story Behind the Boston Tea Party (TED-Ed)"],
     ["WH",4,2,"5D3hQS6ezXc","Why Is Marie Antoinette So Controversial? (TED-Ed)"],
@@ -199,7 +199,9 @@
   ALTS.forEach(([c, u, d, id, t, url, days]) => {
     R[C[c][1] + "-p1u" + u + "-d" + d + "-" + id] = { alt: true, course: C[c][0], part: 1, unit: u, day: d, turnIn: false, std: [], title: (days || "Day " + d) + " · " + t, path: url };
   });
+  // 2026-11-29: Fynn's 11-22 review sets in shared/assignments.js win; these older sets only fill a unit that has none.
   BLOOKETS.forEach(([c, u, d, set]) => {
+    if (R[C[c][1] + "-p1u" + u + "-summative-review"]) return;
     R[C[c][1] + "-p1u" + u + "-summative-review"] = { course: C[c][0], part: 1, unit: u, day: d, turnIn: false, std: [], title: "Day " + d + " · Summative Review (Blooket)", path: "https://dashboard.blooket.com/set/" + set };
   });
 })();
