@@ -993,7 +993,7 @@ function linksHtml() {
       const bells = mainActs.filter(id => bellRank(id) < 2), acts = mainActs.filter(id => bellRank(id) === 2);
       return sec(bells.length > 1 ? "Bell ringers" : "Bell ringer", bells.map(chip).join(""))
         + sec("Slides", slides)
-        + (r.day > 0 && vctx.unit ? vidRow(r.ids, wantsVideo(r), Object.assign({ day: r.day }, vctx)) : "")
+        + ((r.day > 0 || r.single) && vctx.unit ? vidRow(r.ids, wantsVideo(r), Object.assign({ day: r.day }, vctx)) : "")
         + sec(acts.length > 1 ? "Activities" : "Activity", acts.map(chip).join("") + todo);
     };
     const body = list.map(r => {
@@ -1081,7 +1081,7 @@ const liveLinks = () => Object.values(LINKS).filter(l => l && !l.removed);
 const isMustWatch = a => !!MW && MW.picks(a.course, starKey(a), liveLinks()).some(v => MW.same(v.url, a.path));
 const starMarks = a => !MW ? [] : MW.dayRows(a.course, starKey(a), liveLinks()).filter(l => isStarMark(l) && MW.same(l.url, a.path));
 async function dropStarMarks(a) { for (const l of starMarks(a)) await dropLink(l); }
-const vidKey = (course, part, unit, day, url) => [course, +part === 1 ? 1 : 2, +unit, +day, String(url || "")].join("|");
+const vidKey = (course, part, unit, day, url) => [course, +part === 1 ? 1 : 2, +unit, +day || 0, String(url || "")].join("|");
 let HIDDEN = {};
 // A link added for a "no video" day counts as that day's video: YouTube/Vimeo/Edpuzzle links, or anything named "(Video)".
 const VIDEO_URL = /youtube\.com|youtu\.be|vimeo\.com|edpuzzle\.com/i;
@@ -1435,7 +1435,7 @@ function wireVideoEdits(root) {
       if (old && old.fromTodo) { await dropStarMarks(old); await saveLink(Object.assign({ id: old.linkId }, base)); }   // same row, new link
       else { await saveLink(base); if (old) await removeVideo(f.dataset.replace); }
       applyLinks(); render();
-      let note = old ? "Replaced ✓" : "Added ✓ It's on Day " + base.day + " now.", fix = false;
+      let note = old ? "Replaced ✓" : "Added ✓ It's on " + (base.day ? "Day " + base.day : "Friday " + base.unit) + " now.", fix = false;
       const deckId = f.dataset.deck;
       if (deckId) {
         const bad = [];
