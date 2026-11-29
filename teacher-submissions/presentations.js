@@ -163,7 +163,7 @@
       days: [{ day: 1, title: "Executive Branch: Who Gets to Be President?", std: "Gov.7, 10", slide: "g5d1s01" }, { day: 2, title: "Presidential Power: How Far Can It Go?", std: "Gov.7", slide: "g5d2s01" }, { day: 3, title: "Executive Branch: Who Does the Daily Work?", std: "Gov.7, 18, 10", slide: "g5d3s01" }] },
     { course: "government", unit: 6, title: "Checks & Balances and Iowa Government", url: g("1P_UeMjD4NVhdZuQsBjj6fKNjICzTn2MP_4kxXcwHruQ"), pub: "2PACX-1vRov6PNcykOZ584GQlz3P1RNeJ3NSJEslmnfBslcA3UNdw2fKlkvNqzQiBV2OAPTAVgu70e5d6Dl92-", summativeSlide: "g6d1s01summ",
       days: [{ day: 1, title: "Checks & Balances: Who Keeps Power in Check?", std: "Gov.4, 9", slide: "g6d1s01" }, { day: 2, title: "Iowa Government: Who Runs Things Near You?", std: "Gov.18, 19, 20", slide: "g6d2s01" }] },
-    { course: "government", unit: 1, title: "Foundations of the Constitution", note: "earlier 7-day version", url: g("1Ec44PBzUBZ8M1vsZldP_BVnRZqpDZBLLEXu50aD9q-A") },
+    // Removed 11-29 (Fynn: no old stuff): the "Older version" link to the earlier 7-day Gov U1 deck 1Ec44PBzUBZ8M1vsZldP_BVnRZqpDZBLLEXu50aD9q-A (file kept in Drive).
 
     // ---- Civics (Friday Iowa civics-test prep) · Google Slides decks with Pear Deck (Fynn, 2026-11-17; replaced the web presentations) ----
     // web: the old web presentation, shown to students only until the deck has a "pub" (Publish to web) id. Students never get the editor link.
