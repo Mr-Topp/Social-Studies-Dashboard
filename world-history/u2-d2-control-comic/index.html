@@ -38,12 +38,11 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <header class="gr-head" data-years="1961 · 1983"><div class="gr-wrap">
 <div class="kicker">World History · Unit 2 · Day 2 · How Governments Control People</div>
 <h1>The Knock at the Door + Neither East nor West</h1>
-<p class="hook"><span class="dime">2 readings</span>Two real comics, one assignment. <b>Reading 1:</b> a 1961 American comic about how Stalin controlled the Soviet Union. Fact-check it, then compare Mao's China. <b>Reading 2:</b> Persepolis. A 14-year-old girl in 1980s Iran gets caught by the religious police. 15 pages · 16 checks · 2 short answers. <b>About 50 minutes.</b></p>
+<p class="hook"><span class="dime">2 readings</span>Two real comics, one assignment. <b>Reading 1:</b> a 1961 American comic about how Stalin controlled the Soviet Union. Fact-check it, then compare Mao's China. <b>Reading 2:</b> Persepolis. A 14-year-old girl in 1980s Iran gets caught by the religious police. 15 pages · 16 checks · no writing. <b>About 45 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how governments used secret police, spying, fear, and propaganda to control people during the Cold War, and compare communist control with Iran's.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.35</b> — Compare and contrast the methods of control used by various forms of government during the Cold War.</p>
 <p><b>Standard SS.9-12.WH.34</b> — Map how communism and decolonization changed the global order from 1945 to 1991.</p>
-<p><b>Standard SS.9-12.WH.37</b> — Explain how various groups promoted their interests and goals within the context of the Cold War.</p>
 <p><b>Standard SS.9-12.WH.38</b> — Analyze the impact of mass atrocities committed during the Cold War.</p>
 </details>
 <nav><a class="back" href="../../">← Class activities</a></nav>
@@ -53,7 +52,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> <span class="reading-tag">Reading 1</span>the 1961 comic is parts 1–5. <span class="reading-tag">Reading 2</span>Persepolis is parts 6–9. For each part: read the page → get the check right → answer the next question. Done = every part green, then turn in <b>once</b> at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> <span class="reading-tag">Reading 1</span>the 1961 comic is parts 1–5. <span class="reading-tag">Reading 2</span>Persepolis is parts 6–9. For each part: read the page → get the check right (some parts have a second check). Done = every part green, then turn in <b>once</b> at the bottom.</p>
 <p class="content-note"><span><strong>Content note:</strong> Reading 1 is a real 1961 American comic made to warn kids about communism. It is one-sided on purpose and shows prison camps and arrests. In Reading 2, a girl is stopped and threatened by religious police. No violence is shown.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
@@ -110,7 +109,7 @@ alts:[
 assignmentId:"wh-u2-d2-control-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 16 checks and 2 answers. You're done.",
+successText:"Turned in! Your teacher got your 16 checks. You're done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
  {
@@ -324,10 +323,7 @@ parts:[
    "why": "✓ Correct. They were the women's branch of the Guardians of the Revolution, added in 1982. Their whole job was watching how people dressed and acted in public.",
    "hint": "Read the box under the bottom-right panel. It says who they were and when they were added."
   },
-  "prompt": "How was the way Iran's government watched its people like communist control, and how was it different?",
-  "stem": "<span class=\"declass\"><b>Two kinds of control</b><span class=\"line\"><i>Communist countries:</i> secret police, spies, and neighbors reporting on neighbors. The goal was loyalty to the party and the state.</span><span class=\"line\"><i>Iran after 1979:</i> religious police in the open, on the street. The goal was following the government's religious rules about clothes, music, and behavior.</span></span>Write 1–2 sentences. Start like this: <i>Like communist countries, Iran's government ___. One difference is ___.</i>",
-  "stemText": "Like communist countries, Iran's government ___. One difference is ___.",
-  "placeholder": "Like communist countries, Iran's government ___. One difference is ___."
+  "noWrite": true
  },
  {
   "short": "Caught",
@@ -380,13 +376,10 @@ parts:[
    "why": "✓ Correct. She lies to get away, hides what happened from her mom, and dances to Kim Wilde in her room. Lots of Iranians lived one life in public and another at home.",
    "hint": "Look at the last three panels. What does she tell her mom, and where is she listening to music?"
   },
-  "prompt": "Compare how Iran controlled people with how a communist country did and how a democracy like the U.S. does.",
-  "stem": "<span class=\"declass\"><b>Know this</b><span class=\"line\">Before 1979, the Shah was a U.S. ally, and he had a feared secret police too. The new government said Iran was <i>\"Neither East nor West\"</i>: it opposed both the U.S. and the Soviet Union. In 1979, Iranian students took 52 Americans hostage for 444 days.</span><span class=\"line\">Iran still has religious police today. In 2022, a young woman died in their custody, and huge protests spread across the country.</span></span>Write 1–2 sentences. Start like this: <i>Iran and communist countries both ___. In a democracy like the U.S., ___.</i>",
-  "stemText": "Iran and communist countries both ___. In a democracy like the U.S., ___.",
-  "placeholder": "Iran and communist countries both ___. In a democracy like the U.S., ___."
+  "noWrite": true
  }
 ],
-// Turn-in labels, one per part (same wording each reading used on its own, so old and new turn-ins read the same).
+// Turn-in labels, one per part (null = check-only part, nothing extra to send) (same wording each reading used on its own, so old and new turn-ins read the same).
 labels:[
  "[WH.35] (Check) What did Russians give up under one-party rule?",
  "[WH.35] (Check) How did kids reporting their parents help Stalin keep control?",
@@ -394,21 +387,22 @@ labels:[
  "[WH.35] (Check) What could happen to a Soviet worker who quit his job?",
  "[WH.35, WH.34, WH.38] (Check) How did the USSR and Mao’s China control people, alike and different?",
  "[WH.35] (Check) What method of control does the airport search show?",
- "[WH.35] How was the way Iran's government watched its people like communist control, and how was it different?",
+ null,
  "[WH.35] (Check) Why would a government want everyone to know it could detain them?",
- "[WH.35, WH.37] Compare how Iran controlled people with how a communist country did and how a democracy like the U.S. does."
+ null
 ],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  for(const p of s.parts){const i=p.n;
   if(!s.checkDone(i))return{text:"Get the check right for part "+i+" first.",part:i};
+  if(p.noWrite)continue;
   if(p.check2){if(!s.check2Done(i))return{text:"Get the second check right for part "+i+" first.",part:i}}
   else{if(!s.answer(i))return{text:"Write your answer for part "+i+" before turning in.",part:i,focus:"answer"+i};
    const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}}
  return null},
 buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1),P=this.parts,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
  let first=0,total=0;P.forEach((p,k)=>{total++;if(t1(k+1)===1)first++;if(p.check2){total++;if(t2(k+1)===1)first++}});
- const a={Standard:"SS.9-12.WH.35, SS.9-12.WH.34, SS.9-12.WH.37, SS.9-12.WH.38","First-try correct":first+" of "+total};
- P.forEach((p,k)=>{a[this.labels[k]]=p.check2?ft(t2(k+1)):s.answer(k+1)});
+ const a={Standard:"SS.9-12.WH.35, SS.9-12.WH.34, SS.9-12.WH.38","First-try correct":first+" of "+total};
+ P.forEach((p,k)=>{if(this.labels[k])a[this.labels[k]]=p.check2?ft(t2(k+1)):s.answer(k+1)});
  const two=P.map((p,k)=>p.check2?t2(k+1):null).filter(x=>x!==null);
  a["Reading checks"]=total+" of "+total+" correct · tries: "+P.map((p,k)=>t1(k+1)).join(", ")+(two.length?" · second checks: "+two.join(", "):"");return a}
 };

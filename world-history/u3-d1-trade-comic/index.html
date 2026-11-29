@@ -41,7 +41,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <header class="gr-head" data-years="1991 — today"><div class="gr-wrap">
 <div class="kicker">World History · Unit 3 · Day 1 · Globalization</div>
 <h1>Made Everywhere? + Made in Rana Plaza</h1>
-<p class="hook"><span class="dime">2 readings</span>Two real comics, one assignment. <b>Reading 1:</b> in 2008, the U.S. central bank made a free comic to teach kids why trade is good. Fact-check it. <b>Reading 2:</b> follow Fariha into the Bangladesh factory where your clothes might be made, and decide who pays for cheap clothes. 26 pages · 10 checks · 6 short answers. <b>About 45 minutes.</b></p>
+<p class="hook"><span class="dime">2 readings</span>Two real comics, one assignment. <b>Reading 1:</b> in 2008, the U.S. central bank made a free comic to teach kids why trade is good. Fact-check it. <b>Reading 2:</b> follow Fariha into the Bangladesh factory where your clothes might be made, and decide who pays for cheap clothes. 26 pages · 10 checks · no writing. <b>About 35 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Evaluate the effects of globalization since the 1990s: who wins, who pays, and how people pushed back after Rana Plaza.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.39</b> — Evaluate the effects of globalization since the 1990s.</p>
@@ -54,7 +54,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> <span class="reading-tag">Reading 1</span>the 2008 trade comic is parts 1–4. <span class="reading-tag">Reading 2</span>Made in Rana Plaza is parts 5–8. For each part: read the page → get the check right → answer the next question. Done = every part green, then turn in <b>once</b> at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> <span class="reading-tag">Reading 1</span>the 2008 trade comic is parts 1–4. <span class="reading-tag">Reading 2</span>Made in Rana Plaza is parts 5–8. For each part: read the page → get the check right (some parts have a second check). Done = every part green, then turn in <b>once</b> at the bottom.</p>
 <p class="content-note"><span><strong>Content note:</strong> Reading 2 is a true story about a building collapse where workers died.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
@@ -122,7 +122,7 @@ alts:[
 assignmentId:"wh-u3-d1-trade-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 10 checks and 6 answers. You're done.",
+successText:"Turned in! Your teacher got your 10 checks. You're done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
  {
@@ -176,10 +176,7 @@ parts:[
    "why": "✓ Correct. That's comparative advantage: make what you're best at compared with your other choices, then trade for the rest.",
    "hint": "Read the two speech bubbles in the bottom panel."
   },
-  "prompt": "Use comparative advantage to explain one way Iowa trades with the world.",
-  "stem": "<span class=\"declass\"><b>Fact file</b><span class=\"line\">Iowa's rich soil is best for corn and soybeans, and Iowa is the top pork-producing state.</span><span class=\"line\">Canada's cooler weather suits oats. So the Quaker plant in Cedar Rapids buys its oats from Canada.</span></span>Write 1–2 sentences. Start like this: <i>Iowa sells ___ to the world because ___. Iowa buys ___ from Canada because ___.</i>",
-  "stemText": "Iowa sells ___ to the world because ___. Iowa buys ___ from Canada because ___.",
-  "placeholder": "Iowa sells ___ to the world because ___. Iowa buys ___ from Canada because ___."
+  "noWrite": true
  },
  {
   "short": "Who loses?",
@@ -232,10 +229,7 @@ parts:[
    "why": "✓ Correct. The comic promises that, with time, workers get new jobs. Real life was more mixed.",
    "hint": "Read the box right above Uncle Sam and the \"Trade Barriers\" fence."
   },
-  "prompt": "Fact-check the comic's promise. Is globalization mostly good or mostly bad for a town like Marion?",
-  "stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">With time, workers retrain and \"share in the benefits.\"</span><span class=\"rl\">Some did. But many U.S. factory towns never got those jobs back.</span></span><b class=\"kf\">Know this</b><span class=\"line\">Since 1990, over a billion people around the world escaped extreme poverty, many in China and the rest of Asia.</span></span>Write 1–2 sentences. Start like this: <i>For a town like Marion, globalization is mostly ___ because ___. The comic's promise was ___ (right / partly right / wrong).</i>",
-  "stemText": "For a town like Marion, globalization is mostly ___ because ___. The comic's promise was ___ (right / partly right / wrong).",
-  "placeholder": "For a town like Marion, globalization is mostly ___ because ___. The comic's promise was ___ (right / partly right / wrong)."
+  "noWrite": true
  },
  {
   "short": "Fariha",
@@ -256,10 +250,7 @@ parts:[
    "why": "✓ Correct. Walmart, Joe Fresh, Benetton: a shirt sewn in Dhaka ends up in a store in Iowa. That path from factory to store is a <b>supply chain</b>, and it crosses the world. That's <b>globalization</b>.",
    "hint": "Read the boxes beside her sewing machine: who does she make clothes for?"
   },
-  "prompt": "Cheap clothes: who wins, and who pays? Explain why, using Fariha's story.",
-  "stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\">Brands make clothes in Bangladesh because pay is low: about <b>$125 a month</b> in 2021, the comic's makers say.</span><span class=\"line\">Shoppers win with cheap clothes. About <b>4 million</b> Bangladeshis, mostly women, need these jobs.</span></span>Write 1–2 sentences. Start like this: <i>Cheap clothes help ___, but workers like Fariha pay because ___.</i>",
-  "stemText": "Cheap clothes help ___, but workers like Fariha pay because ___.",
-  "placeholder": "Cheap clothes help ___, but workers like Fariha pay because ___."
+  "noWrite": true
  },
  {
   "short": "Cracks",
@@ -280,10 +271,7 @@ parts:[
    "why": "✓ Correct. \"We'll dock your wages\" means the boss would cut their pay. Families like Fariha's needed every paycheck.",
    "hint": "Read the manager's speech bubble on the right."
   },
-  "prompt": "The bank in the same building sent its workers home. Why did the garment bosses make their workers come back? Think about page 10.",
-  "stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\">The top floors had been added without following the <b>building code</b> (safety rules for buildings).</span><span class=\"line\">A bank on a lower floor sent its workers home. The garment workers were told to come back.</span></span>Write 1–2 sentences. Start like this: <i>The bosses made them come back because ___.</i>",
-  "stemText": "The bosses made them come back because ___.",
-  "placeholder": "The bosses made them come back because ___."
+  "noWrite": true
  },
  {
   "short": "Collapse",
@@ -304,10 +292,7 @@ parts:[
    "why": "✓ Correct. The people who paid the price for cheap clothes were the workers who sewed them.",
    "hint": "Read the news anchors' words on the first page of this part: \"while over 2,000...\""
   },
-  "prompt": "Workers saw the cracks the day before. Who was responsible for the deaths, and why?",
-  "stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\">The building's owner, <b>Sohel Rana</b>, was arrested as he tried to flee the country.</span><span class=\"line\">The final count: <b>1,134 people died</b> and about <b>2,500</b> were hurt. It was the deadliest garment-factory disaster in history.</span></span>Write 1–2 sentences. Start like this: <i>___ was responsible because ___.</i>",
-  "stemText": "___ was responsible because ___.",
-  "placeholder": "___ was responsible because ___."
+  "noWrite": true
  },
  {
   "short": "Pushback",
@@ -328,26 +313,24 @@ parts:[
    "why": "✓ Correct. Workers' rights groups won safer buildings. But the comic says working conditions were \"still just as poor.\"",
    "hint": "Read the boxes that start \"This tragedy meant\" and \"Unfortunately.\""
   },
-  "prompt": "After Rana Plaza, workers marched and brands signed the Accord. Did that pushback work? Explain why, using the boxes on page 25.",
-  "stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">The last page honors 1,130 victims.</span><span class=\"rl\">1,134 people died.</span></span><b class=\"kf\">Know this</b><span class=\"line\">More than <b>200 brands</b> signed the <b>Accord</b>, a deal they must follow to inspect factories for safety.</span><span class=\"line\"><b>Winners:</b> since 1990, the number of very poor people in the world fell by almost two-thirds. <b>Losers:</b> when Maytag left Newton, Iowa, in 2007, about 1,800 people lost jobs.</span></span>Write 1–2 sentences. Start like this: <i>The pushback (worked / partly worked / failed) because ___.</i>",
-  "stemText": "The pushback (worked / partly worked / failed) because ___.",
-  "placeholder": "The pushback (worked / partly worked / failed) because ___."
+  "noWrite": true
  }
 ],
-// Turn-in labels, one per part (same wording each reading used on its own, so old and new turn-ins read the same).
+// Turn-in labels, one per part (null = check-only part, nothing extra to send) (same wording each reading used on its own, so old and new turn-ins read the same).
 labels:[
  "[WH.39] (Check) What does globalization mean?",
- "[WH.39] Use comparative advantage to explain one way Iowa trades with the world.",
+ null,
  "[WH.39] (Check) What does the comic's chart show about who wins and loses from free trade?",
- "[WH.39] Fact-check the comic's promise. Is globalization mostly good or mostly bad for a town like Marion?",
- "Cheap clothes: who wins, and who pays? Explain why, using Fariha's story.",
- "The bank in the same building sent its workers home. Why did the garment bosses make their workers come back? Think about page 10.",
- "Workers saw the cracks the day before. Who was responsible for the deaths, and why?",
- "After Rana Plaza, workers marched and brands signed the Accord. Did that pushback work? Explain why, using the boxes on page 25."
+ null,
+ null,
+ null,
+ null,
+ null
 ],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  for(const p of s.parts){const i=p.n;
   if(!s.checkDone(i))return{text:"Get the check right for part "+i+" first.",part:i};
+  if(p.noWrite)continue;
   if(p.check2){if(!s.check2Done(i))return{text:"Get the second check right for part "+i+" first.",part:i}}
   else{if(!s.answer(i))return{text:"Write your answer for part "+i+" before turning in.",part:i,focus:"answer"+i};
    const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}}
@@ -355,7 +338,7 @@ validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jo
 buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1),P=this.parts,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
  let first=0,total=0;P.forEach((p,k)=>{total++;if(t1(k+1)===1)first++;if(p.check2){total++;if(t2(k+1)===1)first++}});
  const a={Standard:"SS.9-12.WH.39, SS.9-12.WH.42","First-try correct":first+" of "+total};
- P.forEach((p,k)=>{a[this.labels[k]]=p.check2?ft(t2(k+1)):s.answer(k+1)});
+ P.forEach((p,k)=>{if(this.labels[k])a[this.labels[k]]=p.check2?ft(t2(k+1)):s.answer(k+1)});
  const two=P.map((p,k)=>p.check2?t2(k+1):null).filter(x=>x!==null);
  a["Reading checks"]=total+" of "+total+" correct · tries: "+P.map((p,k)=>t1(k+1)).join(", ")+(two.length?" · second checks: "+two.join(", "):"");return a}
 };

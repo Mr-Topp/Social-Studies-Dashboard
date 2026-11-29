@@ -16,7 +16,9 @@ const tries=i=>Number(ls.get("tries"+i)||0);
 const has2=i=>!!(parts[i-1]&&parts[i-1].check2);
 const check2Done=i=>ls.get("check2_"+i)==="1";
 const tries2=i=>Number(ls.get("tries2_"+i)||0);
-const answer=i=>has2(i)?(check2Done(i)?"✓":""):($("answer"+i)?$("answer"+i).value:(ls.get("answer"+i)||""));
+// Check-only parts (Fynn, 11-29): a part with "noWrite" has just its reading check, no writing box.
+const noW=i=>!!(parts[i-1]&&parts[i-1].noWrite);
+const answer=i=>noW(i)?(checkDone(i)?"✓":""):has2(i)?(check2Done(i)?"✓":""):($("answer"+i)?$("answer"+i).value:(ls.get("answer"+i)||""));
 const partDone=i=>checkDone(i)&&answer(i).trim()!=="";
 // Predict, Then See (Fynn, 11-16): a part with "predict" asks for a prediction (no wrong answer) on predict.page before the reveal pages open.
 const predOf=i=>ls.get("pred"+i);const predDone=i=>!(parts[i-1]&&parts[i-1].predict)||predOf(i)!==null;
@@ -52,6 +54,7 @@ parts.forEach(p=>{
    +'<p class="flip-wait" id="wait'+p.n+'"></p>'
    +'<div class="check" id="check'+p.n+'" hidden><p class="tag">'+p.check.tag+'</p><p class="q">'+p.check.q+'</p><p class="qwait" id="qw1_'+p.n+'" aria-live="polite"></p><div class="choices" id="choices'+p.n+'"></div><p class="fb" id="fb'+p.n+'" aria-live="polite"></p></div>'
    +(p.check2?'<div class="flip-write" id="write'+p.n+'"><div class="check check2"><p class="tag">'+p.check2.tag+'</p><p class="q">'+p.check2.q+'</p><p class="qwait" id="qw2_'+p.n+'" aria-live="polite"></p><div class="choices" id="choices2_'+p.n+'"></div><p class="fb" id="fb2_'+p.n+'" aria-live="polite"></p></div><p class="lockmsg" id="unlock'+p.n+'"></p></div>':
+   p.noWrite?'<div class="flip-write" id="write'+p.n+'" hidden><p class="lockmsg" id="unlock'+p.n+'"></p></div>':
    '<div class="flip-write" id="write'+p.n+'"><label class="prompt" for="answer'+p.n+'">'+p.prompt+'</label><p class="stem">'+p.stem+'</p>'
    +(p.stemText?'<button class="stemBtn quiet" type="button" data-for="'+p.n+'">Use the sentence starter</button>':'')+'<textarea id="answer'+p.n+'" placeholder="'+p.placeholder.replace(/"/g,"&quot;")+'"></textarea><p class="lockmsg" id="unlock'+p.n+'"></p></div>');
   qcol.appendChild(s);
@@ -135,7 +138,7 @@ function refresh(){
   $("wait"+p.n).hidden=showCheck;
   const a=$("answer"+p.n),done=checkDone(p.n);
   if(a)a.disabled=!done&&!TT();const sb=$("q"+p.n).querySelector(".stemBtn");if(sb)sb.disabled=!done;$("unlock"+p.n).textContent=done||TT()?"":C.lockedText;
-  $("write"+p.n).hidden=!(done||(cur===p.to&&(!C.oneAtATime||checkDone(p.n)))||TT());  // C.oneAtATime opt-in (Fynn, 11-16): next question shows after the first is right
+  $("write"+p.n).hidden=noW(p.n)||!(done||(cur===p.to&&(!C.oneAtATime||checkDone(p.n)))||TT());  // C.oneAtATime opt-in (Fynn, 11-16): next question shows after the first is right
   // nav
   // "Next page" only shows while this part still has more pages to read.
   // On a part's last (or only) page, the way forward is "Next part" under the question.
