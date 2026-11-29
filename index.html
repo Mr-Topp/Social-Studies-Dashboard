@@ -164,7 +164,7 @@ footer a{color:var(--muted)}
 <script src="shared/recaps.js?v=20261115soc89"></script>
 <script src="shared/targets.js?v=20261129aud4"></script>
 <script src="teacher-submissions/presentations.js?v=20261129aud2"></script>
-<script src="shared/must-watch.js?v=20261129aud4"></script>
+<script src="shared/must-watch.js?v=20261129aud5"></script>
 <script src="shared/turnin.js?v=20261109nm1"></script>
 </head>
 <body>
@@ -812,7 +812,7 @@ const missing = sortItems(online.filter(isMissing));
     const recap = recapOf(g.ex);
     const dg = goalOf(g.unit, g.day), dgoal = dg && dg.t && dg.t.length ? `<div class="dgoal"><b>🎯 Goal:</b>${goalList(dg)}</div>` : "";
     const sl = slidesFor(g.unit, g.day).map(s => `<div class="qrow sliderow"><div><span class="qtitle">📽 ${esc(s.label)} from this day</span><span class="qkind">See what the class learned</span></div><a class="btn qgo soft" href="${esc(s.url)}" target="_blank" rel="noopener">Open ↗</a></div>`).join("");
-    // Must-watch videos for a missed day (Fynn, 11-21): only the 1-2 that best explain the day (shared/must-watch.js).
+    // Must-watch videos for a missed day (Fynn, 11-21): the ones Fynn starred, or the 1-2 that best explain the day (shared/must-watch.js).
     // They follow the teacher dashboard: removed videos drop off, added ones fill open spots, stars choose. Opens in a new tab.
     const vids = (window.MUST_WATCH ? window.MUST_WATCH.picks(course, g.unit + "|" + (civ ? 0 : g.day), VIDEO_ROWS) : []).map(v => `<div class="qrow sliderow"><div><span class="qtitle">🎬 ${esc(v.title)}</span><span class="qkind">Video · watch this to catch up</span></div><a class="btn qgo soft" href="${esc(v.url)}" target="_blank" rel="noopener">Watch ↗</a></div>`).join("");
     return `<div class="dgroup"><div class="dhead">${esc(head)}</div>${recap ? `<p class="drecap">In class: ${esc(recap)}</p>` : ""}${dgoal}${sl}${vids}${list.map(missRow).join("")}</div>`;

@@ -10,7 +10,7 @@
 <script src="videos.js?v=20261129aud4"></script>
 <script src="video-channels.js?v=20261124wh2"></script>
 <script src="presentations.js?v=20261129aud2"></script>
-<script src="../shared/must-watch.js?v=20261129aud4"></script>
+<script src="../shared/must-watch.js?v=20261129aud5"></script>
 <script src="../shared/turnin.js?v=20261109nm1"></script>
 <style>
 :root{--navy:#19364b;--red:#a33d36;--green:#2f6b3a;--paper:#f4efe4;--card:#fffdf8;--ink:#22313b;--muted:#536571;--line:#d8cfbd}
@@ -1071,7 +1071,7 @@ const isReviewMark = l => l && (l.title === REVIEW_TITLE || l.title === SUMM_REV
 // keeps the row off students' home pages. Remove the row (To-do tab > Videos you removed > Bring back) and it comes back.
 const HIDE_TITLE = "Hidden video (teacher key)";
 const isHideMark = l => l && l.title === HIDE_TITLE;
-// Must-watch stars (Fynn, 2026-11-21): the 1-2 videos students see on a day they missed. The rules live in
+// Must-watch stars (Fynn, 2026-11-21): the videos students see on a day they missed (no limit on stars, 11-29). The rules live in
 // ../shared/must-watch.js so this dashboard and the student page always agree. A star you turn on or off is saved as a
 // link row ("Must-watch (teacher key) · title" or "Not must-watch (teacher key)", url = the video's link).
 const MW = window.MUST_WATCH;
@@ -1376,16 +1376,22 @@ function wireVideoEdits(root) {
   };
   root.querySelectorAll(".vadd").forEach(b => b.onclick = () => openForm(b, "", ""));
   root.querySelectorAll(".vswap").forEach(b => b.onclick = () => openForm(b, b.dataset.id, b.dataset.name));
-  // ★ Must-watch on/off: which 1-2 videos students see on a day they missed (Fynn, 2026-11-21).
+  // ★ Must-watch on/off: which videos students see on a day they missed (Fynn, 2026-11-21; no limit on stars 11-29).
   root.querySelectorAll(".vstar").forEach(b => b.onclick = async () => {
     const a = REG[b.dataset.id];
     if (!ready() || !a || !MW) return;
     const on = isMustWatch(a), ctx = { course: a.course, part: a.part === 1 ? 1 : 2, unit: a.unit, day: a.day || 0 };
-    if (!on && MW.picks(a.course, starKey(a), liveLinks()).length >= MW.MAX) { flashNote("Students see only " + MW.MAX + " videos on a missed day. Turn off a ★ on this day first."); return; }
     if (!on && !(/^https:\/\//i.test(a.path || "") && VIDEO_URL.test(a.path))) { flashNote("Only YouTube-type videos can be must-watch. Students can't open this one on their own."); return; }
     b.disabled = true;
     try {
       await dropStarMarks(a);
+      // No limit on stars (Fynn, 11-29). Automatic picks only fill a day up to 2, so before adding a new ★,
+      // pin the day's current automatic picks as stars so none of them drop off.
+      if (!on) for (const v of MW.picks(a.course, starKey(a), liveLinks())) {
+        if (MW.dayRows(a.course, starKey(a), liveLinks()).some(l => MW.isOn(l) && MW.same(l.url, v.url))) continue;
+        await saveLink(Object.assign({ title: MW.ON + " · " + String(v.title || "Video").slice(0, 80), url: v.url }, ctx));
+      }
+      applyLinks();
       if (on) { if (isMustWatch(a)) await saveLink(Object.assign({ title: MW.OFF, url: a.path }, ctx)); }
       else if (!isMustWatch(a)) await saveLink(Object.assign({ title: MW.ON + " · " + String(b.dataset.name || "Video").replace(/\s*\((?!\d{4}\))[^)]*\)\s*$/, "").slice(0, 80), url: a.path }, ctx));
       applyLinks(); render();

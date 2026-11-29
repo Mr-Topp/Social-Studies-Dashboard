@@ -129,7 +129,7 @@ window.CLASS_MUST_WATCH = {
 // ---------- Keeping the picks matched to the teacher dashboard ----------
 // Used by BOTH the student home page and the teacher dashboard, so the stars Fynn sees are exactly what students get.
 window.MUST_WATCH = (function () {
-  var MAX = 2;
+  var MAX = 2;   // automatic picks fill a day up to 2. Fynn's own stars have no limit (Fynn, 11-29: "star more than 2")
   var HIDE = "Hidden video (teacher key)";            // a video removed from its day (teacher dashboard)
   var ON = "Must-watch (teacher key)";                 // starred by Fynn. Saved as: ON + " · " + the video's title
   var OFF = "Not must-watch (teacher key)";            // un-starred by Fynn
@@ -145,18 +145,18 @@ window.MUST_WATCH = (function () {
       return l && !l.removed && l.course === course && /^https:\/\//i.test(l.url || "") && (+l.part === 1) === p1 && +l.unit === unit && (course === "civics" || +l.day === day);
     });
   };
-  // The videos a student sees on a missed day: [{ url, title }], never more than 2.
+  // The videos a student sees on a missed day: [{ url, title }]. Every ★ Fynn set, then automatic picks only until there are 2.
   function picks(course, key, rows) {
     var mine = dayRows(course, key, rows), out = [];
     // A video Fynn removed and then added back (often under a new name) is on the day again, so it can be picked (11-22).
     var back = function (url) { return mine.some(function (l) { return !/teacher key/i.test(l.title || "") && same(l.url, url); }); };
     var gone = function (url) { return mine.some(function (l) { return (isOff(l) || (l.title === HIDE && !back(url))) && same(l.url, url); }); };
-    var add = function (url, title) {
-      if (out.length >= MAX || !url || gone(url) || out.some(function (v) { return same(v.url, url); })) return;
+    var add = function (url, title, starred) {
+      if ((!starred && out.length >= MAX) || !url || gone(url) || out.some(function (v) { return same(v.url, url); })) return;
       out.push({ url: url, title: String(title || "Video").replace(/\s*\(video\)\s*$/i, "") });
     };
     // 1) Fynn's stars come first.
-    mine.filter(isOn).forEach(function (l) { add(l.url, l.title.slice(ON.length).replace(/^\s*·\s*/, "")); });
+    mine.filter(isOn).forEach(function (l) { add(l.url, l.title.slice(ON.length).replace(/^\s*·\s*/, ""), true); });
     // 2) Then the starting picks above.
     ((window.CLASS_MUST_WATCH[course] || {})[key] || []).forEach(function (v) { add("https://www.youtube.com/watch?v=" + v[0] + (v[2] ? "&t=" + (+v[2]) + "s" : ""), v[1]); });
     // 3) Then videos he added or swapped in on the dashboard, if a spot is open.
