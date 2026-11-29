@@ -2,7 +2,7 @@
 //  SURVIVING 2008  (U.S. History Unit 6 · Day 2)
 //  You run the made-up Haugen family's money in Iowa, 2005–2010.
 //  3 parts: 🏠 The Bubble Pops · 💼 Losing Work · 🏛️ You Are Congress.
-//  7 checks (2 are sorts), 4 money calls (house, stimulus check, layoffs,
+//  7 checks (3 are sorts), 4 money calls (house, stimulus check, layoffs,
 //  Congress vote on the bank rescue), 4 endings, 2 writing answers.
 //  💵 Savings moves with each call. A wrong guess costs $200 (in-game only).
 //  Polished 11/3 from the old UnitGame version: same assignmentId, new save key.
@@ -57,7 +57,7 @@
   const PARTS = [
     { icon: "🏠", tag: "Bubble", terms: [["Mortgage", "a loan to buy a house"], ["Subprime", "risky, for people with weak credit"], ["Foreclosure", "the bank takes back the house"], ["Underwater", "you owe more than the house is worth"], ["Stimulus", "government money to get people spending"]] },
     { icon: "💼", tag: "Jobs", terms: [["Bankrupt", "out of money; the company fails"], ["Layoff", "losing your job because the company cuts workers"], ["Recession", "the economy shrinks and jobs disappear"], ["Unemployment rate", "share of people who want a job but can't find one"], ["Unemployment benefits", "government payments to laid-off workers"]] },
-    { icon: "🏛️", tag: "Congress", terms: [["Bailout", "government money to rescue a failing company"], ["TARP", "the 2008 bank rescue"], ["Recovery Act", "the 2009 jobs-and-aid plan"], ["Dodd-Frank", "2010 law with tougher bank rules"], ["Taxpayers", "everyone whose taxes pay for government"]] }
+    { icon: "🏛️", tag: "Congress", terms: [["Bailout", "government money to rescue a failing company"], ["TARP", "the 2008 bank rescue"], ["Recovery Act", "Obama's 2009 jobs-and-aid plan, his “stimulus plan”"], ["Dodd-Frank", "2010 law with tougher bank rules"], ["Taxpayers", "everyone whose taxes pay for government"]] }
   ];
 
   // ---------------- Steps ----------------
@@ -104,15 +104,6 @@
       ],
       reveal: "<b>Stimulus</b>: government money meant to get people spending." },
 
-    { id: "c3", type: "check", p: 0, std: "US.53", date: "May 2008", kicker: "Why send checks?", short: "Why the government sent stimulus checks", stamp: "GOT IT",
-      scene: () => ex("Congress's plan", chain([["💵", "Families get checks"], ["🛒", "Families spend"], ["🏪", "Stores sell more"], ["?"]])) +
-        src("Signed by President Bush, Feb. 2008, with support from both parties."),
-      ask: "Why did Congress want families to SPEND the checks?",
-      options: ["Stores keep their workers", "Families pay taxes early", "Banks make more home loans", "Prices climb even faster"],
-      miss: ["The checks were a tax refund, not a tax bill.", "The checks went to families, not banks.", "Rising prices weren't the goal. Jobs were."],
-      hint: "If stores sell more, what can they afford to keep?",
-      reveal: "Saving helps <b>your family</b>. Spending helps <b>the town</b>. Recessions pull both ways." },
-
     // ===== 💼 Losing Work =====
     { id: "e3", type: "event", p: 1, date: "Oct. 2008", kicker: "Decision 3 · Your job", short: "Layoff decision",
       scene: () => tv("📺 BREAKING · SEPT. 15, 2008", ln("🏦", "Wall Street giant <b>Lehman Brothers</b> goes bankrupt.") + ln("🔒", "Scared banks stop lending.")) +
@@ -157,7 +148,7 @@
     { id: "c6", type: "sort", p: 2, std: "US.53", date: "2008–2010", kicker: "Three responses", short: "Match each problem to the government response", stamp: "MATCHED",
       scene: () => `<div class="laws">
           <div class="law"><span class="li" aria-hidden="true">🏦</span><b>TARP</b><small>Oct. 2008 · Bush</small><p>Rescue banks and carmakers: $700B</p></div>
-          <div class="law"><span class="li" aria-hidden="true">🏗️</span><b>Recovery Act</b><small>Feb. 2009 · Obama</small><p>Jobs, tax cuts, aid to states: $787B</p></div>
+          <div class="law"><span class="li" aria-hidden="true">🏗️</span><b>Recovery Act</b><small>Feb. 2009 · Obama’s “stimulus plan”</small><p>Jobs, tax cuts, aid to states: $787B</p></div>
           <div class="law"><span class="li" aria-hidden="true">📜</span><b>Dodd-Frank</b><small>July 2010 · Obama</small><p>Tougher bank rules + a borrower watchdog</p></div></div>`,
       ask: "Which response was aimed at each problem?",
       rows: [
@@ -168,6 +159,20 @@
       hint: "Read what each law card says it paid for or changed.",
       reveal: "Rescue banks → create jobs → write new rules." },
 
+    { id: "c8", type: "sort", p: 2, std: "US.53", date: "2009–2010", kicker: "Did the stimulus plan work?", short: "Recovery Act: helped or fell short", stamp: "SORTED",
+      scene: () => `<div class="laws"><div class="law"><span class="li" aria-hidden="true">🏗️</span><b>Recovery Act</b><small>Feb. 2009 · Obama’s “stimulus plan”</small><p>$787 billion for jobs, tax cuts, and aid to states</p></div></div>` +
+        ex("Unemployment rate", chart([["Feb 2009", 8.3, "", "8.3%"], ["Oct 2009", 10.0, "hot", "10%"], ["Dec 2010", 9.3, "hot", "9.3%"]], 10), "U.S. Bureau of Labor Statistics.") +
+        src("American Recovery and Reinvestment Act, signed Feb. 17, 2009."),
+      ask: "Supporters say it helped. Critics say it fell short. Sort each claim.",
+      rows: [
+        { icon: "💬", t: "“It saved or created jobs while millions were out of work.”", opts: ["👍 Helped", "👎 Fell short"] },
+        { icon: "💬", t: "“It kept the recession from becoming a second Great Depression.”", opts: ["👍 Helped", "👎 Fell short"] },
+        { icon: "💬", t: "“It added hundreds of billions to the national debt.”", opts: ["👎 Fell short", "👍 Helped"] },
+        { icon: "💬", t: "“Almost two years later, unemployment was still over 9%.”", opts: ["👎 Fell short", "👍 Helped"] }
+      ],
+      hint: "Is the claim a good result, or a cost or problem?",
+      reveal: "People still argue. <b>Supporters</b>: it stopped a second Great Depression. <b>Critics</b>: it cost too much and added to the debt." },
+
     { id: "c7", type: "sort", p: 2, std: "US.55", date: "2008–today", kicker: "The great debate", short: "Sort supporter vs. critic views of the bailout", stamp: "SORTED",
       scene: () => ex("What happened to the bank money?", chart([["Banks got", 245.5, "", "$245B"], ["Paid back", 275.9, "good", "$276B"]], 280), "U.S. Treasury, TARP bank programs, 2023.") +
         ln("🏠", "Meanwhile, millions of families lost homes."),
@@ -176,7 +181,8 @@
         { icon: "💬", t: "“Saving banks kept loans flowing to businesses.”", opts: ["👍 Supporter", "👎 Critic"] },
         { icon: "💬", t: "“Wall Street got rescued. Families lost their homes.”", opts: ["👎 Critic", "👍 Supporter"] },
         { icon: "💬", t: "“Taxpayers got their money back, plus more.”", opts: ["👍 Supporter", "👎 Critic"] },
-        { icon: "💬", t: "“Rescues teach banks they can take wild risks.”", opts: ["👎 Critic", "👍 Supporter"] }
+        { icon: "💬", t: "“Rescues teach banks they can take wild risks.”", opts: ["👎 Critic", "👍 Supporter"] },
+        { icon: "💬", t: "“The rescue stopped another Great Depression.”", opts: ["👍 Supporter", "👎 Critic"] }
       ],
       hint: "Does the speaker think the rescue helped or hurt?",
       reveal: "Critics came from the <b>left AND the right</b>. Supporters did too." },
@@ -195,11 +201,11 @@
       stem: "The crash hit my family when ___. This happened because ___.", min: 60, newWords: 5,
       mustAll: [["house", "home", "loan", "mortgage", "subprime", "underwater", "foreclos", "refinanc", "sell", "sold", "job", "layoff", "laid", "fired", "work", "saving", "check", "stimulus", "bank", "price", "recession", "unemploy"], ["because", "since", "so "]],
       mustMsg: "In answer 1, name what happened (house, job, savings…) AND explain why (use “because”)." },
-    { id: "govt", short: "A government response and why people disagreed", label: "2. Your report to Congress: Pick one response. What did it try to fix, and why did some people disagree?",
-      bank: ["🏦 TARP", "🏗️ Recovery Act", "📜 Dodd-Frank", "📨 stimulus checks"],
-      stem: "___ tried to fix ___. Some people disagreed because ___.", min: 60, newWords: 5,
+    { id: "govt", short: "A government response: helped or fell short", label: "2. Your report to Congress: Pick one response. What did it try to fix, and did it help or fall short?",
+      bank: ["🏦 TARP", "🏗️ Recovery Act (stimulus plan)", "📜 Dodd-Frank", "📨 stimulus checks"],
+      stem: "___ tried to fix ___. It helped (or fell short) because ___.", min: 60, newWords: 5,
       mustAll: [["tarp", "bailout", "rescue", "recovery", "stimulus", "dodd", "frank", "check"], ["because", "since", "so "]],
-      mustMsg: "In answer 2, name a response (TARP, the Recovery Act, Dodd-Frank, or the checks) AND explain why people disagreed (use “because”)." }
+      mustMsg: "In answer 2, name a response (TARP, the Recovery Act, Dodd-Frank, or the checks) AND say if it helped or fell short (use “because”)." }
   ];
 
   // ---------------- State ----------------
