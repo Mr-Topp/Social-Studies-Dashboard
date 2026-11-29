@@ -3,6 +3,10 @@
 // List built from the slide decks (last refreshed 2026-11-29, all classes). A new video lands at the end of its day until this list is refreshed.
 (function () {
   var ORDER = {
+    "civics|0|1": ["uihNc_tdGbk", "aMCDikASE4o", "LKJMWHCUoiw"],
+    "civics|0|2": ["HuFR5XBYLfU", "Otbml6WIQPo", "W9H3gvnN468"],
+    "civics|0|3": ["P9VdyPbbzlI", "c_g1BMVFcuw"],
+    "civics|0|6": ["tDbHn-zjlmE"],
     "government|0|1": ["hMqEnmDp2m8", "3QGy2SbXTNE", "https://www.netflix.com/watch/81250874", "ttu8va9_x1g", "T7-Abmn9lZY", "V5enfxt8GeM", "3sgAwVpCOOI", "kkZ7B-Fv-ck", "8_TYFfkc_1U", "RSLbmtqlLLk", "7xo4tUMdAMw", "KovOrGBciQg", "pTliCI6uwmo", "LKJMWHCUoiw", "tlEoopuYny0", "lBWs9LpCg8I", "CRUqhh1tDm4", "9ZJBCC_8aV4", "uihNc_tdGbk", "C31YmCbHsX4", "VV6yOTg04zc", "YJOiEr58ESc", "HuFR5XBYLfU", "FwREAW4SlVY", "yYEfLm5dLMQ", "Xq4x84xUdpg", "VRDRNDtx9j4", "9aWYJugVTs4", "https://www.netflix.com/watch/81250871"],
     "government|0|2": ["bhkpX9ZYBO4", "GJwxa4rxjxM", "TMIB2C4tQ2w", "Fa7JqIooxK0", "cSKGa_7XJkg", "qcUIFsOu-bY", "viP1WzlYPM0", "q-Y-z6HmRgI", "hz6GULbowAk", "UAZXFELMd2w", "MjY5Zkt51wY", "QpVnXUCGZVc", "https://www.netflix.com/watch/81250866", "6_gA766lT3c", "W9H3gvnN468", "P9VdyPbbzlI"],
     "government|0|3": ["9giPmCWnepU", "https://www.netflix.com/watch/81250873", "KEjgAXxrkXY", "0xnzGSV66x4", "na6JXT_F0ZI", "Ao5k3KNURE8", "3YSypB3nP2g", "4CI2TqbPKWE"],
