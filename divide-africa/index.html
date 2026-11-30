@@ -229,7 +229,7 @@ main{padding-top:14px}
 .map-workspace{scroll-margin-top:6px}
 @media(max-width:850px){.map-card .map-svg{max-height:none!important}}
 </style>
-<script src="../shared/assignments.js?v=20261105fb1"></script><script src="../shared/turnin.js?v=20261105fb1"></script>
+<script src="../shared/assignments.js?v=20261105fb1"></script><script src="../shared/turnin.js?v=20261105fb1"></script><script src="../shared/fit-screen.js?v=1129" defer></script>
 <style id="chromebook-fit">/* Fynn 11-29: fit every screen on a Chromebook (1366x768 with browser bars) with no scrolling. Layout only, short screens only. */
 @media (max-height: 820px) and (min-width: 900px){
   html body .map-card .map-svg{max-height:calc(100vh - 400px)!important;width:auto!important}
@@ -285,6 +285,32 @@ main{padding-top:14px}
   html body #phase-two .turn-in p{font-size:13.5px;margin-top:2px}
   html body #phase-two .turn-in-status{min-height:0}
   html body #phase-two .phase-directions{font-size:14px}
+}
+/* 11-29, Part 1 on one screen (short, wide screens only; layout only, nothing removed):
+   the clue card and all 7 fact cards sit side by side at the same height, the fact cards go 3 across
+   (Independent is one wide card), and the choices, then "Next mystery place", sit at the bottom of the clue card.
+   With the fit helper this keeps every fact card and the Next button on a 1366x657 screen, before and after answering. */
+@media (max-height: 820px) and (min-width: 1100px){
+  html body .top-row .std-line{column-count:2;column-gap:24px}
+  html body .top-row .std-line p{break-inside:avoid}
+  html body #phase-one{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  html body #phase-one > .phase-banner{grid-column:1;gap:12px}
+  html body #phase-one > .phase-directions{grid-column:2;display:flex;align-items:center;font-size:14.5px}
+  html body #phase-one > .solve-layout,html body #phase-one > .part-done{grid-column:1 / -1}
+  html body .solve-layout{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:12px;align-items:stretch;padding:8px 12px 10px}
+  html body .solve-layout:has(.clue-box[hidden]){grid-template-columns:1fr}
+  html body .solve-layout .clue-box{display:flex;flex-direction:column;position:static;padding:10px 12px}
+  html body .solve-layout .clue-box[hidden]{display:none}
+  html body .solve-layout #clue-feedback{order:1;margin-top:auto;padding-top:6px}
+  html body .solve-layout #clue-choices{order:2}
+  html body .solve-layout #clue-reveal{order:3;margin-top:6px;padding:8px 12px}
+  html body .solve-layout .clue-actions{order:4;margin-top:6px}
+  html body .solve-layout .facts{padding:8px 12px}
+  html body .solve-layout .facts-head{float:left;margin:0 12px 4px 0}
+  html body .solve-layout .facts > p{margin:1px 0 6px}
+  html body .solve-layout .fact-grid{clear:both;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  html body .solve-layout .fact{padding:6px 10px!important}
+  html body .solve-layout .fact:last-child{grid-column:1 / -1;padding-right:170px!important}   /* keeps its words clear of the floating "Read to me" button */
 }
 </style>
 </head>
