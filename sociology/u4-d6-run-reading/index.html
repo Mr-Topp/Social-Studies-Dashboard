@@ -19,6 +19,10 @@
 .declass i{font-style:normal;font-weight:800}
 .declass .line{display:block;margin:2px 0}
 .dime{display:inline-block;background:#e6bd64;color:#0f2433;border-radius:999px;font-weight:850;padding:0 9px;margin-right:4px}
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
 .credits{font-size:.8rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 .content-note{display:block}
@@ -29,13 +33,13 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 #flipImg[src$="p-01.jpg"]{width:100%;height:auto;aspect-ratio:1167/1800;object-fit:cover;object-position:left center}
 .flip-stage:has(#flipImg[src$="p-01.jpg"])::after{content:"";display:block;width:100%;aspect-ratio:1228/1800;background:#fff url(pages/p-01.jpg) right center/cover no-repeat;box-shadow:0 2px 10px #0002}
 </style>
-<script src="../../shared/assignments.js?v=20261116run"></script><script src="../../shared/turnin.js?v=20261116run"></script></head><body>
+<script src="../../shared/drive-pages.js?v=20261128rp"></script><script src="../../shared/assignments.js?v=20261116run"></script><script src="../../shared/turnin.js?v=20261116run"></script></head><body>
 <!-- Fynn (11/22/26): checks re-aimed at the Unit 4 summative (Douglass, policy vs. community response, Kerner-style causes) and Soc.15; part 5 write asks for a Level 4 judgment with a limit. -->
 <!-- Sociology U4 Day 6 (Soc.15). Fynn 11/16/26: Run: Book One pages he photographed (book pages ~16-19, 22-24, plus the 'Watts continued to burn' page); he chose to put the scans online and to connect it to Unit 4 sociology terms as much as possible. -->
 <header class="gr-head" data-years="1965"><div class="gr-wrap">
 <div class="kicker">Sociology · Unit 4 Day 6 · How Do People Fight Inequality?</div>
 <h1>Run: After the Law Passed</h1>
-<p class="hook"><span class="dime">Aug. 1965</span>On August 6, 1965, the Voting Rights Act became law. Five days later, Los Angeles was on fire, and in one Alabama county not a single Black person could vote. Read real pages from John Lewis's graphic memoir <i>Run</i>, and use Unit 4 words to explain what happened. 7 pages · 8 checks · 2 short answers. <b>About 25 minutes.</b></p>
+<p class="hook"><span class="dime">Aug. 1965</span>On August 6, 1965, the Voting Rights Act became law. Five days later, Los Angeles was on fire, and in one Alabama county not a single Black person could vote. Read real pages from John Lewis's graphic memoir <i>Run</i>, and use Unit 4 words to explain what happened. Then a history book shows what came after: new groups, new ideas, and what a law still couldn't fix. 15 pages · 12 checks · 2 short answers. <b>About 40 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Identify ways people and groups respond to inequality, analyze how social movements challenge it, and explain what a law can and can't fix.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.Soc.15</b> — Evaluate how people and groups have responded to social inequality.</p>
@@ -45,17 +49,17 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <nav class="route" aria-label="Your progress"><ol id="flipRoute"></ol></nav>
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>Read like a sociologist.</b> For each part: <b>read</b> the page on the left → get the <b>check</b> right → then a word check or 1–2 sentences. Done = 5 green parts, then turn in at the bottom.</p>
-<p class="content-note"><span><strong>Content note:</strong> These pages are from <i>Run: Book One</i>, John Lewis's true story. Page 1 shows a city on fire and a soldier with a rifle, and says 34 people died. Page 5 shows Ku Klux Klan members. Page 2 uses "Negro," a word for Black Americans that was common in 1965.</span></p>
+<p class="intro-line"><b>Read like a sociologist.</b> For each part: <b>read</b> the page on the left → get the <b>check</b> right → then a word check or 1–2 sentences. Done = 7 green parts, then turn in at the bottom.</p>
+<p class="content-note"><span><strong>Content note:</strong> These pages are from <i>Run: Book One</i>, John Lewis's true story. Page 1 shows a city on fire and a soldier with a rifle, and says 34 people died. Page 5 shows Ku Klux Klan members. Page 2 uses "Negro," a word for Black Americans that was common in 1965. History book pages 8–15 show James Meredith lying wounded after he was shot, and the motel balcony right after Martin Luther King Jr. was shot.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
-<ul class="words" aria-label="Word help"><li><b>Stratification</b> = society ranked in layers, with some groups getting more money, power, and respect</li><li><b>Conflict theory</b> = society is a fight between groups over power; inequality causes conflict</li><li><b>Social movement</b> = many people working together over time to change society</li><li><b>Policy response</b> = the government acts with a law, ruling, or rule</li><li><b>Community response</b> = people act on their own, with no new law</li><li><b>Systemic</b> = built into the whole system, not just one person</li><li><b>Backlash</b> = a push back against change</li><li><b>Ghetto</b> = a poor neighborhood kept separate by race</li><li><b>Nonviolence</b> = protesting without fighting back, even when attacked</li><li><b>SNCC</b> = Student Nonviolent Coordinating Committee (say "snick")</li><li><b>Voting Rights Act</b> = 1965 law that banned unfair voting tests</li></ul></details>
+<ul class="words" aria-label="Word help"><li><b>Stratification</b> = society ranked in layers, with some groups getting more money, power, and respect</li><li><b>Conflict theory</b> = society is a fight between groups over power; inequality causes conflict</li><li><b>Social movement</b> = many people working together over time to change society</li><li><b>Policy response</b> = the government acts with a law, ruling, or rule</li><li><b>Community response</b> = people act on their own, with no new law</li><li><b>Systemic</b> = built into the whole system, not just one person</li><li><b>Backlash</b> = a push back against change</li><li><b>Ghetto</b> = a poor neighborhood kept separate by race</li><li><b>Nonviolence</b> = protesting without fighting back, even when attacked</li><li><b>SNCC</b> = Student Nonviolent Coordinating Committee (say "snick")</li><li><b>Voting Rights Act</b> = 1965 law that banned unfair voting tests</li><li><b>Black Power</b> = a 1960s movement for Black-led groups, Black pride, and self-defense</li><li><b>Poverty</b> = being very poor, without enough money for basics like food and a safe home</li></ul></details>
 <p class="welcome" id="welcome" role="status"></p>
 </section>
 <div class="flip-layout">
-<section class="flip-reader reading" id="flipReader" aria-label="Pages from Run: Book One by John Lewis">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>Run: Book One · 7 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<section class="flip-reader reading" id="flipReader" aria-label="Pages from Run: Book One by John Lewis and a civil rights history book">
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>Run: Book One + a history book · 15 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
-<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
+<p class="login-help" id="loginHelp" hidden></p><div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
 <p class="flip-cap">Click the page to make it bigger.</p>
 </section>
 
@@ -68,7 +72,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button><button id="clearBtn" class="quiet" type="button">Start over</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Pages from <i>Run: Book One</i> (2021) by John Lewis and Andrew Aydin, art by L. Fury with Nate Powell, Abrams ComicArts. Photographed from your teacher's copy for classroom study. Reader page 1 is a two-page spread, shown as two halves (top, then bottom).</p>
+<p class="credits">Pages from <i>Run: Book One</i> (2021) by John Lewis and Andrew Aydin, art by L. Fury with Nate Powell, Abrams ComicArts. Photographed from your teacher's copy for classroom study. Reader page 1 is a two-page spread, shown as two halves (top, then bottom). History book chapter (reader pages 8–15): pages 34–41 of a civil rights history book for students (about 2005), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong or out of date.</p>
 </section>
 </div></div></main>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
@@ -77,7 +81,8 @@ window.FLIP={
 
 "title": "Pages from Run: Book One by John Lewis",
 "prefix": "soc-u4-d6-run-",
-"pages": 7,
+"pages": 15,
+"pageUrls": ["pages/p-01.jpg", "pages/p-02.jpg", "pages/p-03.jpg", "pages/p-04.jpg", "pages/p-05.jpg", "pages/p-06.jpg", "pages/p-07.jpg", "https://drive.google.com/thumbnail?id=1R_cnssF1u0k7QKgDLa66o5N3GVOG2IDb&sz=w1600", "https://drive.google.com/thumbnail?id=1ELGxrEfQQD4N3tocHNUFoBKStxhRWHFK&sz=w1600", "https://drive.google.com/thumbnail?id=1sAYV65rg80l-175aI_xWuOpAoYBRDi_b&sz=w1600", "https://drive.google.com/thumbnail?id=1WuAnmkjPeAKxzVQfzWPEzb9q3rmzmkrq&sz=w1600", "https://drive.google.com/thumbnail?id=17JQqXf3qXrjM6qsTtrqONzEQidXfLqz3&sz=w1600", "https://drive.google.com/thumbnail?id=1J0BNPcHWz_8iP-7ov9-KhK8jR1Slnqit&sz=w1600", "https://drive.google.com/thumbnail?id=1jRfhIll9ww9QfS8xiT8vAO44EGSA4iIZ&sz=w1600", "https://drive.google.com/thumbnail?id=19Dsc-1DaEgrPsChX2G37_pHn6Vj20u1Y&sz=w1600"],
 "readSeconds": 20,
 "lockSeconds": 10,
 "lockSteps": [
@@ -95,7 +100,15 @@ window.FLIP={
 "SNCC's staff in Atlanta had grown considerably. A research department led by Jack Minnis, a treasurer in charge of bookkeeping (Sheslonia Johnson), and a WATS phone line where reports of violence and emergencies were called in (Barbara Brandt). Bottom: there were dozens more in the field, including Stokely Carmichael, leading efforts to register voters in Lowndes County, Alabama.",
 "August 14, 1965, Fort Deposit, Lowndes County, Alabama. Black residents stand in line. At one point in Lowndes County, the Black voting-age population was nearly 80 percent. Middle: men in Klan hoods stand across the street from a Register Here sign. And yet not a single person of color was registered to vote. Bottom: that summer, Stokely Carmichael, Bob Mants, Scott Smith, Willie Vaughn, Judy Richardson, and other SNCC staff went to Lowndes County to do the dangerous work of registering Black voters.",
 "The Voting Rights Act brought new protections: federal observers, and a desire among local young people to strike their own blows against injustice. Young people paint signs saying We Demand Equality and Vote. But many Black people in Lowndes County lived in fear; they knew one wrong move could get them killed. Jimmy Rogers, from Brooklyn, served five years in the Air Force, then enrolled at Tuskegee Institute and joined SNCC. A young man says: Jimmy, I don't want to scare the older people away from voter registration, but we need this. Jimmy points and says: Those FBI agents over there are not here to protect anyone. They're here to observe.",
-"Meanwhile, in Los Angeles, Watts continued to burn, shown on a TV set. California Governor Pat Brown ordered in the National Guard; more than sixteen thousand law enforcement personnel were mobilized. Images of a major American city in chaos stoked white fears about integration and public safety; a white family watches TV. The movement wasn't facing segregationist foes like Bull Connor or Jim Clark anymore; integration was now the law of the land. But confronting systemic racism and economic injustice meant asking white people one question: Is America ready to share its abundance with people of color? A newspaper reads Watts Riots Continue."
+"Meanwhile, in Los Angeles, Watts continued to burn, shown on a TV set. California Governor Pat Brown ordered in the National Guard; more than sixteen thousand law enforcement personnel were mobilized. Images of a major American city in chaos stoked white fears about integration and public safety; a white family watches TV. The movement wasn't facing segregationist foes like Bull Connor or Jim Clark anymore; integration was now the law of the land. But confronting systemic racism and economic injustice meant asking white people one question: Is America ready to share its abundance with people of color? A newspaper reads Watts Riots Continue.",
+"Reader page 8, a page from a civil rights history book. March against fear: it was now easier for Black Southerners to vote, but they still had to register, and many were afraid. James Meredith began a march from Memphis, Tennessee, to Jackson, Mississippi, so people would stop being afraid and register. On the second day he was shot and wounded, and hundreds from civil rights groups continued his march. A side panel says Meredith was the first Black student at the University of Mississippi in 1962. Photo: Meredith lying wounded on the ground.",
+"Reader page 9, same book. Meredith returns: Stokely Carmichael, the new leader of SNCC, gave a famous speech about the need for black power. Meredith rejoined the march at Jackson. By the end of the 22-day march, almost 4,000 Black people had registered to vote. A panel says many young Black people were tired of King's way; the black power movement believed equality would come through Black organizations and political groups that gave strength and pride, and some believed in taking what they wanted by force if necessary. Photo: Carmichael speaking.",
+"Reader page 10, same book. A new approach: Meredith's 1966 march was the last time the major civil rights groups worked together. Many younger people joined new groups with different ideas. Many riots started from violence between police and Black people, and new organizations formed. The Black Panther Party for Self-Defense formed in 1966, carried weapons, and encouraged members to defend themselves. Photo: Tommie Smith and John Carlos give the black power salute at the 1968 Olympics; the side panel says their medals were taken away.",
+"Reader page 11, same book. The Nation of Islam had become popular; many members believed Black people should live separately from white people. By the late 1960s most Americans were tired of the violence and thought less about civil rights. Malcolm X, a leader of the Nation of Islam who later left it, was murdered in 1965 by members of the group. A panel says the Black Panthers believed in violence if necessary to protect themselves, and wanted good housing and Black history taught in schools.",
+"Reader page 12, same book. The Promised Land. Focus on poverty: by the late 1960s unfair laws had been changed, but many Black people still lived in terrible poverty, which hurt them as much as segregation once had. In 1968 King went to help the trash collectors in Memphis, Tennessee, who were paid very little and lived in awful conditions; he wanted better wages and homes. Photo: Black children sitting on steps by a trash can in an alley.",
+"Reader page 13, same book. Shot dead: King spoke in Memphis on April 3, 1968, about threats on his life and hope for better days: I've seen the promised land. I may not get there with you. The next day he was shot dead outside his hotel room. A panel says James Earl Ray was arrested, admitted it, then said he didn't do it; he was found guilty and sent to prison, and some believe others were involved. Photo: leaders on the motel balcony point to where the shots came from.",
+"Reader page 14, same book. New attitudes: the 1950s and early 1960s brought great changes, and laws gave Black people equal rights, but laws cannot control how white people feel toward Black people. Positive change: there is still inequality between Black and white Americans, and the government has tried to make up for this. Photo: a Black teacher leads a class of students of many races.",
+"Reader page 15, same book. Today the law says schools and businesses cannot discriminate based on race. Civil rights legacy: the movement changed how people think about others; people can learn and change, and we may see the day when no one is judged by skin color. A panel says Thurgood Marshall became the first Black Supreme Court justice in 1967, then Colin Powell and Condoleezza Rice became the first Black secretaries of state. Photo: four teens of different races laughing together."
 ],
 "assignmentId": "soc-u4-d6-run-reading",
 "api": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
@@ -313,6 +326,72 @@ window.FLIP={
 ],
 "msg": "Name a policy response and a community response from the pages, use a Unit 4 word (like policy response or social movement), and say why with \"because.\""
 }
+},
+{
+ "short": "Book: new ideas",
+ "title": "6. After 1965: new groups, new ideas",
+ "from": 8,
+ "to": 11,
+ "ref": "Reader pages 8–11 · history book, 1966–1968",
+ "check": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">On March 5, 1966, James Meredith began a march.</span><span class=\"pbk-br\">He began on June 5, 1966, and was shot the next day, June 6.</span></span>Read reader pages 9–10. How did Black Power groups like the Black Panthers want to fight inequality, compared with King?",
+  "right": "Build Black-led groups and defend themselves",
+  "wrong": [
+   "Wait quietly for the courts to fix each unfair law",
+   "Leave the U.S. and start a new country somewhere else",
+   "Ask white leaders to write all the new laws for them"
+  ],
+  "why": "✓ Correct. King's way was nonviolence and working with allies of every race. Black Power said real change would come from Black-led groups, Black pride, and the right to defend yourself. Same goal, equality, but a different response to inequality.",
+  "hint": "Read the Black power panel on page 9 and the paragraph about the Black Panthers on page 10.",
+  "page": 10,
+  "tag": "Reading check · Reader pages 9–10"
+ },
+ "check2": {
+  "q": "Read the Black Panthers panel on reader page 11. The Panthers ran their own programs for good housing and for Black history in schools, without waiting for a new law. Which Unit 4 word fits that?",
+  "right": "Community response",
+  "wrong": [
+   "Policy response",
+   "Backlash",
+   "Stratification"
+  ],
+  "why": "✓ Correct. A community response is when people act on their own, with no new law. A policy response is when the government acts with a law or ruling.",
+  "hint": "Open Word help. Which word means people act on their own, with no new law?",
+  "page": 11,
+  "tag": "Word check · Reader page 11"
+ }
+},
+{
+ "short": "Book: after the law",
+ "title": "7. What could a law fix, and what couldn't it?",
+ "from": 12,
+ "to": 15,
+ "ref": "Reader pages 12–15 · history book, 1968 to today",
+ "check": {
+  "q": "Read reader page 12. Unfair laws had been changed. What does the book say was still hurting many Black families as much as segregation had?",
+  "right": "Poverty: low pay and poor housing",
+  "wrong": [
+   "New laws that took away their votes",
+   "Bus rules that still split up riders",
+   "Rules that kept them out of the army"
+  ],
+  "why": "✓ Correct. A law can end segregation, but it can't raise wages overnight. That's why King went to Memphis in 1968 to help trash collectors win better pay. Inequality is built into the system (systemic), not just into old laws.",
+  "hint": "Read the paragraph under 'Focus on poverty.'",
+  "page": 12,
+  "tag": "Reading check · Reader page 12"
+ },
+ "check2": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">In 1967 Thurgood Marshall became the first black judge in the United States Supreme Court. More recently, Colin Powell… Condoleezza Rice…</span><span class=\"pbk-br\">Marshall was the first Black Supreme Court <b>justice</b>. This book is about 20 years old. Since then: Barack Obama, first Black president (2009); Kamala Harris, first Black woman vice president (2021); Ketanji Brown Jackson, first Black woman Supreme Court justice (2022).</span></span>Read reader page 14. What does the book say a law can't control?",
+  "right": "How people feel about other races",
+  "wrong": [
+   "Who is allowed to register to vote",
+   "Which schools students can go to",
+   "Who businesses are allowed to hire"
+  ],
+  "why": "✓ Correct. A policy response can change the rules: voting, schools, jobs. It can't make prejudice go away. That takes people changing how they think, which is why movements keep going after a law passes.",
+  "hint": "Read the last sentence under 'New attitudes.'",
+  "page": 14,
+  "tag": "Second check · Reader page 14"
+ }
 }
 ],
 "questions": [
@@ -344,7 +423,16 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
  a["Reading checks"]="8 of 8 correct · tries: "+[1,2,3,4,5].map(t1).join(", ")+" · word checks: "+t2(1)+", "+t2(3)+", "+t2(4);return a}
 };
 </script>
-<script src="../../shared/flip-reader.js?v=4predict"></script>
+<script>/* Civil rights history book chapter (Fynn, 11-30): parts 6-7 are checks only (book pages 34-41). */
+(function(){const F=window.FLIP,v0=F.validate,b0=F.buildAnswers,P=[[6,"[Soc.15] (Check) History book: how Black Power groups fought inequality","[Soc.15] (Word check) History book: community response"],[7,"[Soc.15] (Check) History book: what still hurt after the laws changed","[Soc.15] (Check) History book: what a law can't control"]];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;for(const [N] of P){if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N}}return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";let add=0,tries=[];
+ for(const [N,l1,l2] of P){const t1=s.tries(N)||1,t2=s.tries2(N)||1;add+=(t1===1)+(t2===1);a[l1]=ft(t1);a[l2]=ft(t2);tries.push(t1,t2)}
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+add)+" of "+(+y+4));
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+4)+" of "+(+y+4)+" correct")+" · history book: "+tries.join(", ");
+ return a}})();
+</script>
+<script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // Choices wait for the read timer, and "Not quite" scrolls into view (same as U.S. History Unit 2 Day 7).
 (function(){

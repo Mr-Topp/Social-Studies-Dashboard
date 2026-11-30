@@ -24,6 +24,10 @@
 .declass .kf{display:block;margin-top:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#18364a}
 .declass .note{display:block;margin-top:5px;font-weight:600;font-size:.9rem;color:#5b4632}
 .dime{display:inline-block;background:#e6bd64;color:#0f2433;border-radius:999px;font-weight:850;padding:0 9px;margin-right:4px}
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
 .credits{font-size:.8rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
 /* Predict, Then See */
 .check.predict{background:#eef4f8;border-color:#c9dbe6}
@@ -36,12 +40,12 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
    (us-history/u5-d1-prices-comic). Layout only: no words removed. */
 @media (max-height:780px) and (min-width:700px){.gr-head{padding:10px 0 8px}.gr-head .kicker{font-size:.68rem;padding:2px 8px}.gr-head h1{font-size:1.9rem;margin:5px 0 4px}.gr-head .hook{font-size:.95rem;margin:0 0 6px;max-width:none}.gr-head .goal{padding:6px 12px;font-size:.93rem}.gr-head .std-details{display:inline-block;margin:6px 22px 0 0;vertical-align:top}.gr-head .std-details[open]{display:block}.gr-head nav{display:inline-block}.gr-head .back{margin-top:6px}.gr-main{padding-top:6px}.gr-main>.card:first-child{padding:10px 16px;margin:6px 0 10px}.gr-main>.card:first-child .intro-line{margin:0 0 4px}}
 </style>
-<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script></head><body>
+<script src="../../shared/drive-pages.js?v=20261128rp"></script><script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script></head><body>
 <header class="gr-head" data-years="1960">
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Unit 4 Day 2 · Civil Rights</div>
 <h1>March: Predict, Then See</h1>
-<p class="hook"><span class="dime">1960–63</span>Mobs, poison gas, and prison, and they still didn't hit back. Read 20 pages of John Lewis's own story. Before each big moment, predict what he'll do. Then turn the page and see. 20 pages · 5 predictions · 8 checks · 2 short answers. <b>About 30 minutes.</b></p>
+<p class="hook"><span class="dime">1960–63</span>Mobs, poison gas, and prison, and they still didn't hit back. Read 20 pages of John Lewis's own story. Before each big moment, predict what he'll do. Then turn the page and see. Then see the same years in a history book. 26 pages · 5 predictions · 12 checks · 2 short answers. <b>About 40 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how sit-ins, Freedom Rides, and marches used nonviolence to fight segregation, and how that led to new civil rights laws.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.42</b> — Assess the impact of social movements, including reactionary movements, in creating reform in the United States.</p>
@@ -54,7 +58,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <main class="gr-main gr-wrap">
 <section class="card">
 <p class="intro-line"><b>How it works:</b> read the comic pages → <b>predict</b> what happens next (no wrong answer) → answer the question about today's big idea → read the fact file → write 1–2 sentences or answer a second check. Done = all parts green, then turn in at the bottom.</p>
-<p class="content-note"><span><strong>Content note:</strong> This book shows real violence from 1960–1963. Reader pages 8–11 show a mob beating the Freedom Riders. A few speech bubbles are covered with black bars because the attackers used a racist slur.</span></p>
+<p class="content-note"><span><strong>Content note:</strong> This book shows real violence from 1960–1963. Reader pages 8–11 show a mob beating the Freedom Riders. A few speech bubbles are covered with black bars because the attackers used a racist slur. History book pages 21–26 show a burning bus, police dogs attacking a teen, and people grieving after a church bombing that killed four girls.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Segregation</b> = keeping people apart by race</li>
@@ -69,9 +73,9 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 </section>
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from March: Book Two by John Lewis, Andrew Aydin, and Nate Powell">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>March: Book Two · 20 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>March: Book Two + a history book · 26 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
-<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
+<p class="login-help" id="loginHelp" hidden></p><div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
 <p class="flip-cap">Click the page to make it bigger.</p>
 </section>
 
@@ -84,13 +88,14 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button><button id="clearBtn" class="quiet" type="button">Start over</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Comic: <i>March: Book Two</i> (2015), written by John Lewis and Andrew Aydin, art by Nate Powell (Top Shelf Productions). Reader pages are the book's pages 9–11, 13–14, 30, 72–73, 75, 77, 79, 103–104, 126–129, 157, and 164–165, photographed from a classroom copy for class study. Four words in speech bubbles (book pages 73 and 127) were covered because they print a racist slur; the rest of the art is unchanged.</p>
+<p class="credits">Comic: <i>March: Book Two</i> (2015), written by John Lewis and Andrew Aydin, art by Nate Powell (Top Shelf Productions). Reader pages are the book's pages 9–11, 13–14, 30, 72–73, 75, 77, 79, 103–104, 126–129, 157, and 164–165, photographed from a classroom copy for class study. Four words in speech bubbles (book pages 73 and 127) were covered because they print a racist slur; the rest of the art is unchanged. History book chapter (reader pages 21–26): pages 20, 24, 29, 30, 32, and 33 of a civil rights history book for students (about 2005), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong.</p>
 </section>
 </div></div></main>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
 <script>
 window.FLIP={
-title:"Pages from March: Book Two by John Lewis, Andrew Aydin, and Nate Powell",prefix:"ush-u4-d2-march-comic-",pages:20,readSeconds:10,lockSeconds:8,
+title:"Pages from March: Book Two by John Lewis, Andrew Aydin, and Nate Powell",prefix:"ush-u4-d2-march-comic-",pages:26,readSeconds:10,pageSeconds:{"21":20,"22":20,"23":20,"24":20,"25":20,"26":20},lockSeconds:8,
+pageUrls:["pages/p-01.jpg", "pages/p-02.jpg", "pages/p-03.jpg", "pages/p-04.jpg", "pages/p-05.jpg", "pages/p-06.jpg", "pages/p-07.jpg", "pages/p-08.jpg", "pages/p-09.jpg", "pages/p-10.jpg", "pages/p-11.jpg", "pages/p-12.jpg", "pages/p-13.jpg", "pages/p-14.jpg", "pages/p-15.jpg", "pages/p-16.jpg", "pages/p-17.jpg", "pages/p-18.jpg", "pages/p-19.jpg", "pages/p-20.jpg", "https://drive.google.com/thumbnail?id=1rWnyxnCQFLlUmRqpT2aUmcOaG-FyzJuP&sz=w1600", "https://drive.google.com/thumbnail?id=1tS6nIrrmZW9IfinjRSYz1CBVbuhgRphy&sz=w1600", "https://drive.google.com/thumbnail?id=1UzkejfO6ZFMtdzxSsOTJTbKqUJf_OCmb&sz=w1600", "https://drive.google.com/thumbnail?id=1EjzotAcGrI24zNcTAWj-loqoZxJvh56W&sz=w1600", "https://drive.google.com/thumbnail?id=1xQMJuXdYN6ptRxdg68kIyAitkITSzvY-&sz=w1600", "https://drive.google.com/thumbnail?id=1sZo59uj_0juw84AModkNV5MINrG85ANs&sz=w1600"],
 alts:[
 "Book page 9. Nashville, Tennessee, November 10, 1960. A young Black man in glasses waits outside a Krystal hamburger restaurant. Caption: Using nonviolent sit-ins, our young organization had successfully ended segregation at the lunch counters downtown. Next, we turned our attention to fast food restaurants and cafeterias, using the same strategy.",
 "Book page 10. Caption: By respectfully insisting to be treated fairly, we would draw attention to the unfairness of segregation. Black students sit at a counter and ask, May we be served, please? A white worker dumps a bucket of water on them, then shakes soap powder over their heads. Lewis says he was beginning his senior year and spent all his free time planning and organizing. Kennedy narrowly wins the 1960 election.",
@@ -111,12 +116,18 @@ alts:[
 "Book page 129. Police on motorcycles stop the march: Halt! Caption: When Dr. King was arrested on Good Friday, he was criticized by some of the area's liberal and moderate white leadership for stoking conflict by leading these demonstrations. Photographers' cameras flash as King is put in a police van. Caption: His response, written on scraps of paper and smuggled out of his cell, was the Letter from Birmingham Jail.",
 "Book page 157. The night before the March on Washington, August 1963. Caption: I felt it was a strong speech, and that it represented the position of SNCC. Leaders read Lewis's draft aloud: How can anyone say, in good conscience we cannot support the administration's civil rights bill, for it is too little, too late. You tell us to wait, you tell us to be patient, but for many of us patience is a dirty and nasty word. An archbishop says this is offensive to the Catholic Church. Lewis says, Fine, we can take it out. Lewis says, I will listen, but I can't make any promises.",
 "Book page 164. More leaders object: You just can't say revolution or masses. It's communist talk. A. Philip Randolph, an older leader, says: I have waited twenty-two years for this. I've waited all my life for this opportunity. John, we've come this far together. Let us stay together. Lewis says, Okay, sir, we'll make the changes. Caption: I simply could not say no to Mr. Randolph.",
-"Book page 165. Caption: In the end, my speech no longer called the president's bill too little, too late, or called for a march through the heart of Dixie the way Sherman did. It no longer asked which side is the government on, nor described some political leaders as cheap. But when we were finished, I was still satisfied with the speech, as were Forman and Cox. We all agreed that our message was not compromised. Lewis speaks to the huge crowd at the Lincoln Memorial, with the Washington Monument behind them."
+"Book page 165. Caption: In the end, my speech no longer called the president's bill too little, too late, or called for a march through the heart of Dixie the way Sherman did. It no longer asked which side is the government on, nor described some political leaders as cheap. But when we were finished, I was still satisfied with the speech, as were Forman and Cox. We all agreed that our message was not compromised. Lewis speaks to the huge crowd at the Lincoln Memorial, with the Washington Monument behind them.",
+"Reader page 21, a page from a civil rights history book. Into the danger zone: on May 4, 1961, the Freedom Riders boarded their buses. When the buses reached Birmingham, Alabama, an angry crowd waited at the station. The police chief had kept police away so angry whites could beat the riders. Some riders went to the hospital. Photo: Freedom Riders in Alabama watch their bus burn.",
+"Reader page 22, same book. Black children protest: in May 1963, Birmingham's Black children and young adults marched; 1,000 stayed away from school to march. Police arrested more than 900 children the first day. The next day more came. The jails were full, so police set dogs on the children; others were beaten or sprayed with water hoses. Photo: a police officer's dog lunges at a young protester.",
+"Reader page 23, same book. A peaceful message: on August 28, 1963, more than 200,000 people took part in the March on Washington, and thousands more watched on TV. Speakers talked about segregation, housing, and jobs. Martin Luther King Jr. gave his I Have a Dream speech. Less than a year later, Congress passed the civil rights law. A panel quotes the speech. Photo: crowds around the Reflecting Pool and Washington Monument.",
+"Reader page 24, same book. Innocent victims: the March on Washington raised hopes, but violence in the South continued. On September 15, 1963, a bomb went off in the Sixteenth Street Baptist Church in Birmingham, Alabama, just before Sunday services. Four little girls were killed. Photo: a man kneels and prays outside after the bombing.",
+"Reader page 25, same book. Pushing for votes: many Black people still could not vote. In Selma, Alabama, only 1 percent of the Black population was registered to vote. On March 7, 1965, protesters began a march from Selma to Montgomery to give Alabama's leaders a list of complaints. Photo: a wall of police faces the marchers. A side panel says the Selma marchers helped get the Voting Rights Act of 1965 passed, which banned voting tests.",
+"Reader page 26, same book. Three marches: state police attacked the first march with clubs and tear gas. Two days later, a second march met police again; the marchers knelt, prayed, and turned back. On March 21 a third march began, and this time the U.S. government ordered police to protect the marchers. 25,000 Black and white people arrived in Montgomery. A few months later, a new voting rights law was passed. Photo: thousands march with King."
 ],
 assignmentId:"ush-u4-d2-march-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your predictions, checks, and answers on this device.",
-successText:"Turned in! Your teacher got your predictions, 8 checks, and 2 answers. You are done.",
+successText:"Turned in! Your teacher got your predictions, 12 checks, and 2 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -382,6 +393,72 @@ parts:[
 ],
 "msg": "Use an example from the reading or fact file, like the Freedom Rides, Birmingham on TV, or the March on Washington."
 }
+},
+{
+ "short": "Book: 1961–63",
+ "title": "6. A history book: did the violence stop them?",
+ "from": 21,
+ "to": 24,
+ "ref": "Reader pages 21–24 · history book, 1961–1963",
+ "check": {
+  "q": "Read reader page 21. Why did the Birmingham police chief keep his police away from the bus station?",
+  "right": "So an angry crowd could beat the riders",
+  "wrong": [
+   "So the riders could get off the bus safely",
+   "So reporters could not take any pictures",
+   "So the riders would have to drive home"
+  ],
+  "why": "✓ Correct. Local officials let the mob attack. When pictures of the burning bus and beaten riders spread, the U.S. government had to step in and protect the riders.",
+  "hint": "Read the paragraph that starts 'The police chief had kept police away.'",
+  "page": 21,
+  "tag": "Reading check · Reader page 21"
+ },
+ "check2": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">Police set loose their dogs on a young protester during the 1963 Alabama riots.</span><span class=\"pbk-br\">These were not riots. They were peaceful marches by children and teens, called the Children's Crusade. The violence came from police with dogs and fire hoses, and TV showed it to the whole country.</span></span>Read reader page 23. Less than a year after the March on Washington, what did Congress do?",
+  "right": "Passed the new civil rights law",
+  "wrong": [
+   "Passed a law lowering the voting age",
+   "Sent the army to guard every school",
+   "Paid for new schools in the South"
+  ],
+  "why": "✓ Correct. Congress passed the Civil Rights Act of 1964. It outlawed segregation in public places and job discrimination. Peaceful marchers plus shocking pictures of violence against them pushed Congress to act.",
+  "hint": "Read the last sentence of 'A peaceful message.'",
+  "page": 23,
+  "tag": "Second check · Reader page 23"
+ }
+},
+{
+ "short": "Book: Selma",
+ "title": "7. A history book: Selma, 1965",
+ "from": 25,
+ "to": 26,
+ "ref": "Reader pages 25–26 · history book, Selma 1965",
+ "check": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">By the mid-1960s, segregation had ended.</span><span class=\"pbk-br\">The Civil Rights Act of 1964 made segregation in public places illegal. But it didn't end overnight. Many schools stayed segregated into the 1970s.</span></span>Read reader page 25. Why did people march from Selma in 1965?",
+  "right": "Few Black people there were allowed to vote",
+  "wrong": [
+   "The city had just closed its only Black school",
+   "Alabama had raised bus fares for Black riders",
+   "King had been arrested in Selma the day before"
+  ],
+  "why": "✓ Correct. In Selma, only 1 percent of Black residents were registered to vote. Unfair tests and threats kept them off the voter lists, so they marched to demand the vote.",
+  "hint": "Read the first paragraph under 'Pushing for votes.'",
+  "page": 25,
+  "tag": "Reading check · Reader page 25"
+ },
+ "check2": {
+  "q": "Read reader page 26. What did the U.S. government do differently on the third march?",
+  "right": "Ordered police to protect the marchers",
+  "wrong": [
+   "Arrested the leaders before they left",
+   "Moved the march to Washington, DC",
+   "Told the marchers to stay at home"
+  ],
+  "why": "✓ Correct. After TV showed state police beating marchers on the first march, the federal government protected the third one. A few months later, the Voting Rights Act of 1965 banned voting tests. Government action changed what many Americans thought of the system.",
+  "hint": "Read the paragraph that starts 'On March 21 a third march began.'",
+  "page": 26,
+  "tag": "Second check · Reader page 26"
+ }
 }
 ],
 questions:["(Check) Why is a sit-in called civil disobedience?", "How did the attack in Montgomery end up helping the Freedom Riders?", "(Check) Why was losing their mattresses worth it to the riders?", "(Check) What pushed President Kennedy to act after Birmingham?", "How did TV and public opinion help pass new civil rights laws?"],
@@ -406,7 +483,16 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
  a["Reading checks"]="8 of 8 correct · tries: "+[1,2,3,4,5].map(t1).join(", ")+" · second checks: "+t2(1)+", "+t2(3)+", "+t2(4);return a}
 };
 </script>
-<script src="../../shared/flip-reader.js?v=4predict"></script>
+<script>/* Civil rights history book chapter (Fynn, 11-30): parts 6-7 are checks only (book pages 20, 24, 29, 30, 32, 33). */
+(function(){const F=window.FLIP,v0=F.validate,b0=F.buildAnswers,P=[[6,"[US.43] (Check) History book: why police stayed away from the Freedom Riders","[US.42] (Check) History book: what Congress did after the March on Washington"],[7,"[US.44] (Check) History book: why people marched from Selma","[US.43] (Check) History book: what the government did on the third march"]];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;for(const [N] of P){if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N}}return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";let add=0,tries=[];
+ for(const [N,l1,l2] of P){const t1=s.tries(N)||1,t2=s.tries2(N)||1;add+=(t1===1)+(t2===1);a[l1]=ft(t1);a[l2]=ft(t2);tries.push(t1,t2)}
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+add)+" of "+(+y+4));
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+4)+" of "+(+y+4)+" correct")+" · history book: "+tries.join(", ");
+ return a}})();
+</script>
+<script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // Choices wait for the read timer, and "Not quite" scrolls into view (same as World History U2 Day 6).
 (function(){
