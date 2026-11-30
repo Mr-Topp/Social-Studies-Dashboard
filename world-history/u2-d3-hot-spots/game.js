@@ -290,7 +290,7 @@
   const RADAR_ORDER = ["vietnam", "afghanistan"];   // Cuba is Part 2 now, so it starts lit on the radar
   const RN = RADAR_ORDER.length;
   const RADAR_STEP = ROUNDS.length + 1;
-  const STEPS = ROUNDS.length + 3;   // rounds, radar, ending, memo
+  const STEPS = ROUNDS.length + 2;   // rounds, radar, front page + turn in (Fynn 11-30: no writing, this one is knowledge-driven)
 
   // ---------- state ----------
   function fresh() { return { v: 2, name: "", step: 0, ph: "effect", cred: 10, wrong: {}, misses: [], links: 0, line: "split", radar: 0, done: {}, writing: {}, turnedIn: false }; }
@@ -302,6 +302,7 @@
     st.v = 2;
   }
   if (!st || st.v !== 2) st = fresh();
+  if (st.step > STEPS) st.step = STEPS;
   try {
     const signedIn = window.classShortName ? window.classShortName(localStorage.getItem("site-student-name") || "") : "";
     if (signedIn && st.name && signedIn.toLowerCase() !== st.name.toLowerCase()) st = fresh();
@@ -549,62 +550,14 @@
         <p>🗺️ Korea is still split near the 38th parallel today.</p>
         <p>☢️ In Cuba, the world came closer to nuclear war than ever before. One American pilot, Maj. Rudolf Anderson, died when his spy plane was shot down. The U.S. and the USSR never fought each other head-on.</p>
         <p class="src">U.S. Department of Defense; Office of the Historian. South Korea was ruled by dictators until 1987 and is now a democracy. North Korea is still a communist dictatorship.</p></div>
-      <div class="reveal"><span class="nw">💡 NEXT TIME</span><p><b>Korea → Vietnam (Day 6)</b>: another split country, another hot spot. But this time the fight starts as a fight for freedom from France.</p></div>` + nextBtn("Write your story →");
-    app.innerHTML = scene({ title: "Your Front Page", map: false, job: jobStrip(["See your front page", "Read the real cost", "Write your story"], 1), body });
-    $("nextBtn").onclick = () => goStep(STEPS);
-  }
-
-  // ---------- writing + turn in ----------
-  // Writing (WH.37 + WH.34). From the first Hot Seat, with "peek" notes for kids who missed a day.
-  const SIDES = [["kim", "north korea", "north"], ["rhee", "south korea", "south"], ["stalin", "ussr", "soviet", "russia"], ["mao", "china", "chinese"], ["truman", "u.s", "=us", "=usa", "america", "united states", "united nations", "=un", "u.n"]];
-  const PROMPTS = [
-    { id: "sides", short: "What two sides wanted in Korea", label: "1. Pick TWO sides in the Korean War. What did each one want? Did they get it?",
-      stem: "___ wanted ___. But ___ wanted ___. In the end, ___.", min: 50, newWords: 5, minSides: 2,
-      mustAll: [["want", "goal", "tried", "hope", "wish"]],
-      mustMsg: "In answer 1, name TWO sides (like Kim, Rhee, Stalin, Mao or Truman) and say what each one wanted." },
-    { id: "hotspot", short: "Why a hot spot mattered to both sides", label: "2. Pick ONE hot spot from the map (not Korea). Why did it matter to BOTH the U.S. and the USSR?",
-      stem: "___ mattered to the U.S. because ___. It mattered to the USSR because ___.", min: 60, newWords: 6,
-      mustAll: [["cuba", "vietnam", "afghanistan", "berlin"], ["u.s", "=us", "=usa", "america", "united states", "kennedy", "carter"], ["ussr", "soviet", "russia", "khrushchev", "moscow"], ["because", "since", "so "]],
-      mustMsg: "In answer 2, name Cuba, Vietnam, Afghanistan or Berlin, give a reason for the U.S. AND for the USSR, and use “because.”" }
-  ];
-  function peek(id) {
-    if (id === "sides") return `<details class="peek"><summary>🎯 Peek: what each side wanted</summary><ul>
-      <li>🇰🇵 Kim (North Korea): one Korea, under him → ✖</li><li>🇰🇷 Rhee (South Korea): one Korea, under him → ✖ (he refused to sign the armistice)</li>
-      <li><span class="ussr-f">☭</span> Stalin (USSR): a communist Korea, without a Soviet army or a war with the U.S. → half</li>
-      <li>🇺🇸 Truman (U.S. + UN): stop communism spreading, without a world war → ✔ (the South stayed non-communist)</li>
-      <li>🇨🇳 Mao (China): keep U.S. troops away from China's border → ✔</li></ul></details>`;
-    return `<details class="peek"><summary>📡 Peek at your radar notes</summary><ul>` +
-      ["cuba", "vietnam", "afghanistan", "berlin"].map(k => `<li><b>${SPOTS[k].name} (${SPOTS[k].years})</b> · U.S.: ${esc(SPOTS[k].us)} · USSR: ${esc(SPOTS[k].su)}</li>`).join("") + `</ul></details>`;
-  }
-  function memoScreen(app) {
-    const page = p => `<div class="vpage"><label for="w_${p.id}">${esc(p.label)}</label>${peek(p.id)}<p class="stem">${esc(p.stem)}</p><textarea id="w_${p.id}" rows="4">${esc(st.writing[p.id] || "")}</textarea></div>`;
-    const body = `<div class="memo"><p class="vm-h">YOUR STORY FOR TOMORROW'S PAPER</p>` + PROMPTS.map(page).join("") +
-      `<label for="nameBox2" class="namel">Your name</label><input id="nameBox2" maxlength="60" autocomplete="off" placeholder="First name + last initial (like Jordan M.)" value="${esc(st.name)}">` +
+      <div class="reveal"><span class="nw">💡 NEXT TIME</span><p><b>Korea → Vietnam (Day 6)</b>: another split country, another hot spot. But this time the fight starts as a fight for freedom from France.</p></div>` +
+      `<div class="memo"><label for="nameBox2" class="namel">Your name</label><input id="nameBox2" maxlength="60" autocomplete="off" placeholder="First name + last initial (like Jordan M.)" value="${esc(st.name)}">` +
       `<div class="vrow"><button type="button" class="go" id="sendBtn"${st.turnedIn ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "📮 Turn in"}</button></div><p id="sendMsg" class="msg${st.turnedIn ? " good" : ""}" role="status" aria-live="polite">${st.turnedIn ? "✓ Turned in." : ""}</p></div>`;
-    app.innerHTML = scene({ title: "Write Your Story", map: false, job: jobStrip(["Answer question 1", "Answer question 2", "Turn in"], 0), body });
-    PROMPTS.forEach(p => $("w_" + p.id).addEventListener("input", e => { st.writing[p.id] = e.target.value; save(); }));
+    app.innerHTML = scene({ title: "Your Front Page", map: false, job: jobStrip(["See your front page", "Read the real cost", "Turn in"], st.turnedIn ? 3 : 1), body });
     $("sendBtn").onclick = sendWork;
   }
-  const plain = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  function hasWord(text, w) {
-    const whole = w.charAt(0) === "=";
-    const core = plain(whole ? w.slice(1) : w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp("(^|[^\\p{L}])" + core + (whole ? "(?![\\p{L}])" : ""), "iu").test(text);
-  }
-  function writingProblem(p) {
-    if (TT()) return "";
-    const box = $("w_" + p.id), v = (box.value || "").trim();
-    if (window.classJunkStop) { const junk = window.classJunkStop(box, { starter: p.stem, source: "from today" }); if (junk) return "For " + p.short + ": " + junk; }
-    if (v.length < p.min) { box.focus(); return "Write a little more for: " + p.short + " (1–2 full sentences)."; }
-    if (/_{2,}/.test(v)) { box.focus(); return "Fill in the blanks with your own words for: " + p.short + "."; }
-    const stemWords = new Set(plain(p.stem).match(/[\p{L}']+/gu) || []);
-    const freshW = new Set((plain(v).match(/[\p{L}']{3,}/gu) || []).filter(w => !stemWords.has(w)));
-    if (freshW.size < p.newWords) { box.focus(); return "Add more of your own ideas for: " + p.short + ". Use details from today."; }
-    const t = plain(v);
-    if (p.minSides && SIDES.filter(g => g.some(w => hasWord(t, w))).length < p.minSides) { box.focus(); return p.mustMsg; }
-    if (p.mustAll.some(g => !g.some(w => hasWord(t, w)))) { box.focus(); return p.mustMsg; }
-    return "";
-  }
+
+  // ---------- turn in ----------
   async function sendWork() {
     if (st.turnedIn) return;
     const msg = $("sendMsg");
@@ -612,13 +565,11 @@
     const nm = window.classShortName ? window.classShortName($("nameBox2").value) : $("nameBox2").value.trim();
     if (!/^\S+ [A-Z]\.$/.test(nm)) { bad("Type your first name and last initial, like Jordan M."); $("nameBox2").focus(); return; }
     st.name = nm; save();
-    for (const p of PROMPTS) { const err = writingProblem(p); if (err) { bad(err); return; } }
     const ids = [];
     ROUNDS.forEach(r => { ids.push(r.id); if (r.proof) ids.push(r.id + "p"); });
     RADAR_ORDER.forEach(k => ids.push(SPOTS[k].id));
     const answers = { "Standard": CFG.standard };
     answers["First-try correct"] = ids.filter(id => !st.wrong[id]).length + " of " + ids.length;
-    PROMPTS.forEach(p => { answers["Writing: " + p.short] = ($("w_" + p.id).value || "").trim(); });
     ROUNDS.forEach(r => {
       answers["Cause → effect · " + r.title] = r.effects[0] + (st.wrong[r.id] ? " (after " + st.wrong[r.id] + " wrong)" : " (first try)");
       if (r.proof) answers["Whose goal · " + r.title] = r.proof.sources[0][0] + (st.wrong[r.id + "p"] ? " (after " + st.wrong[r.id + "p"] + " wrong)" : " (first try)");
@@ -671,8 +622,7 @@
     popFrom = mapFrom;
     if (st.step <= ROUNDS.length) roundScreen(app, st.step);
     else if (st.step === RADAR_STEP) radarScreen(app);
-    else if (st.step === RADAR_STEP + 1) endingScreen(app);
-    else memoScreen(app);
+    else endingScreen(app);
     hud();
     if (mapFrom) { const f = mapFrom; mapFrom = null; setTimeout(() => tweenMap(f, st.line), 200); }
   }
@@ -704,7 +654,7 @@
     (window.classTestHooks = window.classTestHooks || []).push({
       count: () => STEPS,
       index: () => Math.max(0, Math.min(st.step, STEPS) - 1),
-      label: i => i < ROUNDS.length ? (i + 1) + ". " + (partOf(ROUNDS[i]) === 2 ? "Cuba: " : "") + ROUNDS[i].title : i === ROUNDS.length ? "Hot Spot Radar" : i === ROUNDS.length + 1 ? "Your front page" : "Write your story",
+      label: i => i < ROUNDS.length ? (i + 1) + ". " + (partOf(ROUNDS[i]) === 2 ? "Cuba: " : "") + ROUNDS[i].title : i === ROUNDS.length ? "Hot Spot Radar" : "Your front page + turn in",
       go: i => {
         if (!st.name) st.name = "Test T.";
         // Fill in earlier rounds as solved so the chain and map look right.
