@@ -253,7 +253,9 @@ window.U3GAME = {
     const bad = (text, opts) => { const r = window.classWritingCheck(text, opts); return r.ok || r.reason === "empty" ? "" : (r.message || "Use real words."); };
     // The name: one real word is enough (phrase: 1). Checked in capitals so a name like "Juice WRLD" isn't read as key mashing.
     const star = document.getElementById("ownStar");
-    if (star && star.value.trim() && bad(star.value.toUpperCase(), { phrase: 1 })) return stop(star, "Type the name of a real famous person.");
+    // A few whole answers that are never a name ("nobody", "n/a", "person", just a number, one letter) go back too.
+    const notName = /^(nobody|no ?one|none|n\/?a|someone|somebody|anyone|anybody|(a )?(famous )?person|name|(my )?star|test|me|myself|\d+|.)$/i.test(star ? star.value.trim().replace(/[.!?]+$/, "") : "x");
+    if (star && star.value.trim() && (notName || bad(star.value.toUpperCase(), { phrase: 1 }))) return stop(star, "Type the name of a real famous person.");
     // Each fact: a short real answer is fine (phrase: 2). Empty rows are left to the engine's own messages.
     const q = (document.querySelector("#qbox .qt") || {}).textContent || "";
     for (const box of document.querySelectorAll(".ownrow textarea")) {
