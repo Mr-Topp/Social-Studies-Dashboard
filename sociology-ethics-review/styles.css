@@ -48,3 +48,10 @@
 .ti-answer{margin:.6rem 0;padding:.6rem .8rem;background:#f5efd9;color:#07101e;border-left:4px solid #61d6e8}
 .ti-answer b{display:block;font-size:.8rem;color:#2b6c88;margin-bottom:.2rem}
 .ti-answer p{margin:0;line-height:1.4}
+/* Fynn 11-30: on a Chromebook-size screen, when the feedback box shows, the top picture strip gets shorter so Continue stays on the screen (no scrolling) */
+@media(max-height:820px){.scene-card:has(#feedback.show) .scene-visual{min-height:36px}.scene-card:has(#feedback.show) .scene-visual .scene-icon,.scene-card:has(#feedback.show) .scene-number{display:none}}
+/* Fynn 11-30: Play Again is never next to Turn in. It shows only after the work is turned in, as a small link. It still asks first. */
+#restart-btn{display:none}
+.end-card:has(.ti-done) #restart-btn{display:block;width:auto;margin:.8rem auto 0;padding:.4rem .6rem;background:none;box-shadow:none;color:#c8d6e6;font:700 .85rem Arial;text-transform:none;letter-spacing:0;text-decoration:underline}
+.end-card:has(.ti-done) #restart-btn:hover{transform:none;box-shadow:none;color:#fff}
+.end-card:has(.ti-done) #restart-btn span{margin-left:.35rem;font-size:1em}
