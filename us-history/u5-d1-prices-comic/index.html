@@ -27,16 +27,20 @@
 .dime{display:inline-block;background:#e6bd64;color:#0f2433;border-radius:999px;font-weight:850;padding:0 9px;margin-right:4px}
 .credits{font-size:.8rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
 .pg-cap{margin:8px 2px 0;font-size:.95rem;line-height:1.35;background:#fff;border:1px solid #e6dcc8;border-left:4px solid #e6bd64;border-radius:8px;padding:6px 10px}.pg-cap:empty{display:none}
+.pg-cap .bs,.pg-cap .br,.pg-cap .kn{display:block;margin-top:5px;padding:4px 8px;border-radius:6px}
+.pg-cap .bs{background:#fdecea}.pg-cap .bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pg-cap .br{background:#e6f4e9}.pg-cap .br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.pg-cap .kn{background:#eef2f6}.pg-cap .kn::before{content:"Know this: ";font-weight:800;color:#18364a}
 .gr-head{padding-top:18px;padding-bottom:16px}.gr-head h1{margin:6px 0 6px}.gr-head .hook{margin-bottom:8px}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 @media (max-height:780px) and (min-width:700px){.gr-head{padding:10px 0 8px}.gr-head .kicker{font-size:.68rem;padding:2px 8px}.gr-head h1{font-size:1.9rem;margin:5px 0 4px}.gr-head .hook{font-size:.95rem;margin:0 0 6px;max-width:none}.gr-head .goal{padding:6px 12px;font-size:.93rem}.gr-head .std-details{display:inline-block;margin:6px 22px 0 0;vertical-align:top}.gr-head .std-details[open]{display:block}.gr-head nav{display:inline-block}.gr-head .back{margin-top:6px}.gr-main{padding-top:6px}.gr-main>.card:first-child{padding:10px 16px;margin:6px 0 10px}.gr-main>.card:first-child .intro-line{margin:0 0 4px}}
 </style>
-<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script></head><body>
+<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script></head><body>
 <header class="gr-head" data-years="1980">
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Unit 5 Day 1 · Rise of Conservatism</div>
 <h1>Prices Gone Wild: Why Did Voters Change?</h1>
-<p class="hook"><span class="dime">1968–1980</span>Gas lines around the block, prices that wouldn't stop climbing, a president who quit, and 52 Americans held hostage. Read a real comic about inflation (prices that keep going up), then decide what pushed voters toward Ronald Reagan in 1980. 6 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1968–1980</span>Gas lines around the block, prices that wouldn't stop climbing, a president who quit, and 52 Americans held hostage. Read a real comic about inflation (prices that keep going up), then decide what pushed voters toward Ronald Reagan in 1980. Then meet the four presidents of those years in a kids' book, and catch what it gets wrong. 10 pages · 7 checks · 3 short answers. <b>About 25 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how protests, Watergate, stagflation, and the hostage crisis pushed many voters toward conservatives.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.46</b> — Assess the impact of social movements, including reactionary movements, in creating reform in the United States.</p><p><b>Standard SS.9-12.US.47</b> — Explain how American policies towards globalization impacted various economic growth, labor markets, the environment, and income distribution.</p><p><b>Standard SS.9-12.US.49</b> — Analyze diverse ideologies through primary and secondary sources, noting the impact on social, economic, and political institutions from the late 60s through 1990.</p>
@@ -48,7 +52,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → read the fact file → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the pages → answer the question about today's big idea → read the fact file → write 1–2 sentences. Parts 3–4 are pages from a kids' book about the presidents: just checks, no writing. Done = all parts green, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Inflation</b> = prices keep going up</li><li><b>Stagflation</b> = high prices + lots of people out of work, at the same time</li><li><b>Embargo</b> = a ban on trade</li><li><b>Conservative</b> = wants lower taxes, smaller government, a strong military, traditional values</li><li><b>Liberal</b> = wants government to do more to help people and set rules</li><li><b>Pension</b> = money a retired worker gets each month</li><li><b>Lender</b> = someone who loans money</li><li><b>CPI</b> = a measure of what everyday things cost. The chart shows how fast it rose each year.</li>
@@ -57,10 +61,11 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 </section>
 
 <div class="flip-layout">
-<section class="flip-reader reading" id="flipReader" aria-label="Pages from the Federal Reserve comic The Story of Inflation">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A real Federal Reserve comic · 6 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<section class="flip-reader reading" id="flipReader" aria-label="Pages from the Federal Reserve comic The Story of Inflation and a kids' book about the presidents">
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A Fed comic + a presidents book · 10 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
-<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
+<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg" referrerpolicy="no-referrer"></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="flip-cap">Click the page to make it bigger.</p>
 </section>
@@ -74,19 +79,21 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Comic: <i>The Story of Inflation</i>, Federal Reserve Bank of New York, a free classroom comic (2006 edition; story by Ed Steinberg, revised by Steven Malin, art by Jesse Chen). Scan via the Internet Archive. Cropped to today's reading.</p>
+<p class="credits">Comic: <i>The Story of Inflation</i>, Federal Reserve Bank of New York, a free classroom comic (2006 edition; story by Ed Steinberg, revised by Steven Malin, art by Jesse Chen). Scan via the Internet Archive. Cropped to today's reading. Parts 3–4: pages from a kids' book about the U.S. presidents (about 2015), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what the book gets wrong or left out of date. Used for classroom teaching.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
-<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
+<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page" referrerpolicy="no-referrer"></div>
 <script>
 window.FLIP={
-title:"Pages from the Federal Reserve comic The Story of Inflation",prefix:"ush-u5d1-prices-comic-",pages:6,readSeconds:8,lockSeconds:8,
-alts:["Reader page 1. An angry crowd marches with signs: JUST SAY NO TO INFLATION, DOWN WITH INFLATION, BRING PRICES DOWN NOW, STOP INFLATION NOW. Boxes say: Inflation is very unpopular. But what is inflation? The dictionary defines inflation as a substantial and continuing rise in the general price level.", "Reader page 2. An oil tanker and an oil rig sit under a giant arrow pointing up. A box says: Of course, a large increase in the price of one item can sometimes lead to rapid inflation, that is, to a rapid increase in the general price level. For example, a very rapid rise of oil prices could lead to a rise in the general price level, because oil plays a key role throughout our economy.", "Reader page 3. On a city street, a landlord says: I have to raise rents because higher oil prices make it more expensive to heat my buildings. A chef says: My distributor charges me more for fruit now because transportation costs have gone up, so I have to raise my prices, too.", "Reader page 4. Protesters hold signs. A box asks: What's wrong with inflation anyway? After all, if prices go up, people who sell things will receive more dollars than they did before. That means that incomes go up too. A box answers: Not everyone's income goes up as much as prices do. People whose incomes rise less than prices, or don't rise at all, are hurt by inflation. A worker holding his new paycheck says: I got a 3% raise, but with prices up more than 5%, I'm worse off than I was before. Price tags change from $200 to $210 and $1,000 to $1,050.", "Reader page 5. A box says: Among those hurt by inflation are lenders who charge interest rates that are lower than the rate of inflation. A lender at his desk says: It now costs $110 to buy what the $100 I lent you last year could buy then, but you're paying me back only $105. A box says: Many retired people are hurt by inflation because their pensions don't keep up with increases in the price level. A retired man on his porch says: I remember the good old days when my pension allowed me to enjoy a few luxuries, like an occasional movie.", "Reader page 6. A box says: In the 1970s and early 1980s, inflation was often very rapid, even reaching double-digit annual rates. A bar chart, Percent Change in CPI 1970 to 1982, shows how much prices rose each year: about 6% in 1970, 4% in 1971, 3% in 1972, 6% in 1973, 11% in 1974, 9% in 1975, 6% in 1976, 6.5% in 1977, 7.5% in 1978, 11% in 1979, 13.5% in 1980, 10% in 1981, and 6% in 1982."],
+title:"Pages from the Federal Reserve comic The Story of Inflation",prefix:"ush-u5d1-prices-comic-",pages:10,
+pageUrls:["pages/p-01.jpg", "pages/p-02.jpg", "pages/p-03.jpg", "pages/p-04.jpg", "pages/p-05.jpg", "https://drive.google.com/thumbnail?id=1PMg-zwOdfQA260wCZGr1drPLDIE6fQp3&sz=w1600", "https://drive.google.com/thumbnail?id=1YJP0ViJ3rXpRsGzZ-x2wZGO7T1jcob4m&sz=w1600", "https://drive.google.com/thumbnail?id=1eLz-IqjkEeNFCXPw_WxI9ASqlXyxm0B-&sz=w1600", "https://drive.google.com/thumbnail?id=1xQbzCNsUqisOBJNV4U1-Y4FCi7nu7aGq&sz=w1600", "pages/p-06.jpg"],
+pageSeconds:{"6":30,"7":30,"8":30,"9":30},readSeconds:8,lockSeconds:8,
+alts:["Reader page 1. An angry crowd marches with signs: JUST SAY NO TO INFLATION, DOWN WITH INFLATION, BRING PRICES DOWN NOW, STOP INFLATION NOW. Boxes say: Inflation is very unpopular. But what is inflation? The dictionary defines inflation as a substantial and continuing rise in the general price level.", "Reader page 2. An oil tanker and an oil rig sit under a giant arrow pointing up. A box says: Of course, a large increase in the price of one item can sometimes lead to rapid inflation, that is, to a rapid increase in the general price level. For example, a very rapid rise of oil prices could lead to a rise in the general price level, because oil plays a key role throughout our economy.", "Reader page 3. On a city street, a landlord says: I have to raise rents because higher oil prices make it more expensive to heat my buildings. A chef says: My distributor charges me more for fruit now because transportation costs have gone up, so I have to raise my prices, too.", "Reader page 4. Protesters hold signs. A box asks: What's wrong with inflation anyway? After all, if prices go up, people who sell things will receive more dollars than they did before. That means that incomes go up too. A box answers: Not everyone's income goes up as much as prices do. People whose incomes rise less than prices, or don't rise at all, are hurt by inflation. A worker holding his new paycheck says: I got a 3% raise, but with prices up more than 5%, I'm worse off than I was before. Price tags change from $200 to $210 and $1,000 to $1,050.", "Reader page 5. A box says: Among those hurt by inflation are lenders who charge interest rates that are lower than the rate of inflation. A lender at his desk says: It now costs $110 to buy what the $100 I lent you last year could buy then, but you're paying me back only $105. A box says: Many retired people are hurt by inflation because their pensions don't keep up with increases in the price level. A retired man on his porch says: I remember the good old days when my pension allowed me to enjoy a few luxuries, like an occasional movie.", "Reader page 6. Kids' book page: Richard M. Nixon, 37th president, 1969\u20131974. The paragraph says he visited China, signed a weapons deal with the Soviet Union, protected the environment, and is the only president to resign, because he used his power to hide illegal things done to keep him president, including a burglary at the Watergate Hotel. Small boxes: his favorite breakfast and his White House bowling lane.", "Reader page 7. Kids' book page: Gerald R. Ford, 38th president, 1974\u20131977. The paragraph says he is the only president never elected as president or vice president, took charge after Nixon resigned, people welcomed his honesty, the country had tough economic times and an energy crisis, and he tried to ease tension with the Soviet Union.", "Reader page 8. Kids' book page: Jimmy Carter, 39th president, 1977\u20131981. The paragraph says he faced the same bad economy and energy crisis as Ford, with long lines at gas stations; he created the Departments of Energy and Education, protected land, and helped make peace between Israel and Egypt.", "Reader page 9. Kids' book page: Ronald Reagan, 40th president, 1981\u20131989, a former Hollywood actor. The paragraph says he was called The Great Communicator, was shot and wounded months after taking office, was careful about spending and cut taxes, challenged the Soviet Union to give its citizens freedom, and named Sandra Day O'Connor the first woman on the Supreme Court.", "Reader page 10. A box says: In the 1970s and early 1980s, inflation was often very rapid, even reaching double-digit annual rates. A bar chart, Percent Change in CPI 1970 to 1982, shows how much prices rose each year: about 6% in 1970, 4% in 1971, 3% in 1972, 6% in 1973, 11% in 1974, 9% in 1975, 6% in 1976, 6.5% in 1977, 7.5% in 1978, 11% in 1979, 13.5% in 1980, 10% in 1981, and 6% in 1982."],
 assignmentId:"ush-u5-d1-prices-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 3 checks and 3 answers. You are done.",
+successText:"Turned in! Your teacher got your 7 checks and 3 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -138,14 +145,78 @@ parts:[
 "placeholder": "Stagflation means ___. Voters blamed Carter because ___."
 },
 {
-"short": "1980",
-"ref": "Reader page 6",
-"title": "3. Read the chart, then decide",
+"short": "Nixon + Ford",
+"ref": "Reader pages 6–7",
+"title": "3. The presidents: Nixon and Ford",
 "from": 6,
-"to": 6,
+"to": 7,
 "check": {
 "page": 6,
 "tag": "Reading check · Reader page 6",
+"q": "Why did Nixon resign (quit) in 1974?",
+"right": "He used his power to hide crimes that helped keep him in office",
+"wrong": [
+"He lost the 1972 election to a Democrat in a huge landslide",
+"The Senate voted to remove him, so he had to leave office",
+"He wanted to go home and focus on ending the Vietnam War"
+],
+"why": "✓ Correct. That cover-up was <b>Watergate</b>. People working for Nixon broke into the Democrats' offices at the Watergate building, and Nixon tried to hide it. He quit before Congress could remove him.",
+"hint": "Read the middle of the long paragraph. Look for the word Watergate."
+},
+"check2": {
+"tag": "Second check · Reader page 7 + Know this",
+"q": "<span class=\"declass\"><b>Know this</b><span class=\"line\">In 1964, <b>77%</b> of Americans trusted the government in Washington to do what is right most of the time. By 1980, only <b>25%</b> did.</span></span>The book says people \"welcomed his honesty\" when Ford took over. Why did honesty matter so much in 1974?",
+"right": "Watergate made many people stop trusting the government",
+"wrong": [
+"Ford had just won the election by a huge margin",
+"The U.S. had just won the war in Vietnam",
+"Ford promised to raise taxes to pay for programs"
+],
+"why": "✓ Correct. After Watergate, trust in the government crashed. That helped conservatives like Reagan, who said big government was the problem.",
+"hint": "Think about what Nixon had just done. Would that make people trust the government more, or less?"
+}
+},
+{
+"short": "Carter + Reagan",
+"ref": "Reader pages 8–9",
+"title": "4. The presidents: Carter and Reagan",
+"from": 8,
+"to": 9,
+"check": {
+"page": 8,
+"tag": "Reading check · Reader page 8",
+"q": "What problems did Carter face, the same as Ford?",
+"right": "A bad economy and an energy crisis with long gas lines",
+"wrong": [
+"A war in Vietnam that kept getting bigger every year",
+"A stock market crash just like the one in 1929",
+"A Supreme Court order that closed public schools"
+],
+"why": "✓ Correct. Gas lines, rising prices, and lost jobs (stagflation), plus the hostage crisis. Many voters blamed Carter and chose Reagan in 1980.",
+"hint": "Read the first three sentences of the long paragraph."
+},
+"check2": {
+"tag": "Second check · Reader page 9",
+"q": "The book says Reagan \"was careful about spending money and cut taxes.\" Which big conservative idea does that match?",
+"right": "Lower taxes and a smaller federal government",
+"wrong": [
+"More rules on business and new federal programs",
+"Higher taxes so the government can help more",
+"Less money for the military, more aid to cities"
+],
+"why": "✓ Correct. That's the heart of 1980s conservatism. Reagan also named <b>Sandra Day O'Connor</b>, the first woman on the Supreme Court (1981).",
+"hint": "Conservatives wanted government to do less. Which choice makes government smaller?"
+}
+},
+{
+"short": "1980",
+"ref": "Reader page 10",
+"title": "5. Read the chart, then decide",
+"from": 10,
+"to": 10,
+"check": {
+"page": 10,
+"tag": "Reading check · Reader page 10",
 "q": "Find the tallest bar. In which year did prices rise the fastest?",
 "right": "1980, when Reagan won",
 "wrong": [
@@ -164,17 +235,25 @@ parts:[
 ],
 questions:["Gas and food cost more every month. Why might angry voters like the conservatives' promise of lower taxes and smaller government?", "What was stagflation, and why did many voters blame President Carter?", "Which 1970s problem pushed the most voters toward Reagan and the conservatives? Explain why, using one fact or the chart."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1, 2, 3].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const ma=[1, 2, 3].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1, 2, 3]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const a={Standard:"SS.9-12.US.46, SS.9-12.US.47, SS.9-12.US.49","First-try correct":[1, 2, 3].filter(i=>(s.tries(i)||1)===1).length+" of 3"};
- this.questions.forEach((q,i)=>a[q]=s.answer(i+1));a["Reading checks"]="3 of 3 correct · tries: "+[1, 2, 3].map(i=>s.tries(i)||1).join(", ");return a}
+ const mc=[1, 2, 3, 4, 5].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const m2=[3, 4].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ const ma=[1, 2, 5].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [1, 2, 5]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1),ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ const first=[1, 2, 3, 4, 5].filter(i=>t1(i)===1).length+[3, 4].filter(i=>t2(i)===1).length;
+ const a={Standard:"SS.9-12.US.46, SS.9-12.US.47, SS.9-12.US.49","First-try correct":first+" of 7"};
+ a[this.questions[0]]=s.answer(1);a[this.questions[1]]=s.answer(2);a[this.questions[2]]=s.answer(5);
+ a["[US.49] (Check) Part 3: why did Nixon resign?"]=ft(t1(3));
+ a["[US.46] (Check) Part 3: why did Ford's honesty matter after Watergate?"]=ft(t2(3));
+ a["[US.46] (Check) Part 4: what problems did Carter face?"]=ft(t1(4));
+ a["[US.46] (Check) Part 4: which conservative idea matches Reagan?"]=ft(t2(4));
+ a["Reading checks"]="7 of 7 correct · tries: "+[1, 2, 3, 4, 5].map(t1).join(", ")+" · second checks: "+[3, 4].map(t2).join(", ");return a}
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
-(function(){const caps=["<b>Inflation</b> = prices keep going up, on almost everything.", "<b>Why oil matters.</b> Top box: \"A very rapid rise of oil prices could lead to a rise in the general price level, because oil plays a key role throughout our economy.\"", "<b>The chain reaction.</b> Higher oil prices spread to rent and food.", "<b>Who gets hurt?</b> The worker with the paycheck: \"I got a 3% raise, but with prices up more than 5%, I'm worse off than I was before.\"", "<b>Who else gets hurt?</b> Lenders and retired people.", "<b>The real numbers.</b> How fast prices rose each year, 1970–1982."];
+(function(){const caps=["<b>Inflation</b> = prices keep going up, on almost everything.", "<b>Why oil matters.</b> Top box: \"A very rapid rise of oil prices could lead to a rise in the general price level, because oil plays a key role throughout our economy.\"", "<b>The chain reaction.</b> Higher oil prices spread to rent and food.", "<b>Who gets hurt?</b> The worker with the paycheck: \"I got a 3% raise, but with prices up more than 5%, I'm worse off than I was before.\"", "<b>Who else gets hurt?</b> Lenders and retired people.", "<b>A second book: a kids' book about the presidents.</b> Richard Nixon, 1969\u20131974. Find the part about Watergate.<span class=\"bs\">The Vietnam War ended.</span><span class=\"br\">U.S. troops left Vietnam in 1973. The war itself ended in 1975, after Nixon was gone.</span>", "<b>Gerald Ford</b>, 1974\u20131977, took over when Nixon quit.<span class=\"kn\">A month later, Ford <b>pardoned</b> Nixon (forgave his crimes, so he never went on trial). Many Americans were angry.</span>", "<b>Jimmy Carter</b>, 1977\u20131981. Read the long paragraph.<span class=\"bs\">Carter \"likes to collect bottles\" and still works for peace.</span><span class=\"br\">This book is from about 2015. Carter died in December 2024, at age 100.</span><span class=\"kn\">In 1979, Iran took <b>52 Americans</b> hostage for 444 days. The book leaves that out.</span>", "<b>Ronald Reagan</b>, 1981\u20131989, a former actor who won 1980 in a landslide.<span class=\"bs\">He \"cut taxes for some people.\"</span><span class=\"br\">He cut income taxes for almost everyone. The top rate fell from 70% to 28%, so the richest gained the most.</span>", "<b>The real numbers.</b> How fast prices rose each year, 1970\u20131982."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
