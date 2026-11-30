@@ -19,10 +19,10 @@
   const STANDARD = "SS.9-12.Soc.9";
   const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
   // 11/15/26: wrong answers lock longer each time on the same card, and each card stays up long enough to read.
-  const LOCKS = [8, 15, 25, 35];
+  const LOCKS = [3, 5, 8, 10];   // Fynn 11-30: was 8, 15, 25, 35 (too long)
   const lockFor = n => LOCKS[Math.min(Math.max(n, 1), LOCKS.length) - 1];
   // Read time covers the card plus the "why" from the last card shown above it (slow, careful pace).
-  const readFor = (c, prev) => Math.max(12, Math.ceil(((c.who + " " + c.t + " " + (prev ? prev.why : "")).split(/\s+/).length) * 60 / 70));
+  const readFor = (c, prev) => Math.max(5, Math.ceil(((c.who + " " + c.t + " " + (prev ? prev.why : "")).split(/\s+/).length) * 60 / 250));
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -157,7 +157,7 @@
   const R = STORY.length;
   const fits = (ok, i) => [].concat(ok).includes(i);      // ok / proof can be one piece or a list of pieces
   const firstOk = ok => [].concat(ok)[0];
-  const readTime = p => Math.max(25, Math.ceil(((p.s.join(" ") + " " + p.q).split(/\s+/).length) * 60 / 120));
+  const readTime = p => Math.max(5, Math.ceil(((p.s.join(" ") + " " + p.q).split(/\s+/).length) * 60 / 250));
 
   // ---------------- The reflection ----------------
   const PROMPT = { id: "w1", short: "Reflection: born with it vs. socialized",

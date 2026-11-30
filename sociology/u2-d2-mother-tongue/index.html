@@ -156,7 +156,7 @@ const SCENES=[
 ];
 const ID="sociology-unit2-arrival-culture"; /* same id as The Arrival, so the dashboard keeps working */
 const TITLE="Sociology Unit 2 · Day 2 · Mother Tongue", KEY="soc-u2d2-mother-tongue-20261106", API="https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
-const $=id=>document.getElementById(id), N=SCENES.length, TOTAL=N*2, WAIT=8000;
+const $=id=>document.getElementById(id), N=SCENES.length, TOTAL=N*2, WAIT=3000;
 const fresh=()=>({name:"",started:false,pos:0,done:Array(TOTAL).fill(false),wrong:Array(TOTAL).fill(0),looks:Array(N).fill(""),lookOk:Array(N).fill(false),reflection:"",submitted:false});
 let state=fresh();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.done)&&s.done.length===TOTAL&&Array.isArray(s.wrong)&&s.wrong.length===TOTAL)state={...state,...s}}catch{}
 if(!Array.isArray(state.looks)||state.looks.length!==N)state.looks=Array(N).fill("");if(!Array.isArray(state.lookOk)||state.lookOk.length!==N)state.lookOk=Array(N).fill(false);

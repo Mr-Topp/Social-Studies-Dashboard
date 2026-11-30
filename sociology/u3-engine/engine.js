@@ -16,7 +16,7 @@
   "use strict";
   const G = window.U3GAME;
   const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
-  const READ_BOOK = 8;
+  const READ_BOOK = G.readBook || 8;   // Sociology pages set 5 (Fynn 11-30: timers too long)
   // Fynn (11/15/26): "even the rusher takes 15 minutes." Choices stay locked for a fair read time
   // (on-screen words at a fast reader's pace), and each wrong answer on a screen locks longer than the last.
   const PACE = G.pace || 200, MIN_READ = G.minRead || 8;
