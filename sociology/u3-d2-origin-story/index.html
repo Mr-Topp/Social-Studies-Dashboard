@@ -17,7 +17,30 @@
   .title-card .title-tiles{margin-top:6px;margin-bottom:6px}
   .title-card ol.steps{margin-top:6px}
   .title-card .title-start{margin-top:8px}
+  /* 11-30 (review fix): every card fits before and after answering. Once the call is right, the other choices fold
+     away (same as Day 3), so "Now prove it", the hint after a wrong tap, the why line and Next all stay on screen. */
+  .choices:has(.choice.right) .choice:not(.right){display:none}
+  .scene{padding:10px 18px 12px;margin-top:4px}
+  .scene h2{font-size:1.4rem;margin:0 0 6px}
+  .panel{padding:10px 14px}
+  .place{margin-bottom:8px}
+  .who{margin-bottom:6px}
+  .qbox .qt{font-size:1.1rem;margin:4px 0 8px}
+  .choices{gap:7px}.choice{padding:8px 12px}
+  .fb,.prove,.reveal{margin-top:8px;padding:6px 12px}
+  .rowend{margin-top:8px}
+  /* Build-your-own card: tighter rows. After saving, the "shaped them the most" row folds away (the green box says it). */
+  .ownname{margin:2px 0 8px}
+  .ownrow{margin-bottom:6px}
+  .ownrow textarea{min-height:50px;padding:4px 10px}
+  .qbox .qt.ownq{margin:2px 0 4px}
+  .owntop .choice{padding:6px 10px}
+  .qbox:has(#after .reveal) .ownq,.qbox:has(#after .reveal) .owntop{display:none}
+  /* The "Welcome back" strip (first card after a reload) takes less room, so that card still fits too. */
+  .welcome{padding:3px 10px;margin-bottom:4px;font-size:.92rem}.notyou{padding:2px 10px}
 }
+/* The note under a star-builder box that needs another try (same look as the site's writing note). */
+.own-note{grid-column:1/-1;margin:4px 0 0;padding:5px 10px;border-left:5px solid #2b6cb0;border-radius:8px;background:#eef4fb;color:#19364b;font-weight:700;font-size:.95rem;line-height:1.3;text-align:left}
 </style>
 </head><body>
 <script>
@@ -33,6 +56,9 @@
 // 11/21/26 (Fynn: more variety in the answers + students add their own famous person): Taylor's first card is now
 // Media (she has said a TV show about Faith Hill at about age 10 made her want Nashville; CMT Insider 2008, TIME 2014),
 // replacing the opera-grandma Family card, so Family is the right answer 2 times instead of 3. Added Origin Story 4 (kind "own").
+// 11-30 (review fix): three "prove it" taps marked a fitting sentence wrong. These now count too: card 3 the ESPN2
+// sentence (it names TV), card 5 "The show said Faith Hill moved to Nashville...", card 12 "She gave up hallways full
+// of kids her age." The first [[ ]] on each card is unchanged, so the proof line sent to the teacher reads the same.
 // PLACE PHOTOS (Fynn chose place photos 11/15/26, not photos of the stars). Wikimedia Commons:
 // Akron "Evening Downtown Akron Skyline" by Dillguy9 (CC0); Nashville "Nashville skyline 2009" by Kaldari (public domain);
 // Houston "Houston Downtown Skyline 2010" by Ed Uthman (CC BY 3.0, credit shown on the card).
@@ -83,7 +109,7 @@ window.U3GAME = {
     { kind: "q", id: "l3", label: "LeBron: The Chosen One", std: "Soc.9", kicker: "Origin Story 1 · LeBron James", title: "The Chosen One",
       left: `${who("lebron", "🏀", "LeBron James", "Age 17, a high school junior")}
         <p class="fact">[[In 2002, LeBron was on the cover of <b>Sports Illustrated</b>. The headline called him <b>"The Chosen One."</b>]]</p>
-        <p class="fact">{{He was only 17 and still in high school.}} {{Millions of people were told who he was before he could vote.}} {{That same year, ESPN2 showed one of his high school games on national TV.}}</p>`,
+        <p class="fact">{{He was only 17 and still in high school.}} {{Millions of people were told who he was before he could vote.}} [[That same year, ESPN2 showed one of his high school games on national TV.]]</p>`,
       proof: "Tap the words that show mass media at work.", proofHint: "Mass media means TV, magazines, music, and the internet. Which words name one?",
       tag: "Who's teaching?", q: "Which agent of socialization is sending LeBron a message about who he is?",
       choices: [AG.media, AG.peer, AG.sch, AG.rel], answer: 0,
@@ -97,7 +123,7 @@ window.U3GAME = {
     { kind: "q", id: "t1m", label: "Taylor: Faith Hill on TV", std: "Soc.9", kicker: "Origin Story 2 · Taylor Swift", title: "The TV show that started it",
       left: `${who("taylor", "🎤", "Taylor Swift", "Grew up on a Christmas tree farm in Pennsylvania")}
         <p class="fact">{{Taylor grew up loving country music.}} [[When she was about 10, she <b>watched a TV show about the country star Faith Hill</b>.]]</p>
-        <p class="fact">{{The show said Faith Hill moved to Nashville, and that's how she made it.}} {{After that, Taylor begged her parents <b>every day</b> to take her to Nashville.}}</p>`,
+        <p class="fact">[[The show said Faith Hill moved to Nashville, and that's how she made it.]] {{After that, Taylor begged her parents <b>every day</b> to take her to Nashville.}}</p>`,
       proof: "Tap the words that show mass media at work.", proofHint: "Which words name something lots of people watch at the same time?",
       tag: "Who's teaching?", q: "Which agent of socialization gave Taylor the idea to go to Nashville?",
       choices: [AG.media, AG.fam, AG.peer, AG.sch], answer: 0,
@@ -157,7 +183,7 @@ window.U3GAME = {
     { kind: "q", id: "s3", label: "Simone: leaves regular school", std: "Soc.9", kicker: "Origin Story 3 · Simone Biles", title: "Trading the hallways for the gym",
       left: `${who("simone", "🤸", "Simone Biles", "Age 15")}
         <p class="fact">{{In 2012,}} [[Simone <b>left regular high school</b>]] {{and switched to homeschool}} {{so she could train more hours in the gym.}}</p>
-        <p class="fact">{{She gave up hallways full of kids her age.}} {{The next year, at 16, she won her first world title.}}</p>`,
+        <p class="fact">[[She gave up hallways full of kids her age.]] {{The next year, at 16, she won her first world title.}}</p>`,
       proof: "Tap the words that show which agent she stepped away from.", proofHint: "Which words name the place she left?",
       tag: "Which agent got smaller?", q: "Simone stepped away from one agent of socialization to train. Which one?",
       choices: [AG.sch, AG.rel, AG.fam, AG.media], answer: 0,
@@ -204,4 +230,38 @@ window.U3GAME = {
 };
 </script>
 <script src="../u3-engine/engine.js?v=20261121nr"></script>
+<script>
+// 11-30 (review fix): the "build your own star" card saved and turned in "idk idk idk idk idk idk" (the engine only
+// counts 6 words). Before the engine saves, the star's name and each fact now go through the site's junk check
+// (classWritingCheck in shared/turnin.js): idk, filler, key mashing and the same words over and over are sent back,
+// with a note under that box. Test T. skips this, like every other writing rule.
+(function () {
+  "use strict";
+  const isT = () => !!(window.classIsTestT && window.classIsTestT());
+  function note(box, text) {
+    const n = document.createElement("div");
+    n.className = "own-note"; n.setAttribute("role", "status"); n.textContent = text;
+    box.insertAdjacentElement("afterend", n);
+    box.addEventListener("input", () => n.remove(), { once: true });
+    try { box.focus({ preventScroll: true }); } catch (e) {}
+  }
+  document.addEventListener("click", ev => {
+    const btn = ev.target && ev.target.closest && ev.target.closest("#ownBtn");
+    if (!btn || isT() || typeof window.classWritingCheck !== "function") return;
+    document.querySelectorAll(".own-note").forEach(n => n.remove());
+    const stop = (box, text) => { ev.stopImmediatePropagation(); ev.preventDefault(); const m = document.getElementById("ownMsg"); if (m) m.textContent = ""; note(box, text); };
+    const bad = (text, opts) => { const r = window.classWritingCheck(text, opts); return r.ok || r.reason === "empty" ? "" : (r.message || "Use real words."); };
+    // The name: one real word is enough (phrase: 1). Checked in capitals so a name like "Juice WRLD" isn't read as key mashing.
+    const star = document.getElementById("ownStar");
+    if (star && star.value.trim() && bad(star.value.toUpperCase(), { phrase: 1 })) return stop(star, "Type the name of a real famous person.");
+    // Each fact: a short real answer is fine (phrase: 2). Empty rows are left to the engine's own messages.
+    const q = (document.querySelector("#qbox .qt") || {}).textContent || "";
+    for (const box of document.querySelectorAll(".ownrow textarea")) {
+      if (!box.value.trim()) continue;
+      const m = bad(box.value, { prompt: q, starter: "", phrase: 2, source: "about your star", sourceEs: "sobre tu estrella" });
+      if (m) return stop(box, m);
+    }
+  }, true);
+})();
+</script>
 </body></html>
