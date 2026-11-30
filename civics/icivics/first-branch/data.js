@@ -56,7 +56,7 @@ window.WS = {
       dir:"<b>Lawmaking.</b> Review the diagram illustrating how a bill becomes a law. Then answer the questions.",
       navLabel:"Question", ic:"📜",
       source:{label:"📜 Bill → Law diagram", title:"How a Bill Becomes a Law", html:BILL},
-      q:{type:"write"},
+      q:{type:"write", full:true},   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
       items:[
         {text:"1. At what step(s) in this process would it be best for you to contact your representative to let them know how you feel about a bill? Explain.", style:"long"},
         {text:"2. A bill can die at any step in this process. Which step do you think is the most difficult to pass? Explain.", style:"long"},
@@ -71,7 +71,7 @@ window.WS = {
          qs:[L("Name"), L("Age"), L("State/District Represented"), L("Party")]},
         {text:"Keep going on your representative’s page.", style:"long", short:"Representative record",
          qs:[L("Year Elected"), L("Terms Served"), L("Committee and Caucus Assignments")]},
-        {text:"1. Are your representative’s committee and caucus roles focused on issues that are important to people in your district? Explain.", style:"long", qs:[{type:"write"}], short:"Representative’s roles and my issues"}
+        {text:"1. Are your representative’s committee and caucus roles focused on issues that are important to people in your district? Explain.", style:"long", qs:[{type:"write", full:true}], short:"Representative’s roles and my issues"}
       ] },
     { key:"E", name:"Your Senator and You", plan:"Look up one of your U.S. Senators",
       dir:"<b>Your Senator and You.</b> Use the website below to locate your senators. Choose one and view their information. Then complete the chart and answer the question below.",
@@ -81,7 +81,7 @@ window.WS = {
          qs:[L("Name"), L("Age"), L("State Represented"), L("Party")]},
         {text:"Keep going on your senator’s page.", style:"long", short:"Senator record",
          qs:[L("Year Elected"), L("Terms Served"), L("Committee and Caucus Assignments")]},
-        {text:"1. Are your senator’s committee and caucus roles focused on issues that are important to people in your state? Explain.", style:"long", qs:[{type:"write"}], short:"Senator’s roles and my issues"}
+        {text:"1. Are your senator’s committee and caucus roles focused on issues that are important to people in your state? Explain.", style:"long", qs:[{type:"write", full:true}], short:"Senator’s roles and my issues"}
       ] }
   ]
 };

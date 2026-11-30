@@ -76,7 +76,7 @@ window.WS = {
       source:{label:"📖 The scenario", title:"South Avalon", html:"<p>"+AVALON+"</p>"},
       items:[
         {text:"1. List three actions taken by Hans Mondo that would not be possible for a U.S. president under Article II of the Constitution.", style:"long", who:"Use the 📖 scenario button to reread what Hans Mondo did."},
-        {text:"2. Pick one action from question 1. Why do you think it’s important that this action is limited by the Constitution?", style:"long"}
+        {text:"2. Pick one action from question 1. Why do you think it’s important that this action is limited by the Constitution?", style:"long", qs:[{full:true}]}   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
       ] },
     { key:"F", name:"Help Wanted!", plan:"Write a job ad for the president",
       dir:"<b>Help Wanted!</b> Write a job advertisement for the president! Fill out the details in the table based on the reading. Review the example job advertisement. Then write one for the president that includes information from at least three sections from the table.",

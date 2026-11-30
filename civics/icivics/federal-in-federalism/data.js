@@ -53,7 +53,7 @@ window.WS = {
     { key:"B", name:"Advantages and Disadvantages", plan:"Explain both sides of federalism (2)",
       dir:"<b>Advantages and Disadvantages.</b> Read each description of federalism. Explain how each could be both an advantage and a disadvantage of federalism.",
       navLabel:"Description", ic:"⚖️",
-      q:{type:"write", ask:"Explain how this could be both an advantage and a disadvantage of federalism."},
+      q:{type:"write", full:true, ask:"Explain how this could be both an advantage and a disadvantage of federalism."},   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
       items:[
         {text:"1. Different levels of government (local, state, and federal) provide the same service or address the same problem.", short:"Same service at different levels"},
         {text:"2. Different levels of government (local, state, and federal) make laws.", short:"Different levels make laws"}

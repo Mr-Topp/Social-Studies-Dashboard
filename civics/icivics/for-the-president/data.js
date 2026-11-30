@@ -65,7 +65,7 @@ window.WS = {
       items:[
         {text:"1. How do you think the president and vice president work to accomplish the overall party goals?", style:"long"},
         {text:"2. What is the vice president’s role in Congress?", style:"long"},
-        {text:"3. Do you think limits on the president’s term are important? Explain.", style:"long"}
+        {text:"3. Do you think limits on the president’s term are important? Explain.", style:"long", qs:[{full:true}]}   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
       ] }
   ]
 };

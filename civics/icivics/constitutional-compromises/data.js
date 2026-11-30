@@ -38,7 +38,7 @@ const SIZE = { type:"choice", ask:"Large or small? (300,000 or more = large)", c
 const NS = { type:"choice", ask:"Northern or Southern? (Northern states have * on the chart)", cols:2, opts:[{v:"N",label:"Northern state"},{v:"S",label:"Southern state"}], short:"North/South" };
 const ST = (name, size, ns, pop) => ({ text:name, who:"Population for representation: "+pop, style:"term", qs:[Object.assign({},SIZE,{ans:size}), Object.assign({},NS,{ans:ns})] });
 const YN = { type:"choice", ask:"Yes or No?", cols:2, opts:[{v:"yes",label:"Yes"},{v:"no",label:"No"}], short:"Yes/No" };
-const EXPL = { type:"write", ask:"Explanation:", short:"Explanation" };
+const EXPL = { type:"write", full:true, ask:"Explanation:", short:"Explanation" };   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
 window.WS = {
   id: "gov-u1-d6-compromises-online",
   title: "Day 6 · Constitutional Compromises: Activity Pages (Online)",
@@ -79,11 +79,11 @@ window.WS = {
         VP("m","Provision for amending the new document"),
         VP("n","The government branches in the states should take an oath to support the new document"),
         VP("o","The amendments that are made by the convention/this new document should be voted on by an assembly chosen by the people specifically for that purpose"),
-        {text:"3. How would the national government look today if compromises had not been made and the Virginia Plan had been adopted as is?", style:"long", ic:"✍️", short:"Q3 Virginia Plan as is", qs:[{type:"write"}]},
+        {text:"3. How would the national government look today if compromises had not been made and the Virginia Plan had been adopted as is?", style:"long", ic:"✍️", short:"Q3 Virginia Plan as is", qs:[{type:"write", free:false}]},   // free:false: Part B's picks are free (no right answer), but a writing box still gets the junk check
         {text:"4. Choose two provisions from the plan that would have made the most significant difference for how our government turned out and explain what the outcomes would be. <b>Provision 1</b>", style:"long", ic:"✍️", short:"Q4 Provision 1",
-         qs:[{type:"choice", free:true, ask:"Provision 1 (letter):", cols:8, compact:true, opts:"abcdefghijklmno".split(""), short:"Provision 1"}, {type:"write", ask:"Outcome:", short:"Outcome 1"}]},
+         qs:[{type:"choice", free:true, ask:"Provision 1 (letter):", cols:8, compact:true, opts:"abcdefghijklmno".split(""), short:"Provision 1"}, {type:"write", free:false, full:true, ask:"Outcome:", short:"Outcome 1"}]},
         {text:"4. (continued) <b>Provision 2</b> — choose a second provision and explain what the outcome would be.", style:"long", ic:"✍️", short:"Q4 Provision 2",
-         qs:[{type:"choice", free:true, ask:"Provision 2 (letter):", cols:8, compact:true, opts:"abcdefghijklmno".split(""), short:"Provision 2"}, {type:"write", ask:"Outcome:", short:"Outcome 2"}]}
+         qs:[{type:"choice", free:true, ask:"Provision 2 (letter):", cols:8, compact:true, opts:"abcdefghijklmno".split(""), short:"Provision 2"}, {type:"write", free:false, full:true, ask:"Outcome:", short:"Outcome 2"}]}
       ] },
     { key:"C", name:"The 3/5ths Compromise", plan:"Use the 1790 census chart (7 questions)",
       dir:"<b>The 3/5ths Compromise.</b> Use the information from the Apportionment Chart and the reading to answer the questions.",
@@ -126,7 +126,7 @@ window.WS = {
         {text:"3. What does Mr. Martin of Maryland mean when he says that allowing the trafficking of enslaved people into the Constitution “was inconsistent with the principles of the revolution and dishonorable to the American character?”", style:"long"},
         {text:"4. How does Mr. Rutledge of South Carolina respond to Mr. Martin of Maryland’s fear of being bound to protect the southern states?", style:"long"},
         {text:"5. How does Mr. Rutledge of South Carolina argue that the North also benefits from the institution of slavery?", style:"long"},
-        {text:"6. Why is Mr. Ellsworth of Connecticut in favor of leaving the clause as it stands?", style:"long"},
+        {text:"6. Why is Mr. Ellsworth of Connecticut in favor of leaving the clause as it stands?", style:"long", qs:[{full:true}]},
         {text:"7. What would make Rutledge of South Carolina agree to the proposal by Martin of Maryland?", style:"long"},
         {text:"8. What proposals are on the table at this point for how the Constitution should treat the trafficking of enslaved people?", style:"long"}
       ] },
@@ -135,7 +135,7 @@ window.WS = {
       navLabel:"Question", ic:"📜", source:{label:"📜 Read Part II", title:"James Madison’s Notes — August 22, 1787", html:PART2}, q:{type:"write"},
       items:[
         {text:"1. What argument does Mr. Sherman of Connecticut give for leaving the clause as it stands?", style:"long"},
-        {text:"2. Why does Mr. Ellsworth of Connecticut believe that enslaved people will eventually be rendered “useless?”", style:"long"},
+        {text:"2. Why does Mr. Ellsworth of Connecticut believe that enslaved people will eventually be rendered “useless?”", style:"long", qs:[{full:true}]},
         {text:"3. According to General Pinkney of South Carolina, how will Virginia unfairly gain from the prohibition on the importation of enslaved people?", style:"long"},
         {text:"4. How does General Pinkney of South Carolina argue that an increase in the amount of enslavement in the United States will benefit the whole nation?", style:"long"},
         {text:"5. By the end of August 22, what is the new opinion of Mr. Sherman of Connecticut?", style:"long"}

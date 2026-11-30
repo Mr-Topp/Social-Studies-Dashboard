@@ -93,7 +93,7 @@ window.WS = {
       ] },
     { key:"E", name:"Is It Fair?", plan:"Challenges to fair enforcement (2–3 sentences)",
       dir:"<b>Is It Fair?</b> The goal of the Executive departments is to be fair in their enforcement of laws and regulations, but they don’t always get it right. What are some challenges to fair enforcement? Write 2-3 sentences explaining your response.",
-      navLabel:"Question", ic:"⚖️", q:{type:"write"},
+      navLabel:"Question", ic:"⚖️", q:{type:"write", full:true},   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
       items:[ {text:"What are some challenges to fair enforcement?", short:"Challenges to fair enforcement"} ] }
   ]
 };

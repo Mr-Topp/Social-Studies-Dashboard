@@ -45,7 +45,7 @@ window.WS = {
         {text:"Government is needed to create laws, protect people and provide services.", ans:"agree"},
         {text:"The ruler should be someone that has complete power and cannot be overthrown if the people are unhappy.", ans:"disagree"},
         {text:"On the statement where they disagree, explain how Locke saw things differently.", ic:"✍️", short:"How Locke saw it differently",
-         qs:[{type:"write", ask:"How did Locke see things differently?"}]}
+         qs:[{type:"write", full:true, ask:"How did Locke see things differently?"}]}   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
       ] }
   ]
 };
