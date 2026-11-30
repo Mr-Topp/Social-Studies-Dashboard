@@ -20,6 +20,9 @@
 // river; makes her own costume with Bruno's help; keeps the name Ms. Marvel).
 // Ideas from the Day 4 slides: the self, Cooley's looking-glass self (3 steps), Mead's "I" and "Me".
 // Each question has a "prove it" tap: students tap the sentence on the page that proves the answer.
+// 11-30 (review fix, Fynn's calls): questions 2 and 3 had filler wrong answers ("No step: she was born feeling like an
+// outsider", "Both equally...", "Neither..."); they are now believable mix-ups about the same length as the right answer.
+// The writing help no longer says "For a top answer" (students never see grade talk); same tip, plain words.
 // Pictures are saved in this page's img/ folder so a school filter can't block them (Fynn, 11-21).
 // The credit under each one still links to the original on Wikimedia Commons.
 const IMG = (file, title, by, lic, local) => ({ src: "img/" + local, page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file), title, by, lic });
@@ -86,13 +89,13 @@ window.U3GAME = {
       hint: "Is she acting on an urge, or picturing how other people see her?" },
     { kind: "q", id: "r2", label: "Ch. 1: looking-glass step", std: "Soc.10", kicker: "Chapter 1 · Use the idea", title: "The mirror in other people", left: page(1, "2,2"), samePage: true,
       tag: "Use the idea", q: "Cooley's looking-glass self: 1) imagine how you look to others, 2) imagine how they judge you, 3) feel something about yourself. Kamala ends up feeling like the weird one who will never be normal. Which step is that?",
-      choices: ["Step 3: she feels something about herself.", "Step 1: she imagines how she looks to others.", "Step 2: she imagines how others judge her.", "No step: she was born feeling like an outsider."], answer: 0,
+      choices: ["Step 3: she feels something about herself.", "Step 1: she imagines how she looks to others.", "Step 2: she imagines how others judge her.", "Steps 1 and 2: she pictures how the kids see her."], answer: 0,
       proof: "Tap the sentence that shows step 3: how Kamala feels about herself.", proofHint: "Step 3 is a feeling. Find the sentence that says how she feels.",
       why: "Step 3. She imagined how kids like Zoe judge her (step 2), and now she feels bad about herself (step 3).",
       hint: "A feeling about yourself comes last, after you imagine the judgment." },
     { kind: "q", id: "r3", label: "Ch. 2: Mead's I", std: "Soc.10", kicker: "Chapter 2", title: "No Party", left: page(2, "1,3", ["2,0", "2,1"]),
       tag: "Use the idea", q: "Mead said the \"I\" is the part of you that acts on what you want right now. The \"Me\" is the part that follows rules you learned from others. When Kamala climbs out the window, which one is in charge?",
-      choices: ["The \"I\": she does what she wants right now", "The \"Me\": she follows the rules she learned", "Both equally, so neither one wins tonight", "Neither. Her parents are making the choice"], answer: 0,
+      choices: ["The \"I\": she does what she wants right now", "The \"Me\": she follows the rules she learned", "The \"Me\": she does what she feels like tonight", "The \"I\": she stops and thinks about the rules"], answer: 0,
       proof: "Tap the sentence that shows her \"I\" taking over.", proofHint: "Look for the part of her that doesn't care about the rules tonight.",
       why: "The \"I\" wins. Her \"Me\" knows the rules she grew up with, but tonight the part that wants to go right now takes over.",
       hint: "Is she following the rules she learned, or doing what she wants right now?" },
@@ -132,7 +135,7 @@ window.U3GAME = {
   write: {
     id: "w1", short: "How other people shape the self (Kamala)", heading: "Explain it with Kamala",
     label: "Explain WHY Kamala's sense of self changed. Use the looking-glass self or the \"I\" and \"Me,\" and give one detail from the story as proof.",
-    help: "Use a chapter: Zoe at the Circle Q, her dad's rule, the party, the new look, or her own costume. For a top answer, name all 3 looking-glass steps, or tell how her self changed again by the end.",
+    help: "Use a chapter: Zoe at the Circle Q, her dad's rule, the party, the new look, or her own costume. Tip: name the 3 looking-glass steps, or tell how her self changed again by the end.",
     stem: "Other people shaped Kamala's self because ___. For example, when ___, she ___. This shows the ___.",
     min: 80, more: "Use a real moment from the story.",
     mustAll: [{ words: ["kamala", "zoe", "nakia", "dad", "parent", "carol", "party", "bruno"], msg: "Use a moment from the story. Name Kamala, Zoe, her parents, or the party." },
