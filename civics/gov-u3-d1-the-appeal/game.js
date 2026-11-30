@@ -681,11 +681,15 @@
     const t = tally();
     let e;
     const N = RULES.length;
-    if (t.toofar >= 2) e = { key: "Off the Rails", out: "Went too far twice", icon: "🚧", cls: "low", text: "You went too far twice. Courts fix mistakes. They don't rewrite everything." };
-    else if (t.agreed >= 3 && st.trust >= 3) e = { key: "Supreme Court Material", out: "Supreme Court agreed, kept the seat", icon: "🏛️", cls: "best", text: "The Supreme Court backed you " + t.agreed + " of " + N + " times. And voters kept you. Barely." };
+    // 11-30: the words under each ending now match the numbers on the record line (real "too far" count, "Barely" only
+    // when trust is 3 or 4, "kept your job" only when trust is 3 or more, "backed you some days" only when it did).
+    const far = t.toofar === 2 ? "twice" : t.toofar + " times";
+    if (t.toofar >= 2) e = { key: "Off the Rails", out: "Went too far " + far, icon: "🚧", cls: "low", text: "You went too far " + far + ". Courts fix mistakes. They don't rewrite everything." };
+    else if (t.agreed >= 3 && st.trust >= 3) e = { key: "Supreme Court Material", out: "Supreme Court agreed, kept the seat", icon: "🏛️", cls: "best", text: "The Supreme Court backed you " + t.agreed + " of " + N + " times. And voters kept you." + (st.trust <= 4 ? " Barely." : "") };
     else if (st.trust <= 2 && t.agreed >= 2) e = { key: "Right. And Voted Out.", out: "Supreme Court agreed, voters did not", icon: "🗳️", cls: "mid", text: "The Supreme Court backed you " + t.agreed + " of " + N + " times. Voters fired you anyway." };
     else if (t.reversed >= 2 && st.trust >= 6) e = { key: "Popular. And Reversed.", out: "Voters agreed, Supreme Court did not", icon: "📣", cls: "mid", text: "Voters love you. The Supreme Court reversed you " + t.reversed + " times." };
-    else e = { key: "Split Decision", out: "Mixed record, kept the seat", icon: "⚖️", cls: "mid", text: "You kept your job. The Supreme Court backed you some days. Not others." };
+    else if (st.trust <= 2) e = { key: "Reversed. And Voted Out.", out: "Supreme Court reversed, voted out", icon: "🗳️", cls: "mid", text: "The Supreme Court reversed you " + t.reversed + " times. Voters fired you too." };
+    else e = { key: "Split Decision", out: t.agreed ? "Mixed record, kept the seat" : "Supreme Court reversed, kept the seat", icon: "⚖️", cls: "mid", text: "You kept your job. " + (t.agreed ? "The Supreme Court backed you some days. Not others." : "But the Supreme Court did not back you once.") };
     const causes = RULES.map(s => { const c = cardOf(s); return c ? c.cause + " → " + SC[c.sc].word.toLowerCase() + " (trust " + (c.fx > 0 ? "+" : c.fx < 0 ? "−" : "±") + Math.abs(c.fx) + ")" : null; }).filter(Boolean);
     e.causes = causes;
     e.tally = t;
