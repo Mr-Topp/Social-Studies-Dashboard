@@ -142,7 +142,9 @@ window.MUST_WATCH = (function () {
   // 11-30 (Fynn: "Yes, remove them" after the slide check): the R-rated 2022 All Quiet on the Western Front armistice clip
   // (WH Unit 1 Day 5) and the CBS cobalt-mining video (WH Unit 3 Day 1, left over from the old cobalt activity). Cut videos are
   // now hidden on the teacher dashboard too (teacher-submissions/index.html, applyLinks), since they're off the slides.
-  var CUT = { Tov2tLSFq5k: 1, c0xkUFe21Rk: 1, y505KwHp4O4: 1, BOOPDY_jMC8: 1, GJwxa4rxjxM: 1, gdgPAetNY5U: 1, R_s0heq7olw: 1, OTEVHykWZqk: 1 };
+  var CUT = { Tov2tLSFq5k: 1, c0xkUFe21Rk: 1, y505KwHp4O4: 1, BOOPDY_jMC8: 1, GJwxa4rxjxM: 1, gdgPAetNY5U: 1, R_s0heq7olw: 1, OTEVHykWZqk: 1,
+    // Fynn 11-30: four that YouTube age-restricts (students cannot open them) and three that are very long or paid. Their slide links are gone too.
+    s_iwrt7D5OA: 1, GBkQJPCoviE: 1, _G4ZY66BG38: 1, EoyUSYymLxo: 1, "e2JxB0d-UlQ": 1, kPfzwLbzVYs: 1, r7RrB8WOam4: 1 };
   var isCut = function (url) { return !!CUT[ytId(url)]; };
   var isOn = function (l) { return !!l && String(l.title || "").indexOf(ON) === 0; };
   var isOff = function (l) { return !!l && l.title === OFF; };
