@@ -16,6 +16,10 @@
 //              items:[ { text, ic, who, style:"term"|"long", ans, qs:[ {type, ask, opts, ans, ...} ] } ] } ] }
 //  opts: strings or {v, label, em, sub, ltr}. type answers: string or [strings]. write: no answer.
 //  pick passages: a "\n" in the passage starts a new line (2026-11-19, for the founding-documents line list).
+//  2026-11-29 (review fixes): pick answers can be a list of span ids; a pick question with word:"regex" also takes a tap
+//  on ANY matching word in the passage ("find the one word": the word shows up more than once); writing boxes use the
+//  short-answer rule (a phrase or a list is a full answer; set full:true on a box that needs a whole sentence); every
+//  box that needs another try is flagged at once; the same sentence pasted into two boxes is sent back.
 // =====================================================================
 (function(){
 "use strict";
@@ -25,6 +29,7 @@ const KEY = "icv:" + location.pathname + ":";
 const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
 const SAMPLE = "Test T. preview answer: the teacher is checking this page, so this sample sentence fills the box.";
 let S = null, SOLVE = null, msgAfter = null;
+let FIX = {};   // FIX[partKey][itemIndex] = the note for a writing box that needs another try
 
 const $ = h=>{ const d=document.createElement("div"); d.innerHTML=h.trim(); return d.firstElementChild; };
 const esc = s=>String(s==null?"":s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
@@ -77,7 +82,8 @@ function answered(pk,i,qi,q){ const v=A(pk,i,qi); return q.type==="write" ? !!(v
 function itemDone(part,i){ return qsOf(part,part.items[i]).every((q,qi)=>answered(part.key,i,qi,q)); }
 function itemLocked(part,i){ return qsOf(part,part.items[i]).every((q,qi)=>L(part.key,i,qi)); }
 function partLocked(part){ return part.items.every((_,i)=>itemLocked(part,i)); }
-function isRight(q,v){ if(q.type==="pick") return [].concat(q.ans).includes(v); if(q.type==="type"){ const a=[].concat(q.ans); return a.some(x=>norm(x)===norm(v)); } return v===q.ans; }
+const WORDPICK = /^(w:\d+:|x:)/;
+function isRight(q,v){ if(q.type==="pick"){ if(q.word && WORDPICK.test(String(v)) && new RegExp(q.word,"i").test(String(v).replace(WORDPICK,""))) return true; return [].concat(q.ans).includes(v); } if(q.type==="type"){ const a=[].concat(q.ans); return a.some(x=>norm(x)===norm(v)); } return v===q.ans; }
 
 /* ---------------- frame ---------------- */
 const main = document.getElementById("main");
@@ -135,17 +141,19 @@ function renderPart(){
       const ta = q.line ? $(`<input type="text" class="wl" autocomplete="off" placeholder="${esc(q.ask||"")}" aria-label="Leader info: ${esc((q.ask||item.text).replace(/<[^>]+>/g,""))}" ${qLocked?"readonly":""}>`)
                         : $(`<textarea class="w" aria-label="${esc((q.ask||item.text).replace(/<[^>]+>/g,""))}" ${qLocked?"readonly":""}></textarea>`);
       ta.value=A(pk,cur,qi)||"";
-      ta.oninput=()=>{ setA(pk,cur,qi,ta.value); save(); chrome(); };
+      ta.oninput=()=>{ setA(pk,cur,qi,ta.value); if(FIX[pk] && FIX[pk][cur]){ delete FIX[pk][cur]; setMsg("",""); } save(); chrome(); };
       wrap.appendChild(ta);
     } else if(q.type==="pick"){
       // passage text with [[id|words]] spans; clicking any word answers with that span's id (or "x" outside spans)
       const box=$(`<div class="passage"></div>`); const val=A(pk,cur,qi);
+      const wordRe = q.word ? new RegExp(q.word,"i") : null; let wn=0;
       String(q.passage).split(/(\[\[[^\]]+\]\])/).forEach(chunk=>{
         let id="x", txt=chunk; const m=chunk.match(/^\[\[([^|\]]+)\|([^\]]+)\]\]$/); if(m){ id=m[1]; txt=m[2]; }
         const span=document.createElement("span"); span.dataset.id=id; span.className="seg"+(val!=null&&val===id&&id!=="x"?(qLocked?" right":" sel"):"");
         txt.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)){ if(w.includes("\n")) w.replace(/[^\n]/g,"").split("").forEach(()=>span.appendChild(document.createElement("br"))); else span.appendChild(document.createTextNode(w)); return; }
-          const b=document.createElement("span"); b.className="w"+(val==="x:"+w&&id==="x"?" sel":""); b.textContent=w;
-          b.onclick=()=>{ if(qLocked) return; setA(pk,cur,qi, id==="x" ? "x:"+w : id); save(); if(itemDone(part,cur) && qs.every(x=>x.type==="pick"||x.type==="choice"||!x.type)){ for(let s2=1;s2<=n;s2++){ const j=(cur+s2)%n; if(!itemLocked(part,j) && !itemDone(part,j)){ S.cur[pk]=j; break; } } save(); } renderPart(); };
+          const my="w:"+(wn++)+":"+w;
+          const b=document.createElement("span"); b.className="w"+(val===my?(qLocked?" right":" sel"):(val==="x:"+w&&id==="x"?" sel":"")); b.textContent=w;
+          b.onclick=()=>{ if(qLocked) return; setA(pk,cur,qi, wordRe && wordRe.test(w) ? my : (id==="x" ? "x:"+w : id)); save(); if(itemDone(part,cur) && qs.every(x=>x.type==="pick"||x.type==="choice"||!x.type)){ for(let s2=1;s2<=n;s2++){ const j=(cur+s2)%n; if(!itemLocked(part,j) && !itemDone(part,j)){ S.cur[pk]=j; break; } } save(); } renderPart(); };
           span.appendChild(b); });
         box.appendChild(span);
       });
@@ -195,6 +203,7 @@ function renderPart(){
   chrome();
   if(partLocked(part)){ finishPart(part); return; }
   if(msgAfter){ setMsg(msgAfter.t,msgAfter.c); msgAfter=null; }
+  else if(FIX[pk] && FIX[pk][cur]) setMsg(`Number ${cur+1}: ${FIX[pk][cur]}`,"try");
   document.getElementById("check").onclick=()=>check(part);
   SOLVE=()=>{ part.items.forEach((it,i)=>qsOf(part,it).forEach((q,qi)=>{ if(!L(pk,i,qi)){ setA(pk,i,qi, q.type==="write" ? (A(pk,i,qi)||SAMPLE) : (q.type==="type"||q.type==="pick" ? [].concat(q.ans)[0] : q.ans)); setL(pk,i,qi); } })); save(); renderPart(); };
   if(window.classTestSkip) window.classTestSkip.refresh();
@@ -203,36 +212,52 @@ function renderPart(){
 function goNext(part){ const pk=part.key, n=part.items.length; S.cur[pk]=(S.cur[pk]+1)%n; save(); renderPart(); }
 function chrome(){
   const part=partByKey(S.part); if(!part) return; const pk=part.key, n=part.items.length;
-  document.querySelectorAll(".nav .dot").forEach(d=>{ const i=+d.dataset.i; d.className="dot"+(itemLocked(part,i)?" lock":itemDone(part,i)?" ans":"")+(i===S.cur[pk]?" cur":""); d.textContent=(itemLocked(part,i)?"✓":"")+(i+1); });
+  document.querySelectorAll(".nav .dot").forEach(d=>{ const i=+d.dataset.i; d.className="dot"+(itemLocked(part,i)?" lock":(FIX[pk]&&FIX[pk][i])?" fix":itemDone(part,i)?" ans":"")+(i===S.cur[pk]?" cur":""); d.textContent=(itemLocked(part,i)?"✓":"")+(i+1); });
   const done=part.items.filter((_,i)=>itemDone(part,i)).length;
   const c=document.getElementById("count"); if(c) c.textContent=`${done} of ${n} answered`;
   const chk=document.getElementById("check");
   if(chk && !partLocked(part)){ chk.disabled = done<n; const m=document.getElementById("msg"); if(m && !m.className.includes("try")) setMsg(done<n?"Use the numbers or ◀ ▶ to move around.":"All answered — press Check."); }
 }
+const nums = a => { const n=a.map(i=>i+1); return n.length<3 ? n.join(" and ") : n.slice(0,-1).join(", ")+" and "+n[n.length-1]; };
+const dupKey = v => { const w=String(v||"").toLowerCase().match(/[\p{L}\p{N}']+/gu)||[]; return w.length>=4 ? w.join(" ") : ""; };
 function check(part){
-  const pk=part.key, wrong=[]; let writeProblem=null;
+  const pk=part.key, wrong=[], bad=[];
+  // Sentences already used in another writing box of this packet (a pasted repeat is sent back).
+  const seen={};
+  W.parts.forEach(p=>p.items.forEach((it,i)=>qsOf(p,it).forEach((q,qi)=>{ if(q.type==="write" && !q.line && L(p.key,i,qi)){ const k=dupKey(A(p.key,i,qi)); if(k) seen[k]=true; } })));
   part.items.forEach((it,i)=>qsOf(part,it).forEach((q,qi)=>{
     if(L(pk,i,qi)) return;
     const v=A(pk,i,qi);
     if(q.free){ setL(pk,i,qi); return; }
     if(q.type==="write"){
-      if(!q.line && !isTestT() && window.classWritingCheck){ const r=window.classWritingCheck(v,{prompt:(q.ask||it.text||"").replace(/<[^>]+>/g,""), starter:q.starter||""}); if(r && !r.ok){ if(!writeProblem) writeProblem={i, m:r.message||"Write a real answer in your own words."}; return; } }
+      if(!q.line && !isTestT() && window.classWritingCheck){
+        const r=window.classWritingCheck(v,{prompt:(q.ask||it.text||"").replace(/<[^>]+>/g,""), starter:q.starter||"", phrase:q.full?0:2});
+        let m = r && !r.ok ? (r.message||"Write a real answer in your own words.") : "";
+        const k = m ? "" : dupKey(v);
+        if(k && seen[k]) m="You already wrote that in another box. This box needs its own answer.";
+        if(m){ bad.push({i, m}); return; }
+        if(k) seen[k]=true;
+      }
       setL(pk,i,qi); return;
     }
     const ok=isRight(q,v);
     const k=i+"."+qi; if(!(k in S.first[pk])) S.first[pk][k]=ok;
     if(ok) setL(pk,i,qi); else wrong.push([i,qi]);
   }));
-  if(!wrong.length && !writeProblem){ save(); renderPart(); return; }
-  const wrongItems=[...new Set(wrong.map(x=>x[0]))];
+  FIX[pk]={}; bad.forEach(b=>{ if(!(b.i in FIX[pk])) FIX[pk][b.i]=b.m; });
+  if(!wrong.length && !bad.length){ save(); renderPart(); return; }
+  const wrongItems=[...new Set(wrong.map(x=>x[0]))], badItems=Object.keys(FIX[pk]).map(Number);
   document.querySelectorAll(".nav .dot").forEach(d=>{ if(wrongItems.includes(+d.dataset.i)) d.classList.add("shake"); });
   setTimeout(()=>{
     wrong.forEach(([i,qi])=>{ delete S.ans[pk][i][qi]; });
-    const n=part.items.length;
     if(wrongItems.length){
       S.cur[pk]=wrongItems[0];
-      msgAfter={t:`${n-wrongItems.length} right! Number${wrongItems.length>1?"s":""} ${wrongItems.map(i=>i+1).join(", ")} went back — try ${wrongItems.length>1?"those":"that one"} again.`, c:"try"};
-    } else { S.cur[pk]=writeProblem.i; msgAfter={t:`Number ${writeProblem.i+1}: ${writeProblem.m}`, c:"try"}; }
+      msgAfter={t:`Number${wrongItems.length>1?"s":""} ${nums(wrongItems)} went back. Try ${wrongItems.length>1?"those":"that one"} again.`+(badItems.length?` Then fix the writing in ${nums(badItems)}.`:""), c:"try"};
+    } else {
+      S.cur[pk]=badItems[0];
+      const rest=badItems.slice(1);
+      msgAfter={t:`Number ${badItems[0]+1}: ${FIX[pk][badItems[0]]}`+(rest.length?` (Also fix ${nums(rest)}.)`:""), c:"try"};
+    }
     save(); renderPart();
   }, wrong.length?450:0);
 }
@@ -271,7 +296,7 @@ function renderStart(){
 }
 
 /* ---------------- finish + turn in ---------------- */
-function labelOf(q,v){ if(q.type==="pick"){ if(v==null) return ""; if(String(v).startsWith("x:")) return "clicked “"+String(v).slice(2)+"”"; const m=String(q.passage).match(new RegExp("\\[\\["+v+"\\|([^\\]]+)\\]\\]")); return m?"“"+m[1]+"”":String(v); } if(q.type==="choice"||!q.type){ const o=(q.opts||[]).map(opt).find(x=>x.v===v); return o ? (o.ltr? o.ltr+" "+o.label : o.label) : String(v); } return String(v||""); }
+function labelOf(q,v){ if(q.type==="pick"){ if(v==null) return ""; if(/^w:\d+:/.test(String(v))) return "“"+String(v).replace(/^w:\d+:/,"").replace(/[.,:;!?”"]+$/,"")+"”"; if(String(v).startsWith("x:")) return "clicked “"+String(v).slice(2)+"”"; const m=String(q.passage).match(new RegExp("\\[\\["+v+"\\|([^\\]]+)\\]\\]")); return m?"“"+m[1]+"”":String(v); } if(q.type==="choice"||!q.type){ const o=(q.opts||[]).map(opt).find(x=>x.v===v); return o ? (o.ltr? o.ltr+" "+o.label : o.label) : String(v); } return String(v||""); }
 function renderEnd(){
   main.innerHTML="";
   main.appendChild($(`<div class="center"><div class="fcard">

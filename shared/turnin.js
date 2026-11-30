@@ -178,6 +178,20 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     }
     const sp = studentPart(p.replace(FILLER_PHRASES, " "), o.starter);
     const toks = sp.tokens;
+    // Short-answer boxes (opts.phrase, added 11-29): a fill-in box or the end of a sentence starter, where a list
+    // or two or three words IS a full answer ("learn Spanish", "it would be legal", "only unreasonable searches").
+    // The full-sentence rules below were sending those back. Junk is still stopped above (idk, mashing, the same
+    // word over and over); here the answer needs two different real words (opts.phrase: 1 = one is enough, for
+    // one-line look-up boxes), and the question copied back still doesn't count. Only pages that ask for it get this.
+    if (o.phrase) {
+      const need = o.phrase === true ? 2 : Math.max(1, +o.phrase || 2);
+      const real = [...new Set(toks.filter(w => !FILLER.has(w)).map(stem))];
+      const promptP = new Set(words(o.prompt).map(stem));
+      const contentP = real.filter(w => !GLUE.has(w) && w.length > 1);
+      if (contentP.length >= 2 && contentP.every(w => promptP.has(w))) return done("copy");
+      if (real.length < need || !real.some(w => !GLUE.has(w)) && need === 1) return done(sp.frame && !real.length ? "starter" : "short");
+      return { ok: true, reason: "", message: "" };
+    }
     // A bare list of topic words: no small sentence words holding it together.
     if (toks.length >= 4) {
       const glue = toks.filter(w => GLUE.has(w)).length;

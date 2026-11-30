@@ -33,40 +33,42 @@
     soc: { icon: "🤝", name: "Socialization", sub: "Learned it from people." }
   };
 
-  // ---------------- The 12 scenarios ----------------
+  // ---------------- The 16 scenarios ----------------
+  // 11-29 (review fix): fitting "prove it" taps were being marked wrong (Elena's "English at school with her friends",
+  // "Jordan grew 4 inches"...). Each card now says exactly what to prove (ask), and ok can list every piece that fits.
   const CARDS = [
-    { id: "ope", icon: "🤷", who: "Kayla, 16", t: "Kayla says “ope” when she bumps into someone. So does everybody in her Iowa town.", p: ["Kayla says “ope” when she bumps into someone.", "So does everybody in her Iowa town."], ok: 1, ans: "soc",
+    { id: "ope", icon: "🤷", who: "Kayla, 16", t: "Kayla says “ope” when she bumps into someone. So does everybody in her Iowa town.", p: ["Kayla says “ope” when she bumps into someone.", "So does everybody in her Iowa town."], ok: 1, ask: "where she picked it up", ans: "soc",
       why: "Nobody is born saying “ope.” She picked it up from the people around her.", hint: "Would she say it if she grew up in another country?", tag: "Says “ope”" },
-    { id: "eyes", icon: "👁️", who: "Maya, 15", t: "Maya has brown eyes, just like her mom.", p: ["Maya has brown eyes,", "just like her mom."], ok: 1, ans: "born",
+    { id: "eyes", icon: "👁️", who: "Maya, 15", t: "Maya has brown eyes, just like her mom.", p: ["Maya has brown eyes,", "just like her mom."], ok: 1, ask: "it runs in her family", ans: "born",
       why: "Eye color comes from her genes. That is nature.", hint: "Did anyone teach Maya her eye color?", tag: "Brown eyes" },
-    { id: "text", icon: "💬", who: "Marcus, 17", t: "Marcus texts his boss, “Good morning, I'm running 5 minutes late.” He texts his friends, “omw lol.” His first manager showed him how to text about being late.", p: ["Marcus texts his boss, “Good morning, I'm running 5 minutes late.”", "He texts his friends, “omw lol.”", "His first manager showed him how to text about being late."], ok: 2, ans: "soc",
+    { id: "text", icon: "💬", who: "Marcus, 17", t: "Marcus texts his boss, “Good morning, I'm running 5 minutes late.” He texts his friends, “omw lol.” His first manager showed him how to text about being late.", p: ["Marcus texts his boss, “Good morning, I'm running 5 minutes late.”", "He texts his friends, “omw lol.”", "His first manager showed him how to text about being late."], ok: 2, ask: "who taught him", ans: "soc",
       why: "He learned which words fit which people. People taught him that.", hint: "How did he find out you can't text a boss like a friend?", tag: "Texts boss vs. friends" },
-    { id: "hawk", icon: "🏈", who: "Dre, 16", t: "Dre roots for the Hawkeyes. So does his dad. So did his grandpa, who took him to his first game.", p: ["Dre roots for the Hawkeyes.", "So does his dad. So did his grandpa, who took him to his first game."], ok: 1, ans: "soc",
+    { id: "hawk", icon: "🏈", who: "Dre, 16", t: "Dre roots for the Hawkeyes. So does his dad. So did his grandpa, who took him to his first game.", p: ["Dre roots for the Hawkeyes.", "So does his dad. So did his grandpa, who took him to his first game."], ok: 1, ask: "who he got it from", ans: "soc",
       why: "Nobody is born a Hawkeye fan. His family raised him into it.", hint: "What if a Cyclone family had raised him?", tag: "Hawkeye fan" },
-    { id: "grab", icon: "👶", who: "A newborn", t: "A newborn wraps her hand around your finger and holds on tight.", p: ["A newborn", "wraps her hand around your finger", "and holds on tight."], ok: 0, ans: "born",
+    { id: "grab", icon: "👶", who: "A newborn", t: "A newborn wraps her hand around your finger and holds on tight.", p: ["A newborn", "wraps her hand around your finger", "and holds on tight."], ok: 0, ask: "nobody had time to teach her", ans: "born",
       why: "That is a reflex. Babies do it with no teaching at all.", hint: "She is one day old. Who could have taught her?", tag: "Baby grabs a finger" },
-    { id: "spanish", icon: "🗣️", who: "Elena, 15", t: "Elena speaks Spanish at home with her family and English at school with her friends.", p: ["Elena speaks Spanish", "at home with her family", "and English at school with her friends."], ok: 1, ans: "soc",
+    { id: "spanish", icon: "🗣️", who: "Elena, 15", t: "Elena speaks Spanish at home with her family and English at school with her friends.", p: ["Elena speaks Spanish", "at home with her family", "and English at school with her friends."], ok: [1, 2], ask: "who she learned from", ans: "soc",
       why: "Babies can learn any language. The ones you speak come from who raised you. Learning the basics at home is primary socialization.", hint: "Would she speak Spanish if nobody around her did?", tag: "Speaks two languages" },
-    { id: "grow", icon: "📏", who: "Jordan, 14", t: "Jordan grew 4 inches the summer before 9th grade, the same as his older brothers did.", p: ["Jordan grew 4 inches", "the summer before 9th grade,", "the same as his older brothers did."], ok: 2, ans: "born",
+    { id: "grow", icon: "📏", who: "Jordan, 14", t: "Jordan grew 4 inches the summer before 9th grade, the same as his older brothers did.", p: ["Jordan grew 4 inches", "the summer before 9th grade,", "the same as his older brothers did."], ok: 2, ask: "it runs in his family", ans: "born",
       why: "Growing taller is your body, not a lesson. That is nature.", hint: "Can a person be taught to grow?", tag: "Growth spurt" },
-    { id: "cry", icon: "😤", who: "Jay, 10", t: "Jay's uncles always told him, “Big boys don't cry.” Now Jay never cries in front of people.", p: ["Jay's uncles always told him, “Big boys don't cry.”", "Now Jay never cries in front of people."], ok: 0, ans: "soc",
+    { id: "cry", icon: "😤", who: "Jay, 10", t: "Jay's uncles always told him, “Big boys don't cry.” Now Jay never cries in front of people.", p: ["Jay's uncles always told him, “Big boys don't cry.”", "Now Jay never cries in front of people."], ok: 0, ask: "who taught him", ans: "soc",
       why: "It looks like just who he is. But he learned it from his family.", hint: "What did his uncles keep telling him?", tag: "“Big boys don't cry”" },
-    { id: "isabelle", icon: "📁", who: "Isabelle, 1938", real: true, t: "Isabelle was found at 6½, kept hidden away. She could not talk. After 2 years of daily lessons, she talked like other kids her age.", p: ["Isabelle was found at 6½, kept hidden away.", "She could not talk.", "After 2 years of daily lessons, she talked like other kids her age."], ok: 2, ans: "soc",
+    { id: "isabelle", icon: "📁", who: "Isabelle, 1938", real: true, t: "Isabelle was found at 6½, kept hidden away. She could not talk. After 2 years of daily lessons, she talked like other kids her age.", p: ["Isabelle was found at 6½, kept hidden away.", "She could not talk.", "After 2 years of daily lessons, she talked like other kids her age."], ok: 2, ask: "how she learned to talk", ans: "soc",
       why: "She was born able to learn. But it took people to teach her.", hint: "What changed once she had a teacher every day?", tag: "Isabelle learns to talk" },
-    { id: "hungry", icon: "🍼", who: "A baby", t: "A baby cries when she is hungry, even on her very first day.", p: ["A baby", "cries when she is hungry,", "even on her very first day."], ok: 2, ans: "born",
+    { id: "hungry", icon: "🍼", who: "A baby", t: "A baby cries when she is hungry, even on her very first day.", p: ["A baby", "cries when she is hungry,", "even on her very first day."], ok: [2, 0], ask: "nobody had time to teach her", ans: "born",
       why: "Nobody shows a baby how to cry. She is born doing it.", hint: "Does a baby need a lesson to cry?", tag: "Baby cries when hungry" },
-    { id: "shadow", icon: "🩺", who: "Tasha, 17", t: "Tasha follows a nurse around for a day to see what the job is really like. She wants to be a nurse after she graduates.", p: ["Tasha follows a nurse around for a day", "to see what the job is really like.", "She wants to be a nurse after she graduates."], ok: 0, ans: "soc",
+    { id: "shadow", icon: "🩺", who: "Tasha, 17", t: "Tasha follows a nurse around for a day to see what the job is really like. She wants to be a nurse after she graduates.", p: ["Tasha follows a nurse around for a day", "to see what the job is really like.", "She wants to be a nurse after she graduates."], ok: 0, ask: "who she is learning from", ans: "soc",
       why: "She is practicing for a role she doesn't have yet. That is anticipatory socialization.", hint: "Is she learning from someone, or was she born knowing the job?", tag: "Job-shadows a nurse" },
-    { id: "boot", icon: "🪖", who: "Marine recruits", real: true, t: "After 13 weeks of boot camp, Marine recruits walk, talk, and dress the same way.", p: ["After 13 weeks of boot camp,", "Marine recruits walk, talk, and dress the same way."], ok: 0, ans: "soc",
+    { id: "boot", icon: "🪖", who: "Marine recruits", real: true, t: "After 13 weeks of boot camp, Marine recruits walk, talk, and dress the same way.", p: ["After 13 weeks of boot camp,", "Marine recruits walk, talk, and dress the same way."], ok: 0, ask: "where they learned it", ans: "soc",
       why: "Old habits out, new ones in, fast. That is resocialization.", hint: "Were they like this before boot camp?", tag: "Boot camp" },
     // Added 11/15/26 (Fynn: "even the rusher takes 15 minutes") so the piles are even, 8 and 8.
-    { id: "freckles", icon: "🌞", who: "Leah, 15", t: "Leah has freckles across her nose, just like her grandma did.", p: ["Leah has freckles across her nose,", "just like her grandma did."], ok: 1, ans: "born",
+    { id: "freckles", icon: "🌞", who: "Leah, 15", t: "Leah has freckles across her nose, just like her grandma did.", p: ["Leah has freckles across her nose,", "just like her grandma did."], ok: 1, ask: "it runs in her family", ans: "born",
       why: "Freckles run in families through genes. Nobody teaches them.", hint: "Could anyone have taught Leah to have freckles?", tag: "Freckles" },
-    { id: "root", icon: "🍼", who: "A newborn", t: "Touch a newborn's cheek and she turns her head that way, looking for milk.", p: ["Touch a newborn's cheek", "and she turns her head that way,", "looking for milk."], ok: 0, ans: "born",
+    { id: "root", icon: "🍼", who: "A newborn", t: "Touch a newborn's cheek and she turns her head that way, looking for milk.", p: ["Touch a newborn's cheek", "and she turns her head that way,", "looking for milk."], ok: 0, ask: "nobody had time to teach her", ans: "born",
       why: "That is the rooting reflex. Every healthy baby is born with it.", hint: "She is brand new. When would she have learned it?", tag: "Baby turns toward a touch" },
-    { id: "color", icon: "🎨", who: "Chris, 17", t: "Chris can't tell some reds from greens. His grandpa couldn't either.", p: ["Chris can't tell some reds from greens.", "His grandpa couldn't either."], ok: 1, ans: "born",
+    { id: "color", icon: "🎨", who: "Chris, 17", t: "Chris can't tell some reds from greens. His grandpa couldn't either.", p: ["Chris can't tell some reds from greens.", "His grandpa couldn't either."], ok: 1, ask: "it runs in his family", ans: "born",
       why: "Colorblindness is passed down in genes. That is nature.", hint: "Is this something a person learns?", tag: "Colorblind like Grandpa" },
-    { id: "sneeze", icon: "🤧", who: "Sam, 16", t: "Sam sneezes every time he walks out into bright sun. Doctors say some people are born with this reflex.", p: ["Sam sneezes every time he walks out into bright sun.", "Doctors say some people are born with this reflex."], ok: 1, ans: "born",
+    { id: "sneeze", icon: "🤧", who: "Sam, 16", t: "Sam sneezes every time he walks out into bright sun. Doctors say some people are born with this reflex.", p: ["Sam sneezes every time he walks out into bright sun.", "Doctors say some people are born with this reflex."], ok: 1, ask: "he was born with it", ans: "born",
       why: "Some people inherit a sun-sneeze reflex. It is in the body, not taught.", hint: "Would anyone teach a kid to sneeze at the sun?", tag: "Sneezes in the sun" }
   ];
   // Mix the added cards in so the two sides don't come in streaks.
@@ -100,7 +102,7 @@
       choices: ["He looked exactly like Eddy, a student there the year before", "Eddy was a nickname the college used for new students", "Bobby had signed up for his classes under the name Eddy", "Bobby had visited the college before and called himself Eddy"],
       why: "Eddy had gone there the year before, and Bobby was his double.",
       hint: "Reread what the page says about Eddy Galland.",
-      proof: 5, proofAsk: "Tap the sentence that explains the mix-up.", proofHint: "Find the sentence about what Eddy looked like." },
+      proof: [5, 7], proofAsk: "Tap the sentence that explains the mix-up.", proofHint: "Find the sentence about what Eddy looked like." },
     { id: "s2", kicker: "A few months later", title: "Make That Three",
       img: IMG("2011 newsstand 5381532713.jpg", "A newsstand in New York City", "rob zand", "CC BY-SA 2.0", "newsstand.jpg"),
       s: ["Newspapers ran the story, with a photo of the two brothers.",
@@ -117,7 +119,7 @@
       choices: ["They grew up apart but still had a lot of the same habits", "Their parents had agreed to teach them the same habits", "They had grown up together in the same house as kids", "Their college classes taught the three of them the same things"],
       why: "Raised in different homes, they still matched. That looked like their genes at work.",
       hint: "They were split up as babies. What surprised people when they met?",
-      proof: 7, proofAsk: "Tap the sentence that shows how alike they were.", proofHint: "Find the list of things all three had in common." },
+      proof: 7, proofAsk: "Tap the sentence that lists what all three brothers shared.", proofHint: "Find the list of things all three had in common." },
     { id: "s3", kicker: "Then people looked closer", title: "Three Different Homes",
       img: IMG("Levittown houses. LOC gsc.5a25986 (cropped).jpg", "Houses on Long Island, New York", "Gottscho-Schleisner Collection, Library of Congress", "Public domain", "levittown.jpg"),
       s: ["But the brothers were not copies.",
@@ -134,7 +136,7 @@
       choices: ["Each family raised its boy with its own rules and love", "Each brother was born with the exact same genes", "Each brother was born on the very same day", "Each brother had the same face, hair, and smile"],
       why: "Same genes, different homes. The families taught each boy a different way to live.",
       hint: "Socialization comes from people. Which choice is about the families?",
-      proof: 6, proofAsk: "Tap the sentence that shows the parents raising them differently.", proofHint: "Find the sentence about each brother's dad." },
+      proof: [6, 7], proofAsk: "Tap the sentence that shows the parents raising them differently.", proofHint: "Find a sentence about the dads or about each family's rules." },
     { id: "s4", kicker: "The twist", title: "The Secret Study",
       img: IMG("Sterling Memorial Library Highsmith.jpg", "Yale University's main library", "Carol M. Highsmith", "Public domain", "yale.jpg"),
       s: ["Then came the biggest shock: splitting them up was not an accident.",
@@ -153,6 +155,8 @@
       proof: 2, proofAsk: "Tap the sentence that shows what the study wanted to find out.", proofHint: "Find the sentence with the old question." }
   ];
   const R = STORY.length;
+  const fits = (ok, i) => [].concat(ok).includes(i);      // ok / proof can be one piece or a list of pieces
+  const firstOk = ok => [].concat(ok)[0];
   const readTime = p => Math.max(25, Math.ceil(((p.s.join(" ") + " " + p.q).split(/\s+/).length) * 60 / 120));
 
   // ---------------- The reflection ----------------
@@ -160,7 +164,7 @@
     label: "Now you. Name one thing you were born with and one thing you were socialized to do.",
     help: "Use yourself, or make someone up. You never have to share anything private.",
     stem: "One thing I was born with is ___. One thing I was socialized to do is ___. I learned it from ___.",
-    min: 70, mustAll: [["born"], ["learn", "taught", "teach", "socializ", "showed", "raised", "from"]],
+    min: 70, mustAll: [["born"], ["learn", "taught", "teach", "socializ", "showed", "raised"]],
     mustMsg: "Name one thing you were born with AND one thing you learned from other people." };
 
   // ---------------- State ----------------
@@ -283,13 +287,13 @@
     };
     const proofStage = () => {
       box.innerHTML = `<p class="rright">✓ ${esc(p.choices[0])}</p>`;
-      if (st.rpdone[p.id]) { const ok = text.querySelector(`.sn[data-i="${p.proof}"]`); if (ok) ok.classList.add("snok"); return finish(); }
+      if (st.rpdone[p.id]) { const ok = text.querySelector(`.sn[data-i="${firstOk(p.proof)}"]`); if (ok) ok.classList.add("snok"); return finish(); }
       text.classList.add("proofing");
       after.innerHTML = `<p class="rproof">🔎 <b>Now prove it.</b> ${esc(p.proofAsk)}</p>`;
       const sns = [...text.querySelectorAll(".sn")];
       const tap = el => {
         if (plocked || st.rpdone[p.id]) return;
-        if (+el.dataset.i === p.proof) {
+        if (fits(p.proof, +el.dataset.i)) {
           st.rpdone[p.id] = true; el.classList.add("snok");
           if (window.classFirstTry) window.classFirstTry.right(p.id + "~p");
           save(); hud(); setTimeout(finish, isT() ? 0 : 350); return;
@@ -309,7 +313,7 @@
         tick();
       };
       sns.forEach(e => { e.setAttribute("role", "button"); e.tabIndex = 0; e.onclick = () => tap(e); e.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tap(e); } }; });
-      solveFn = () => { plocked = false; tap(sns[p.proof]); };
+      solveFn = () => { plocked = false; tap(sns[firstOk(p.proof)]); };
     };
     const pick = k => {
       if (locked || st.rdone[p.id]) return;
@@ -389,12 +393,12 @@
     const proofStage = () => {
       locked = true; setOff(true);
       const b = app.querySelector(".bucket." + c.ans); if (b) b.classList.add("chosen");
-      $("cq").innerHTML = `✓ ${esc(SIDES[c.ans].name)}. <b>🔎 Now prove it:</b> tap the words on the card that show it.`;
+      $("cq").innerHTML = `✓ ${esc(SIDES[c.ans].name)}. <b>🔎 Now prove it:</b> tap the words that show ${esc(c.ask)}.`;
       card.classList.add("proofing");
       const evs = [...card.querySelectorAll(".ev")];
       const tap = el => {
         if (plocked || st.pdone[c.id]) return;
-        if (+el.dataset.i === c.ok) {
+        if (fits(c.ok, +el.dataset.i)) {
           st.pdone[c.id] = true; el.classList.add("evok");
           if (window.classFirstTry) window.classFirstTry.right(c.id + "~p");
           save(); fb.textContent = ""; setTimeout(flyAway, isT() ? 50 : 500); return;
@@ -406,14 +410,14 @@
         plocked = true; card.classList.add("plocked");
         let left = isT() ? 0 : lockFor(st.pmiss[c.id]);
         const tick = () => {
-          if (left <= 0) { plocked = false; card.classList.remove("plocked"); fb.textContent = "Try again. Which words show " + (c.ans === "born" ? "it came with her body or genes" : "someone taught it") + "?"; fb.className = "msg bad"; return; }
+          if (left <= 0) { plocked = false; card.classList.remove("plocked"); fb.textContent = "Try again. Which words show " + c.ask + "?"; fb.className = "msg bad"; return; }
           fb.textContent = "That part doesn't prove it. Read the card again. " + left + "…"; fb.className = "msg bad";
           left--; setTimeout(tick, 1000);
         };
         tick();
       };
       evs.forEach(e => { e.setAttribute("role", "button"); e.tabIndex = 0; e.onclick = () => tap(e); e.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tap(e); } }; });
-      proofSolve = () => { plocked = false; tap(evs[c.ok]); };
+      proofSolve = () => { plocked = false; tap(evs[firstOk(c.ok)]); };
     };
     pickFn = side => {
       if (st.done[c.id]) { if (proofSolve) proofSolve(); return; }
@@ -467,7 +471,9 @@
     pickFn = null;
     const born = CARDS.filter(c => c.ans === "born"), soc = CARDS.filter(c => c.ans === "soc");
     const chips = list => list.map((c, i) => `<span class="chip" style="animation-delay:${i * 60}ms"><span aria-hidden="true">${c.icon}</span> ${esc(c.tag)}</span>`).join("");
-    app.innerHTML = `<section class="scene"><p class="kicker">All 16 sorted</p><h2>Look at the two piles.</h2>
+    // 11-29 (review fix): the last card's "why" line used to ride on top of the NEXT card, and boot camp is the last
+    // card, so "That is resocialization" (a Day 6 test word) never showed. It shows here now.
+    app.innerHTML = `<section class="scene">${st.last ? lastStrip() : ""}<p class="kicker">All 16 sorted</p><h2>Look at the two piles.</h2>
       <div class="piles"><div class="pilebox born"><h3>🧬 Born this way · ${born.length}</h3><div class="chips">${chips(born)}</div></div>
         <div class="pilebox soc"><h3>🤝 Socialization · ${soc.length}</h3><div class="chips">${chips(soc)}</div></div></div>
       <p class="bigidea">You are born with a body. <b>People teach you how to be a person.</b> That is socialization.</p>
@@ -500,7 +506,8 @@
     if (/_{2,}/.test(v)) return "Fill in the blanks with your own words.";
     const stemWords = new Set(plain(p.stem).match(/[\p{L}']+/gu) || []);
     const own = new Set((plain(v).match(/[\p{L}']{3,}/gu) || []).filter(x => !stemWords.has(x)));
-    if (own.size < 5) return "Add more of your own ideas. What is the thing, and who taught it?";
+    // 11-29 (review fix): "freckles" + "say ope" + "my dad" is a right answer with 4 new words. It used to need 5.
+    if (own.size < 3) return "Add more of your own ideas. What is the thing, and who taught it?";
     if (p.mustAll.some(g => !g.some(x => plain(v).includes(plain(x))))) return p.mustMsg;
     return "";
   }
@@ -525,7 +532,7 @@
     const msg = $("sendMsg"), btn = $("sendBtn");
     if (st.turnedIn && !isT()) { btn.disabled = true; return; }
     const prob = writingProblem(PROMPT);
-    if (prob) { msg.textContent = prob; msg.className = "msg bad"; $("w_" + PROMPT.id).focus({ preventScroll: true }); return; }
+    if (prob) { msg.textContent = document.querySelector(".junk-note") ? "" : prob; msg.className = "msg bad"; $("w_" + PROMPT.id).focus({ preventScroll: true }); return; }
     if (typeof window.classTurnIn !== "function") { msg.textContent = "Turn-in for this activity isn't switched on yet. Keep this page open and tell your teacher."; msg.className = "msg bad"; return; }
     btn.disabled = true; msg.textContent = "Sending your work…"; msg.className = "msg";
     try {

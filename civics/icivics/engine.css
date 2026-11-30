@@ -40,6 +40,7 @@ footer a{color:#8a8f9c}
 .dot{min-width:36px;height:34px;padding:0 8px;border-radius:9px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .dot.ans{border-color:var(--accent);background:#eaf6f6}
 .dot.lock{border-color:var(--green);background:var(--greenbg);color:var(--green)}
+.dot.fix{border-color:#d9a21b;background:#fff7e0;color:#7a5600}
 .dot.cur{box-shadow:0 0 0 3px var(--gold)}
 .nav .count{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
 
@@ -84,7 +85,7 @@ input.wl:focus{outline:none;border-color:var(--accent)}
 .passage .w{cursor:pointer;border-radius:4px;padding:1px 1px}
 .passage .w:hover{background:#fdeeb5}
 .passage .seg.sel .w,.passage .w.sel{background:#ffe08a;box-shadow:0 2px 0 var(--gold)}
-.passage .seg.right .w{background:#c9ecd6}
+.passage .seg.right .w,.passage .w.right{background:#c9ecd6}
 .reveal{background:#eef3ff;border:2px solid #b9c8f0;border-radius:12px;padding:8px 12px;font-size:var(--mid)}
 .reveal b{color:var(--navy)}
 .typein{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

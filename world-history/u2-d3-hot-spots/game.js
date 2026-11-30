@@ -107,22 +107,22 @@
       link: "Korea split",
       proof: { q: "Whose goal? Which source shows what a KOREAN leader wanted?",
         sources: [
-          ["🇰🇵 Soviet report · Jan. 1950 (summary)", "Kim Il Sung, North Korea's leader, asks Stalin to let him attack the South and unite Korea under communism."],
+          ["🇰🇵 Soviet report · Jan. 1950 (summary)", "Kim Il Sung, North Korea's leader, asks Stalin to let him attack the South and unite Korea."],
           ["🇺🇸 U.S. Army officers · Aug. 1945 (summary)", "Two officers pick the 38th parallel as the dividing line in one night, using a small map."],
-          ["🗺️ Map note · 1945", "The 38th parallel cuts Korea about in half."]],
+          ["🗺️ Map note · 1945", "The 38th parallel cuts Korea about in half. Seoul, the capital, ends up in the South."]],
         hint: "Find the source where a Korean leader says what HE wants." },
       key: "<b>Local goals</b> = what people IN the hot spot wanted. Kim (North) and Rhee (South) BOTH wanted one Korea, under themselves." },
     { id: "r2", got: "UN defends the South", date: "JUN 1950", title: "Invasion", from: "split", to: "seoul",
-      cause: "June 25, 1950: North Korea invades the South, with Soviet tanks and Stalin's OK. Stalin wants a communist Korea, but he won't send a Soviet army. In three days, Seoul falls.",
+      cause: "June 25, 1950: North Korea invades the South, with Soviet tanks and Stalin's OK. Stalin wants a communist Korea, but he won't send a Soviet army. In three days, Seoul falls. One more thing: the USSR walked out of the UN this year.",
       q: "What did the United Nations do?",
-      effects: ["Voted to defend the South. 16 countries sent troops.", "Nothing, because the USSR used its veto to block any action", "Sent peacekeepers to keep the two Korean armies apart"],
-      hint: "That summer the USSR was boycotting the UN, so it wasn't there to vote no.",
+      effects: ["Voted to defend the South. 16 countries sent troops.", "Nothing, because the USSR voted no and blocked any action", "Sent peacekeepers to keep the two Korean armies apart"],
+      hint: "That summer the USSR had walked out of the UN, so it wasn't there to vote no.",
       link: "North invades",
       proof: { q: "Whose goal? Which source shows why the U.S. cared about a country so far away?",
         sources: [
           ["🇺🇸 President Truman · June 27, 1950", "“Communism has passed beyond [secret plots] to conquer independent nations and will now use armed invasion and war.”"],
-          ["📠 News cable · June 28, 1950", "“Seoul has fallen. South Korean troops are retreating south.”"],
-          ["📁 File · Korea, 1945", "“Japan ruled Korea from 1910 to 1945.”"]],
+          ["📠 News cable · June 28, 1950 (summary)", "Seoul has fallen in three days. South Korean troops are retreating south across the Han River."],
+          ["📁 File · Korea, 1945 (summary)", "Japan ruled Korea from 1910 to 1945. When Japan lost World War II, its rule over Korea ended."]],
         hint: "Find the source that talks about communism spreading." },
       key: "<b>Proxy war</b> = the superpowers fight THROUGH other countries' armies, not head-on. The USSR armed the North. The U.S. led the UN side to <b>contain</b> communism." },
     { id: "r3", got: "Inchon landing", date: "SEP 1950", title: "Trapped at Pusan", from: "pusan", to: "split",
@@ -140,9 +140,9 @@
       link: "Inchon landing",
       proof: { q: "Whose goal? Which source shows what CHINA wanted?",
         sources: [
-          ["🇨🇳 China's warning · Oct. 3, 1950", "If U.S. troops cross the 38th parallel, China will fight. (Message from China's leaders, sent through India.)"],
-          ["👨‍✈️ MacArthur to Truman · Oct. 15, 1950", "Chance that China fights? “Very little.”"],
-          ["📣 MacArthur's press office · Nov. 1950", "“The boys will be home by Christmas.”"]],
+          ["🇨🇳 China's warning · Oct. 3, 1950", "If U.S. troops cross the 38th parallel, China will fight. (Message sent through India.)"],
+          ["👨‍✈️ MacArthur to Truman · Oct. 15, 1950 (summary)", "Truman asks about the chance that China joins the war. MacArthur answers: “Very little.”"],
+          ["📣 MacArthur's press office · Nov. 1950 (summary)", "MacArthur starts a last big attack and says his troops could be home by Christmas."]],
         hint: "Which source comes from China, and says what China will do?" },
       key: "China called its army the “People's Volunteers,” but about 300,000 soldiers came at first. Mao's goal: keep U.S. troops away from China's border. UN troops retreat, and Seoul falls again in January 1951." },
     { id: "r5", got: "Stalemate", date: "1951–53", title: "Stuck", from: "jan51", to: "stale",
@@ -168,9 +168,9 @@
       link: "MacArthur fired",
       proof: { q: "Whose goal? Which source shows SOUTH Korea's leader did NOT want this ending?",
         sources: [
-          ["🇰🇷 Syngman Rhee · 1953 (summary)", "South Korea's president refuses to sign the armistice. He wants to keep fighting until Korea is one country."],
-          ["☭ Soviet leaders · spring 1953 (summary)", "After Stalin dies, they push China and North Korea to make a deal."],
-          ["🇺🇳 UN Command · July 27, 1953 (summary)", "The armistice is signed at Panmunjom, near the 38th parallel."]],
+          ["🇰🇷 Syngman Rhee · 1953 (summary)", "South Korea's president refuses to sign. He wants to fight on until Korea is one country."],
+          ["☭ Soviet leaders · spring 1953 (summary)", "After Stalin dies, the new Soviet leaders push China and North Korea to make a deal and end the war."],
+          ["🇺🇳 UN Command · July 27, 1953 (summary)", "The armistice is signed at Panmunjom, near the 38th parallel. The guns go quiet that night."]],
         hint: "Find the source about South Korea's leader." },
       key: "<b>Armistice</b> = an agreement to stop fighting. No peace treaty was ever signed. Korea is still split near the 38th." }
   ];
@@ -227,7 +227,6 @@
     $("calMo").textContent = d.length > 1 ? d[0] : "—"; $("calYr").textContent = d[d.length - 1];
     $("stepText").textContent = "Step " + Math.min(st.step, STEPS) + " of " + STEPS;
     $("stepFill").style.width = Math.round(Math.min(st.step, STEPS) / STEPS * 100) + "%";
-    $("pressMood").textContent = st.misses.some(m => m.spin) ? "fooled you" : "spinning";
     document.documentElement.style.setProperty("--hudH", $("hud").offsetHeight + "px");
   }
 
@@ -247,7 +246,7 @@
     const map = o.map === false ? "" : `<div class="map-wrap">${mapSvg({ line: st.line })}</div>`;
     return `<section class="scene"><div class="sc-top"><h2>${esc(o.title)}</h2></div>
       ${o.job ? `<div class="sc-job">${o.job}</div>` : ""}
-      <div class="board${map ? "" : " nomap"}">${map}<div class="side">${o.body}</div></div></section>`;
+      <div class="board${map ? "" : " nomap"}">${map}<div class="side${o.ph ? " ph-" + o.ph : ""}">${o.body}</div></div></section>`;
   }
   function nextBtn(label) { return `<button type="button" class="go" id="nextBtn">${esc(label)}</button>`; }
   let goStep = function (n) { st.step = n; st.ph = "effect"; save(); render(); window.scrollTo(0, 0); }
@@ -259,6 +258,10 @@
     const msg = document.createElement("p"); msg.className = "msg"; msg.setAttribute("role", "status"); msg.setAttribute("aria-live", "polite");
     const area = document.createElement("div"); area.className = "choices";
     box.append(area, msg);
+    // 11-29 (review fix): hints used to print under the choices, below the bottom of a Chromebook screen.
+    // Now your editor says them in a bubble right above the question (it takes the propaganda desk's spot).
+    const slot = $("noteSlot");
+    const say = html => { if (slot) slot.innerHTML = bub("editor", html, "note"); else { msg.className = "msg try"; msg.innerHTML = html; } };
     let last = "", locked = false;
     function draw() {
       area.replaceChildren();
@@ -278,9 +281,8 @@
           locked = true; area.querySelectorAll("button").forEach(x => { x.disabled = true; });
           let left = TT() ? 0 : LOCK;
           const tick = () => {
-            msg.className = "msg try";
-            if (left <= 0) { locked = false; msg.innerHTML = extra + "✖ " + esc(hint) + " The choices were mixed up. Try again."; draw(); return; }
-            msg.innerHTML = extra + "✖ " + esc(hint) + " ⏳ " + left;
+            if (left <= 0) { locked = false; say(extra + "✖ " + esc(hint) + " The choices were mixed up. Try again."); draw(); return; }
+            say(extra + "✖ " + esc(hint) + " ⏳ " + left);
             left--; lockTimer = setTimeout(tick, 1000);
           };
           tick();
@@ -299,7 +301,7 @@
     const causeCard = `<div class="cause"><span class="c-tag">⚡ CAUSE · ${esc(r.date)}</span><p>${esc(r.cause)}</p></div>`;
     const pressBub = r.spin != null && st.ph === "effect" ? bub(r.spinBy || "press", "Psst, reporter. Print this: <span class=\"spinq\">“" + esc(r.effects[r.spin]) + "”</span>") : "";
     if (st.ph === "effect") {
-      app.innerHTML = scene({ title: r.title, job, body: chainHtml(st.links) + causeCard + pressBub + `<div class="pick"><p class="pick-h">🔍 ${esc(r.q)}</p><div id="pickBox"></div></div>` });
+      app.innerHTML = scene({ title: r.title, job, ph: "effect", body: chainHtml(st.links) + causeCard + `<div id="noteSlot" role="status" aria-live="polite">${pressBub}</div>` + `<div class="pick"><p class="pick-h">🔍 ${esc(r.q)}</p><div id="pickBox"></div></div>` });
       mountPick("pickBox", r.id, r.effects, n => n === 0,
         () => { st.links++; justLinked = true; mapFrom = st.line; st.line = r.to; st.ph = hasProof ? "proof" : "done"; save(); render(); },
         n => {
@@ -307,7 +309,7 @@
           cred(spin ? -2 : -1);
           const desk = WHO[r.spinBy || "press"][1];
           st.misses.push({ label: (spin ? "Printed propaganda from " + desk + ": “" : "Wrong link: “") + r.effects[n] + "”", n: spin ? -2 : -1, spin });
-          return spin ? `<span class="spinwarn">🧑‍💼 Your editor flags the story: that was the propaganda line from ${esc(desk)}. Run a correction.</span><br>` : "";
+          return spin ? `<span class="spinwarn">That line was propaganda from ${esc(desk)}. Fix your story.</span> ` : "";
         },
         r.hint, t => `<span class="r-ico" aria-hidden="true">➡️</span><span class="r-t">${esc(t)}</span>`);
       return;
@@ -315,7 +317,7 @@
     const linked = `<div class="linked${justLinked ? " slam" : ""}">✔ <b>${esc(r.effects[0])}</b></div>`;
     justLinked = false;
     if (st.ph === "proof") {
-      app.innerHTML = scene({ title: r.title, job, body: chainHtml(st.links, true) + causeCard + linked + `<div class="pick proof"><p class="pick-h">📄 ${esc(r.proof.q)}</p><div id="pickBox"></div></div>` });
+      app.innerHTML = scene({ title: r.title, job, ph: "proof", body: chainHtml(st.links, true) + causeCard + linked + `<div id="noteSlot" role="status" aria-live="polite"></div>` + `<div class="pick proof"><p class="pick-h">📄 ${esc(r.proof.q)}</p><div id="pickBox"></div></div>` });
       mountPick("pickBox", r.id + "p", r.proof.sources, n => n === 0,
         () => { st.ph = "done"; save(); render(); },
         () => { cred(-1); st.misses.push({ label: "Wrong source: " + r.proof.sources[0][0].replace(/^\S+\s/, "") + " showed whose goal", n: -1 }); return ""; },
@@ -326,7 +328,7 @@
     app.innerHTML = scene({ title: r.title, job, body: chainHtml(st.links, !hasProof) + causeCard + linked + (hasProof ? `<div class="linked proved">📄 Whose goal: <b>${esc(r.proof.sources[0][0])}</b></div>` : "") +
       `<div class="reveal"><span class="nw">💡 KEY IDEA</span><p>${r.key}</p></div>` + nextBtn(last ? "Zoom out: the whole world →" : "Next event →") });
     $("nextBtn").onclick = () => goStep(i + 1);
-    const tgt = $("nextBtn"); if (tgt && tgt.scrollIntoView) setTimeout(() => tgt.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    const tgt = $("nextBtn"); if (tgt && tgt.scrollIntoView) setTimeout(() => { if (tgt.getBoundingClientRect().bottom > window.innerHeight - 6) tgt.scrollIntoView({ behavior: "smooth", block: "end" }); }, 60);
   }
 
   // ---------- Hot Spot Radar (real world map: Natural Earth outlines, see worldmap.js) ----------
@@ -466,7 +468,7 @@
     if (id === "sides") return `<details class="peek"><summary>🎯 Peek: what each side wanted</summary><ul>
       <li>🇰🇵 Kim (North Korea): one Korea, under him → ✖</li><li>🇰🇷 Rhee (South Korea): one Korea, under him → ✖ (he refused to sign the armistice)</li>
       <li><span class="ussr-f">☭</span> Stalin (USSR): a communist Korea, without a Soviet army or a war with the U.S. → half</li>
-      <li>🇺🇸 Truman (U.S. + UN): stop communism spreading, without a world war → ✔ (the South stayed free)</li>
+      <li>🇺🇸 Truman (U.S. + UN): stop communism spreading, without a world war → ✔ (the South stayed non-communist)</li>
       <li>🇨🇳 Mao (China): keep U.S. troops away from China's border → ✔</li></ul></details>`;
     return `<details class="peek"><summary>📡 Peek at your radar notes</summary><ul>` +
       ["cuba", "vietnam", "afghanistan", "berlin"].map(k => `<li><b>${SPOTS[k].name} (${SPOTS[k].years})</b> · U.S.: ${esc(SPOTS[k].us)} · USSR: ${esc(SPOTS[k].su)}</li>`).join("") + `</ul></details>`;
@@ -538,7 +540,7 @@
     app.innerHTML = `<section class="title-card"><div class="t-grid"><div class="t-left">
         <p class="t-kick">World History · Unit 2 · Day 3</p>
         <h1>Hot Spots: Korea</h1>
-        <p class="hook">1950. You report for a world news service. Two superpowers are fighting in Korea, without fighting each other. Get the chain right, find out what every side wanted, and don't print the propaganda.</p>
+        <p class="hook">1950. You report for a world news service. Two superpowers are fighting in Korea, without fighting each other. Don't print the propaganda (one side's story, told to make itself look good).</p>
         <ol class="how"><li><b>Pick</b> what each event caused</li><li><b>Find</b> whose goal it was</li><li><b>Spot</b> other hot spots on a world map</li></ol>
         <div class="t-chips"><span>🔗 7 events</span><span>🎯 4 goals</span><span>📡 3 map finds</span><span>⏱️ 20 min</span></div>
         <p class="goal"><b>Goal:</b> explain why the U.S. and USSR backed sides in wars far from home, what each side wanted, and where other hot spots were.</p>
@@ -546,7 +548,7 @@
         <div class="t-row"><input id="nameBox" maxlength="60" autocomplete="off" placeholder="First name + last initial (like Jordan M.)" value="${esc(st.name)}">
         <button type="button" class="go start" id="startBtn">Start →</button></div>
         <p id="introMsg" class="msg" role="status"></p></div>
-        <p class="fict">You and your news service are made up. Every event, date, and quote is real. Cards marked “summary” retell a real record in plain words.</p>
+        <p class="fict">You, your news service, and the propaganda lines are made up. Every event, date, and source quote is real. Cards marked “summary” retell a real record in plain words.</p>
       </div>
       <div class="t-art" aria-hidden="true"><div class="map-wrap mini">${mapSvg({ line: "pusan" })}</div>
         <div class="t-cast"><span>🧑‍💼</span><span class="vs">VS</span><span>📣📻</span></div></div></div></section>`;

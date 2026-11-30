@@ -370,19 +370,38 @@ button.pin.shake{animation:pshake .45s}
   .hud{padding-top:1px;padding-bottom:1px}
   main{padding-top:2px}
 }
+/* 11-29 (review fix): the top bar is one thin line (date + step). The old "Propaganda desks: fooled you" box is gone:
+   it was left over from the meter removed 11-21 and marked one miss for the rest of the game. */
+.hud-in{align-items:center}
+.hud-in .hud-step{margin-top:0}
+.cal{flex-direction:row;min-width:0}
+.cal span{display:flex;align-items:center}
+/* The hint after a wrong pick shows in the editor's bubble right above the question (it used to land under the
+   choices, off the bottom of a Chromebook screen). */
+#noteSlot:empty{display:none}
+.bub.note{max-width:none}
+.bub.note .bt{background:#fff6d6;border-color:var(--gold);flex:1}
+.bub.note .bt::before{border-right-color:#fff6d6}
+.bub.note .bt b{color:var(--try)}
+.bub.note .bt p{font-weight:750}
+@media (min-width:900px) and (max-height:830px){
+  /* Source step on a short screen: the event card has been read and answered, so it steps aside for the sources. */
+  .side.ph-proof .cause{display:none}
+  .welcome{padding:3px 10px;margin:0 0 4px;font-size:.92rem}
+  .welcome .notyou{min-height:28px;padding:2px 10px}
+}
 </style>
 </head><body>
 <div class="hud" id="hud" hidden aria-label="Game board">
   <div class="hud-in">
     <div class="cal" aria-label="Date"><span id="calMo">JUN</span><b id="calYr">1950</b></div>
-    <div class="mt rival" id="hudPress"><div class="mt-face" aria-hidden="true"><span>📣</span></div><div class="mt-r"><span class="lab"><span class="lf">Propaganda desks: </span><span id="pressMood">spinning</span></span></div></div>
+    <div class="hud-step"><span id="stepText">Step 1 of 10</span><div class="sbar" aria-hidden="true"><span id="stepFill"></span></div></div>
   </div>
-  <div class="hud-step"><span id="stepText">Step 1 of 10</span><div class="sbar" aria-hidden="true"><span id="stepFill"></span></div></div>
 </div>
 <main>
   <p class="welcome" id="welcome" hidden></p>
   <div id="app"></div>
   <div class="foot"><span>Progress saves on this device.</span><button type="button" id="restartBtn">Start over</button></div>
 </main>
-<script src="game.js?v=20261121nomtr"></script>
+<script src="game.js?v=20261129hint"></script>
 </body></html>
