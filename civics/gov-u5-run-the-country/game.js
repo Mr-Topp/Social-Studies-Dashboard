@@ -17,6 +17,13 @@
 //    🎤 Give a speech (1⚡)   wins people over and helps the next vote; makes no rules
 //  Using an order on something only Congress can do gets BLOCKED by a judge.
 //  Every turn also has one event that must be handled before "End".
+//  RULES ADDED 11-30 (so the game can't be clicked through, and a do-nothing president loses):
+//    1. "End" also stays locked until the president has used a power on at least ONE idea that turn.
+//    2. Voters want results: about WANT ideas done for each year in office (2 in Year 1, 4 in all by
+//       Year 2, 6 in all by Years 3-4). While the president is behind that, a turn that ends with none
+//       of the president's ideas done (no order signed, no law passed) costs every voter group IDLE
+//       points, and the next screen says why. (January of Year 1 keeps its own $5-gas cost instead.)
+//    3. The event buttons show in a mixed-up order, so the first button is not always the best one.
 //
 //  The country carries over between days on the same Chromebook (KEY). A student who missed
 //  a day (or switched Chromebooks) starts that part from a steady country with a short note.
@@ -32,6 +39,8 @@
   const STANDARD = "SS.9-12.Gov.7";
   const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
   const POWER = 3;
+  const IDLE = 4;   // what every voter group drops when a turn ends with none of your ideas done...
+  const WANT = 2;   // ...while fewer than this many ideas are done per year in office (a president with a record isn't punished)
   const isTestT = () => !!(window.classIsTestT && window.classIsTestT());
 
   const $ = id => document.getElementById(id);
@@ -91,7 +100,7 @@
     // New on Day 3
     { id: "freeze", part: 3, icon: "🧊", title: "Freeze hiring of government workers", what: "No new hires for a year. Saves money, slower service.", order: "yes", how: "You are the boss of the executive branch's workers.", cmod: -5, dept: "the government's hiring agency",
       fx: { eco: 2, future: -2, biz: 5, seniors: -3, young: -2 } },
-    { id: "train", part: 3, icon: "🚆", title: "Train from Chicago to Iowa City", what: "A fast passenger train across Iowa. Costs billions.", order: "no", why: "Building it takes new spending. Only Congress can approve the money.", cmod: -6, dept: "the Department of Transportation",
+    { id: "train", part: 3, icon: "🚆", title: "Train from Chicago to Iowa City", what: "A fast passenger train into Iowa. Costs billions.", order: "no", why: "Building it takes new spending. Only Congress can approve the money.", cmod: -6, dept: "the Department of Transportation",
       fx: { future: 3, eco: 1, young: 6, workers: 4, farmers: -2, seniors: -1 } }
   ];
   const IN = Object.fromEntries(IDEAS.map(i => [i.id, i]));
@@ -261,7 +270,7 @@
 
   // ---------------- State: one presidency, shared by all three days ----------------
   const freshTerm = () => ({ name: "", v: Object.assign({}, START), done: {}, spoke: {}, blocked: {}, failed: {}, seen: {}, sec: null, parts: {} });
-  const freshPart = () => ({ screen: -1, pow: POWER, ev: {}, sel: null, news: null, log: [], writing: "", turnedIn: false, hidden: [], missed: false, base: null });
+  const freshPart = () => ({ screen: -1, pow: POWER, got: false, ord: {}, ev: {}, sel: null, news: null, log: [], writing: "", turnedIn: false, hidden: [], missed: false, base: null });
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!st || typeof st !== "object" || !st.v || !st.parts) st = freshTerm();
@@ -352,12 +361,12 @@
     if (tool === "order") {
       if (idea.order === "yes") {
         apply(Object.assign({}, idea.fx, { congress: (idea.fx.congress || 0) - 3 }));
-        st.done[id] = "order";
+        st.done[id] = "order"; pt.got = true;
         n.hl = "✒️ You signed an order: " + idea.title + "."; n.tone = "good";
         n.lesson = (st.seen.order ? idea.how + " <b>Heads up:</b> the next president can cancel an order." : "<b>Executive order</b> = as <b>chief executive</b>, you tell the executive branch (government workers, the military) what to do. No vote needed, but Congress doesn't like being skipped. " + idea.how) + deptLine(idea);
         addLog("Order: " + idea.title + " (worked)");
       } else if (idea.order === "part") {
-        apply(idea.partFx); st.done[id] = "part";
+        apply(idea.partFx); st.done[id] = "part"; pt.got = true;
         n.hl = "✒️ Order signed, but only a small version happened."; n.tone = "bad";
         n.lesson = idea.why; addLog("Order: " + idea.title + " (small version only)");
       } else {
@@ -374,7 +383,7 @@
       if (r.pass) {
         const fx = Object.assign({}, idea.fx, { congress: 2 });
         if (st.done[id] === "part") Object.keys(idea.partFx).forEach(k => { fx[k] = (fx[k] || 0) - idea.partFx[k]; });
-        apply(fx); st.done[id] = "law";
+        apply(fx); st.done[id] = "law"; pt.got = true;
         n.hl = "📜 Congress passed it. " + idea.title + " is now law!"; n.tone = "good";
         n.lesson = (st.seen.law ? "A <b>law</b> lasts. The next president can't cancel it alone." : "Congress <b>makes laws</b>. The president signs them. A law lasts. The next president can't cancel it alone.") + deptLine(idea);
         st.seen.law = true; addLog("Asked Congress: " + idea.title + " (PASSED)");
@@ -407,21 +416,42 @@
     save(); render();
   }
   const eventDone = m => m.kind === "hot" || !!pt.ev[m.id];
+  // A turn can't end until the president has used a power on at least one idea (order, Congress, or speech).
+  // Every idea move costs power, so "power was spent" = "an idea was used". If every idea is already finished
+  // there is nothing left to use, so End opens. Test T. is never held up.
+  const ideaLeft = () => visibleIdeas().some(i => st.done[i.id] !== "law" && st.done[i.id] !== "order" && !st.done[i.lock]);
+  const usedIdea = () => pt.pow < POWER || isTestT() || !ideaLeft();
+  // Voters want results: WANT ideas done for each year in office so far (counted from a fresh start after a missed day).
+  const yearsIn = () => { let from = 1; for (let k = 2; k <= PART; k++) if (st.parts[k] && st.parts[k].missed) from = k; return PART - from + 1; };
+  const behind = () => IDEAS.filter(i => st.done[i.id] === "law" || st.done[i.id] === "order" || st.done[i.id] === "part").length < WANT * yearsIn();
+  // The event buttons, in a mixed-up order that stays put for this student (data-e keeps the real option number).
+  function eventOrder(m) {
+    if (!pt.ord) pt.ord = {};
+    let o = pt.ord[m.id];
+    if (!Array.isArray(o) || o.length !== m.opts.length) {
+      o = m.opts.map((_, i) => i);
+      for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; }
+      pt.ord[m.id] = o;
+    }
+    return o;
+  }
 
   function endTurn() {
     const m = P.turns[pt.screen];
-    if (!m || !eventDone(m)) return;
+    if (!m || !eventDone(m) || !usedIdea()) return;
     const fx = {};
     let note = "";
     if (m.kind === "hot" && m.ignore && !m.hot.some(h => st.done[h] === "law" || st.done[h] === "order")) { Object.assign(fx, m.ignore.fx); addLog(m.ignore.log); note = m.ignore.note; }
+    // Getting nothing done costs approval: no order signed and no law passed this turn, while behind what voters want.
+    if (!note && !pt.got && behind() && ideaLeft()) { GROUPS.forEach(g => { fx[g.id] = (fx[g.id] || 0) - IDLE; }); note = "None of your ideas got done in " + m.month + ". Voters noticed."; }
     // The country's dials push on the voters who care about them.
     GROUPS.forEach(g => { fx[g.id] = (fx[g.id] || 0) + g.cares.reduce((s, d) => s + Math.round((st.v[d] - 50) / 6), 0); });
     apply(fx);
-    pt.screen++; pt.pow = POWER; pt.sel = null;
+    pt.screen++; pt.pow = POWER; pt.got = false; pt.sel = null;
     const nxt = P.turns[pt.screen];
     if (nxt) {
       pt.news = { hl: "📅 " + nxt.month + ". New problems. Voters like you: " + approval() + "%.", tone: "", lesson: note };
-      if (nxt.start) { const s = nxt.start(); if (s) pt.news = s; }
+      if (nxt.start) { const s = nxt.start(); if (s) { if (note) s.lesson = note + " " + s.lesson; pt.news = s; } }
     } else pt.news = null;
     save(); render();
   }
@@ -438,14 +468,14 @@
   }
 
   function topBar() {
-    const a = approval(), m = P.turns[pt.screen], ready = eventDone(m);
+    const a = approval(), m = P.turns[pt.screen], evOk = eventDone(m), ready = evOk && usedIdea();
     return `<header class="top">
       <div class="who"><small>${esc(P.year)} · Part ${PART} of 3</small>🇺🇸 President ${esc(first())}</div>
       <div class="months" aria-label="Turn ${pt.screen + 1} of ${TURNS}">${P.turns.map((x, i) => `<span class="${i < pt.screen ? "past" : i === pt.screen ? "now" : ""}">${esc(x.month)}</span>`).join("")}</div>
       <div class="pow" title="Power left this turn">⚡ ${Array.from({ length: POWER }, (_, i) => `<i class="${i < pt.pow ? "on" : ""}">${i < pt.pow ? "⚡" : ""}</i>`).join("")}</div>
       <div class="appr"><span>Voters<br>like you</span><b>${a}%</b>${hits._a ? `<span class="chip hit ${hits._a > 0 ? "up" : "down"}" style="position:static">${sign(hits._a)}</span>` : ""}</div>
       <span class="rtslot" aria-hidden="true"></span>
-      <button type="button" class="endbtn${ready && pt.pow === 0 ? " ready" : ""}" id="endBtn" ${ready ? "" : "disabled"} title="${ready ? "" : "Handle the event first"}">${pt.screen === TURNS - 1 ? "Finish ▶" : "End " + esc(m.month) + " ▶"}</button>
+      <button type="button" class="endbtn${ready && pt.pow === 0 ? " ready" : ""}" id="endBtn" ${ready ? "" : "disabled"} title="${ready ? "" : evOk ? "Use an idea first" : "Handle the event first"}">${pt.screen === TURNS - 1 ? "Finish ▶" : "End " + esc(m.month) + " ▶"}</button>
     </header>`;
   }
 
@@ -465,8 +495,8 @@
     const text = m.textFn ? m.textFn() : m.text;
     let opts = "";
     if (m.kind === "hot") opts = `<p class="hotnote">🔥 Use your ideas → (look for the fire)</p>`;
-    else if (!pt.ev[m.id]) opts = `<div class="eopts">${m.opts.map((o, i) => `<button type="button" class="eopt" data-e="${i}">${esc(o.t)}<small>${esc(o.d)}</small></button>`).join("")}</div>`;
-    else opts = `<p class="hotnote" style="color:var(--good)">✓ ${esc(pt.ev[m.id].log)}</p>`;
+    else if (!pt.ev[m.id]) opts = `<div class="eopts">${eventOrder(m).map(i => `<button type="button" class="eopt" data-e="${i}">${esc(m.opts[i].t)}<small>${esc(m.opts[i].d)}</small></button>`).join("")}</div>`;
+    else opts = `<p class="hotnote" style="color:var(--good)">✓ ${esc(pt.ev[m.id].log)}</p>${usedIdea() ? "" : `<p class="hotnote">👉 Now use an idea →</p>`}`;
     const n = pt.news;
     const votes = n && n.votes ? `<div class="votes">${n.votes.map(v => `<span>${v.l}</span><span class="vbar"><span data-w="${Math.round(v.y / v.t * 100)}"></span><i style="left:${v.n / v.t * 100}%" title="${v.tag}"></i></span><span>${v.y} of ${v.t} · ${v.tag}</span>`).join("")}</div>` : "";
     const kind = m.kind === "crisis" || m.kind === "hot" ? "" : "bill";
@@ -617,7 +647,7 @@
     app.innerHTML = `<div class="screen"><section class="ecard">
       <div class="paper"><p class="mast">The Morning Paper · ${esc(P.year)}</p><h2>${esc(h)}</h2><p>${esc(deck)}</p></div>
       <div>
-        <div class="mini"><div><b>${PART === 3 ? vote + "%" : approval() + "%"}</b>${PART === 3 ? "of the vote" : "voters like you"}</div><div><b>${laws}</b>laws passed</div><div><b>${orders}</b>orders signed</div></div>
+        <div class="mini"><div><b>${PART === 3 ? vote + "%" : approval() + "%"}</b>${PART === 3 ? "of the vote" : "voters like you"}</div><div><b>${laws}</b>law${laws === 1 ? "" : "s"} passed</div><div><b>${orders}</b>order${orders === 1 ? "" : "s"} signed</div></div>
         <ul class="log">${pt.log.slice(-7).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
         ${blocked ? `<p class="tiny">⚖️ Judges blocked you ${blocked} time${blocked > 1 ? "s" : ""} so far.</p>` : ""}
         ${P.next ? `<p class="tiny"><b>${esc(P.next)}</b></p>` : ""}
@@ -700,7 +730,7 @@
       count: () => TURNS + 1,
       index: () => Math.max(0, Math.min(pt.screen, TURNS)),
       label: i => i < TURNS ? P.turns[i].month + " · " + P.turns[i].title : "Report + writing",
-      go: i => { if (!st.name) st.name = "Test T."; if (pt.screen < 0) beginPart(); pt.screen = Math.max(0, Math.min(i, TURNS)); pt.pow = POWER; pt.sel = null; pt.news = null; hits = {}; save(); render(); },
+      go: i => { if (!st.name) st.name = "Test T."; if (pt.screen < 0) beginPart(); pt.screen = Math.max(0, Math.min(i, TURNS)); pt.pow = POWER; pt.got = false; pt.sel = null; pt.news = null; hits = {}; save(); render(); },
       solve: () => { const m = P.turns[pt.screen]; if (!m) return; if (m.kind !== "hot" && !pt.ev[m.id]) doEvent(0); else if (m.kind === "hot") { pt.sel = m.hot[1]; save(); useTool(m.hot[1], "order"); } }
     });
     if (window.classTestSkip) window.classTestSkip.refresh();
