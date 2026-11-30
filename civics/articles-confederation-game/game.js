@@ -7,7 +7,7 @@ const EXIT_Q = 'Pick ONE problem from your game. What could Congress not do unde
 const STARTER = 'Under the Articles, Congress could not ___';
 const STEPS = 8; // 5 crises + convention + final check + write
 const STATES = ['NH', 'MA', 'RI', 'CT', 'NY', 'NJ', 'PA', 'DE', 'MD', 'VA', 'NC', 'SC', 'GA'];
-let s = A.fresh(), resetArmed = false, gateTimer = null;
+let s = A.fresh(), gateTimer = null;
 const readyAt = {};
 try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && old.v === 4) s = Object.assign(A.fresh(), old); } catch (e) {}
 OLD_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
@@ -229,8 +229,9 @@ async function turnIn() {
 /* ---------- buttons that are always there ---------- */
 $('#sourceBtn').onclick = () => $('#sourceDialog').showModal();
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#' + b.dataset.close).close());
+// "Start over" is a small link at the very bottom of the page (shared/turnin.js moves this button there), and it asks first.
 $('#restartBtn').onclick = () => {
-  if (!resetArmed) { resetArmed = true; $('#restartBtn').textContent = 'Click again to restart'; setTimeout(() => { resetArmed = false; $('#restartBtn').textContent = 'Restart'; }, 4000); return; }
+  if (!confirm('Start over? This erases your game on this Chromebook.')) return;
   // Starting over never re-opens turning in (Test T. excepted).
   const keepIn = (window.classIsTestT && window.classIsTestT()) ? [] : (s.turnedIn || []);
   try { if (keepIn.length) localStorage.setItem(KEY, JSON.stringify(Object.assign(A.fresh(), { turnedIn: keepIn }))); else localStorage.removeItem(KEY); } catch (e) {}
