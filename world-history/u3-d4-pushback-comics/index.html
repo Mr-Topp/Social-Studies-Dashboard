@@ -86,17 +86,17 @@ parts:[
 "q": "Read the boxes on this page. What is a tariff?",
 "right": "A tax on goods brought in from another country",
 "wrong": [
-"A limit on how many goods can come in",
+"A limit on how much of a good can enter a country",
 "A free-trade deal between two countries",
 "A payment to farmers who lose their sales"
 ],
 "why": "✓ Correct. A quota is the limit. The comic adds that most economists oppose tariffs and quotas because they limit free trade.",
 "hint": "Read the box under the U.S. and French flags: \"Two types of trade barriers…\""
 },
-"prompt": "The comic's tariff is $1 on French wine. How did tariffs hit Iowa in 2018?",
-"stem": "<span class=\"declass\"><b>Fact file</b>In 2018, the U.S. put tariffs on Chinese goods. China hit back with a 25% tariff on U.S. soybeans. In 2017, China had bought 57% of America's soybean exports. Iowa farmers lost their top buyer, and the government sent them aid. Supporters said the tariffs pushed China to change unfair trade practices. In 2020, China signed a deal to buy more U.S. farm goods, but it bought less than it promised.</span>Write 1–2 sentences. Start like this: <i>In 2018, Iowa soybean farmers were hurt because ___. This shows a tariff can ___.</i>",
-"stemText": "In 2018, Iowa soybean farmers were hurt because ___. This shows a tariff can ___.",
-"placeholder": "In 2018, Iowa soybean farmers were hurt because ___. This shows a tariff can ___."
+"prompt": "Who did the 2018 tariffs hurt, and what did supporters say they were for?",
+"stem": "<span class=\"declass\"><b>Fact file</b>In 2018, the U.S. put tariffs on Chinese goods. China hit back with a 25% tariff on U.S. soybeans. In 2017, China had bought 57% of America's soybean exports. Iowa farmers lost their top buyer, and the government sent them aid. Supporters said the tariffs pushed China to change unfair trade practices. In 2020, China signed a deal to buy more U.S. farm goods, but it bought less than it promised.</span>Write 1–2 sentences. Start like this: <i>The 2018 tariffs hurt ___ because ___. Supporters said they were meant to ___.</i>",
+"stemText": "The 2018 tariffs hurt ___ because ___. Supporters said they were meant to ___.",
+"placeholder": "The 2018 tariffs hurt ___ because ___. Supporters said they were meant to ___."
 },
 {
 "short": "Why walls?",
@@ -148,7 +148,7 @@ parts:[
 "wrong": [
 "They think the seal makes the coffee taste better",
 "They want coffee from farms close to their home",
-"They want to keep factory jobs in the United States"
+"They want to keep factory jobs in the U.S."
 ],
 "why": "✓ Correct. Paying more on purpose is a way to choose who gets your money. Choose Iowa does the same thing close to home: Iowa schools buy food from Iowa farmers.",
 "hint": "Read the last speech bubble: who is fair trade supposed to help? Then look at the coffee sack in the first picture. It says where the coffee is from."
@@ -168,7 +168,7 @@ parts:[
 "wrong": [
 "Free land and new houses for farmers' families",
 "Jobs in the U.S. for farmers who want to move",
-"Machines that do most of the farm work for them"
+"Machines that do most of the farm work for the farmers"
 ],
 "why": "✓ Correct. Co-ops also get help growing better crops. But the comic admits there is \"such a long way to go.\"",
 "hint": "Read the long speech bubble that starts \"Well, no, that is very important…\""
@@ -179,7 +179,7 @@ parts:[
 "placeholder": "___ helps ___ but hurts ___."
 }
 ],
-questions:["The comic's tariff is $1 on French wine. How did tariffs hit Iowa in 2018?", "Why did the U.S. pay to build computer-chip factories at home? Use a reason from the comic.", "(Check) Why do some shoppers pay more for fair trade coffee?", "Pick one pushback against globalization. Who does it help, and who does it hurt?"],
+questions:["Who did the 2018 tariffs hurt, and what did supporters say they were for?", "Why did the U.S. pay to build computer-chip factories at home? Use a reason from the comic.", "(Check) Why do some shoppers pay more for fair trade coffee?", "Pick one pushback against globalization. Who does it help, and who does it hurt?"],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  const mc=[1, 2, 3, 4].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
  if(!s.check2Done(3))return{text:"Get the second check right for part 3 first.",part:3};
