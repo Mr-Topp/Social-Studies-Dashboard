@@ -1378,11 +1378,14 @@ return isEs() ? "Agrega la inicial de tu apellido. Ejemplo: Jordan M." : "Add yo
 
 
 /* ============================================================
-   GOVERNMENT 2:00 PM LOCK (Fynn decided 2026-11-23)
-   Every class day (Mon-Thu, not a no-school day), TODAY'S Government work stays locked until 2:00 PM Central,
-   so students can't do it before class. Locks the links on the student home page and shows a lock screen on
-   the activity page itself. Earlier days' work stays open. Test T. is never locked.
-   To change the time, change HOUR (24-hour clock). Don't remove without Fynn saying so.
+   GOVERNMENT 2:00 PM LOCK (Fynn decided 2026-11-23; make-up rule added 2026-11-30)
+   Every class day (Mon-Thu, not a no-school day), TODAY'S Government work and anything newer (later days and
+   later units) stays locked until 2:00 PM Central, so students can't do it before class. Locks the links on the
+   student home page and shows a lock screen on the activity page itself. Earlier days' work stays open.
+   Fynn 11-30: work Fynn marked M (missing) for THIS student opens anytime, even before 2:00, so they can make it
+   up. Only his M marks count (the "missing" list Teacher Tools sends for the name the student signed in with).
+   EX'd work doesn't count as missing, and a unit he opened early for the student (Work ahead) stays open.
+   Test T. is never locked. To change the time, change HOUR (24-hour clock). Don't remove without Fynn saying so.
    ============================================================ */
 ;(function(){try{
 var HOUR=14,COURSE="government",LOCK="🔒";
@@ -1390,6 +1393,22 @@ var me=(document.currentScript&&document.currentScript.src)||"";
 var root=me.replace(/shared\/turnin\.js.*$/,"");
 if(!root||/\/teacher-submissions\//.test(location.pathname))return;
 function now(){var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return{date:p.year+"-"+p.month+"-"+p.day,hour:+p.hour,wd:p.weekday};}
+// The name this student signed in with for Government (same name the home page asks Teacher Tools about).
+function myName(){var n="";try{var m=JSON.parse(localStorage.getItem("hub-me")||"null");n=(m&&m.classes&&m.classes[COURSE])||localStorage.getItem("site-student-name")||"";}catch(e){}
+return window.classShortName?window.classShortName(n):String(n||"").trim();}
+// This student's own Teacher Tools answer: what Fynn marked M or EX, and units opened early (Work ahead).
+// Comes from the copy the home page keeps on this Chromebook, or from the check below on an activity page.
+var fresh=null,asked=false;
+function sheetKey(p){return "hub-saved:"+p.action+":"+p.course+":"+String(p.name||"").trim().toLowerCase();}
+function saved(p){try{var c=JSON.parse(localStorage.getItem(sheetKey(p)));if(c&&c.d&&Date.now()-c.t<14*864e5)return c.d;}catch(e){}return null;}
+function myWork(){var n=myName();if(!n)return null;if(fresh&&fresh.name===n)return fresh.d;return saved({action:"my_work",course:COURSE,name:n});}
+function opens(){var d=myWork(),out={ids:{},units:{}};if(!d)return out;
+var info=saved({action:"class_list",course:COURSE})||{},ex={};
+[].concat(d.exempt||[],info.exemptAll||[]).forEach(function(id){ex[id]=1;});
+(d.missing||[]).forEach(function(id){if(!ex[id])out.ids[id]=1;});
+(d.ahead||[]).forEach(function(u){out.units[+u]=1;});
+return out;}
+function spanEnd(a){var m=String(a.title||"").match(/^Days (\d+)[–-](\d+)/);return m?+m[2]:a.day;}
 function lockedList(){
 if(window.classIsTestT&&window.classIsTestT())return null;
 var n=now();
@@ -1397,13 +1416,24 @@ if(n.hour>=HOUR||!/^(Mon|Tue|Wed|Thu)$/.test(n.wd))return null;
 if((window.CLASS_NO_SCHOOL||[]).some(function(r){return n.date>=r[0]&&n.date<=r[1];}))return null;
 var L=window.classLessonOn&&window.classLessonOn(COURSE,n.date);
 if(!L)return null;
-var A=window.CLASS_ASSIGNMENTS||{},out=[];
-Object.keys(A).forEach(function(k){var a=A[k];if(a&&a.course===COURSE&&a.unit===L.unit&&a.day===L.day&&a.path){try{out.push(new URL(a.path,root));}catch(e){}}});
+var A=window.CLASS_ASSIGNMENTS||{},open=opens(),out=[];
+Object.keys(A).forEach(function(k){var a=A[k];if(!a||a.course!==COURSE||!a.path||a.part===1||!a.unit||!a.day)return;
+var newer=a.unit>L.unit||(a.unit===L.unit&&spanEnd(a)>=L.day);   // today's work and anything newer
+if(!newer||open.ids[k]||(a.unit>L.unit&&open.units[a.unit]))return;
+try{out.push(new URL(a.path,root));}catch(e){}});
+// A link M'd for this student stays open even where it shares a page with locked work.
+out.openUrls=[];Object.keys(open.ids).forEach(function(k){var a=A[k];if(a&&a.path)try{out.openUrls.push(new URL(a.path,root));}catch(e){}});
 return out;}
 function norm(p){return p.replace(/index\.html$/,"").replace(/\/+$/,"");}
-function hit(u,list){return list.some(function(t){if(t.origin!==u.origin||norm(t.pathname)!==norm(u.pathname))return false;var ok=true;t.searchParams.forEach(function(v,k){if(u.searchParams.get(k)!==v)ok=false;});return ok;});}
+function same(t,u){if(t.origin!==u.origin||norm(t.pathname)!==norm(u.pathname))return false;var ok=true;t.searchParams.forEach(function(v,k){if(u.searchParams.get(k)!==v)ok=false;});return ok;}
+function hit(u,list){return list.some(function(t){return same(t,u);})&&!(list.openUrls||[]).some(function(t){return same(t,u);});}
+// On an activity page that's locked, ask Teacher Tools once whether Fynn marked this work M for this student.
+function check(){if(asked||window.HUB_PAGE||typeof TEACHER_TOOLS_URL!=="string"||!TEACHER_TOOLS_URL)return;var n=myName();if(!n)return;asked=true;
+fetch(TEACHER_TOOLS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"my_work",course:COURSE,name:n})})
+.then(function(r){return r.json();}).then(function(d){if(d&&d.ok&&Array.isArray(d.mine)){fresh={name:n,d:d};soon();}}).catch(function(){});}
 function apply(){
 var list=lockedList(),here=!!list&&hit(new URL(location.href),list),o=document.getElementById("govLock");
+if(here)check();
 if(here&&!o&&document.body){o=document.createElement("div");o.id="govLock";o.setAttribute("role","alertdialog");o.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#101522;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 22px/1.4 system-ui,sans-serif";
 o.innerHTML='<div style="font-size:64px">'+LOCK+'</div><div style="font-size:30px;margin:12px 0">This opens at 2:00 PM</div><div style="font-weight:400;max-width:520px">Today’s Government work starts in class. Come back at 2:00.</div>';document.body.appendChild(o);}
 if(!here&&o)o.remove();
