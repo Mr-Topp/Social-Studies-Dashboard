@@ -10,6 +10,7 @@
 .flip-stage img{min-height:0;max-height:calc(100vh - 130px)}
 .qcol{padding-bottom:70px}
 .intro-line{font-size:1.02rem;margin:0 0 10px}
+.wordhelp{margin:6px 0 0}.wordhelp summary{cursor:pointer;font-weight:750;color:var(--navy)}
 .words{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;padding:0;list-style:none}
 .words li{background:#fff;border:1px solid #e6dcc8;border-left:4px solid var(--navy);border-radius:8px;padding:3px 9px;font-size:.88rem}
 .declass{display:block;background:#fff;border:2px dashed #18364a;border-radius:10px;padding:8px 11px;margin:6px 0 8px;font-weight:650;color:#22313b;line-height:1.4;font-style:normal}
@@ -23,7 +24,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <header class="gr-head" data-years="1990s — today"><div class="gr-wrap">
 <div class="kicker">World History · Unit 3 · Day 3 · Pushing Back</div>
 <h1>Walls, Taxes, or Coffee?</h1>
-<p class="hook">Two comics, two sides. The New York Fed's comic explains why countries put up trade walls. A coffee company's comic says shoppers can push back by paying more. Judge both. 4 checks + 4 short answers. <b>About 25 minutes.</b></p>
+<p class="hook">Two comics, two sides. The New York Fed's comic explains why countries put up trade walls. A coffee company's comic says shoppers can push back by paying more. Judge both. 5 checks + 3 short answers. <b>About 25 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain different ways people and countries pushed back against globalization since the 1990s.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.42</b> — Explain various responses to increasing globalization since the 1990s</p>
@@ -35,10 +36,11 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>You're the judge.</b> For each part: <b>read</b> the comic on the left → get the <b>check</b> right → <b>write</b> 1–2 sentences. Done = 4 green checks + 4 answers, then turn in at the bottom.</p>
+<p class="intro-line"><b>You're the judge.</b> For each part: <b>read</b> the comic on the left → get the <b>check</b> right → <b>write</b> 1–2 sentences (Part 3 has a second check instead). Done = all parts green, then turn in at the bottom.</p>
+<details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Trade barrier</b> = a rule that makes imports harder</li><li><b>Tariff</b> = a tax on goods from another country</li><li><b>Quota</b> = a limit on how much of something can come in</li><li><b>National security</b> = keeping a country safe</li><li><b>Fair trade</b> = paying small farmers a set, higher price</li><li><b>Co-op</b> = a group of farmers who work and sell together</li><li><b>Certify</b> = officially say something meets the rules</li>
-</ul>
+</ul></details>
 <p class="welcome" id="welcome" role="status"></p>
 </section>
 
@@ -69,7 +71,7 @@ title:"Pages from a 2008 trade comic and a fair trade comic",prefix:"wh-u3d4-pus
 assignmentId:"wh-u3-d4-pushback-comics",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 4 checks and 4 answers. You are done.",
+successText:"Turned in! Your teacher got your 5 checks and 3 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -130,7 +132,7 @@ parts:[
 "page": 3,
 "tag": "Reading check · Reader page 3",
 "q": "Read the box at the bottom-left. In the 1990s, how could shoppers tell a product was fair trade?",
-"right": "It had a fair trade seal on the package",
+"right": "It had a seal from a group that certified it",
 "wrong": [
 "It was sold at a much cheaper price",
 "The label said it was made in the United States",
@@ -139,10 +141,18 @@ parts:[
 "why": "✓ Correct. Transfair USA certified companies. Then they could put a fair trade seal on the package.",
 "hint": "Read the box at the bottom-left about Transfair USA."
 },
-"prompt": "Fair trade and \"Made in the USA\" both can cost more on purpose. Would you pay more for either one? Why or why not?",
-"stem": "<span class=\"declass\"><b>Fact file</b>This comic was made by Equal Exchange, a company that sells fair trade coffee. The Choose Iowa program helps Iowa schools buy food from Iowa farmers.</span>Write 1–2 sentences. Start like this: <i>I would / would not pay more for ___ because ___.</i>",
-"stemText": "I would / would not pay more for ___ because ___.",
-"placeholder": "I would / would not pay more for ___ because ___."
+"check2": {
+"tag": "Second check · Reader page 3 + fact file",
+"q": "<span class=\"declass\"><b>Fact file</b>This comic was made by Equal Exchange, a company that sells fair trade coffee. The Choose Iowa program helps Iowa schools buy food from Iowa farmers.</span>Read the last speech bubble on the page. Fair trade coffee can cost more on purpose. Why do some shoppers pay more for it anyway?",
+"right": "They want the farmers who grew it to earn more",
+"wrong": [
+"They think the seal makes the coffee taste better",
+"They want coffee from farms close to their home",
+"They want to keep factory jobs in the United States"
+],
+"why": "✓ Correct. Paying more on purpose is a way to choose who gets your money. Choose Iowa does the same thing close to home: Iowa schools buy food from Iowa farmers.",
+"hint": "Read the last speech bubble: who is fair trade supposed to help? Then look at the coffee sack in the first picture. It says where the coffee is from."
+}
 },
 {
 "short": "Did it help?",
@@ -164,18 +174,19 @@ parts:[
 "hint": "Read the long speech bubble that starts \"Well, no, that is very important…\""
 },
 "prompt": "Pick one pushback against globalization. Who does it help, and who does it hurt?",
-"stem": "<span class=\"declass\"><b>Fact file</b>Pushbacks from today: keeping key factories at home, tariffs, protests, and fair trade. In Seattle in 1999, about 35,000 union members and others marched against the WTO, saying trade rules helped big companies but hurt workers and the planet. Both comics have a side. The New York Fed comic is for free trade. The Equal Exchange comic is for fair trade.</span>Write 1–2 sentences. Start like this: <i>___ helps ___ because ___. But it hurts ___ because ___.</i>",
-"stemText": "___ helps ___ because ___. But it hurts ___ because ___.",
-"placeholder": "___ helps ___ because ___. But it hurts ___ because ___."
+"stem": "<span class=\"declass\"><b>Fact file</b>Pushbacks from today: keeping key factories at home, tariffs, protests, and fair trade. In Seattle in 1999, about 35,000 union members and others marched against the WTO, saying trade rules helped big companies but hurt workers and the planet. Both comics have a side. The New York Fed comic is for free trade. The Equal Exchange comic is for fair trade.</span>Write 1–2 sentences. Give one reason. Start like this: <i>___ helps ___ but hurts ___.</i>",
+"stemText": "___ helps ___ but hurts ___.",
+"placeholder": "___ helps ___ but hurts ___."
 }
 ],
-questions:["The comic's tariff is $1 on French wine. How did tariffs hit Iowa in 2018?", "Why did the U.S. pay to build computer-chip factories at home? Use a reason from the comic.", "Fair trade and \"Made in the USA\" both can cost more on purpose. Would you pay more for either one? Why or why not?", "Pick one pushback against globalization. Who does it help, and who does it hurt?"],
+questions:["The comic's tariff is $1 on French wine. How did tariffs hit Iowa in 2018?", "Why did the U.S. pay to build computer-chip factories at home? Use a reason from the comic.", "(Check) Why do some shoppers pay more for fair trade coffee?", "Pick one pushback against globalization. Who does it help, and who does it hurt?"],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  const mc=[1, 2, 3, 4].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const ma=[1, 2, 3, 4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1, 2, 3, 4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const a={Standard:"SS.9-12.WH.42","First-try correct":[1, 2, 3, 4].filter(i=>(s.tries(i)||1)===1).length+" of 4"};
- this.questions.forEach((q,i)=>a[q]=s.answer(i+1));a["Reading checks"]="4 of 4 correct · tries: "+[1, 2, 3, 4].map(i=>s.tries(i)||1).join(", ");return a}
+ if(!s.check2Done(3))return{text:"Get the second check right for part 3 first.",part:3};
+ const ma=[1, 2, 4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [1, 2, 4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const t2=(s.tries2(3)||1);const a={Standard:"SS.9-12.WH.42","First-try correct":([1, 2, 3, 4].filter(i=>(s.tries(i)||1)===1).length+(t2===1?1:0))+" of 5"};
+ this.questions.forEach((q,i)=>a[q]=i===2?(t2===1?"Right on first try":"Right after "+(t2-1)+" wrong"):s.answer(i+1));a["Reading checks"]="5 of 5 correct · tries: "+[1, 2, 3, 4].map(i=>s.tries(i)||1).join(", ")+" · second check: "+t2;return a}
 
 };
 </script>
@@ -187,7 +198,7 @@ buildAnswers(s){const a={Standard:"SS.9-12.WH.42","First-try correct":[1, 2, 3, 
   const sync=()=>document.body.classList.toggle("reading-now",t.textContent.trim()!=="");
   new MutationObserver(sync).observe(t,{childList:true,characterData:true,subtree:true});sync();
   document.getElementById("flipCards").addEventListener("click",e=>{if(!e.target.closest(".choice"))return;
-    setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].find(x=>x.textContent.trim());
+    setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].filter(x=>x.textContent.trim()).pop();  // the note for the check just answered (the last one showing)
       if(f){const r=f.getBoundingClientRect();if(r.bottom>innerHeight-80||r.top<0)f.scrollIntoView({behavior:"smooth",block:"center"})}
       const a=document.querySelector(".flip-part:not([hidden]) textarea:not([disabled])");
       if(a&&f&&f.classList.contains("ok")){const r=a.getBoundingClientRect();if(r.bottom>innerHeight-80)a.scrollIntoView({behavior:"smooth",block:"center"})}},120)});
