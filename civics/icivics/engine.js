@@ -235,6 +235,8 @@ function check(part){
       if(!isTestT() && window.classWritingCheck){
         const r=window.classWritingCheck(v,{prompt:q.line?"":(q.ask||it.text||"").replace(/<[^>]+>/g,""), starter:q.starter||"", phrase:q.line?1:q.full?0:2});
         let m = r && !r.ok ? (r.message||"Write a real answer in your own words.") : "";
+        // One-line look-ups: a number word ("one", "two"), a 2-letter code in capitals ("IN", "OR", "DC") or a party letter is a real answer.
+        if(q.line && m && (/^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/i.test(v.trim()) || /^([A-Z]{2}|[RDI])$/.test(v.trim()))) m="";
         if(q.line){ if(m || (q.ask && norm(v)===norm(q.ask))){ bad.push({i, m:q.fix||"Look it up and type what you find.", box:q.ask}); return; } setL(pk,i,qi); return; }
         const k = m ? "" : dupKey(v);
         if(k && seen[k]) m="You already wrote that in another box. This box needs its own answer.";
