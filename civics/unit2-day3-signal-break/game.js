@@ -223,9 +223,10 @@ const app = $('#app');
 /* ---------------- HUD ---------------- */
 function hud() {
   $('#postPill').textContent = st.phase === 'play' ? 'Post ' + (st.p + 1) + ' of ' + N : st.phase === 'close' ? 'Final checks' : st.phase === 'final' ? 'Done' : '';
-  $('#scorePill').textContent = (st.phase === 'title' || st.phase === 'name') ? '' : '⚡ ' + st.score.toLocaleString();
-  const rows = [{ n: 'You', s: st.score, me: true }].concat(Object.keys(BOTS).map(k => ({ n: BOTS[k].face + ' ' + BOTS[k].name, s: st.bots[k] }))).sort((a, b) => b.s - a.s);
-  $('#race').innerHTML = (st.phase === 'title' || st.phase === 'name' || st.phase === 'how') ? '' : rows.map((r, i) => `<span class="${r.me ? 'me' : ''}">${i + 1}. ${esc(r.n)} <b>${r.s}</b></span>`).join('');
+  // Students never see points, scores or ranks (Fynn, 11-21). st.score is still added up, only for the teacher's turn-in.
+  $('#scorePill').textContent = '';
+  const cleared = st.phase === 'play' ? st.p + (st.step === 'result' ? 1 : 0) : N;
+  $('#race').innerHTML = (st.phase === 'title' || st.phase === 'name' || st.phase === 'how') ? '' : POSTS.map((P, i) => `<span class="${st.phase === 'play' && i === st.p ? 'me' : ''}">${i < cleared ? '✓' : i + 1}</span>`).join('');
 }
 function botsStep() {
   // Bots: Jax checks (strong), Zoe sometimes fooled, Maya shares first.
@@ -294,7 +295,7 @@ function pHow() {
     <p class="lead">Fact-checkers open new tabs. That's called <b>lateral reading</b> (reading sideways). Here are the moves:</p>
     <div class="moves">${Object.values(MOVES).map(m => `<div>${esc(m)}</div>`).join('')}</div>
     <div class="verdicts">${Object.keys(VERDICT).map(k => `<div class="v-${k}"><b>${VERDICT[k].ic} ${k}</b>${esc(VERDICT[k].d)}</div>`).join('')}</div>
-    <p class="note">Likes, shares, checkmarks, and "it sounds right" are <b>not</b> proof. Three bot classmates are playing too: 😲 Maya shares first, 🧐 Jax always checks, 🤔 Zoe gets fooled. Try to beat Jax.</p>
+    <p class="note">Likes, shares, checkmarks, and "it sounds right" are <b>not</b> proof. Three bot classmates are playing too: 😲 Maya shares first, 🧐 Jax always checks, 🤔 Zoe gets fooled.</p>
     <button class="primary" id="go">Open my feed →</button>
   </section>`;
   $('#go').onclick = () => { st.phase = 'play'; st.p = 0; st.step = 'move'; save(); render(); };
@@ -355,7 +356,7 @@ function sMove(P, r) {
     if (m.good) {
       r.moveDone = true; FT.right('move-' + P.id);
       const pts = r.moveWrong ? 25 : 100; r.pts += pts; st.score += pts; st.step = 'call'; save(); render();
-      toast(r.moveWrong ? '📂 Found it. +25 ⚡' : '📂 Best move! +100 ⚡');
+      toast(r.moveWrong ? '📂 Found it.' : '📂 Best move!');
     } else {
       r.moveWrong++; r.extra += 2400; FT.wrong(); save();
       render();
@@ -386,7 +387,7 @@ function sCall(P, r) {
     if (v === P.verdict) {
       r.callDone = true; FT.right('call-' + P.id);
       const pts = r.callWrong ? 50 : 150; r.pts += pts; st.score += pts; st.step = 'battle'; save(); render();
-      toast((r.callWrong ? '+50 ⚡ ' : '+150 ⚡ ') + VERDICT[v].ic + ' ' + v);
+      toast('Good call: ' + VERDICT[v].ic + ' ' + v);
     } else {
       r.callWrong++; r.extra += 2400; FT.wrong(); save();
       render();
@@ -418,7 +419,7 @@ function sBattle(P, r) {
 function sResult(P, r) {
   const clean = !r.moveWrong && !r.callWrong && !r.battleWrong;
   $('#stage').innerHTML = `<div class="result v-${P.verdict}">
-    <p class="eyebrow">${clean ? 'SIGNAL BROKEN · PERFECT ROUND' : 'SIGNAL BROKEN'} · +${r.pts} ⚡</p>
+    <p class="eyebrow">${clean ? 'SIGNAL BROKEN · PERFECT ROUND' : 'SIGNAL BROKEN'} · POST ${st.p + 1} OF ${N}</p>
     <h2>${VERDICT[P.verdict].ic} ${P.verdict}</h2>
     <p class="why">${esc(P.why)}</p>
     <p class="movewin"><b>Move that worked:</b> ${esc(MOVES[P.move])}</p>
@@ -447,7 +448,7 @@ function pClose() {
     if (+b.dataset.c === 0) {
       cr.done = true; FT.right(C.id);
       const pts = cr.wrong ? 25 : 100; st.score += pts;
-      toast('+' + pts + ' ⚡');
+      toast('✓ Right.');
       if (st.ci < CLOSERS.length - 1) st.ci++; else st.phase = 'final';
       save(); render();
     } else {
@@ -460,11 +461,9 @@ function pClose() {
 
 /* --- final + turn in --- */
 function pFinal() {
-  const rows = [{ n: 'You', s: st.score, me: true }].concat(Object.keys(BOTS).map(k => ({ n: BOTS[k].face + ' ' + BOTS[k].name, s: st.bots[k] }))).sort((a, b) => b.s - a.s);
-  const rank = rows.findIndex(x => x.me) + 1;
   app.innerHTML = `<section class="card wide final">
     <p class="eyebrow">FEED CLEARED</p>
-    <h2>⚡ ${st.score.toLocaleString()} · #${rank} of 4 ${rank === 1 ? '🏆 You beat the bots!' : ''}</h2>
+    <h2>You checked all ${N} posts.</h2>
     <div class="recap">${POSTS.map((P, i) => `<div class="v-${P.verdict}"><span>${i + 1}</span><b>${VERDICT[P.verdict].ic} ${P.verdict}</b><small>${esc(P.text.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/\s+/g, ' ').trim().slice(0, 52))}…</small></div>`).join('')}</div>
     <p class="note">The trick you learned: <b>leave the post and check</b>. For anything about voting in Iowa, go to the Iowa Secretary of State or your county auditor.</p>
     <div class="explain">
