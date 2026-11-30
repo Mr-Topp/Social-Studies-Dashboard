@@ -98,7 +98,7 @@
       reveal: "<b>Counties</b> run rural roads, the sheriff, elections, and property records." },
 
     { id: "i4", type: "sort", p: 0, std: "Gov.20", kicker: "Local · Calls 3–5", short: "County offices: auditor, treasurer, sheriff", stamp: "ALL CONNECTED",
-      scene: () => ex("Linn County Courthouse · Directory", `<div class="doors">
+      scene: () => ex("Linn County Public Service Center · Directory", `<div class="doors">
           <div class="door"><b>🗳️ Auditor</b>Elections, county records</div>
           <div class="door"><b>💵 Treasurer</b>Property taxes, car registrations</div>
           <div class="door"><b>🚓 Sheriff</b>Patrols outside cities, county jail</div>
@@ -159,11 +159,11 @@
 
     // ===== 🪶 Tribal =====
     { id: "i10", type: "check", p: 2, std: "Gov.19", kicker: "Tribal · Call 9", short: "Sovereign = governs itself", stamp: "CONNECTED",
-      scene: () => phone("🧑🏽", "Project partner", "Our project's on the Meskwaki Nation. Is it part of Iowa's government?") + iowaMap +
+      scene: () => phone("🧑🏽", "Project partner", "Our project's on the Meskwaki Nation, a sovereign nation. Is it part of Iowa's government?") +
         ex("Meskwaki Nation government", ln("👥", "Tribal Council: 7 elected members, led by a Chair") + ln("⚖️", "Own court (since 2005)") + ln("🚓", "Own police (since 2006)") + ln("🏫", "Own school"), "Meskwaki Nation; Sac and Fox Tribe of the Mississippi in Iowa"),
       ask: "So what does sovereign mean here?",
       options: ["It makes and enforces its laws", "It is part of Tama County", "It answers to Iowa's Governor", "It has a council but no laws"],
-      miss: ["It's next to Tama County, but separate.", "It deals with the U.S. nation to nation, not under the Governor.", "The council makes laws. Court and police enforce them."],
+      miss: ["It sits inside Tama County, but the county doesn't run it.", "It deals with the U.S. nation to nation, not under the Governor.", "The council makes laws. Court and police enforce them."],
       hint: "Who makes the rules and runs the court and police?",
       reveal: "<b>Sovereign</b> = governs itself. The Meskwaki Nation works with the U.S. nation to nation." },
 
@@ -172,7 +172,7 @@
       ask: "Who do you contact?",
       cards: [
         { icon: "🪶", lv: "tribe", t: "Meskwaki Nation offices", line: "Tribal government", hold: 0, res: "They run the court, so they're the right source." },
-        { icon: "🌾", lv: "county", t: "Tama County Supervisors", line: "Neighboring county", hold: 10, res: "“We're neighbors. We don't run the tribe's court.”" },
+        { icon: "🌾", lv: "county", t: "Tama County Supervisors", line: "The county around it", hold: 10, res: "“We don't run the tribe's court.”" },
         { icon: "🏛️", lv: "state", t: "Iowa Governor's office", line: "State government", hold: 15, res: "“The tribe governs itself. Call the Meskwaki Nation.”" }
       ],
       reveal: "Tribal questions go to the <b>tribal government</b>, not the county or state." },
@@ -211,7 +211,7 @@
   const PROMPTS = [
     { id: "me", short: "A decision that affected me", label: "1. Name one government decision that affected you. Who made it?",
       bank: ["📱 phone law · Governor + lawmakers", "🏫 school calendar · school board", "🚧 street work · City of Marion", "🗳️ elections · County Auditor"],
-      stem: "One decision that affected me was ___. It was made by ___.", min: 60, newWords: 5,
+      stem: "One decision that affected me was ___. It was made by ___.", min: 60, newWords: 3,
       mustAll: [["city", "council", "marion", "county", "supervisor", "sheriff", "auditor", "treasurer", "state", "legislat", "lawmaker", "governor", "iowa", "tribal", "meskwaki", "school board", "board", "mayor", "manager", "court", "judge", "superintendent"]],
       mustMsg: "In answer 1, name WHO made the decision (like the city council, the school board, the Governor, or lawmakers)." },
     { id: "fix", short: "One Marion problem and who to call", label: "2. One problem in Marion or Linn County you'd fix. Who would you call, and why them?",
