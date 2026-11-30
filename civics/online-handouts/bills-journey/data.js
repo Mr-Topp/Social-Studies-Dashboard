@@ -15,7 +15,7 @@ window.WS = {
       navLabel: "Card", ic: "🗂️",
       source: { label: "🗂️ See all 6 cards", title: "The six cards (mixed up)", html: "<p>🪑 <b>FLOOR DEBATE</b> — The full chamber debates and amends the bill.</p><p>🖊️ <b>PRESIDENTIAL ACTION</b> — Signed into law — or vetoed.</p><p>🎤 <b>INTRODUCTION</b> — A sponsor introduces the bill in the House or Senate.</p><p>🏛️ <b>BOTH CHAMBERS AGREE</b> — The House and Senate pass the same version.</p><p>💡 <b>IDEA</b> — A problem or need inspires a bill.</p><p>🔍 <b>COMMITTEE REVIEW</b> — The bill is studied, changed, or killed in committee.</p>" },
       q: { type: "choice", ask: "Which step is this in the bill’s journey?", cols: 3, unique: true,
-           opts: [ { v: "1", label: "1" }, { v: "2", label: "2" }, { v: "3", label: "3" }, { v: "4", label: "4" }, { v: "5", label: "5" }, { v: "6", label: "6" } ] },
+           opts: [ { v: "1", label: "Step 1" }, { v: "2", label: "Step 2" }, { v: "3", label: "Step 3" }, { v: "4", label: "Step 4" }, { v: "5", label: "Step 5" }, { v: "6", label: "Step 6" } ] },   // "Step" on the buttons so they don't look like the Card 1-6 numbers above them (11-30)
       items: [
         { text: "<b>FLOOR DEBATE</b><br>The full chamber debates and amends the bill.", ic: "🪑", ans: "4", short: "Floor debate" },
         { text: "<b>PRESIDENTIAL ACTION</b><br>Signed into law — or vetoed.", ic: "🖊️", ans: "6", short: "Presidential action" },
@@ -45,14 +45,14 @@ window.WS = {
             { v: "A", label: "Yes — once vetoed, the bill can never come back", ltr: "A" },
             { v: "B", label: "No — the states vote on it next, and most must agree", ltr: "B" },
             { v: "C", label: "No — the Supreme Court can sign it into law instead", ltr: "C" },
-            { v: "D", label: "Not always — 2/3 of both chambers can override it", ltr: "D" } ] }] }
+            { v: "D", label: "No — 2/3 of both chambers can override the veto", ltr: "D" } ] }] }
       ] },
     { key: "C", name: "Finish Your Poster", plan: "Title your poster + the hardest step",
       dir: "<b>Finish your poster.</b> Every poster needs a title — and a point.",
       navLabel: "Task", ic: "🖼️",
       items: [
         { text: "Give your Bill’s Journey poster a title.", ic: "🏷️", short: "Poster title",
-          qs: [{ type: "write", line: true, ask: "Poster title" }] },
+          qs: [{ type: "write", line: true, ask: "Poster title", fix: "Give your poster a real title." }] },
         { text: "Which step do you think is the <b>hardest</b> for a bill to get past? Explain why.", ic: "✍️", short: "Hardest step",
           qs: [{ type: "write", ask: "The hardest step is … because …" }] }
       ] }
