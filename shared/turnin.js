@@ -174,7 +174,8 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     if (mine.length >= 4) {
       const n = {}; mine.forEach(w => { const s = stem(w); n[s] = (n[s] || 0) + 1; });
       const top = Math.max(...Object.values(n)), distinct = Object.keys(n).length;
-      if (top / mine.length >= 0.5 || (mine.length >= 8 && distinct / mine.length < 0.45)) return done("repeat");
+      // 11-30: in short-answer boxes (phrase), four words with one said twice ("from time to time") is a real answer, not "the same words over and over".
+      if ((top / mine.length >= 0.5 && !(o.phrase && top === 2 && distinct >= 3)) || (mine.length >= 8 && distinct / mine.length < 0.45)) return done("repeat");
     }
     const sp = studentPart(p.replace(FILLER_PHRASES, " "), o.starter);
     const toks = sp.tokens;
