@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/graphic-reading.css?v=3">
+<link rel="stylesheet" href="../../shared/ideas-chain.css?v=1">
 <style>
 .flip-layout{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}
 .flip-stage img{min-height:0;max-height:calc(100vh - 150px)}
@@ -36,7 +37,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">World History · Part 1 · Unit 3 Day 6 · Renaissance, Reformation &amp; New Ideas</div>
 <h1>Can We Question Kings? The Enlightenment</h1>
-<p class="hook"><span class="dime">1651–1792</span>Writers in the 1600s and 1700s asked a dangerous question: does a king really have the right to rule? Read their own words and decide which idea scared kings the most. 6 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1651–1792</span>Writers in the 1600s and 1700s asked a dangerous question: does a king really have the right to rule? Read their own words and decide which idea scared kings the most. 6 pages · 3 checks · 3 short answers · then add to your poster. <b>About 28 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain which Enlightenment ideas challenged the power of kings.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.12</b> — Analyze how the Scientific Revolution and the Enlightenment created new ways of thinking and challenged traditional authority.</p>
@@ -48,7 +49,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the source pages → answer the question about today's big idea → read the fact file → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the source pages → answer the question about today's big idea → read the fact file → write 1–2 sentences → add your poster column. Done = all parts green and your column filled, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Enlightenment</b> = a movement that used reason to question kings, churches, and old ideas</li><li><b>Natural rights</b> = rights you are born with</li><li><b>Separation of powers</b> = splitting government into parts that check each other</li><li><b>Tolerance</b> = accepting people with different beliefs</li><li><b>Primary source</b> = something made by people who lived at the time: a letter, a speech, a picture, a law</li>
@@ -172,6 +173,33 @@ buildAnswers(s){const a={Standard:"SS.9-12.WH.12","First-try correct":[1, 2, 3].
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
+<script>
+// "From Ideas to Revolutions" poster, column 2 (Fynn, 11-30): shows how the Scientific Revolution led to the Enlightenment.
+window.CHAIN={col:"enlight",boxes:[
+ {type:"pick",key:"A",label:"Why did it start?",q:"Why did the Enlightenment start?",
+  know:"From your last column: the Scientific Revolution showed that trusted authorities could be wrong, and that reason and evidence find the truth.",
+  right:"Thinkers used reason, like scientists did, on government",wrong:["Churches asked thinkers to write new rules for kings","Wars ended, so people finally had time to read"],
+  why:"✓ Right. If reason could explain the planets, thinkers asked: can reason explain who should rule? That's how one led to the other.",hint:"Read the reminder box. What tool did the scientists use?"},
+ {type:"pick",key:"B",label:"What did people want?",q:"What did thinkers like Locke and Montesquieu want?",
+  right:"Rights for everyone and limits on a ruler's power",wrong:["A return to the old ways of the Middle Ages","To put scientists in charge of the government"],
+  why:"✓ Right. Locke's natural rights and Montesquieu's split powers both put limits on rulers.",hint:"Read the \"In plain words\" boxes on pages 2 and 3."},
+ {type:"match",key:"C",label:"Who mattered?",q:"Match each thinker to their big idea.",
+  pairs:[["John Locke","People are born with rights and can replace a bad government"],["Montesquieu","Split power into three parts"],["Voltaire","Mocked unfair power and fought for free speech"],["Mary Wollstonecraft","Women can reason and deserve an education"]],
+  why:"✓ All matched. Every one of these ideas pushed back on kings in a different way.",hint:"Each thinker has their own page (pages 2–5)."},
+ {type:"order",key:"D",label:"What happened?",q:"Put these ideas in the order they were written, first to last.",
+  items:["Hobbes says people need one strong ruler","Locke says people are born with rights","Montesquieu says to split power three ways","Wollstonecraft says women deserve rights too"],years:["1651","1689","1748","1792"],
+  why:"✓ Right order. In about 140 years, thinkers went from \"obey one strong ruler\" to \"everyone has rights.\"",hint:"Each source page has its year at the top."},
+ {type:"pick",key:"E",label:"What changed?",q:"What was the biggest change the Enlightenment left behind?",
+  right:"People began to ask if kings had the right to rule",wrong:["Kings everywhere gave up their power right away","Every country let women vote by 1800"],
+  why:"✓ Right. Kings didn't quit, but the question was out. And it crossed the Atlantic to America (page 6).",hint:"Page 6: where did these ideas travel?"},
+ {type:"visual",key:"F",label:"Add a visual",q:"Pick the source page that best shows the Enlightenment. It goes on your poster.",pages:[1,2,3,4,5,6]},
+ {type:"write",key:"★",label:"Connection Challenge",q:"How did the Scientific Revolution lead to the Enlightenment?",
+  prevFrom:"scirev",prevLabel:"Your Galileo prediction said:",
+  know:"Galileo tested ideas about the sky instead of trusting old books. Name one thinker from today who tested ideas about power the same way.",
+  starter:"The Scientific Revolution led to the Enlightenment because ___. For example, ___ used reason to question ___."}
+]};
+</script>
+<script src="../../shared/ideas-chain.js?v=2"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
 (function(){const caps=["<b>1651.</b> Hobbes.", "<b>1689.</b> Locke.", "<b>1748.</b> Montesquieu.", "<b>1700s.</b> Voltaire.", "<b>1792.</b> Wollstonecraft.", "<b>1751–1772.</b> The Encyclopédie."];

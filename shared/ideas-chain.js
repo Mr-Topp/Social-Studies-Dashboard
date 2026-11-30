@@ -127,7 +127,7 @@ function right(b,val){const r=rec(b.key);r.tries=(r.tries||0)+1;r.done=true;r.va
 
 function task(){
  const b=BOX[idx],r=rec(b.key),box=$("chainTask"),ro=turnedIn();
- box.innerHTML='<div class="task"><p class="t-tag">Box '+(idx+1)+' of '+BOX.length+' · '+esc(lab(b))+'</p><p class="t-q">'+b.q+'</p>'+(b.help?'<p class="t-help">'+b.help+'</p>':'')+'<div id="tBody"></div><p class="fb" id="tFb" aria-live="polite"></p>'+
+ box.innerHTML='<div class="task"><p class="t-tag">Box '+(idx+1)+' of '+BOX.length+' · '+esc(lab(b))+'</p><p class="t-q">'+b.q+'</p>'+(b.help?'<p class="t-help">'+b.help+'</p>':'')+(b.know&&b.type!=="write"?'<p class="know">'+b.know+'</p>':'')+'<div id="tBody"></div><p class="fb" id="tFb" aria-live="polite"></p>'+
   '<div class="t-nav"><button type="button" class="t-back" id="tBack"'+(idx?'':' hidden')+'>← Back a box</button><button type="button" class="t-next" id="tNext">'+(idx===BOX.length-1?"Done with my column ✓":"Next box →")+'</button></div></div>';
  const body=$("tBody"),fb=$("tFb");
  $("tBack").onclick=()=>{idx--;at.set(idx);render()};
@@ -178,7 +178,7 @@ function task(){
 
  if(b.type==="write"){
   let prevTxt="";if(b.prevFrom){const pc=data.cols[b.prevFrom],pb=pc&&pc.b&&Object.values(pc.b).find(x=>x&&x.write);prevTxt=pb?pb.val:""}
-  body.innerHTML=(b.prevFrom?'<p class="prev"><b>Your last column said:</b> '+(prevTxt?esc(prevTxt):'<i>(Not saved on this Chromebook. That\'s OK. Keep going.)</i>')+'</p>':'')+
+  body.innerHTML=(b.prevFrom?'<p class="prev"><b>'+esc(b.prevLabel||"Your last column said:")+'</b> '+(prevTxt?esc(prevTxt):'<i>(Not saved on this Chromebook. That\'s OK. Keep going.)</i>')+'</p>':'')+
    (b.know?'<p class="know"><b>Know this:</b> '+b.know+'</p>':'')+
    '<button type="button" class="quiet" id="tStarter" style="margin-bottom:6px">Use the sentence starter</button><textarea id="tWrite" placeholder="'+esc(b.starter)+'"></textarea><p class="t-help" style="margin:6px 0 0">Starter: <i>'+esc(b.starter)+'</i></p>';
   const t=$("tWrite");t.value=r.val||"";t.readOnly=ro;t.dataset.starter=b.starter;
