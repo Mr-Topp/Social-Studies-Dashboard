@@ -15,6 +15,7 @@
 //  11-30 (review fix): Beat the bot has ONE answer every round. win[0] is always a "changed it / kept its own twist" fact from that
 //  stop's trip log; win[1] is always a borrowing fact (or, with "same" as a third item, a "same everywhere" fact). The note after
 //  a miss says what the picked line shows. Lines like "X won big in its own language" are out: they could be argued both ways.
+//  Lengths: each win[0] is 1-3 characters off its own win[1], so the right line is never the longest of the four (checked for all 1,274 rounds).
 // =====================================================================
 (function () {
   "use strict";
@@ -78,7 +79,7 @@
         ["Early 1990s", "🇯🇲", "A <b>dancehall beat from Jamaica</b> reaches Puerto Rico."],
         ["1990s", "🎛️", "San Juan DJs <b>rap in Spanish</b> over it, New York style. Reggaeton is born."],
         ["2004", "⛽", "“Gasolina” becomes a hit around the world."],
-        ["2020–2025", "🏆", "Bad Bunny, <b>singing in Spanish</b>, is Spotify's #1 artist 4 times."]
+        ["2020–2025", "🏆", "Bad Bunny, <b>singing in Spanish</b>, is Spotify's #1 artist in the world 4 times (2020, 2021, 2022, 2025)."]
       ],
       chips: [
         ["Jamaican beat", "out", "Look at the early 1990s. Where's the beat from?", 0],
@@ -120,7 +121,7 @@
         stamp: "ADAPTED, THEN ADOPTED",
         reveal: "It goes <b>both ways</b>. Nigeria adapted U.S. sounds. Then the U.S. adopted Afrobeats."
       },
-      win: ["Afrobeats keeps Yoruba, a Nigerian language, in its songs", "Afrobeats uses U.S. hip-hop beats"]
+      win: ["Afrobeats still sings in Yoruba", "Afrobeats uses U.S. hip-hop beats"]
     },
     cw: {
       cat: "music", icon: "🤠", names: ["country", "old town road", "morgan wallen", "banjo"], noWin: true,
@@ -174,7 +175,7 @@
         stamp: "ADAPTED ABROAD",
         reveal: "London <b>adapted</b> U.S. drill. Then Brooklyn <b>adopted</b> the UK sound right back."
       },
-      win: ["London changed drill with British slang", "Hip-hop's giant-speaker parties came from Jamaica"]
+      win: ["London changed drill with British slang", "Hip-hop's giant speakers came from Jamaica"]
     },
     mx: {
       cat: "music", names: ["mexic", "corrido", "peso pluma"],
@@ -202,7 +203,7 @@
         stamp: "ADAPTED, THEN ADOPTED",
         reveal: "Mexico <b>adapted</b> U.S. trap. Then the U.S. <b>adopted</b> corridos, in Spanish."
       },
-      win: ["Mexico kept its own story songs", "Corridos tumbados use U.S. trap beats"]
+      win: ["Mexico kept singing its story songs", "Corridos tumbados use U.S. trap beats"]
     },
     in: {
       cat: "music", names: ["india", "bollywood", "punjab", "bhangra", "mumbai"],
@@ -230,7 +231,7 @@
         stamp: "ADAPTED",
         reveal: "Bhangra drums + hip-hop beats = <b>adapted</b>."
       },
-      win: ["India kept its bhangra drums", "Indian music uses hip-hop beats"]
+      win: ["India kept its own bhangra drums", "Indian music uses hip-hop beats"]
     },
     an: {
       icon: "📺", cat: "shows", names: ["anime", "japan", "tokyo"],
@@ -286,7 +287,7 @@
         stamp: "ADAPTED AGAIN",
         reveal: "Korea <b>adapted</b> a Japanese idea. Then Netflix <b>adapted</b> Squid Game into a game show."
       },
-      win: ["Squid Game uses Korean kids' games", "Squid Game borrowed from Japanese comics"]
+      win: ["Squid Game uses Korean children's games", "Squid Game borrowed from Japanese comics"]
     },
     pk: {
       icon: "🎮", cat: "games", names: ["pokemon", "pokémon", "japan", "pikachu"],
@@ -314,7 +315,7 @@
         stamp: "ADAPTED FOR THE U.S.",
         reveal: "Japan made it. The U.S. <b>adapted</b> it: new names, new snacks."
       },
-      win: ["The U.S. changed Pokémon to fit American kids", "Kids worldwide play the same Pokémon GO", "same"]
+      win: ["The U.S. changed the names in Pokémon", "Kids worldwide play the same Pokémon GO", "same"]
     },
     fn: {
       icon: "🎮", cat: "games", names: ["fortnite", "battle royale", "america", "united states", "u.s.", "epic"],
@@ -342,7 +343,7 @@
         stamp: "ADAPTED",
         reveal: "Fortnite <b>adapted</b> a Japanese idea and a Korean game, then added building."
       },
-      win: ["Korea and the U.S. each changed battle royale", "Battle royale came from a Japanese movie"]
+      win: ["Fortnite added something new: building", "Battle royale came from a Japanese movie"]
     },
     sc: {
       icon: "⚽", cat: "sports", names: ["brazil", "soccer", "futbol", "football"],
@@ -370,7 +371,7 @@
         stamp: "ADAPTED, THEN ADOPTED",
         reveal: "English rules + Brazilian style = <b>adapted</b>. Then the world copied Brazil's moves."
       },
-      win: ["Brazil won the World Cup with a dancing style nobody else had", "Soccer's rules came from England"]
+      win: ["Brazil added its dancing style", "Soccer's rules came from England"]
     },
     bb: {
       icon: "🏀", cat: "sports", names: ["europe", "basketball", "euro", "serbia"],
@@ -454,7 +455,7 @@
         stamp: "ADAPTED, THEN ADOPTED",
         reveal: "Mexico <b>adapted</b> shawarma into tacos. Now the U.S. <b>adopts</b> birria tacos as they are."
       },
-      win: ["Mexico turned shawarma into tacos al pastor", "Al pastor came from Lebanese shawarma"]
+      win: ["Mexico made shawarma into pork tacos", "Al pastor came from Lebanese shawarma"]
     }
   };
   const ORDER = ["kr", "pr", "ng", "mx", "in", "cw", "hh", "an", "kd", "pk", "fn", "sc", "bb", "rm", "tc"];
@@ -688,7 +689,7 @@
   }
 
   // ---------------- Boss: beat the bot ----------------
-  const BOSS_V = 2;   // 11-30: lines and notes changed (see the top of this file)
+  const BOSS_V = 3;   // 11-30: lines and notes changed, then line lengths evened out (see the top of this file)
   const NOTE_BORROW = "True, but that helps the bot. It shows borrowing.";
   const NOTE_SAME = "True, but “same everywhere” is the bot's point.";
   const loseNote = r => REGIONS[r].win[2] === "same" ? NOTE_SAME : NOTE_BORROW;
