@@ -10,6 +10,7 @@
 .flip-stage img{min-height:0;max-height:calc(100vh - 130px)}
 .qcol{padding-bottom:70px}
 .intro-line{font-size:1.02rem;margin:0 0 10px}
+.wordhelp{margin:6px 0 0}.wordhelp summary{cursor:pointer;font-weight:750;color:var(--navy)}
 .words{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;padding:0;list-style:none}
 .words li{background:#fff;border:1px solid #e6dcc8;border-left:4px solid var(--navy);border-radius:8px;padding:3px 9px;font-size:.88rem}
 .declass{display:block;background:#fff;border:2px dashed #18364a;border-radius:10px;padding:8px 11px;margin:6px 0 8px;font-weight:650;color:#22313b;line-height:1.4;font-style:normal}
@@ -36,9 +37,10 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <main class="gr-main gr-wrap">
 <section class="card">
 <p class="intro-line"><b>You're the judge.</b> For each part: <b>read</b> the comic on the left → get the <b>check</b> right → <b>write</b> 1–2 sentences (Part 2 has a second check instead). Done = all parts green, then turn in at the bottom.</p>
+<details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
-<li><b>UN</b> = the United Nations, 193 member countries</li><li><b>Global Goals</b> = 17 goals the UN set in 2015, like ending poverty by 2030</li><li><b>Bloc</b> = a group of countries that act together</li><li><b>WTO</b> = World Trade Organization, which sets trade rules</li><li><b>Member state</b> = a country that belongs to a group</li><li><b>Human rights</b> = rights every person has</li>
-</ul>
+<li><b>UN</b> = the United Nations, 193 member countries</li><li><b>Global Goals</b> = 17 goals the UN set in 2015</li><li><b>Bloc</b> = a group of countries that act together</li><li><b>WTO</b> = World Trade Organization, which sets trade rules</li><li><b>Member state</b> = a country that belongs to a group</li><li><b>Human rights</b> = rights every person has</li><li><b>Sanctioned</b> = punished for breaking a rule</li>
+</ul></details>
 <p class="welcome" id="welcome" role="status"></p>
 </section>
 
@@ -81,12 +83,12 @@ parts:[
 "check": {
 "page": 2,
 "tag": "Reading check · Reader page 2",
-"q": "Read reader pages 1–2. What plan came out of the UN's talks with over 7 million people?",
-"right": "17 Global Goals to fix big problems, like poverty, by 2030",
+"q": "Look at the chart on reader page 2. It shows the plan that came out of the UN's talks with over 7 million people. What is the plan trying to do?",
+"right": "End poverty and hunger, and take care of the planet",
 "wrong": [
-"One shared world army to stop wars around the globe",
-"One kind of money for the member countries to share",
-"A plan that lets the 5 biggest countries write the rules"
+"Build one world army to stop wars around the globe",
+"Give all member countries one kind of money to share",
+"Let the 5 biggest countries write the rules for all"
 ],
 "why": "✓ Correct. In 2015, all 193 UN members agreed to the 17 Global Goals, after the UN asked over 7 million people for ideas (reader page 1).",
 "hint": "Read the boxes at the top of reader page 2, then look at the chart of 17 goals."
@@ -108,24 +110,24 @@ parts:[
 "q": "Read the box next to the WTO building. What does the comic say the WTO does?",
 "right": "Lowers trade barriers and helps make trade deals",
 "wrong": [
-"Prints money for countries that are in a money crisis",
-"Sends troops to stop fights between member countries",
-"Decides which countries can vote at the United Nations"
+"Raises trade barriers to protect each country's jobs",
+"Sets the prices of goods that countries trade",
+"Lowers tariffs for just three North American countries"
 ],
-"why": "✓ Correct. The WTO is like a referee for trade. If a country breaks its rules, the WTO can let other countries put tariffs (taxes on imports) on it.",
+"why": "✓ Correct. NAFTA lowered trade barriers for 3 countries. The WTO works to lower them for all of its members at once.",
 "hint": "Read the box on the left of the WTO building picture."
 },
 "check2": {
 "tag": "Second check · Use the fact file",
 "q": "<span class=\"declass\"><b>Fact file · The WTO today</b><span class=\"line\">The World Trade Organization has 166 members. It writes trade rules and settles fights between countries. If a country breaks the rules, the WTO can let others put tariffs (import taxes) on it.</span></span>Two member countries argue over a trade rule. What can the WTO do?",
-"right": "Rule on who is right, like a referee",
+"right": "Rule on who is right, and let the winner add tariffs",
 "wrong": [
-"Send troops to make them obey",
-"Print money for the losing side",
-"Vote one country out of the UN"
+"Rule that the bigger country wins, since it trades more",
+"Make both countries stop trading until they agree",
+"Fine the loser, and share the money with all members"
 ],
 "why": "✓ Correct. The WTO is like a referee for world trade. Supporters say clear rules keep trade fair. Critics say the rules favor rich countries.",
-"hint": "Read the fact file: the WTO writes trade rules and settles ___ between countries."
+"hint": "Read the last line of the fact file: what can the WTO let other countries do to a rule-breaker?"
 }
 },
 {
@@ -161,15 +163,15 @@ parts:[
 "check": {
 "page": 5,
 "tag": "Reading check · Reader page 5",
-"q": "Page 5 shows a court in Europe that can rule against a government that shuts down newspapers. On today's slides, a world court goes further: the International Criminal Court (ICC). Who can the ICC put on trial?",
-"right": "Individual people, even presidents",
+"q": "Read the three panels in the middle row. A leader wants to ban the news that criticizes him. What does the comic say this court can do?",
+"right": "Punish his government for breaking human rights rules",
 "wrong": [
-"Only companies that break trade rules",
-"Only countries, never a single person",
-"Only soldiers below the rank of general"
+"Remove him from office and let voters pick a new leader",
+"Send in soldiers to keep the newspapers and TV open",
+"Warn his government, but it has no power to punish"
 ],
-"why": "✓ Correct. The ICC (2002) tries individual people, even presidents, for genocide and war crimes. More than 120 countries joined, but the U.S., China, and Russia have not.",
-"hint": "Think of today's slide \"A Court for the Worst Crimes.\" Who stands trial there: a country, or a person?"
+"why": "✓ Correct. Any person in a member country can take a government to this court, and the court can punish it. On today's slides, the International Criminal Court (ICC) goes further: it tries individual people, even presidents, for genocide and war crimes.",
+"hint": "Read the last panel in the middle row: a government that breaks the rules \"will be sanctioned.\" That word means punished."
 },
 "prompt": "Pick one group from today. Does it give some countries more power than others?",
 "stem": "<span class=\"declass\"><b>Fact file</b><b>UN:</b> 5 countries hold a veto. <b>WTO:</b> each member has a say, but critics say rich countries get the best deals. <b>EU:</b> bigger countries like Germany get more seats in the EU Parliament. <b>ICC:</b> more than 120 countries joined, but the U.S., China, and Russia have not.</span>Write 1–2 sentences. Start like this: <i>The ___ gives ___ more power than others because ___.</i>",
@@ -196,7 +198,7 @@ buildAnswers(s){const t2=(s.tries2(2)||1);const a={Standard:"SS.9-12.WH.41","Fir
   const sync=()=>document.body.classList.toggle("reading-now",t.textContent.trim()!=="");
   new MutationObserver(sync).observe(t,{childList:true,characterData:true,subtree:true});sync();
   document.getElementById("flipCards").addEventListener("click",e=>{if(!e.target.closest(".choice"))return;
-    setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].find(x=>x.textContent.trim());
+    setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].filter(x=>x.textContent.trim()).pop();  // the note for the check just answered (the last one showing)
       if(f){const r=f.getBoundingClientRect();if(r.bottom>innerHeight-80||r.top<0)f.scrollIntoView({behavior:"smooth",block:"center"})}
       const a=document.querySelector(".flip-part:not([hidden]) textarea:not([disabled])");
       if(a&&f&&f.classList.contains("ok")){const r=a.getBoundingClientRect();if(r.bottom>innerHeight-80)a.scrollIntoView({behavior:"smooth",block:"center"})}},120)});
