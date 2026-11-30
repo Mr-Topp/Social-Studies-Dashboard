@@ -75,7 +75,7 @@
     { id:"e1", type:"event", r:0, kicker:"Round 1 · Your move", short:"Respond to a veto",
       scene:()=>mc("The veto stands. What should Congress do?"), ask:"Choose a move.",
       cards:[
-        {icon:"🛠️",t:"Revise the bill",line:"Find more votes; try again",fx:{C:1,P:-1},res:"The Senate reaches 67. Congress overrides the veto.",cause:"Revised bill and won votes"},
+        {icon:"🤝",t:"Win 3 more Senate votes",line:"Then vote to override",fx:{C:1,P:-1},res:"The Senate reaches 67. Congress overrides the veto.",cause:"Won 3 more Senate votes"},
         {icon:"📜",t:"Override now",line:"Vote again with the same numbers",fx:{C:-1,P:1},res:"The Senate still has only 64 votes. The veto stands.",cause:"Tried an override too soon"},
         {icon:"🏳️",t:"Drop the bill",line:"No new vote",fx:{C:-1,P:1},res:"The veto ends this bill.",cause:"Accepted the veto"}
       ],
