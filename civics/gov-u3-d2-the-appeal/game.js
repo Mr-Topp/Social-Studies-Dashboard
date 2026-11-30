@@ -680,7 +680,8 @@
     const t = tally();
     let e;
     const N = RULES.length;
-    if (t.toofar >= 2) e = { key: "Off the Rails", out: "Went too far twice", icon: "🚧", cls: "low", text: "You went too far twice. A court answers the question it was asked. Nothing more." };
+    const far = t.toofar === 2 ? "twice" : t.toofar + " times";   // 11-30: say the real count
+    if (t.toofar >= 2) e = { key: "Off the Rails", out: "Went too far " + far, icon: "🚧", cls: "low", text: "You went too far " + far + ". A court answers the question it was asked. Nothing more." };
     else if (st.trust <= 2) e = { key: "The Court Nobody Trusts", out: "Lost the public's trust", icon: "🏚️", cls: "low", text: "You can't be voted out. But the Court has no army. People have to trust it. Right now they don't." };
     else if (t.agreed >= 3) e = { key: "In the Majority", out: "Voted with the majority " + t.agreed + " of " + N, icon: "🏛️", cls: "best", text: "You were on the winning side " + t.agreed + " of " + N + " times. Those votes are now the law." };
     else if (t.reversed >= 3) e = { key: "Outvoted Again", out: "Outvoted " + t.reversed + " of " + N, icon: "✍️", cls: "mid", text: "You lost most votes. Losing votes still matter. Sometimes they win years later." };
