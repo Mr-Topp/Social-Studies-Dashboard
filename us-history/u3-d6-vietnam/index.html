@@ -37,7 +37,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <header class="gr-head" data-years="1962"><div class="gr-wrap">
 <div class="kicker">U.S. History · Unit 3 Day 4 · Vietnam</div>
 <h1>The Jungle War Promise</h1>
-<p class="hook"><span class="dime">15¢</span>In 1962, this was the first American comic about the Vietnam War. It made a promise about how the war would go. Check that promise against what really happened, then follow the real war in a history book. 19 pages · 9 checks · 3 short answers. <b>About 40 minutes.</b></p>
+<p class="hook"><span class="dime">15¢</span>In 1962, this was the first American comic about the Vietnam War. It made a promise about how the war would go. Check that promise against what really happened, then follow the real war in a history book. 19 pages · 12 checks · no writing. <b>About 40 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain why the U.S. got involved in Vietnam and why the war split Americans.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.35</b> — Compare and corroborate interpretations of the multiple causes and effects of the Korean War to the Vietnam War.</p><p><b>Standard SS.9-12.US.37</b> — Analyze the American policy of containment as a response to the threat of Communism during the Cold War.</p><p><b>Standard SS.9-12.US.40</b> — Analyze diverse ideologies through primary and secondary sources, noting the impact on social, economic, and political institutions during the Cold War Era.</p>
@@ -49,7 +49,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>You're the fact-checker.</b> For each part: <b>read</b> the page on the left → get the <b>check</b> right → <b>write</b> 1–2 sentences. Done = 6 green parts (9 checks + 3 short answers), then turn in at the bottom. Parts 5–6 are history book pages: checks only, no writing.</p>
+<p class="intro-line"><b>You're the fact-checker.</b> For each part: <b>read</b> the page on the left → get the <b>checks</b> right. Done = 6 green parts (12 checks), then turn in at the bottom. No typing today. Parts 5–6 are history book pages.</p>
 <p class="content-note"><span><strong>Content note:</strong> This is a real 1962 war comic. It takes one side on purpose. It shows fighting, and the Americans talk down to the Vietnamese soldiers they train. One racist slur on page 8 is covered with a black box. The history book pages (10–19) are real history: they tell about soldiers killed, drug use, attacks on officers, the My Lai massacre (with a survivor who hid under dead bodies), and the Kent State shootings.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
@@ -109,7 +109,7 @@ alts:[
 assignmentId:"ush-u3-d6-vietnam",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 9 checks and 3 answers. You are done.",
+successText:"Turned in! Your teacher got your 12 checks. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -126,10 +126,18 @@ parts:[
 "why":"✓ Correct. It says the South is \"constantly plagued by invasion of Communist guerrillas from the north, called Viet Cong.\"",
 "hint":"Make the page bigger and read the paragraph right under the title."
 },
-"prompt":"Use the fact page and the fact file. Why did the U.S. send soldiers to South Vietnam in 1962, and how is that containment?",
-"stem":"<span class=\"declass file\"><b>Fact file · Was it the whole story?</b><span class=\"line\"><i>True:</i> North Vietnam sent fighters and supplies south.</span><span class=\"line\"><i>Left out:</i> Many Viet Cong were South Vietnamese people who had turned against their own government.</span><span class=\"line\"><i>The U.S. plan:</i> By the end of 1962, about 11,000 U.S. advisers were in South Vietnam. Leaders feared that if it fell to communism, nearby countries would fall too, like dominoes.</span></span>Write 1–2 sentences. Start like this: <i>The U.S. sent soldiers to Vietnam to ___. This is containment because ___.</i>",
-"placeholder":"The U.S. sent soldiers to Vietnam to ___. This is containment because ___.",
-"stemText":"The U.S. sent soldiers to Vietnam to ___. This is containment because ___."
+"check2": {
+ "tag": "Second check · Use the fact file",
+ "q": "<span class=\"declass file\"><b>Fact file · Was it the whole story?</b><span class=\"line\"><i>True:</i> North Vietnam sent fighters and supplies south.</span><span class=\"line\"><i>Left out:</i> Many Viet Cong were South Vietnamese people who had turned against their own government.</span><span class=\"line\"><i>The U.S. plan:</i> By the end of 1962, about 11,000 U.S. advisers were in South Vietnam. Leaders feared that if it fell to communism, nearby countries would fall too, like dominoes.</span></span>Why did the U.S. send about 11,000 advisers to South Vietnam by 1962?",
+ "right": "To stop communism from spreading to the South and nearby countries",
+ "wrong": [
+  "To win back the land that France lost in its colonial war",
+  "To help North and South Vietnam hold a vote to reunite",
+  "To protect American-owned rubber farms and shops in Saigon"
+ ],
+ "why": "✓ Correct. That's containment: keep communism from spreading. Leaders feared that if South Vietnam fell, its neighbors would fall too, like dominoes.",
+ "hint": "Read \"The U.S. plan\" line in the fact file. What were leaders afraid would happen?"
+}
 },
 {
 "short":"The mission",
@@ -168,10 +176,18 @@ parts:[
 "why":"✓ Correct. \"With no sign of leadership it was duck for cover, every man for himself.\" The comic blames Lo Chuong.",
 "hint":"Find the box that starts \"For one bloody moment.\""
 },
-"prompt":"Look at what Mike says about Lo Chuong on pages 6 and 8. What does the comic show about how some Americans saw the Vietnamese people they were fighting beside?",
-"stem":"<span class=\"declass file\"><b>Fact file · The real allies</b><span class=\"line\"><i>Real:</i> Many U.S. advisers did complain about South Vietnam's army and its leaders.</span><span class=\"line\"><i>Also real:</i> More than 200,000 South Vietnamese soldiers died fighting in the war.</span><span class=\"line\"><i>Also real:</i> Some U.S. soldiers used racist slurs for all Vietnamese people, friend or enemy. The covered word on page 8 is one of them.</span></span>Write 1–2 sentences. Start like this: <i>Mike treats Lo Chuong like ___. This shows some Americans saw Vietnamese people as ___.</i>",
-"placeholder":"Mike treats Lo Chuong like ___. This shows some Americans saw Vietnamese people as ___.",
-"stemText":"Mike treats Lo Chuong like ___. This shows some Americans saw Vietnamese people as ___."
+"check2": {
+ "tag": "Second check · Reader pages 6 and 8 + fact file",
+ "q": "<span class=\"declass file\"><b>Fact file · The real allies</b><span class=\"line\"><i>Real:</i> Many U.S. advisers did complain about South Vietnam's army and its leaders.</span><span class=\"line\"><i>Also real:</i> More than 200,000 South Vietnamese soldiers died fighting in the war.</span><span class=\"line\"><i>Also real:</i> Some U.S. soldiers used racist slurs for all Vietnamese people, friend or enemy. The covered word on page 8 is one of them.</span></span>Mike calls Lo Chuong a coward and uses a slur. What does that show about how some Americans saw the Vietnamese?",
+ "right": "As weak and less than equal, even the ones fighting beside them",
+ "wrong": [
+  "As tough fighters who did not need any American training at all",
+  "As close friends they trusted more than other American soldiers",
+  "As equal partners who should be the ones leading the whole war"
+ ],
+ "why": "✓ Correct. The comic treats Lo Chuong as a coward until an American saves him. In real life, more than 200,000 South Vietnamese soldiers died fighting.",
+ "hint": "Look at what Mike says on pages 6 and 8, then read the last line of the fact file."
+}
 },
 {
 "short":"The promise",
@@ -187,10 +203,18 @@ parts:[
 "why":"✓ Correct. That's the comic's promise: train them, and South Vietnam will win its own war, fast.",
 "hint":"Read the top-right box about the young man who \"tiger-like\" led his force."
 },
-"prompt":"The 1962 comic promised a quick win with a few U.S. trainers. Why did the real war end up splitting Americans? Use one fact from the fact file.",
-"stem":"<span class=\"declass file\"><b>Fact file · What really happened</b><span class=\"line\"><i>1964–65:</i> After reported attacks on U.S. Navy ships near North Vietnam (the Gulf of Tonkin), Congress gave President Johnson power to fight. U.S. combat troops arrived in 1965.</span><span class=\"line\"><i>1968:</i> More than 500,000 U.S. troops were in Vietnam. The Tet Offensive played on TV every night, after leaders said the war was being won.</span><span class=\"line\"><i>At home:</i> In 1965, Des Moines students wore black armbands to mourn the dead. In 1970, National Guard soldiers killed four students at Kent State.</span><span class=\"line\"><i>1975:</i> North Vietnam took over the South. About 58,000 Americans died.</span></span>Write 1–2 sentences. Start like this: <i>The comic promised ___. But by 1968 ___, so many Americans ___.</i>",
-"placeholder":"The comic promised ___. But by 1968 ___, so many Americans ___.",
-"stemText":"The comic promised ___. But by 1968 ___, so many Americans ___."
+"check2": {
+ "tag": "Second check · Use the fact file",
+ "q": "<span class=\"declass file\"><b>Fact file · What really happened</b><span class=\"line\"><i>1964–65:</i> After reported attacks on U.S. Navy ships near North Vietnam (the Gulf of Tonkin), Congress gave President Johnson power to fight. U.S. combat troops arrived in 1965.</span><span class=\"line\"><i>1968:</i> More than 500,000 U.S. troops were in Vietnam. The Tet Offensive played on TV every night, after leaders said the war was being won.</span><span class=\"line\"><i>At home:</i> In 1965, Des Moines students wore black armbands to mourn the dead. In 1970, National Guard soldiers killed four students at Kent State.</span><span class=\"line\"><i>1975:</i> North Vietnam took over the South. About 58,000 Americans died.</span></span>The comic promised a quick win with a few U.S. trainers. Why did the real war end up splitting Americans?",
+ "right": "It grew to 500,000 troops while leaders kept saying it was being won",
+ "wrong": [
+  "Congress refused to let any U.S. combat troops fight in Vietnam",
+  "South Vietnam won fast, but U.S. troops stayed there for 20 years",
+  "Most Americans wanted even more troops sent than leaders allowed"
+ ],
+ "why": "✓ Correct. The promise broke. By 1968 over 500,000 troops were there, the Tet Offensive played on TV after leaders said the war was being won, and protests grew from Des Moines to Kent State.",
+ "hint": "Read the 1968 line in the fact file. What did leaders say, and what did people see on TV?"
+}
 },
 {
  "short": "War grows",
@@ -259,19 +283,20 @@ parts:[
  }
 }
 ],
-questions:["Why did the U.S. send soldiers to South Vietnam in 1962, and how is that containment?","(Check) Why would a 1962 comic make its heroes Korean War veterans?","What does the comic show about how some Americans saw the Vietnamese people they fought beside?","The comic promised a quick win. Why did the real war end up splitting Americans?"],
+questions:["(Check) Why did the U.S. send advisers to South Vietnam (containment)?","(Check) Why would a 1962 comic make its heroes Korean War veterans?","(Check) How did some Americans see the Vietnamese they fought beside?","(Check) The comic promised a quick win. Why did the real war split Americans?"],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  const mc=[1,2,3,4].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- if(!s.check2Done(2))return{text:"Get the compare check right for part 2 first.",part:2};
- const ma=[1,3,4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1,3,4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const first=[1,2,3,4].filter(i=>(s.tries(i)||1)===1).length+((s.tries2(2)||1)===1?1:0);
- const a={Standard:"SS.9-12.US.35, SS.9-12.US.37, SS.9-12.US.40","First-try correct":first+" of 5"};
- a["[US.37] "+this.questions[0]]=s.answer(1);
- a["[US.35, US.37] Korea and Vietnam (check)"]=(s.tries2(2)||1)===1?"Right on first try":"Right after "+((s.tries2(2)||1)-1)+" wrong";
- a["[US.40] "+this.questions[2]]=s.answer(3);
- a["[US.35, US.40] "+this.questions[3]]=s.answer(4);
- a["Reading checks"]="5 of 5 correct · tries: "+[1,2,3,4].map(i=>s.tries(i)||1).join(", ")+", "+(s.tries2(2)||1);return a}
+ const m2=[1,2,3,4].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ return null},
+buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1),P=[1,2,3,4];
+ const first=P.filter(i=>t1(i)===1).length+P.filter(i=>t2(i)===1).length;
+ const a={Standard:"SS.9-12.US.35, SS.9-12.US.37, SS.9-12.US.40","First-try correct":first+" of 8"};
+ const ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ a["[US.37] "+this.questions[0]]=ft(t2(1));
+ a["[US.35, US.37] "+this.questions[1]]=ft(t2(2));
+ a["[US.40] "+this.questions[2]]=ft(t2(3));
+ a["[US.35, US.40] "+this.questions[3]]=ft(t2(4));
+ a["Reading checks"]="8 of 8 correct · tries: "+P.map(t1).join(", ")+" · second checks: "+P.map(t2).join(", ");return a}
 };
 </script>
 <script>/* Vietnam history book chapter (Fynn, 11-30): part 5 is checks only (book pp. 12, 13, 18, 22, 23). */
