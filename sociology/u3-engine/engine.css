@@ -143,3 +143,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .qbox .qt.ownq{font-size:1rem;margin:4px 0 6px}
 .owntop{flex-direction:row;flex-wrap:wrap}.owntop .choice{flex:1 1 30%;padding:8px 10px}
 @media (max-width:760px){.ownrow{grid-template-columns:1fr}}
+
+/* 11-30 (review fix): the first screen fits a Chromebook (1366x768 with its browser bars, about 657px tall). On the book
+   readings the name box and the Start button were cut off or below the screen. Short screens only, title card only:
+   same words, a little smaller and closer together, and the hook / book note / goal / steps use more of the card's width. */
+@media (max-height:820px){
+  .title-card{margin-top:4px;padding:12px 22px 10px}
+  .title-card .big-title{font-size:3.3rem;margin-top:2px}
+  .title-card .big-title small{margin-top:4px}
+  .title-card .hook{margin:8px auto;font-size:1.14rem;max-width:900px}
+  .title-card .show{margin:8px 0;gap:8px}
+  .title-card .show>span{padding:5px 13px;border-radius:14px;box-shadow:0 4px 0 #d0d7e4;font-size:.97rem}
+  .title-card .title-tiles{margin:8px 0 6px}
+  .title-card .title-tiles>span{padding:2px 9px;font-size:.88rem}
+  .title-card .book{margin-bottom:8px;padding:6px 14px;max-width:900px;font-size:.95rem}
+  .title-card .goal{margin-bottom:8px;padding:5px 14px;max-width:900px}
+  .title-card .steps{margin-top:6px;max-width:760px;font-size:.96rem}
+  .title-card .steps li{margin:1px 0}
+  .title-card .title-start{margin-top:10px !important}
+  .title-card .namebox input{padding:9px 12px}
+  .title-card .big{padding:12px 24px}
+  .title-card .msg{margin-top:4px;min-height:0}
+  .title-card .small-print{margin-top:6px}
+}

@@ -49,7 +49,9 @@
     if (s.proof) graded.push({ id: s.id + "~p", std: s.std });
   });
   // Fact cards mark tappable "prove it" chunks: [[the proof]] and {{other words}}.
-  const evHtml = h => String(h || "").replace(/\[\[([\s\S]*?)\]\]/g, '<span class="ev" data-ok="1">$1</span>').replace(/\{\{([\s\S]*?)\}\}/g, '<span class="ev">$1</span>');
+  // 11-30 (review fix): [+another piece that also proves it+] counts as right too. The teacher's "proof" line still
+  // quotes the first [[ ]] piece, so a page can accept every sentence that fits without changing what is turned in.
+  const evHtml = h => String(h || "").replace(/\[\[([\s\S]*?)\]\]/g, '<span class="ev" data-ok="1">$1</span>').replace(/\[\+([\s\S]*?)\+\]/g, '<span class="ev" data-ok="1">$1</span>').replace(/\{\{([\s\S]*?)\}\}/g, '<span class="ev">$1</span>');
 
   // ---------- state ----------
   const fresh = () => ({ v: 1, name: "", step: -1, done: {}, miss: {}, picks: {}, opened: {}, writing: "", turnedIn: false });
@@ -257,6 +259,7 @@
       const tap = el => {
         if (plocked || st.done[pid]) return;
         if (el.dataset.ok) {
+          el.dataset.tapped = "1";   // 11-30: the green highlight goes on the piece the student tapped, not the first marked one
           st.done[pid] = true;
           if (window.classFirstTry) window.classFirstTry.right(pid);
           save(); hud(); finish(); return;
@@ -278,7 +281,7 @@
       const r = q.querySelector(`.choice[data-i="${s.answer}"]`); if (r) r.classList.add("right");
       $("lock").textContent = "";
       const panel = $("panel");
-      if (panel && s.proof) { panel.classList.remove("proofing"); const ok = panel.querySelector(".ev[data-ok]"); if (ok) ok.classList.add("evok"); }
+      if (panel && s.proof) { panel.classList.remove("proofing"); const ok = panel.querySelector(".ev[data-tapped]") || panel.querySelector(".ev[data-ok]"); if (ok) ok.classList.add("evok"); }
       $("fb").innerHTML = `<div class="fb ok">✓ ${esc(s.why)}</div>`;
       $("after").innerHTML = (s.reveal ? `<div class="reveal"><span class="rt">${esc(s.revealTitle || "What happened")}</span>${s.reveal}</div>` : "") +
         `<div class="rowend"><span class="lock" id="nlock"></span><button type="button" class="next" id="nextBtn">${st.step === N - 1 ? "Wrap it up" : "Next"} →</button></div>`;
