@@ -12,6 +12,9 @@
 //  11-29 (Fynn: "way too much reading and overwhelming"): every line cut short, the stamp check uses the trip-log lines themselves (no second copy to read), no fact box on the last screen.
 //  No scores shown to students; first-try data goes to the teacher dashboard (shared/turnin.js).
 //  Built 2026-11-29 for Fynn ("Playlist Passport" picked over "Remix It").
+//  11-30 (review fix): Beat the bot has ONE answer every round. win[0] is always a "changed it / kept its own twist" fact from that
+//  stop's trip log; win[1] is always a borrowing fact (or, with "same" as a third item, a "same everywhere" fact). The note after
+//  a miss says what the picked line shows. Lines like "X won big in its own language" are out: they could be argued both ways.
 // =====================================================================
 (function () {
   "use strict";
@@ -61,7 +64,7 @@
         stamp: "ADAPTS, SOMETIMES ADOPTS",
         reveal: "K-pop mostly <b>adapts</b> (U.S. beat + Korean twist). Sometimes it <b>adopts</b>."
       },
-      win: ["“Gangnam Style” hit 1 billion views in Korean", "BTS went #1 singing all in English"]
+      win: ["K-pop put Korean words on hip-hop beats", "K-pop took its beats from American hip-hop"]
     },
     pr: {
       cat: "music", names: ["puerto ric", "reggaeton", "san juan"],
@@ -89,7 +92,7 @@
         stamp: "ADAPTED",
         reveal: "Jamaica's beat + Spanish rap = <b>adapted</b>. Then the world sang in Spanish."
       },
-      win: ["Bad Bunny is #1 in the world singing in Spanish", "Reggaeton's beat came from Jamaica"]
+      win: ["Puerto Rico added rap in Spanish", "Reggaeton's beat came from Jamaica"]
     },
     ng: {
       cat: "music", names: ["nigeria", "afrobeat", "lagos"],
@@ -112,7 +115,7 @@
         ["Highlife music", "home", "Look at the 1970s. It says Nigerian.", 0]
       ],
       check: {
-        ask: "Which line shows <b>Americans ADOPTING</b> Nigeria's sound?",
+        ask: "Which line shows <b>U.S. listeners ADOPTING</b> Nigeria's sound?",
         right: 2, miss: { 0: "Here Nigeria borrows from America. Flip it.", 1: "That's Nigeria mixing at home.", 3: "That's an award. Which line is a U.S. hit song?" },
         stamp: "ADAPTED, THEN ADOPTED",
         reveal: "It goes <b>both ways</b>. Nigeria adapted U.S. sounds. Then the U.S. adopted Afrobeats."
@@ -171,7 +174,7 @@
         stamp: "ADAPTED ABROAD",
         reveal: "London <b>adapted</b> U.S. drill. Then Brooklyn <b>adopted</b> the UK sound right back."
       },
-      win: ["London changed drill with British slang", "Hip-hop is made all over the world"]
+      win: ["London changed drill with British slang", "Hip-hop's giant-speaker parties came from Jamaica"]
     },
     mx: {
       cat: "music", names: ["mexic", "corrido", "peso pluma"],
@@ -194,12 +197,12 @@
         ["Rap flow", "out", "Rap came from the U.S. Look at 2019.", 1]
       ],
       check: {
-        ask: "Which line shows <b>Americans ADOPTING</b> Mexican music, as it is?",
+        ask: "Which line shows <b>U.S. listeners ADOPTING</b> a Mexican song, as it is?",
         right: 2, miss: { 0: "That's Mexico's own tradition.", 1: "That's Mexico mixing in U.S. trap. That's adapting.", 3: "That's an award. Which line is U.S. fans listening?" },
         stamp: "ADAPTED, THEN ADOPTED",
         reveal: "Mexico <b>adapted</b> U.S. trap. Then the U.S. <b>adopted</b> corridos, in Spanish."
       },
-      win: ["A Mexican-style song in Spanish hit #4 in the U.S.", "Corridos tumbados use U.S. trap beats"]
+      win: ["Mexico kept its own story songs", "Corridos tumbados use U.S. trap beats"]
     },
     in: {
       cat: "music", names: ["india", "bollywood", "punjab", "bhangra", "mumbai"],
@@ -227,7 +230,7 @@
         stamp: "ADAPTED",
         reveal: "Bhangra drums + hip-hop beats = <b>adapted</b>."
       },
-      win: ["A song sung in Telugu won an Oscar", "Indian music uses hip-hop beats"]
+      win: ["India kept its bhangra drums", "Indian music uses hip-hop beats"]
     },
     an: {
       icon: "📺", cat: "shows", names: ["anime", "japan", "tokyo"],
@@ -255,7 +258,7 @@
         stamp: "ADOPTED ABROAD",
         reveal: "Japan <b>adapted</b> Disney's look. Now U.S. fans <b>adopt</b> anime as it is."
       },
-      win: ["U.S. fans watch anime in Japanese", "Anime's big eyes came from Disney"]
+      win: ["Anime is full of Japanese myths", "Anime's big eyes came from Disney"]
     },
     kd: {
       icon: "📺", cat: "shows", names: ["korea", "squid", "k-drama", "kdrama"],
@@ -283,7 +286,7 @@
         stamp: "ADAPTED AGAIN",
         reveal: "Korea <b>adapted</b> a Japanese idea. Then Netflix <b>adapted</b> Squid Game into a game show."
       },
-      win: ["Squid Game, in Korean, is Netflix's biggest show ever", "Squid Game borrowed from Japanese comics"]
+      win: ["Squid Game uses Korean kids' games", "Squid Game borrowed from Japanese comics"]
     },
     pk: {
       icon: "🎮", cat: "games", names: ["pokemon", "pokémon", "japan", "pikachu"],
@@ -306,12 +309,12 @@
         ["Jelly donut joke", "out", "Look at 1998. That was the U.S. version.", 2]
       ],
       check: {
-        ask: "Which line shows the U.S. <b>ADAPTING</b> Pokémon to fit American kids?",
+        ask: "Which line shows <b>another country (not Japan) ADAPTING</b> Pokémon?",
         right: 2, miss: { 0: "That's Japan's own idea.", 1: "That's Japan's own version.", 3: "Same Pikachu everywhere = taken as it is. That's adopting." },
         stamp: "ADAPTED FOR THE U.S.",
         reveal: "Japan made it. The U.S. <b>adapted</b> it: new names, new snacks."
       },
-      win: ["The U.S. changed Pokémon to fit American kids", "Kids worldwide play the same Pokémon GO"]
+      win: ["The U.S. changed Pokémon to fit American kids", "Kids worldwide play the same Pokémon GO", "same"]
     },
     fn: {
       icon: "🎮", cat: "games", names: ["fortnite", "battle royale", "america", "united states", "u.s.", "epic"],
@@ -362,7 +365,7 @@
         ["Elástico trick", "home", "Look at the 2000s. Where is the trick from?", 3]
       ],
       check: {
-        ask: "Which line shows <b>kids worldwide ADOPTING</b> a Brazilian move, as it is?",
+        ask: "Which line shows <b>other countries ADOPTING</b> a Brazilian move, as it is?",
         right: 3, miss: { 0: "That's England making the rules.", 1: "That's soccer arriving in Brazil.", 2: "That's Brazil changing the game. That's adapting." },
         stamp: "ADAPTED, THEN ADOPTED",
         reveal: "English rules + Brazilian style = <b>adapted</b>. Then the world copied Brazil's moves."
@@ -423,7 +426,7 @@
         stamp: "ADAPTED AGAIN",
         reveal: "Japan <b>adapted</b> Chinese noodles. Then Korea <b>adapted</b> ramen with fire-hot spice."
       },
-      win: ["Korea made ramen fire-hot with Buldak", "Americans buy instant ramen made by Japanese companies"]
+      win: ["Korea made ramen fire-hot with Buldak", "Ramen started out with noodles from China"]
     },
     tc: {
       icon: "🌮", cat: "food", names: ["taco", "mexic", "al pastor"],
@@ -685,18 +688,23 @@
   }
 
   // ---------------- Boss: beat the bot ----------------
+  const BOSS_V = 2;   // 11-30: lines and notes changed (see the top of this file)
+  const NOTE_BORROW = "True, but that helps the bot. It shows borrowing.";
+  const NOTE_SAME = "True, but “same everywhere” is the bot's point.";
+  const loseNote = r => REGIONS[r].win[2] === "same" ? NOTE_SAME : NOTE_BORROW;
   function bossOptions() {
-    if (st.boss && st.boss.opts) return st.boss;
+    if (st.boss && st.boss.opts && (st.boss.v === BOSS_V || st.boss.done)) return st.boss;
+    const old = st.boss || {};   // a round saved before the fix and not finished: build it again, keep its misses
     const p = picks();
-    const pool = p.filter(x => !REGIONS[x].noWin), winR = (pool.length ? pool : p)[Math.floor(Math.random() * (pool.length || 3))];
+    const pool = p.filter(x => !REGIONS[x].noWin), winR = pool.includes(old.winR) ? old.winR : (pool.length ? pool : p)[Math.floor(Math.random() * (pool.length || 3))];
     const others = p.filter(x => x !== winR);
     const opts = [
       { t: REGIONS[winR].win[0], ok: true, why: "" },
-      { t: REGIONS[others[0]].win[1], ok: false, why: "True, but that helps the bot. It shows borrowing." },
-      { t: REGIONS[others[1]].win[1], ok: false, why: "True, but that helps the bot. It shows borrowing." },
-      { t: REGIONS[winR].win[1], ok: false, why: "True, but that helps the bot. It shows borrowing." }
+      { t: REGIONS[others[0]].win[1], ok: false, why: loseNote(others[0]) },
+      { t: REGIONS[others[1]].win[1], ok: false, why: loseNote(others[1]) },
+      { t: REGIONS[winR].win[1], ok: false, why: loseNote(winR) }
     ];
-    st.boss = { winR, opts, order: shuffle([0, 1, 2, 3]), done: false, wrong: 0, hint: "" };
+    st.boss = { v: BOSS_V, winR, opts, order: shuffle([0, 1, 2, 3]), done: false, wrong: old.wrong || 0, hint: "" };
     save();
     return st.boss;
   }
@@ -717,7 +725,7 @@
           ? `<button type="button" class="opt right" disabled>✓ ${esc(B.opts[0].t)}</button>`
           : B.order.map(i => `<button type="button" class="opt" data-i="${i}">${esc(B.opts[i].t)}</button>`).join("")}</div>
         <p class="wait" id="wait" role="status"></p>
-        ${B.hint && !B.done ? `<p class="hint">🧭 ${esc(B.hint)} Look for a <b>local</b> twist or a local thing winning big.</p>` : ""}
+        ${B.hint && !B.done ? `<p class="hint">🧭 ${esc(B.hint)} Look for a place adding or keeping its <b>own twist</b>.</p>` : ""}
         ${B.done ? `${taunt("Ugh. Okay. But American stuff IS everywhere.", true)}
           <div class="reveal"><span aria-hidden="true">💡</span><p><b>Both are true.</b> Culture spreads everywhere, but places keep their own twist.</p></div>
           ${nextBtn("Finish my passport 🛂")}` : ""}
