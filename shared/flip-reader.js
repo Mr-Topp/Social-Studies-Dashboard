@@ -74,18 +74,20 @@ parts.forEach(p=>{const li=document.createElement("li");li.id="r"+p.n;li.innerHT
 
 /* ---------- checks ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// 11-30: after a miss the choices always come back in a new order (a random mix could land on the same order again).
+function mixNew(a,box){const prev=[...box.querySelectorAll(".choice")].map(b=>b.textContent).join("\u0001");let s=shuffle(a);for(let i=0;i<8&&a.length>1&&s.join("\u0001")===prev;i++)s=shuffle(a);return s}
 function renderPredict(p){if(!p.predict)return;const box=$("pchoices"+p.n),f=$("pfb"+p.n),mine=predOf(p.n);box.innerHTML="";
   p.predict.options.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=t;
     if(mine!==null){b.disabled=true;if(t===mine)b.classList.add("picked")}else b.addEventListener("click",()=>{ls.set("pred"+p.n,t);renderPredict(p);refresh()});box.appendChild(b)});
   f.className=mine!==null?"fb ok":"fb";f.textContent=mine===null?"":checkDone(p.n)?(p.predict.after||"Compare: was your prediction right?"):(p.predict.locked||"Locked in. Keep reading to see what really happened.")}
-function renderChoices(p){renderPredict(p);const c=p.check,box=$("choices"+p.n);box.innerHTML="";
-  const opts=checkDone(p.n)?[c.right]:shuffle([c.right,...c.wrong]);
+function renderChoices(p){renderPredict(p);const c=p.check,box=$("choices"+p.n);
+  const opts=checkDone(p.n)?[c.right]:mixNew([c.right,...c.wrong],box);box.innerHTML="";
   opts.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=t;
     if(checkDone(p.n)){b.classList.add("right");b.disabled=true}else{b.disabled=locked||qWaiting(p,1);b.addEventListener("click",()=>pick(p,t))}box.appendChild(b)});
   const f=$("fb"+p.n);if(checkDone(p.n)){f.className="fb ok";f.textContent=c.why}
   if(p.check2)renderChoices2(p)}
-function renderChoices2(p){const c=p.check2,box=$("choices2_"+p.n),d=check2Done(p.n),open=checkDone(p.n)||TT();box.innerHTML="";
-  (d?[c.right]:shuffle([c.right,...c.wrong])).forEach(t=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=t;
+function renderChoices2(p){const c=p.check2,box=$("choices2_"+p.n),d=check2Done(p.n),open=checkDone(p.n)||TT();const opts2=d?[c.right]:mixNew([c.right,...c.wrong],box);box.innerHTML="";
+  opts2.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=t;
     if(d){b.classList.add("right");b.disabled=true}else{b.disabled=locked||!open||qWaiting(p,2);b.addEventListener("click",()=>pick(p,t,2))}box.appendChild(b)});
   const f=$("fb2_"+p.n);if(d){f.className="fb ok";f.textContent=c.why}}
 function pick(p,t,k){const two=k===2,c=two?p.check2:p.check,f=$(two?"fb2_"+p.n:"fb"+p.n);
