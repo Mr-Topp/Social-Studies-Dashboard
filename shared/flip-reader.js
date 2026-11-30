@@ -58,6 +58,10 @@ parts.forEach(p=>{
    '<div class="flip-write" id="write'+p.n+'"><label class="prompt" for="answer'+p.n+'">'+p.prompt+'</label><p class="stem">'+p.stem+'</p>'
    +(p.stemText?'<button class="stemBtn quiet" type="button" data-for="'+p.n+'">Use the sentence starter</button>':'')+'<textarea id="answer'+p.n+'" placeholder="'+p.placeholder.replace(/"/g,"&quot;")+'"></textarea><p class="lockmsg" id="unlock'+p.n+'"></p></div>');
   qcol.appendChild(s);
+  // 11-30: when the stem area holds more than the starter (a "Know this" box, or only directions), tell the shared junk
+  // note what the real starter is. Before, "Try this starter:" showed the whole Know-this box and "Use it" pasted it in.
+  const ta=s.querySelector("#answer"+p.n),stemEl=s.querySelector(".flip-write .stem"),flat=x=>String(x||"").replace(/\s+/g," ").trim();
+  if(ta&&stemEl&&p.stemText&&!flat(stemEl.textContent).includes(flat(p.stemText)))ta.dataset.starter=p.stemText;
 });
 qcol.addEventListener("click",e=>{const b=e.target.closest(".stemBtn");if(!b)return;const p=parts[Number(b.dataset.for)-1],t=$("answer"+p.n);if(t.disabled)return;if(!t.value.trim())t.value=p.stemText;else if(!t.value.includes(p.stemText))t.value=p.stemText+" "+t.value;t.focus();const k=t.value.indexOf("___");if(k>=0)t.setSelectionRange(k,k+3);ls.set("answer"+p.n,t.value);refresh()});
 /* route strip */
