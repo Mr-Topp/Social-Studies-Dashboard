@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/graphic-reading.css?v=3">
+<link rel="stylesheet" href="../../shared/ideas-chain.css?v=1">
 <style>
 .flip-layout{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}
 .flip-stage img{min-height:0;max-height:calc(100vh - 150px)}
@@ -36,7 +37,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">World History · Part 1 · Unit 3 Day 5 · Renaissance, Reformation &amp; New Ideas</div>
 <h1>Galileo on Trial: Fact-Check the Legend</h1>
-<p class="hook"><span class="dime">1589–1642</span>A telescope, four moons, and a trial that's still argued about today. Read a real 1943 comic about Galileo, then sort the facts from the legends. 7 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1589–1642</span>A telescope, four moons, and a trial that's still argued about today. Read a real 1943 comic about Galileo, then sort the facts from the legends. 7 pages · 3 checks · 3 short answers · then start your poster. <b>About 28 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the Scientific Revolution used evidence to test old ideas, and how that challenged old authority.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.12</b> — Analyze how the Scientific Revolution and the Enlightenment created new ways of thinking and challenged traditional authority.</p>
@@ -48,7 +49,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences → build your poster column. Done = all parts green and your column filled, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Scientific Revolution</b> = when people began testing ideas about nature with evidence and experiments</li><li><b>Telescope</b> = a tube with lenses that makes faraway things look close</li><li><b>Inquisition</b> = a Church court that tried people accused of going against Church teaching</li><li><b>Retract</b> = take back something you said</li><li><b>Blasphemy</b> = disrespecting God or holy things</li><li><b>1943 comic</b> = made for American kids in the 1940s. It uses some old words and shows one point of view.</li>
@@ -172,6 +173,31 @@ buildAnswers(s){const a={Standard:"SS.9-12.WH.12","First-try correct":[1, 2, 3].
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
+<script>
+// "From Ideas to Revolutions" poster, column 1 (Fynn, 11-30): the paper Age of Revolutions project, made online.
+window.CHAIN={col:"scirev",boxes:[
+ {type:"pick",key:"A",label:"Why did it start?",q:"Why did the Scientific Revolution start? Pick the reason the comic shows.",
+  right:"New tools and tests showed old books could be wrong",wrong:["Kings paid scholars to prove the Church was right","Sailors needed better maps to find trade routes"],
+  why:"✓ Right. Galileo's tests and his telescope showed that trusted old ideas could be wrong.",hint:"Think about the wood-and-iron test and the telescope (pages 2–3)."},
+ {type:"pick",key:"B",label:"What did people want?",q:"What did thinkers like Galileo want?",
+  right:"To find the truth with evidence, not old authority",wrong:["To get rid of the Church and all its leaders","To prove Earth sits at the center of everything"],
+  why:"✓ Right. They wanted proof anyone could check. That's why Galileo sent his telescopes to other scientists.",hint:"Galileo sent his telescopes out so others could check his work (page 4)."},
+ {type:"match",key:"C",label:"Who mattered?",q:"Match each person to what they did.",
+  pairs:[["Copernicus","Said the planets circle the Sun"],["Galileo","Used a telescope to back that idea up"],["The Church court","Forced Galileo to take back his ideas"],["Isaac Newton","Used math to explain gravity"]],
+  why:"✓ All matched. Each one built on the last, even the people who pushed back.",hint:"Check the Know this boxes and page 5."},
+ {type:"order",key:"D",label:"What happened?",q:"Put these events in order, first to last.",
+  items:["Copernicus says the planets circle the Sun","Galileo's telescope finds moons circling Jupiter","A Church court makes Galileo take back his ideas","Newton uses math to explain gravity"],years:["1543","1610","1633","1687"],
+  why:"✓ Right order. About 150 years from Copernicus to Newton.",hint:"Copernicus came first and Newton came last. Look at the years in the Know this boxes."},
+ {type:"pick",key:"E",label:"What changed?",q:"What was the biggest change the Scientific Revolution left behind?",
+  right:"People began to trust evidence over old authority",wrong:["The Church lost all of its power in Europe","Everyone agreed right away that Earth moves"],
+  why:"✓ Right. The Church punished Galileo, but his way of finding the truth kept spreading.",hint:"Galileo was punished, but did his ideas stop? (pages 6–7)"},
+ {type:"visual",key:"F",label:"Add a visual",q:"Pick the comic page that best shows the Scientific Revolution. It goes on your poster.",pages:[1,2,3,4,5,6,7]},
+ {type:"write",key:"★",label:"Connection Challenge",q:"Galileo used evidence to question old ideas about the sky. What else might people start to question the same way?",
+  know:"Next time you'll meet thinkers who took Galileo's way of thinking (test it, use reason) and pointed it at new questions here on Earth.",
+  starter:"If people can use evidence to question ___, they might also question ___ because ___."}
+]};
+</script>
+<script src="../../shared/ideas-chain.js?v=1"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
 (function(){const caps=["<b>Pisa, about 1589.</b> A young professor who argues back.", "<b>Pisa.</b> The famous tower test.", "<b>Padua, 1609–1610.</b> The telescope.", "<b>1610.</b> Galileo shows Europe.", "<b>Rome, 1633.</b> The Inquisition. (The tall pointed hoods were worn at Church ceremonies in Spain and Italy for centuries.)", "<b>1633.</b> The sentence.", "<b>1633–1642.</b> Galileo's last years."];
