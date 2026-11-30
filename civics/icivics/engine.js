@@ -20,6 +20,8 @@
 //  on ANY matching word in the passage ("find the one word": the word shows up more than once); writing boxes use the
 //  short-answer rule (a phrase or a list is a full answer; set full:true on a box that needs a whole sentence); every
 //  box that needs another try is flagged at once; the same sentence pasted into two boxes is sent back.
+//  2026-11-30: one-line boxes (line:true) are checked too: one real word is enough ("Chuck Grassley", "100", "R");
+//  "idk", "no", "?" or the box's own label typed back are sent back. A box can set its own note with fix:"…".
 // =====================================================================
 (function(){
 "use strict";
@@ -230,9 +232,10 @@ function check(part){
     const v=A(pk,i,qi);
     if(q.free){ setL(pk,i,qi); return; }
     if(q.type==="write"){
-      if(!q.line && !isTestT() && window.classWritingCheck){
-        const r=window.classWritingCheck(v,{prompt:(q.ask||it.text||"").replace(/<[^>]+>/g,""), starter:q.starter||"", phrase:q.full?0:2});
+      if(!isTestT() && window.classWritingCheck){
+        const r=window.classWritingCheck(v,{prompt:q.line?"":(q.ask||it.text||"").replace(/<[^>]+>/g,""), starter:q.starter||"", phrase:q.line?1:q.full?0:2});
         let m = r && !r.ok ? (r.message||"Write a real answer in your own words.") : "";
+        if(q.line){ if(m || (q.ask && norm(v)===norm(q.ask))){ bad.push({i, m:q.fix||"Look it up and type what you find.", box:q.ask}); return; } setL(pk,i,qi); return; }
         const k = m ? "" : dupKey(v);
         if(k && seen[k]) m="You already wrote that in another box. This box needs its own answer.";
         if(m){ bad.push({i, m}); return; }
@@ -244,7 +247,8 @@ function check(part){
     const k=i+"."+qi; if(!(k in S.first[pk])) S.first[pk][k]=ok;
     if(ok) setL(pk,i,qi); else wrong.push([i,qi]);
   }));
-  FIX[pk]={}; bad.forEach(b=>{ if(!(b.i in FIX[pk])) FIX[pk][b.i]=b.m; });
+  FIX[pk]={}; bad.forEach(b=>{ if(b.i in FIX[pk]) return; const boxes=bad.filter(x=>x.i===b.i&&x.box).map(x=>x.box);
+    FIX[pk][b.i] = b.box && qsOf(part,part.items[b.i]).length>1 ? b.m.replace(/\.$/,"")+": "+boxes.join(", ")+"." : b.m; });
   if(!wrong.length && !bad.length){ save(); renderPart(); return; }
   const wrongItems=[...new Set(wrong.map(x=>x[0]))], badItems=Object.keys(FIX[pk]).map(Number);
   document.querySelectorAll(".nav .dot").forEach(d=>{ if(wrongItems.includes(+d.dataset.i)) d.classList.add("shake"); });
