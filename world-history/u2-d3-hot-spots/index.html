@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hot Spots: Korea | World History Unit 2 Day 3</title>
-<meta name="description" content="You are a world news reporter in Korea, 1950–1953. Build the chain of causes and effects, show what each side wanted, and don't print the propaganda. Then find other Cold War hot spots on a world map.">
+<title>Hot Spots: Korea &amp; Cuba | World History Unit 2 Day 3</title>
+<meta name="description" content="You are a world news reporter in Korea, 1950–1953. Build the chain of causes and effects, show what each side wanted, and don't print the propaganda. Then report the Cuban Missile Crisis, 1962, and find other Cold War hot spots on a world map.">
 <style>
 :root{--ink:#1d2430;--muted:#5b6470;--navy:#1d2b45;--olive:#4b5a2a;--olive2:#3a4720;--khaki:#efe6c8;--paper:#fffdf5;--red:#b8342a;--red2:#86231b;--gold:#e8b23a;--blue:#2f6fb3;--green:#1a6640;--try:#8a5a00;--line:#e2d8b8}
 *{box-sizing:border-box}
@@ -65,6 +65,20 @@ main{max-width:1060px;margin:auto;padding:14px 12px 96px}
 .kmap .ghost{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 5}
 .kmap .city{fill:#fff;stroke:#111;stroke-width:2}.kmap .ct{font:800 13px system-ui,Arial;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .kmap .hill{font-size:18px}.kmap .jp{font:800 11px system-ui,Arial;fill:#1d2b45}
+.cmap{display:block;width:100%;height:auto}
+.cmap .sea{fill:#bcd8ee}.cmap .oth{fill:#e6dcc3;stroke:#a89f86;stroke-width:.6}.cmap .us{fill:#5d93cf;stroke:#1d2b45;stroke-width:1.2}.cmap .cu{fill:#c94a3c;stroke:#6b1c14;stroke-width:1.4}
+.cmap .cn{font:900 14px system-ui,Arial;fill:#1d2b45;letter-spacing:.15em;paint-order:stroke;stroke:#ffffffcc;stroke-width:3px}.cmap .cn.red{fill:#fff;stroke:#6b1c14aa}
+.cmap .city{fill:#fff;stroke:#111;stroke-width:2}.cmap .ct,.cmap .lb{font:800 12px system-ui,Arial;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.cmap .lb.warn{fill:#86231b}.cmap .lb.ok{fill:#1a6640}.cmap .lb.navy{fill:#1d2b45}
+.cmap .gap{stroke:#1d2b45;stroke-width:1.5;stroke-dasharray:3 3}
+.cmap .mk{font:900 18px system-ui,Arial;fill:#1d2b45;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.cmap .mis{font-size:22px}.cmap .ship{font-size:20px}
+.cmap .reach{stroke:#86231b;stroke-width:2;stroke-dasharray:5 4}
+.cmap .ring{fill:none;stroke:#1d2b45;stroke-width:2.5;stroke-dasharray:7 5}
+.cmap .gone .mis{opacity:.35}
+.cmap .pop-in{animation:cpop .8s ease-out both}
+@keyframes cpop{0%{opacity:0}60%{opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cmap .pop-in{animation:none}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;font-weight:800;padding:4px 4px 2px;color:var(--navy)}
 .lg{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.lg.n{background:#c94a3c}.lg.s{background:#5d93cf}.lg.g{background:repeating-linear-gradient(90deg,#fff 0 4px,#1d2b45 4px 6px);border:1px solid #1d2b45}
 .bubbles{display:flex;flex-direction:column;gap:8px}
@@ -359,6 +373,7 @@ button.pin.shake{animation:pshake .45s}
 <script src="../../shared/turnin.js?v=20261105fb1"></script>
 <script src="../../shared/lang.js?v=20261103c"></script>
 <script src="worldmap.js?v=1"></script>
+<script src="cubamap.js?v=1"></script>
 <style id="chromebook-fit">/* Fynn 11-29: fit every screen on a Chromebook (1366x768 with browser bars) with no scrolling. Layout only, short screens only. */
 @media (max-height: 820px){
   .memorial{font-size:14.5px;line-height:1.25;padding:6px 10px}
@@ -403,5 +418,5 @@ button.pin.shake{animation:pshake .45s}
   <div id="app"></div>
   <div class="foot"><span>Progress saves on this device.</span><button type="button" id="restartBtn">Start over</button></div>
 </main>
-<script src="game.js?v=20261129hint"></script>
+<script src="game.js?v=20261130cuba"></script>
 </body></html>

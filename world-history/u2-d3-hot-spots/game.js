@@ -17,7 +17,7 @@
   const KEY = "wh-u2-d3-hot-spots-v2";
   const CFG = {
     assignmentId: "wh-u2-d3-hot-spots",
-    title: "World History · Unit 2 · Day 3 · Hot Spots: Korea (Why Fight Far From Home?)",
+    title: "World History · Unit 2 · Day 3 · Hot Spots: Korea & Cuba (Why Fight Far From Home?)",
     standard: "SS.9-12.WH.34, SS.9-12.WH.37",
     oldApi: "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit"
   };
@@ -172,8 +172,96 @@
           ["☭ Soviet leaders · spring 1953 (summary)", "After Stalin dies, the new Soviet leaders push China and North Korea to make a deal and end the war."],
           ["🇺🇳 UN Command · July 27, 1953 (summary)", "The armistice is signed at Panmunjom, near the 38th parallel. The guns go quiet that night."]],
         hint: "Find the source about South Korea's leader." },
-      key: "<b>Armistice</b> = an agreement to stop fighting. No peace treaty was ever signed. Korea is still split near the 38th." }
+      key: "<b>Armistice</b> = an agreement to stop fighting. No peace treaty was ever signed. Korea is still split near the 38th." },
+
+    // ---------- PART 2: CUBA, 1959–1962 (Fynn 11-30: "add something about the Cuban Missile Crisis at the end, a two-part kinda thing";
+    // chose "Part 2: Cuba chain", same moves as Korea). Map stages: see CUBA_ST / cubaSvg. ----------
+    { id: "c1", part: 2, got: "Bay of Pigs fails", date: "APR 1961", title: "Bay of Pigs", from: "castro", to: "pigs",
+      cause: "1959: Fidel Castro takes over Cuba, 90 miles from Florida. He seizes American-owned businesses and makes friends with the USSR. April 1961: about 1,400 Cuban exiles, trained and armed by the CIA, land at the Bay of Pigs.",
+      q: "What did the invasion cause?",
+      effects: ["It failed in 3 days, and Castro moved even closer to the USSR", "Castro's army gave up, and he fled to the Soviet Union for safety", "U.S. Marines landed next and took over Havana, Cuba's capital"],
+      spin: 1, spinBy: "swan",
+      hint: "Castro was still running Cuba a year later. Who would he want on his side?",
+      link: "Castro takes Cuba",
+      proof: { q: "Whose goal? Which source shows what the U.S. wanted in Cuba?",
+        sources: [
+          ["🇺🇸 CIA plan · March 1960 (summary)", "Replace Castro with a government the U.S. likes better, without the U.S. looking like it did it."],
+          ["🗺️ Map note · 1961", "The Bay of Pigs is on Cuba's south coast, across the island from Havana."],
+          ["📠 News cable · April 1961 (summary)", "Castro's forces capture about 1,200 of the invaders in three days."]],
+        hint: "Find the source that says what the U.S. was planning." },
+      key: "<b>Local goal</b>: Castro wanted to keep power. <b>Superpower goal</b>: the U.S. wanted Castro gone, secretly. The failed invasion pushed Cuba into the USSR's arms." },
+    { id: "c2", part: 2, got: "Missiles sent to Cuba", date: "MAY 1962", title: "Even the Score", from: "pigs", to: "missiles",
+      cause: "Castro fears another U.S. attack. The Soviet leader, Khrushchev, is angry too: U.S. nuclear missiles sit in Turkey, right next to the USSR. And the U.S. has far more long-range nuclear missiles than the USSR.",
+      q: "What did Khrushchev decide to do?",
+      effects: ["Secretly send nuclear missiles to Cuba, 90 miles from Florida", "Ask the UN to send peacekeepers to guard Cuba's beaches", "Tell Castro to make peace and give back the U.S. businesses"],
+      hint: "He wanted to protect Cuba AND scare the U.S. the way Turkey's missiles scared him.",
+      link: "Bay of Pigs fails",
+      proof: { q: "Whose goal? Which source shows what the SOVIET leader wanted?",
+        sources: [
+          ["☭ Khrushchev's memoir · 1970 (summary)", "Missiles in Cuba would protect Castro and give the Americans “a little of their own medicine,” like U.S. missiles in Turkey."],
+          ["🇨🇺 Fidel Castro · looking back (summary)", "Cuba said yes to the Soviet missiles to stop another U.S. invasion of the island."],
+          ["📸 U.S. spy photo · Oct. 14, 1962 (summary)", "A U-2 spy plane photographs missile launch sites being built in western Cuba."]],
+        hint: "Find the source from the Soviet leader himself." },
+      key: "Missiles in Cuba could reach Washington, D.C., in minutes. <b>Local goal</b>: Castro wanted protection. <b>Superpower goal</b>: Khrushchev wanted to even the score for U.S. missiles in Turkey." },
+    { id: "c3", part: 2, got: "Navy blockade", date: "OCT 1962", title: "Bomb or Block?", from: "missiles", to: "blockade",
+      cause: "Oct. 14, 1962: a U.S. spy plane photographs the missile sites. Kennedy's generals want to bomb them and invade Cuba. But Soviet soldiers are in Cuba, and the USSR has nuclear weapons too.",
+      q: "What did President Kennedy choose?",
+      effects: ["A Navy blockade around Cuba to stop more missiles coming in", "Bomb every missile site and invade Cuba that same week", "Let the missiles stay, so the USSR wouldn't get angry"],
+      hint: "He wanted the missiles gone, but NOT a nuclear war. Which choice does both?",
+      link: "Missiles sent to Cuba",
+      proof: { q: "Whose goal? Which source shows what KENNEDY wanted?",
+        sources: [
+          ["🇺🇸 President Kennedy on TV · Oct. 22, 1962 (summary)", "The missiles must go. U.S. Navy ships will stop any ship carrying weapons to Cuba."],
+          ["🎖️ Gen. Curtis LeMay, Air Force · Oct. 19, 1962 (summary)", "Bomb the missile sites now. He tells Kennedy a blockade is almost as bad as giving in to Hitler."],
+          ["🚢 Navy report · Oct. 24, 1962 (summary)", "Soviet ships heading for Cuba slow down and stop before the blockade line."]],
+        hint: "Find the source where the PRESIDENT speaks." },
+      key: "<b>Quarantine</b> = Kennedy's name for the blockade (a ring of Navy ships). It was firm, but it gave Khrushchev time to back down instead of starting a war." },
+    { id: "c4", part: 2, got: "The deal", date: "OCT 1962", title: "13 Days", from: "blockade", to: "deal",
+      cause: "Oct. 27, 1962, the scariest day: a Soviet missile in Cuba shoots down a U.S. spy plane, and the pilot dies. Both sides get their nuclear weapons ready. Kennedy and Khrushchev trade urgent letters.",
+      q: "How did the crisis end?",
+      effects: ["The USSR took its missiles out. The U.S. promised not to invade Cuba.", "The USSR backed down, and the U.S. gave up nothing in return", "Cuba kept the missiles but promised never to fire them first"],
+      spin: 1, spinBy: "usoff",
+      hint: "Neither side wanted a nuclear war. A deal means BOTH sides give something.",
+      link: "Navy blockade",
+      proof: { q: "Whose goal? Which source shows the deal had a SECRET part?",
+        sources: [
+          ["🇺🇸 Robert Kennedy meets the Soviet ambassador · Oct. 27, 1962 (summary)", "The U.S. will quietly take its missiles out of Turkey in a few months. This part must stay secret."],
+          ["🇨🇺 Fidel Castro · Oct. 28, 1962 (summary)", "Castro is furious. Khrushchev made the deal without asking Cuba."],
+          ["📻 Radio Moscow · Oct. 28, 1962 (summary)", "Khrushchev announces the missile sites in Cuba will be taken apart and shipped home."]],
+        hint: "Find the meeting that had to stay quiet." },
+      key: "<b>Brinkmanship</b> = pushing right to the edge of war so the other side backs down. U.S. missiles quietly left Turkey in 1963. After this scare, the two sides set up a hotline so their leaders could talk fast." }
   ];
+  const KOREA_N = ROUNDS.filter(r => (r.part || 1) === 1).length;
+  const partOf = r => (r && r.part) || 1;
+
+  // ---------- Part 2 map: Florida + Cuba close-up (cubamap.js, Natural Earth 1:50m) ----------
+  const CUBA_ST = ["castro", "pigs", "missiles", "blockade", "deal"];
+  let popFrom = null;   // the stage we just came from, so the new layer pops in
+  function cubaSvg(stage) {
+    const C = window.CUBA_MAP;
+    if (!C) return `<p class="msg try">The map didn't load. Refresh the page.</p>`;
+    const at = CUBA_ST.indexOf(stage), was = popFrom != null && CUBA_ST.indexOf(popFrom) >= 0 ? CUBA_ST.indexOf(popFrom) : at;
+    const fresh = n => at >= n && was < n ? " pop-in" : "";
+    const p = C.pts;
+    const city = (k, name, anchor, dx, dy) => `<circle cx="${p[k][0]}" cy="${p[k][1]}" r="4" class="city"/><text x="${p[k][0] + (dx || 6)}" y="${p[k][1] + (dy || 4)}" text-anchor="${anchor || "start"}" class="ct">${esc(name)}</text>`;
+    const pigs = at >= 1 ? `<g class="lay${fresh(1)}"><text x="${p.pigs[0]}" y="${p.pigs[1] + 6}" text-anchor="middle" class="mk">✖</text><text x="${p.pigs[0] + 2}" y="${p.pigs[1] + 22}" text-anchor="middle" class="lb">Bay of Pigs</text></g>` : "";
+    const gone = at >= 4;
+    const missiles = at >= 2 ? `<g class="lay${fresh(2)}${gone ? " gone" : ""}">
+        ${gone ? "" : `<line x1="${p.sancristobal[0] - 12}" y1="${p.sancristobal[1] - 10}" x2="262" y2="8" class="reach"/><text x="276" y="30" text-anchor="end" class="lb warn">Can reach</text><text x="276" y="44" text-anchor="end" class="lb warn">Washington, D.C. ↗</text>`}
+        <text x="${p.sancristobal[0] - 12}" y="${p.sancristobal[1] + 4}" text-anchor="middle" class="mis">🚀</text><text x="${p.sagua[0]}" y="${p.sagua[1] + 1}" text-anchor="middle" class="mis">🚀</text>
+        ${gone ? `<text x="276" y="30" text-anchor="end" class="lb ok">✔ Missiles shipped home</text>` : ""}</g>` : "";
+    const ring = at >= 3 ? `<g class="lay${fresh(3)}"><ellipse cx="150" cy="215" rx="140" ry="50" class="ring"/>
+        <text x="265" y="192" text-anchor="middle" class="ship">🚢</text><text x="30" y="245" text-anchor="middle" class="ship">🚢</text><text x="276" y="166" text-anchor="end" class="lb navy">Navy blockade</text></g>` : "";
+    return `<svg class="cmap" viewBox="0 0 ${C.w} ${C.h}" role="img" aria-label="Map of Florida and Cuba, 90 miles apart.">
+      <rect width="${C.w}" height="${C.h}" class="sea"/>
+      <path d="${C.paths.other}" class="oth"/><path d="${C.paths.usa}" class="us"/><path d="${C.paths.cuba}" class="cu"/>
+      <text x="112" y="62" class="cn" text-anchor="middle">FLORIDA</text><text x="190" y="214" class="cn red" text-anchor="middle">CUBA</text>
+      <line x1="${p.keywest[0]}" y1="${p.keywest[1] + 4}" x2="${p.keywest[0] - 6}" y2="${p.havana[1] - 8}" class="gap"/><text x="${p.keywest[0] - 9}" y="${p.keywest[1] + 9}" text-anchor="end" class="lb">90 miles</text>
+      ${city("miami", "Miami")}${city("havana", "Havana", "end", -6, -4)}
+      ${pigs}${missiles}${ring}
+    </svg>
+    <div class="legend"><span><i class="lg s"></i>U.S.</span><span><i class="lg n"></i>Cuba (Soviet ally)</span></div>`;
+  }
   // The made-up hot spots step (real map + real facts), after the chain.
   const SPOTS = {
     cuba: { id: "m1", name: "Cuba", group: "cuba", years: "1962",
@@ -199,15 +287,21 @@
       su: "West Berlin was a hole in its side. Millions of East Germans fled west, many through it.",
       real: "1948–49: the USSR blocked the roads, so the U.S. and Britain flew in food. 1961: the Berlin Wall.", src: "Office of the Historian" }
   };
-  const RADAR_ORDER = ["cuba", "vietnam", "afghanistan"];
+  const RADAR_ORDER = ["vietnam", "afghanistan"];   // Cuba is Part 2 now, so it starts lit on the radar
+  const RN = RADAR_ORDER.length;
   const RADAR_STEP = ROUNDS.length + 1;
   const STEPS = ROUNDS.length + 3;   // rounds, radar, ending, memo
 
   // ---------- state ----------
-  function fresh() { return { v: 1, name: "", step: 0, ph: "effect", cred: 10, wrong: {}, misses: [], links: 0, line: "split", radar: 0, done: {}, writing: {}, turnedIn: false }; }
+  function fresh() { return { v: 2, name: "", step: 0, ph: "effect", cred: 10, wrong: {}, misses: [], links: 0, line: "split", radar: 0, done: {}, writing: {}, turnedIn: false }; }
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (!st || st.v !== 1) st = fresh();
+  // v1 = before Part 2 (Cuba) was added: steps 8+ were radar/ending/memo. Send them to Part 2; keep radar finds.
+  if (st && st.v === 1) {
+    if (st.step > KOREA_N) { st.radar = Math.max(0, (st.radar || 0) - 1); st.step = st.turnedIn ? STEPS : KOREA_N + 1; st.ph = "effect"; }
+    st.v = 2;
+  }
+  if (!st || st.v !== 2) st = fresh();
   try {
     const signedIn = window.classShortName ? window.classShortName(localStorage.getItem("site-student-name") || "") : "";
     if (signedIn && st.name && signedIn.toLowerCase() !== st.name.toLowerCase()) st = fresh();
@@ -223,7 +317,7 @@
     $("hud").hidden = !on;
     if (!on) return;
     const r = ROUNDS[st.step - 1];
-    const d = (r ? r.date : st.step === RADAR_STEP ? "RADAR 1948–89" : "JUL 1953").split(" ");
+    const d = (r ? r.date : st.step === RADAR_STEP ? "RADAR 1948–89" : "1950–62").split(" ");
     $("calMo").textContent = d.length > 1 ? d[0] : "—"; $("calYr").textContent = d[d.length - 1];
     $("stepText").textContent = "Step " + Math.min(st.step, STEPS) + " of " + STEPS;
     $("stepFill").style.width = Math.round(Math.min(st.step, STEPS) / STEPS * 100) + "%";
@@ -232,18 +326,24 @@
 
   // ---------- pieces ----------
   // Propaganda desks from BOTH sides (WH.37: groups pushing their own story). All use the "press" look.
-  const WHO = { editor: ["🧑‍💼", "Your editor"], press: ["📣", "MacArthur's press office (U.S.)", "press"], beijing: ["📻", "Chinese state radio", "press"], pyongyang: ["📻", "North Korean state radio", "press"], cable: ["📠", "News cable"] };
+  const WHO = { editor: ["🧑‍💼", "Your editor"], press: ["📣", "MacArthur's press office (U.S.)", "press"], beijing: ["📻", "Chinese state radio", "press"], pyongyang: ["📻", "North Korean state radio", "press"], cable: ["📠", "News cable"],
+    swan: ["📻", "Radio Swan (secret CIA radio)", "press"], usoff: ["📣", "U.S. officials, off the record", "press"] };
   const bub = (who, text, cls) => `<div class="bub ${WHO[who][2] || who}${cls ? " " + cls : ""}"><span class="av" aria-hidden="true">${WHO[who][0]}</span><div class="bt"><b>${esc(WHO[who][1])}</b><p>${text}</p></div></div>`;
   function jobStrip(steps, now) {
     return `<ol class="job" aria-label="Your job">${steps.map((t, i) => `<li class="${i < now ? "did" : i === now ? "now" : ""}"${i === now ? ' aria-current="step"' : ""}>${esc(t)}</li>`).join("")}</ol>`;
   }
   // The chain so far (the thing students are building).
-  function chainHtml(n, newest) {
-    const pills = ROUNDS.slice(0, n).map((r, i) => `<li class="${newest && i === n - 1 ? "new" : ""}">${esc(r.got)}</li>`).join("");
-    return `<div class="chainbox"><p class="ch-h">🔗 Your cause → effect chain</p><ol class="chain"><li class="start">1945: Korea split</li>${pills}${n < ROUNDS.length ? `<li class="todo">?</li>` : ""}</ol></div>`;
+  function chainHtml(n, newest, part) {
+    part = part || 1;
+    const mine = ROUNDS.map((r, i) => [r, i]).filter(x => partOf(x[0]) === part);
+    const pills = mine.filter(x => x[1] < n).map(x => `<li class="${newest && x[1] === n - 1 ? "new" : ""}">${esc(x[0].got)}</li>`).join("");
+    const left = mine.some(x => x[1] >= n);
+    const head = part === 2 ? "🔗 Your Cuba chain" : "🔗 Your cause → effect chain";
+    const start = part === 2 ? "1959: Castro takes Cuba" : "1945: Korea split";
+    return `<div class="chainbox"><p class="ch-h">${head}</p><ol class="chain"><li class="start">${start}</li>${pills}${left ? `<li class="todo">?</li>` : ""}</ol></div>`;
   }
   function scene(o) {
-    const map = o.map === false ? "" : `<div class="map-wrap">${mapSvg({ line: st.line })}</div>`;
+    const map = o.map === false ? "" : `<div class="map-wrap${CUBA_ST.indexOf(st.line) >= 0 ? " cuba" : ""}">${CUBA_ST.indexOf(st.line) >= 0 ? cubaSvg(st.line) : mapSvg({ line: st.line })}</div>`;
     return `<section class="scene"><div class="sc-top"><h2>${esc(o.title)}</h2></div>
       ${o.job ? `<div class="sc-job">${o.job}</div>` : ""}
       <div class="board${map ? "" : " nomap"}">${map}<div class="side${o.ph ? " ph-" + o.ph : ""}">${o.body}</div></div></section>`;
@@ -299,9 +399,11 @@
     const hasProof = !!r.proof;
     const job = jobStrip(["Read what happened", "Pick what it caused", hasProof ? "Whose goal? Find the source" : "Add it to your chain"], st.ph === "effect" ? 1 : st.ph === "proof" ? 2 : 3);
     const causeCard = `<div class="cause"><span class="c-tag">⚡ CAUSE · ${esc(r.date)}</span><p>${esc(r.cause)}</p></div>`;
+    const p2 = partOf(r) === 2, ttl = p2 ? "Part 2 · Cuba: " + r.title : r.title;
+    const newPart = i === KOREA_N + 1 && st.ph === "effect" ? bub("editor", "New assignment, reporter: Cuba, 1962. This time the superpowers come close to fighting each other. Same job: build the chain and find whose goal it was.") : "";
     const pressBub = r.spin != null && st.ph === "effect" ? bub(r.spinBy || "press", "Psst, reporter. Print this: <span class=\"spinq\">“" + esc(r.effects[r.spin]) + "”</span>") : "";
     if (st.ph === "effect") {
-      app.innerHTML = scene({ title: r.title, job, ph: "effect", body: chainHtml(st.links) + causeCard + `<div id="noteSlot" role="status" aria-live="polite">${pressBub}</div>` + `<div class="pick"><p class="pick-h">🔍 ${esc(r.q)}</p><div id="pickBox"></div></div>` });
+      app.innerHTML = scene({ title: ttl, job, ph: "effect", body: newPart + chainHtml(st.links, false, partOf(r)) + causeCard + `<div id="noteSlot" role="status" aria-live="polite">${pressBub}</div>` + `<div class="pick"><p class="pick-h">🔍 ${esc(r.q)}</p><div id="pickBox"></div></div>` });
       mountPick("pickBox", r.id, r.effects, n => n === 0,
         () => { st.links++; justLinked = true; mapFrom = st.line; st.line = r.to; st.ph = hasProof ? "proof" : "done"; save(); render(); },
         n => {
@@ -317,7 +419,7 @@
     const linked = `<div class="linked${justLinked ? " slam" : ""}">✔ <b>${esc(r.effects[0])}</b></div>`;
     justLinked = false;
     if (st.ph === "proof") {
-      app.innerHTML = scene({ title: r.title, job, ph: "proof", body: chainHtml(st.links, true) + causeCard + linked + `<div id="noteSlot" role="status" aria-live="polite"></div>` + `<div class="pick proof"><p class="pick-h">📄 ${esc(r.proof.q)}</p><div id="pickBox"></div></div>` });
+      app.innerHTML = scene({ title: ttl, job, ph: "proof", body: chainHtml(st.links, true, partOf(r)) + causeCard + linked + `<div id="noteSlot" role="status" aria-live="polite"></div>` + `<div class="pick proof"><p class="pick-h">📄 ${esc(r.proof.q)}</p><div id="pickBox"></div></div>` });
       mountPick("pickBox", r.id + "p", r.proof.sources, n => n === 0,
         () => { st.ph = "done"; save(); render(); },
         () => { cred(-1); st.misses.push({ label: "Wrong source: " + r.proof.sources[0][0].replace(/^\S+\s/, "") + " showed whose goal", n: -1 }); return ""; },
@@ -325,8 +427,8 @@
       return;
     }
     const last = i === ROUNDS.length;
-    app.innerHTML = scene({ title: r.title, job, body: chainHtml(st.links, !hasProof) + causeCard + linked + (hasProof ? `<div class="linked proved">📄 Whose goal: <b>${esc(r.proof.sources[0][0])}</b></div>` : "") +
-      `<div class="reveal"><span class="nw">💡 KEY IDEA</span><p>${r.key}</p></div>` + nextBtn(last ? "Zoom out: the whole world →" : "Next event →") });
+    app.innerHTML = scene({ title: ttl, job, body: chainHtml(st.links, !hasProof, partOf(r)) + causeCard + linked + (hasProof ? `<div class="linked proved">📄 Whose goal: <b>${esc(r.proof.sources[0][0])}</b></div>` : "") +
+      `<div class="reveal"><span class="nw">💡 KEY IDEA</span><p>${r.key}</p></div>` + nextBtn(last ? "Zoom out: the whole world →" : i === KOREA_N ? "Part 2: Cuba, 1962 →" : "Next event →") });
     $("nextBtn").onclick = () => goStep(i + 1);
     const tgt = $("nextBtn"); if (tgt && tgt.scrollIntoView) setTimeout(() => { if (tgt.getBoundingClientRect().bottom > window.innerHeight - 6) tgt.scrollIntoView({ behavior: "smooth", block: "end" }); }, 60);
   }
@@ -347,9 +449,9 @@
     </svg>`;
   }
   function radarFound() {
-    const out = ["korea"];
+    const out = ["korea", "cuba"];
     RADAR_ORDER.forEach(k => { if (st.done[SPOTS[k].id]) out.push(SPOTS[k].group); });
-    if (st.radar >= 3) out.push("germany");
+    if (st.radar >= RN) out.push("germany");
     return out;
   }
   function radarBoard(clickable) {
@@ -408,8 +510,8 @@
   function radarScreen(app) {
     const job = n => jobStrip(["Read the mission", "Tap the hot spot", "See why both sides cared"], n);
     if (!window.HOTSPOT_MAP) { app.innerHTML = scene({ title: "Hot Spot Radar", map: false, body: `<p class="msg try">The map didn't load. Refresh the page.</p>` }); return; }
-    const i = Math.min(st.radar || 0, 3);
-    if (i >= 3) {
+    const i = Math.min(st.radar || 0, RN);
+    if (i >= RN) {
       const body = `<p class="rad-h">📡 Bonus hot spot: <b>Berlin</b>. No big battle, but the world held its breath.</p>` + radarBoard(false) + bothSides(SPOTS.berlin) + nextBtn("See your front page →");
       app.innerHTML = scene({ title: "Hot Spot Radar", map: false, job: job(2), body });
       $("nextBtn").onclick = () => goStep(RADAR_STEP + 1);
@@ -417,13 +519,13 @@
     }
     const key = RADAR_ORDER[i], sp = SPOTS[key];
     if (st.done[sp.id]) {
-      const body = `<p class="rad-h">✔ Found <b>${esc(sp.name)}</b>!</p>` + radarBoard(false) + bothSides(sp) + nextBtn(i < 2 ? "Next hot spot →" : "One more →");
+      const body = `<p class="rad-h">✔ Found <b>${esc(sp.name)}</b>!</p>` + radarBoard(false) + bothSides(sp) + nextBtn(i < RN - 1 ? "Next hot spot →" : "One more →");
       app.innerHTML = scene({ title: "Hot Spot Radar", map: false, job: job(2), body });
       $("nextBtn").onclick = () => { st.radar = i + 1; save(); render(); window.scrollTo(0, 0); };
       return;
     }
-    const intro = i === 0 ? `<span class="m-k">Korea wasn't the only place the superpowers fought through someone else. Find 3 more hot spots!</span>` : "";
-    const body = `<div class="mission">${intro}<span class="m-n">📡 ${i + 1} of 3</span><p>${esc(sp.mission)}</p><b>Tap it on the map.</b></div><p class="msg r-msg" id="rMsg" role="status" aria-live="polite"></p>` + radarBoard(true);
+    const intro = i === 0 ? `<span class="m-k">Korea and Cuba weren't the only Cold War hot spots. Find ${RN} more!</span>` : "";
+    const body = `<div class="mission">${intro}<span class="m-n">📡 ${i + 1} of ${RN}</span><p>${esc(sp.mission)}</p><b>Tap it on the map.</b></div><p class="msg r-msg" id="rMsg" role="status" aria-live="polite"></p>` + radarBoard(true);
     app.innerHTML = scene({ title: "Hot Spot Radar", map: false, job: job(1), body });
     mountRadar(key, () => render());
   }
@@ -437,14 +539,15 @@
   };
   const endKey = () => st.cred >= 9 ? "legend" : st.cred >= 6 ? "solid" : "spun";
   function endingScreen(app) {
-    const body = `<div class="front"><p class="masthead" aria-hidden="true">THE WORLD DISPATCH · KOREA 1950–1953</p>
-        <div class="headline"><span class="e-big" aria-hidden="true">📰</span><h3>${esc("Korea's Hot War, Start to Finish")}</h3></div>
-        <p>${esc("You reported the whole war as one chain: Korea split into two rival halves, the North invaded, the UN defended the South, MacArthur landed at Inchon, China attacked, the war got stuck in a stalemate, Truman fired MacArthur, and an armistice stopped the shooting. Then you tracked the Cold War to more hot spots: Cuba, Vietnam, Afghanistan, and Berlin.")}</p>
-        ${chainHtml(ROUNDS.length)}</div>
+    const body = `<div class="front"><p class="masthead" aria-hidden="true">THE WORLD DISPATCH · KOREA 1950–53 · CUBA 1962</p>
+        <div class="headline"><span class="e-big" aria-hidden="true">📰</span><h3>${esc("Two Hot Spots, Start to Finish")}</h3></div>
+        <p>${esc("You reported the Korean War as one chain: Korea split into two rival halves, the North invaded, the UN defended the South, MacArthur landed at Inchon, China attacked, the war got stuck in a stalemate, Truman fired MacArthur, and an armistice stopped the shooting. In Cuba, the Bay of Pigs failed, the USSR sent missiles, Kennedy blockaded the island, and a deal ended the crisis. Then you tracked the Cold War to Vietnam, Afghanistan, and Berlin.")}</p>
+        ${chainHtml(ROUNDS.length, false, 1)}${chainHtml(ROUNDS.length, false, 2)}</div>
       <div class="memorial"><p class="m-h">THE REAL COST</p>
         <p>🕯️ Millions of Koreans died, many of them civilians.</p><p>🕯️ Hundreds of thousands of Chinese soldiers died.</p>
         <p>🕯️ About 36,500 Americans died, plus soldiers from Britain, Turkey, and other UN countries.</p>
-        <p>🗺️ Korea is still split near the 38th parallel today. The U.S. and the USSR never fought each other head-on.</p>
+        <p>🗺️ Korea is still split near the 38th parallel today.</p>
+        <p>☢️ In Cuba, the world came closer to nuclear war than ever before. One American pilot, Maj. Rudolf Anderson, died when his spy plane was shot down. The U.S. and the USSR never fought each other head-on.</p>
         <p class="src">U.S. Department of Defense; Office of the Historian. South Korea was ruled by dictators until 1987 and is now a democracy. North Korea is still a communist dictatorship.</p></div>
       <div class="reveal"><span class="nw">💡 NEXT TIME</span><p><b>Korea → Vietnam (Day 6)</b>: another split country, another hot spot. But this time the fight starts as a fight for freedom from France.</p></div>` + nextBtn("Write your story →");
     app.innerHTML = scene({ title: "Your Front Page", map: false, job: jobStrip(["See your front page", "Read the real cost", "Write your story"], 1), body });
@@ -539,11 +642,11 @@
   function title(app) {
     app.innerHTML = `<section class="title-card"><div class="t-grid"><div class="t-left">
         <p class="t-kick">World History · Unit 2 · Day 3</p>
-        <h1>Hot Spots: Korea</h1>
-        <p class="hook">1950. You report for a world news service. Two superpowers are fighting in Korea, without fighting each other. Don't print the propaganda (one side's story, told to make itself look good).</p>
-        <ol class="how"><li><b>Pick</b> what each event caused</li><li><b>Find</b> whose goal it was</li><li><b>Spot</b> other hot spots on a world map</li></ol>
-        <div class="t-chips"><span>🔗 7 events</span><span>🎯 4 goals</span><span>📡 3 map finds</span><span>⏱️ 20 min</span></div>
-        <p class="goal"><b>Goal:</b> explain why the U.S. and USSR backed sides in wars far from home, what each side wanted, and where other hot spots were.</p>
+        <h1>Hot Spots: Korea &amp; Cuba</h1>
+        <p class="hook">1950. You report for a world news service. Two superpowers are fighting in Korea, without fighting each other. Then, in 1962, they almost fight for real over Cuba. Don't print the propaganda (one side's story, told to make itself look good).</p>
+        <ol class="how"><li><b>Pick</b> what each event caused (Korea, then Cuba)</li><li><b>Find</b> whose goal it was</li><li><b>Spot</b> other hot spots on a world map</li></ol>
+        <div class="t-chips"><span>🔗 11 events</span><span>🎯 8 goals</span><span>📡 2 map finds</span><span>⏱️ 30 min</span></div>
+        <p class="goal"><b>Goal:</b> explain why the U.S. and USSR backed sides in wars far from home, what each side wanted, how Cuba almost became a nuclear war, and where other hot spots were.</p>
         <div class="t-start"><label for="nameBox">Your name</label>
         <div class="t-row"><input id="nameBox" maxlength="60" autocomplete="off" placeholder="First name + last initial (like Jordan M.)" value="${esc(st.name)}">
         <button type="button" class="go start" id="startBtn">Start →</button></div>
@@ -565,6 +668,7 @@
     first = false;
     const app = $("app");
     if (st.step < 1) { hud(); return title(app); }
+    popFrom = mapFrom;
     if (st.step <= ROUNDS.length) roundScreen(app, st.step);
     else if (st.step === RADAR_STEP) radarScreen(app);
     else if (st.step === RADAR_STEP + 1) endingScreen(app);
@@ -600,18 +704,18 @@
     (window.classTestHooks = window.classTestHooks || []).push({
       count: () => STEPS,
       index: () => Math.max(0, Math.min(st.step, STEPS) - 1),
-      label: i => i < ROUNDS.length ? (i + 1) + ". " + ROUNDS[i].title : i === ROUNDS.length ? "Hot Spot Radar" : i === ROUNDS.length + 1 ? "Your front page" : "Write your story",
+      label: i => i < ROUNDS.length ? (i + 1) + ". " + (partOf(ROUNDS[i]) === 2 ? "Cuba: " : "") + ROUNDS[i].title : i === ROUNDS.length ? "Hot Spot Radar" : i === ROUNDS.length + 1 ? "Your front page" : "Write your story",
       go: i => {
         if (!st.name) st.name = "Test T.";
         // Fill in earlier rounds as solved so the chain and map look right.
         st.links = Math.min(i, ROUNDS.length);
         const r = ROUNDS[i];
-        st.line = r ? r.from : "stale";
+        st.line = r ? r.from : "deal";
         st.step = i + 1; st.ph = "effect"; save(); render(); window.scrollTo(0, 0);
       },
       solve: () => {
         if (st.step === RADAR_STEP) {
-          const k = RADAR_ORDER[Math.min(st.radar || 0, 3)];
+          const k = RADAR_ORDER[Math.min(st.radar || 0, RN)];
           if (!k) { goStep(RADAR_STEP + 1); return; }
           if (!st.done[SPOTS[k].id]) st.done[SPOTS[k].id] = true; else st.radar = (st.radar || 0) + 1;
           save(); render(); return;
