@@ -41,7 +41,13 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 </style>
 <script src="../../shared/assignments.js?v=20261129dd1"></script><script src="../../shared/turnin.js?v=20261128t3"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script>
-</head><body>
+<style>/* Presidents book fix boxes (Fynn, 11-30) */
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.pbk-kn{background:#eef2f6}.pbk-kn::before{content:"Know this: ";font-weight:800;color:#18364a}
+</style></head><body>
 <!-- Fynn 11/29/26: MAIN reading for U.S. History Part 1 Unit 1 Day 1 (the 1953 comic "Who Got the Promise?" is now the alternate). Same flip-reader layout as Nazi Invasion and Titanic.
      13 pages from Fynn's own scan in My Scans ("I Survived - The American Revolution, 1776 - Scanned Copy"): book pp. 11, 26, 27, 69, 76, 77, 78, 84, 85, 146,
      plus three real-history pages from the back of the book (A More Crowded Land / The Thirteen Colonies; Growing Anger / War Erupts; Equality for All?).
@@ -53,7 +59,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <header class="gr-head" data-years="1776"><div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 1 · Day 1 · The Road to Independence</div>
 <h1>I Survived: The American Revolution</h1>
-<p class="hook"><span class="dime">1776</span>Nathan is 11 and stuck living with a cruel uncle who loves King George and enslaves a woman named Eliza and her son. When Nathan runs away to New York, he lands right in the middle of the war. 13 pages · 9 checks · 1 short answer. <b>About 25 minutes.</b></p>
+<p class="hook"><span class="dime">1776</span>Nathan is 11 and stuck living with a cruel uncle who loves King George and enslaves a woman named Eliza and her son. When Nathan runs away to New York, he lands right in the middle of the war. 15 pages · 11 checks · 1 short answer. <b>About 30 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain why the colonies broke away from Britain, what the Declaration of Independence promised, and who that promise left out.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.2</b> — Analyze diverse ideologies through primary and secondary sources, noting the impact on social, economic, and political institutions.</p>
@@ -64,7 +70,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <nav class="route" aria-label="Your progress"><ol id="flipRoute"></ol></nav>
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages in order → get each check right → write 2–3 sentences in part 5. Done = 5 green parts, then turn in at the bottom. The yellow line above each page tells you what's going on.</p>
+<p class="intro-line"><b>How it works:</b> read the comic pages in order → get each check right → write 2–3 sentences in part 5. Done = 6 green parts, then turn in at the bottom. The yellow line above each page tells you what's going on.</p>
 <p class="content-note"><span><strong>Content note:</strong> This is historical fiction. Nathan, Uncle Storch, Eliza, Theo, and Martin are made up, but slavery in the colonies and Black soldiers in the Revolution were real. The book shows enslaved people and talks about a slave auction.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help"><li><b>Colony</b> = land ruled by a faraway country</li><li><b>Patriots</b> = colonists who wanted a new, free country</li><li><b>Loyalists</b> = colonists who stayed loyal to King George</li><li><b>Taxes</b> = money people must pay to the government</li><li><b>Enslaved</b> = owned by another person and forced to work, with no rights</li><li><b>Declaration</b> = an official statement</li><li><b>Consent of the governed</b> = power comes from the people agreeing to it</li><li><b>Contradiction</b> = a gap between what you say and what you do</li></ul></details>
@@ -72,7 +78,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 </section>
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from I Survived: The American Revolution, 1776">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel · 13 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel · 15 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
@@ -86,7 +92,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Pages from <i>I Survived: The American Revolution, 1776</i>, the graphic novel, by Lauren Tarshis (Scholastic Graphix). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. Fact file: the Declaration of Independence (1776), National Archives.</p>
+<p class="credits">Pages from <i>I Survived: The American Revolution, 1776</i>, the graphic novel, by Lauren Tarshis (Scholastic Graphix). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. Fact file: the Declaration of Independence (1776), National Archives. Presidents chapter: pages from a kids' book about the U.S. presidents (about 2015), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong or out of date.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
@@ -107,12 +113,12 @@ window.FLIP={
   "https://drive.google.com/thumbnail?id=1ZVZKZojnw25bmIsL-4NOx2xjH0A3_eXP&sz=w1600",
   "https://drive.google.com/thumbnail?id=1_r8UeQLElL5Eeunly4n4BbUc2VILe0GI&sz=w1600",
   "https://drive.google.com/thumbnail?id=1t4F6n3hqk9axva5DWPYexWHdrUCMMSzP&sz=w1600"
-],
+, "https://drive.google.com/thumbnail?id=1WHJ56XUMwF3kkZgtbiN6Vq2G9lmMgGgf&sz=w1600", "https://drive.google.com/thumbnail?id=1J_wbzSRHvEldTniYUCDk2zwzjF8S5O75&sz=w1600"],
  "title": "Pages from I Survived: The American Revolution, 1776 (the graphic novel)",
  "prefix": "ush-p1u1d1-revolution-flip-",
- "pages": 13,
+ "pages": 15,
  "readSeconds": 12,
- "pageSeconds": {"4": 30, "5": 30, "13": 30},
+ "pageSeconds": {"14": 30,"15": 30,"4": 30, "5": 30, "13": 30},
  "lockSeconds": 10,
  "lockSteps": [10, 20, 30],
  "qReadWps": 2.5,
@@ -132,7 +138,7 @@ window.FLIP={
   "Comic page (book page 85). Black soldiers dig in the camp. Nathan thinks about the Declaration of Independence.",
   "Comic page (book page 146). Months later, Nathan gets a letter about his uncle and what it means for Eliza and Theo.",
   "Real-history page from the back of the book: Equality for All? A painting of the signing of the Declaration, the Declaration itself, and photos of Dr. Martin Luther King Jr., women marching for the right to vote, and Native American leaders in 1925."
- ],
+ , "Kids' book page: George Washington, 1st president, 1789\u20131797. He led the Continental Army for six years and helped win independence, was elected unanimously twice, and had to figure out the power of the presidency. Fun facts: false teeth, cherry pie, Mount Rushmore.", "Kids' book page: Thomas Jefferson, 3rd president, 1801\u20131809. He wrote the Declaration of Independence, was a farmer, lawyer, architect, musician, and inventor, founded the University of Virginia, and made the Louisiana Purchase. A blue box says he wrote 'All men are created equal' even though he owned slaves."],
  "assignmentId": "ush-p1u1-d1-i-survived-revolution",
  "api": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
  "lockedText": "This box opens when you get the check right.",
@@ -296,10 +302,43 @@ window.FLIP={
     "msg": "Name ONE group that was left out (like enslaved people, women, or Native Americans) and back it up with a person or fact from the reading, like Martin, Eliza, or 1920."
    }
   }
- ],
+ ,
+{
+ "short": "Founders",
+ "title": "6. Two founders in a kids' book",
+ "check": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-kn\">Washington also enslaved people at his home, Mount Vernon. His will set free the 123 people he owned.</span></span>What did Washington do <b>before</b> he was president?",
+  "right": "Led the Continental Army and helped win independence",
+  "wrong": [
+   "Wrote the Declaration of Independence in 1776",
+   "Signed a peace deal to stay loyal to King George",
+   "Ran the colony of Virginia as its royal governor"
+  ],
+  "why": "✓ Correct. He led the army for six years and helped the colonies beat powerful Great Britain. Jefferson, on the next page, wrote the Declaration.",
+  "hint": "Read the first few sentences of the long paragraph.",
+  "page": 14,
+  "tag": "Reading check · Reader page 14"
+ },
+ "check2": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">Jefferson did not like slavery.</span><span class=\"pbk-br\">He called slavery wrong, but he enslaved more than 600 people in his life and freed only a few.</span></span>The Declaration says \"All men are created equal.\" Why do historians call that promise unfinished?",
+  "right": "The man who wrote it enslaved people himself",
+  "wrong": [
+   "Jefferson took those words out before it was signed",
+   "King George made the colonies add those words",
+   "It only counted people who lived in Virginia"
+  ],
+  "why": "✓ Correct. That's the gap from part 5: the promise didn't cover enslaved people, women, or Native Americans yet.",
+  "hint": "Read the blue Did You Know box, then the Book says / Really box.",
+  "tag": "Second check · Reader page 15"
+ },
+ "from": 14,
+ "to": 15,
+ "ref": "Reader pages 14–15"
+}
+],
 questions:["(Check) How does Uncle Storch feel about the Patriots, and who is Eliza to him?", "(Check) What did Papa's crew hate about being part of England?", "(Check) Who helped build America but had no rights?", "(Check) Why were many colonists getting angry at Britain?", "(Check) What happened in 1775?", "(Check) What did the Americans prove, even when they lost?", "(Check) What did the Declaration of Independence tell the world?", "(Check) According to the Declaration, where does a fair government get its power?", "(Check) Why is Martin saving his army pay?", "Who did the Declaration's promise that all men are created equal leave out?"],
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 9 checks and 1 answer. You're done.",
+successText:"Turned in! Your teacher got your 11 checks and 1 answer. You're done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  const mc=[1,2,3,4,5].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
@@ -321,10 +360,19 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
  a["Reading checks"]="9 of 9 correct · tries: "+[1,2,3,4,5].map(t1).join(", ")+" · second checks: "+[1,2,3,4].map(t2).join(", ");return a}
 };
 </script>
+<script>/* Presidents book chapter (Fynn, 11-30): part 6 is checks only. */
+(function(){const F=window.FLIP,N=6,v0=F.validate,b0=F.buildAnswers,L=["[US.1] (Check) Presidents book: what did Washington do before he was president?", "[US.2] (Check) Presidents book: why is 'all men are created equal' unfinished?"];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N};return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),t1=s.tries(N)||1,t2=s.tries2(N)||1,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+(t1===1)+(t2===1))+" of "+(+y+2));
+ a[L[0]]=ft(t1);a[L[1]]=ft(t2);
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+2)+" of "+(+y+2)+" correct")+" · presidents book: "+t1+", "+t2;
+ return a}})();
+</script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption above each page.
-(function(){const caps=["<b>Connecticut, 1776.</b> Nathan's papa died at sea, so Nathan lives with his rich uncle, <b>Mr. Storch</b>. The American colonies are at war with Britain.", "Nathan thinks back to his papa's ship and what the sailors argued about.", "What will the war change for Nathan? For Eliza and her son <b>Theo</b>?", "<b>Real history</b> from the back of the book. How did the thirteen colonies start, and who ruled them?", "<b>Real history.</b> Why did colonists get angry, and how did the war start?", "Nathan runs away to New York City and finds <b>Paul Dobbins</b>, his papa's old sailor friend, now a soldier in the American army.", "Paul tells Nathan how the first year of the war went.", "Then Paul tells Nathan big news from July.", "Paul asks Nathan to stay with his regiment, the Connecticut Fifth.", "In the army camp, Nathan makes a friend: <b>Martin</b>.", "Nathan watches the Black soldiers in his regiment work.", "<b>Months later.</b> Nathan heads home with news.", "<b>Real history</b> from the back of the book. Tap <b>Make page bigger</b> to read the small print."];
+(function(){const caps=["<b>Connecticut, 1776.</b> Nathan's papa died at sea, so Nathan lives with his rich uncle, <b>Mr. Storch</b>. The American colonies are at war with Britain.", "Nathan thinks back to his papa's ship and what the sailors argued about.", "What will the war change for Nathan? For Eliza and her son <b>Theo</b>?", "<b>Real history</b> from the back of the book. How did the thirteen colonies start, and who ruled them?", "<b>Real history.</b> Why did colonists get angry, and how did the war start?", "Nathan runs away to New York City and finds <b>Paul Dobbins</b>, his papa's old sailor friend, now a soldier in the American army.", "Paul tells Nathan how the first year of the war went.", "Then Paul tells Nathan big news from July.", "Paul asks Nathan to stay with his regiment, the Connecticut Fifth.", "In the army camp, Nathan makes a friend: <b>Martin</b>.", "Nathan watches the Black soldiers in his regiment work.", "<b>Months later.</b> Nathan heads home with news.", "<b>Real history</b> from the back of the book. Tap <b>Make page bigger</b> to read the small print.", "<b>A second book: a kids' book about the presidents.</b> George Washington, the general who became the first president.", "<b>Thomas Jefferson</b>, who wrote the Declaration of Independence. Read the blue box carefully."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();

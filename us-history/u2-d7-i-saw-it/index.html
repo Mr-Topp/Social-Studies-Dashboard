@@ -24,12 +24,18 @@
 body.reading-now .choices{opacity:.45;pointer-events:none}
 </style>
 <script src="../../shared/assignments.js?v=20261105fb1"></script><script src="../../shared/turnin.js?v=20261105fb1"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script>
-</head><body>
+<style>/* Presidents book fix boxes (Fynn, 11-30) */
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.pbk-kn{background:#eef2f6}.pbk-kn::before{content:"Know this: ";font-weight:800;color:#18364a}
+</style></head><body>
 <!-- 11/29/26 (Fynn: "straight to what they need for the test"): both writing prompts now use the test's "___ changed the war because..." Explain It (US.32 in part 2, US.29 in part 5); Manhattan Project (Form B Q12), Nagasaki + Aug. 15 surrender (Q12), arms race (Level 4) added. -->
 <header class="gr-head" data-years="1945"><div class="gr-wrap">
 <div class="kicker">U.S. History · Unit 2 · Day 7 · How the War with Japan Ended</div>
 <h1>I Saw It: A Survivor Draws Hiroshima</h1>
-<p class="hook">Keiji Nakazawa was six years old and less than a mile from the bomb. He grew up to draw comics, and this is his true story. 8 checks + 2 short answers. <b>About 35 minutes.</b></p>
+<p class="hook">Keiji Nakazawa was six years old and less than a mile from the bomb. He grew up to draw comics, and this is his true story. 10 checks + 2 short answers. <b>About 40 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the atomic bomb ended World War II, what it did to the people of Hiroshima, and the arguments for and against using it.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.29</b> — Evaluate the multiple causes and effects of World War II.</p><p><b>Standard SS.9-12.US.32</b> — Evaluate the impact of inventions and technological innovations on American society and culture.</p>
@@ -41,7 +47,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>You're reading a survivor's own story.</b> For each part: <b>read</b> the page on the left → get the <b>check</b> right → answer the next question. Done = 5 green parts (8 checks + 2 short answers), then turn in at the bottom.</p>
+<p class="intro-line"><b>You're reading a survivor's own story.</b> For each part: <b>read</b> the page on the left → get the <b>check</b> right → answer the next question. Done = 6 green parts (8 checks + 2 short answers), then turn in at the bottom.</p>
 <p class="content-note"><span><strong>Content note:</strong> This is a true story. It shows people badly burned, a family trapped in a fire, dead bodies in the ruins, a baby who dies, and human remains. Take a break if you need one, and talk to Mr. Toppert if it's a lot.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
@@ -52,7 +58,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from I Saw It by Keiji Nakazawa">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>I Saw It (1972, English 1982) · 10 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>I Saw It (1972, English 1982) · 11 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
 <div class="flip-stage"><img id="flipImg" alt="" src="https://drive.google.com/thumbnail?id=1uvNt29ACkJFn98Ro9diStg8fOhduR8bc&sz=w1600" referrerpolicy="no-referrer"></div>
@@ -68,20 +74,21 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Pages: Keiji Nakazawa, <i>I Saw It: The Atomic Bombing of Hiroshima</i> (Japan, 1972; English edition, Educomics, 1982), from Mr. Toppert's own copy. The pages are kept in his school Google Drive and open only for Linn-Mar accounts. They are for this class only, so please don't copy or share them.</p>
+<p class="credits">Pages: Keiji Nakazawa, <i>I Saw It: The Atomic Bombing of Hiroshima</i> (Japan, 1972; English edition, Educomics, 1982), from Mr. Toppert's own copy. The pages are kept in his school Google Drive and open only for Linn-Mar accounts. They are for this class only, so please don't copy or share them. Presidents chapter: pages from a kids' book about the U.S. presidents (about 2015), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong or out of date.</p>
 </section>
 </div></div></main>
 <p style="text-align:center;margin:28px 0 18px"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page" referrerpolicy="no-referrer"></div>
 <script>
 window.FLIP={
-title:"Pages from I Saw It by Keiji Nakazawa",prefix:"ush-u2-d7-isawit2-",pages:20,readSeconds:8,lockSeconds:8,
-pageUrls:["https://drive.google.com/thumbnail?id=1uvNt29ACkJFn98Ro9diStg8fOhduR8bc&sz=w1600", "https://drive.google.com/thumbnail?id=1mnz9guyms-8PYnTf0izyG7wqsEKY9lI6&sz=w1600", "https://drive.google.com/thumbnail?id=13hR6-NmUEKe8t-YSJmSF6kMgWuMZQONI&sz=w1600", "https://drive.google.com/thumbnail?id=1cB8GkD0sorbAu4Q-gjALnTcAbA06MbVL&sz=w1600", "https://drive.google.com/thumbnail?id=1yEduWIpdfaqfUPbKnfSKA2b8VYdRbe3v&sz=w1600", "https://drive.google.com/thumbnail?id=1-RJjwuzhbF0FXwlAQbJpB4PfkgY-7PRx&sz=w1600", "https://drive.google.com/thumbnail?id=1eP-wTggI8TOF_lXy5HWix2o4l2rH_bdg&sz=w1600", "https://drive.google.com/thumbnail?id=19svis_eLlX9a0oRyy0nXeak7IuIeKJOn&sz=w1600", "https://drive.google.com/thumbnail?id=18yL9vUQgiEt6H42HZa-FLDZfeTMvFRty&sz=w1600", "https://drive.google.com/thumbnail?id=1xRlQV-MV-cRxJdPV5x2BL43WeanosWio&sz=w1600", "https://drive.google.com/thumbnail?id=1DhV5YejZ0ae181FbVZvbFKEZ0N_LYLU3&sz=w1600", "https://drive.google.com/thumbnail?id=1kIVLJ6rBix7PczEcPG8EMrrzxjM_UkZF&sz=w1600", "https://drive.google.com/thumbnail?id=1jh9Crvc4lUOVfoj5jwPooUeqqkLAG-Pm&sz=w1600", "https://drive.google.com/thumbnail?id=170uM-GhzmpqoFucgsDZwkSBNYviv7p-e&sz=w1600", "https://drive.google.com/thumbnail?id=1nCNnR8u_oHsGK2MXM3gDZqlNdgq4t8ev&sz=w1600", "https://drive.google.com/thumbnail?id=1Nfp9MX-lzppYtrmOxeFDrIk9Xh74BwT2&sz=w1600", "https://drive.google.com/thumbnail?id=1KUIuuv2RJUjTA5bylR4jrcovpeof1cPR&sz=w1600", "https://drive.google.com/thumbnail?id=1CZ4e6CT6RHo6sDdUdGtjvgEMgU5uyaWW&sz=w1600", "https://drive.google.com/thumbnail?id=1y6iNbqvGG-Z_Gupry1ZIvgVUFaRL6OCC&sz=w1600", "https://drive.google.com/thumbnail?id=1fVKS9UZYDxoZHzKOJX2VO1tEpsbbfU-9&sz=w1600"],
-alts:["Wartime Hiroshima: daily air raids and almost no food for Keiji's family.", "Morning of August 6, 1945: an air raid alarm, then the all clear.", "8:15 a.m.: the flash knocks Keiji out.", "Keiji wakes to find his neighborhood flattened.", "Keiji runs home through fire and screaming, burned people. His house is burning, and a neighbor recognizes him.", "Keiji finds his mother alive in the street.", "Keiji's mother tries to free her trapped family.", "Fire spreads and his mother cannot save them.", "A neighbor tells Keiji's mother it's too late: the fire is coming. She wants to die with her family, but he pulls her away. Keiji learns his father, sister, and brother died in the fire.", "That night: burned survivors fill the streets.", "Corpses lie everywhere. Soldiers hand out rice balls, but the smell makes people sick. Keiji's mother gives birth to a baby girl on the road.", "His older brother comes back. Cremation smoke rises all over Hiroshima. Keiji's mother sends him to dig up his father's, sister's, and brother's bones.", "Keiji and his brother ride a bike through the city: Hiroshima has been burned flat. Charred bodies lie in the ruins and in water tanks.", "Weeks later: radiation sickness, and the family digs through their burned house.", "They find the bones and carry them home in a bucket. Keiji feels real grief for the first time. Cremation fires burn for nearly a month.", "The war ends August 15, 1945, and the family is left poor.", "The family has nothing. His mother has no milk for baby Tomoko, so they feed her rice broth. They eat grass, clams, and seaweed.", "Tomoko dies. They cremate her on the beach in an orange crate. Keiji's hair falls out, and the family builds a shack in the ruins.", "Years later, Keiji's mother dies. After her cremation there are no bones left, only ashes. He blames the radiation.", "Years later: Keiji's mother dies, and he vows to draw about the bomb."],
+title:"Pages from I Saw It by Keiji Nakazawa",prefix:"ush-u2-d7-isawit2-",pages:21,
+pageSeconds:{"21": 30},readSeconds:8,lockSeconds:8,
+pageUrls:["https://drive.google.com/thumbnail?id=1uvNt29ACkJFn98Ro9diStg8fOhduR8bc&sz=w1600", "https://drive.google.com/thumbnail?id=1mnz9guyms-8PYnTf0izyG7wqsEKY9lI6&sz=w1600", "https://drive.google.com/thumbnail?id=13hR6-NmUEKe8t-YSJmSF6kMgWuMZQONI&sz=w1600", "https://drive.google.com/thumbnail?id=1cB8GkD0sorbAu4Q-gjALnTcAbA06MbVL&sz=w1600", "https://drive.google.com/thumbnail?id=1yEduWIpdfaqfUPbKnfSKA2b8VYdRbe3v&sz=w1600", "https://drive.google.com/thumbnail?id=1-RJjwuzhbF0FXwlAQbJpB4PfkgY-7PRx&sz=w1600", "https://drive.google.com/thumbnail?id=1eP-wTggI8TOF_lXy5HWix2o4l2rH_bdg&sz=w1600", "https://drive.google.com/thumbnail?id=19svis_eLlX9a0oRyy0nXeak7IuIeKJOn&sz=w1600", "https://drive.google.com/thumbnail?id=18yL9vUQgiEt6H42HZa-FLDZfeTMvFRty&sz=w1600", "https://drive.google.com/thumbnail?id=1xRlQV-MV-cRxJdPV5x2BL43WeanosWio&sz=w1600", "https://drive.google.com/thumbnail?id=1DhV5YejZ0ae181FbVZvbFKEZ0N_LYLU3&sz=w1600", "https://drive.google.com/thumbnail?id=1kIVLJ6rBix7PczEcPG8EMrrzxjM_UkZF&sz=w1600", "https://drive.google.com/thumbnail?id=1jh9Crvc4lUOVfoj5jwPooUeqqkLAG-Pm&sz=w1600", "https://drive.google.com/thumbnail?id=170uM-GhzmpqoFucgsDZwkSBNYviv7p-e&sz=w1600", "https://drive.google.com/thumbnail?id=1nCNnR8u_oHsGK2MXM3gDZqlNdgq4t8ev&sz=w1600", "https://drive.google.com/thumbnail?id=1Nfp9MX-lzppYtrmOxeFDrIk9Xh74BwT2&sz=w1600", "https://drive.google.com/thumbnail?id=1KUIuuv2RJUjTA5bylR4jrcovpeof1cPR&sz=w1600", "https://drive.google.com/thumbnail?id=1CZ4e6CT6RHo6sDdUdGtjvgEMgU5uyaWW&sz=w1600", "https://drive.google.com/thumbnail?id=1y6iNbqvGG-Z_Gupry1ZIvgVUFaRL6OCC&sz=w1600", "https://drive.google.com/thumbnail?id=1fVKS9UZYDxoZHzKOJX2VO1tEpsbbfU-9&sz=w1600", "https://drive.google.com/thumbnail?id=1lgXEzubNv-G2dhcE8OurVl-iA63qXHFG&sz=w1600"],
+alts:["Wartime Hiroshima: daily air raids and almost no food for Keiji's family.", "Morning of August 6, 1945: an air raid alarm, then the all clear.", "8:15 a.m.: the flash knocks Keiji out.", "Keiji wakes to find his neighborhood flattened.", "Keiji runs home through fire and screaming, burned people. His house is burning, and a neighbor recognizes him.", "Keiji finds his mother alive in the street.", "Keiji's mother tries to free her trapped family.", "Fire spreads and his mother cannot save them.", "A neighbor tells Keiji's mother it's too late: the fire is coming. She wants to die with her family, but he pulls her away. Keiji learns his father, sister, and brother died in the fire.", "That night: burned survivors fill the streets.", "Corpses lie everywhere. Soldiers hand out rice balls, but the smell makes people sick. Keiji's mother gives birth to a baby girl on the road.", "His older brother comes back. Cremation smoke rises all over Hiroshima. Keiji's mother sends him to dig up his father's, sister's, and brother's bones.", "Keiji and his brother ride a bike through the city: Hiroshima has been burned flat. Charred bodies lie in the ruins and in water tanks.", "Weeks later: radiation sickness, and the family digs through their burned house.", "They find the bones and carry them home in a bucket. Keiji feels real grief for the first time. Cremation fires burn for nearly a month.", "The war ends August 15, 1945, and the family is left poor.", "The family has nothing. His mother has no milk for baby Tomoko, so they feed her rice broth. They eat grass, clams, and seaweed.", "Tomoko dies. They cremate her on the beach in an orange crate. Keiji's hair falls out, and the family builds a shack in the ruins.", "Years later, Keiji's mother dies. After her cremation there are no bones left, only ashes. He blames the radiation.", "Years later: Keiji's mother dies, and he vows to draw about the bomb.", "Kids' book page: Harry S. Truman, 33rd president, 1945\u20131953. He took office suddenly when Roosevelt died and acted quickly to end World War II. He supported the new United Nations and the creation of Israel, and helped rebuild countries damaged in the war."],
 assignmentId:"ush-u2-d7-i-saw-it",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 8 checks and 2 answers. You're done.",
+successText:"Turned in! Your teacher got your 10 checks and 2 answers. You're done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
  {
@@ -228,6 +235,39 @@ parts:[
   "stemText": "The atomic bombs changed the war because they led to ___. But Nakazawa's story shows ___.",
   "placeholder": "The atomic bombs changed the war because they led to ___. But Nakazawa's story shows ___."
  }
+,
+{
+ "short": "Truman",
+ "title": "6. The president who decided",
+ "check": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">He took charge and acted quickly to end World War II.</span><span class=\"pbk-br\">That meant ordering atomic bombs dropped on Hiroshima (August 6, 1945) and Nagasaki (August 9). Japan surrendered days later.</span></span>Why does this kids' book say so little about how Truman ended the war?",
+  "right": "It skips the hard part: the atomic bombs",
+  "wrong": [
+   "Truman had nothing to do with ending the war",
+   "The war ended before Truman was president",
+   "Japan surrendered before any bombs were used"
+  ],
+  "why": "✓ Correct. You just read what the bomb did to Keiji's family. Books for young kids often leave that out.",
+  "hint": "Read the Book says / Really box, then think about what you just read in I Saw It.",
+  "page": 21,
+  "tag": "Reading check · Reader page 21"
+ },
+ "check2": {
+  "q": "Once the fighting was over, what new group did Truman support?",
+  "right": "The United Nations",
+  "wrong": [
+   "The League of Nations",
+   "The Soviet Union",
+   "The Axis Powers"
+  ],
+  "why": "✓ Correct. The UN started in 1945 so countries could solve problems without another world war.",
+  "hint": "Read the sentence that starts 'Once the fighting was over.'",
+  "tag": "Second check · Reader page 21"
+ },
+ "from": 21,
+ "to": 21,
+ "ref": "Reader page 21"
+}
 ],
 questions:["(Check) Why were people out in the open when the bomb fell?","How did this new technology change the war? Compare it to the air raids before.","(Check) What does reader page 10 show about the city that night?","(Check) What was making people sick who came into Hiroshima after the bomb?","(Check) What does Keiji see when he rides through Hiroshima?","(Check) When did the war end, and what did the bomb leave the family with?","How did the atomic bombs change the war? Say what they led to, then use Nakazawa's story for one argument against them."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
@@ -249,6 +289,15 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
  a["[US.29, US.32] "+q[6]]=s.answer(5);
  a["Reading checks"]="8 of 8 correct · tries: "+[1,2,3,4,5].map(t1).join(", ")+" · second checks: "+[1,3,4].map(t2).join(", ");return a}
 };
+</script>
+<script>/* Presidents book chapter (Fynn, 11-30): part 6 is checks only. */
+(function(){const F=window.FLIP,N=6,v0=F.validate,b0=F.buildAnswers,L=["[US.29] (Check) Presidents book: what the kids' book leaves out", "[US.29] (Check) Presidents book: the new group Truman supported"];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N};return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),t1=s.tries(N)||1,t2=s.tries2(N)||1,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+(t1===1)+(t2===1))+" of "+(+y+2));
+ a[L[0]]=ft(t1);a[L[1]]=ft(t2);
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+2)+" of "+(+y+2)+" correct")+" · presidents book: "+t1+", "+t2;
+ return a}})();
 </script>
 <script src="../../shared/flip-reader.js?v=5overlap"></script>
 <script>

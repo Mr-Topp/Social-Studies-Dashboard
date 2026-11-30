@@ -31,12 +31,18 @@
 body.reading-now .choices{opacity:.45;pointer-events:none}
 @media (max-height:780px) and (min-width:700px){.gr-head{padding:10px 0 8px}.gr-head .kicker{font-size:.68rem;padding:2px 8px}.gr-head h1{font-size:1.9rem;margin:5px 0 4px}.gr-head .hook{font-size:.95rem;margin:0 0 6px;max-width:none}.gr-head .goal{padding:6px 12px;font-size:.93rem}.gr-head .std-details{display:inline-block;margin:6px 22px 0 0;vertical-align:top}.gr-head .std-details[open]{display:block}.gr-head nav{display:inline-block}.gr-head .back{margin-top:6px}.gr-main{padding-top:6px}.gr-main>.card:first-child{padding:10px 16px;margin:6px 0 10px}.gr-main>.card:first-child .intro-line{margin:0 0 4px}}
 </style>
-<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script></head><body>
+<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script><style>/* Presidents book fix boxes (Fynn, 11-30) */
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.pbk-kn{background:#eef2f6}.pbk-kn::before{content:"Know this: ";font-weight:800;color:#18364a}
+</style></head><body>
 <header class="gr-head" data-years="1789">
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 1 Day 4 · Founding &amp; Citizenship</div>
 <h1>Stop the Power Grab</h1>
-<p class="hook"><span class="dime">1787–1791</span>They just got rid of a king. How do you stop the next leader from becoming one? Read the 1953 comic's answer and figure out who won the fight. 3 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1787–1791</span>They just got rid of a king. How do you stop the next leader from becoming one? Read the 1953 comic's answer and figure out who won the fight. 5 pages · 5 checks · 3 short answers. <b>About 25 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the Constitution limits power and why people demanded a Bill of Rights.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.2</b> — Analyze diverse ideologies through primary and secondary sources, noting the impact on social, economic, and political institutions.</p><p><b>Standard SS.9-12.US.3</b> — Assess the impact of exemplary Americans who displayed civic virtues in the creation of the United States of America.</p>
@@ -58,9 +64,10 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from the 1953 comic A Picture Story of the United States">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A real 1953 comic · 3 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A real 1953 comic · 5 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
-<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
+<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg" referrerpolicy="no-referrer"></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="flip-cap">Click the page to make it bigger.</p>
 </section>
@@ -74,19 +81,21 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Comic: <i>A Picture Story of the United States</i> (1953), made for the United States Information Service, a U.S. government agency. Public domain. Scan: University of Nebraska–Lincoln Libraries, educational comics collection, via the Internet Archive.</p>
+<p class="credits">Comic: <i>A Picture Story of the United States</i> (1953), made for the United States Information Service, a U.S. government agency. Public domain. Scan: University of Nebraska–Lincoln Libraries, educational comics collection, via the Internet Archive. Presidents chapter: pages from a kids' book about the U.S. presidents (about 2015), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong or out of date.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
-<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
+<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page" referrerpolicy="no-referrer"></div>
 <script>
 window.FLIP={
-title:"Pages from the 1953 comic A Picture Story of the United States",prefix:"ush-p1u1d4-rights-comic-",pages:3,readSeconds:8,lockSeconds:8,
-alts:["Reader page 1. A box says the Constitution took effect in 1789, but not all citizens were satisfied. One man reads: It says that Congress shall make the laws, that the President shall enforce them, that the Supreme Court shall act as a check on both. Thus we need not fear a concentration of power. The other man answers: Nevertheless, the people's rights require greater protection!", "Reader page 2. Two years later, ten amendments drafted by James Madison were added, known as the Bill of Rights. A scroll lists: Freedom of religion, freedom of speech, freedom of the press, freedom of assembly, sanctity of the home.", "Reader page 3. Alexander Hamilton, Secretary of the Treasury, founded the Federalist Party, which believed in strong central government. Thomas Jefferson, Secretary of State, headed the opposition party, which favored dividing authority among the states."],
+title:"Pages from the 1953 comic A Picture Story of the United States",prefix:"ush-p1u1d4-rights-comic-",pages:5,
+pageSeconds:{"4": 30,"5": 30},
+pageUrls:["pages/p-01.jpg", "pages/p-02.jpg", "pages/p-03.jpg", "https://drive.google.com/thumbnail?id=1JNlI641HO0iNw7mKcNtwHTySAFS_E_jA&sz=w1600", "https://drive.google.com/thumbnail?id=12Z4gNDPrwOxaZvIRXc9hvme1qIfJNoI5&sz=w1600"],readSeconds:8,lockSeconds:8,
+alts:["Reader page 1. A box says the Constitution took effect in 1789, but not all citizens were satisfied. One man reads: It says that Congress shall make the laws, that the President shall enforce them, that the Supreme Court shall act as a check on both. Thus we need not fear a concentration of power. The other man answers: Nevertheless, the people's rights require greater protection!", "Reader page 2. Two years later, ten amendments drafted by James Madison were added, known as the Bill of Rights. A scroll lists: Freedom of religion, freedom of speech, freedom of the press, freedom of assembly, sanctity of the home.", "Reader page 3. Alexander Hamilton, Secretary of the Treasury, founded the Federalist Party, which believed in strong central government. Thomas Jefferson, Secretary of State, headed the opposition party, which favored dividing authority among the states.", "Kids' book page: James Madison, 4th president, 1809\u20131817. He is responsible for the Constitution and the Bill of Rights and is called the Father of the Constitution. He was president in the War of 1812, when the British burned the White House.", "Kids' book page: John Adams, 2nd president, 1797\u20131801. He was the first vice president, avoided war with France, and died on July 4, 1826, the same day as Jefferson. He was the first president to live in the White House."],
 assignmentId:"ush-p1u1-d4-rights-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 3 checks and 3 answers. You are done.",
+successText:"Turned in! Your teacher got your 5 checks and 3 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -161,6 +170,39 @@ parts:[
 "stemText": "___ keeps the government from getting too much power because ___. For example, ___.",
 "placeholder": "___ keeps the government from getting too much power because ___. For example, ___."
 }
+,
+{
+ "short": "Founders",
+ "title": "4. The Father of the Constitution, and the 2nd president",
+ "check": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">Madison was the first president to wear long pants.</span><span class=\"pbk-br\">Nobody can prove that. It's a fun story, not a real fact.</span></span>Why do people call Madison \"the Father of the Constitution\"?",
+  "right": "He wrote much of the Constitution and the Bill of Rights",
+  "wrong": [
+   "He was the very first president under the Constitution",
+   "He was the first to sign the Declaration of Independence",
+   "He led the army that won the Revolutionary War"
+  ],
+  "why": "✓ Correct. Madison drew up much of the plan and later wrote the Bill of Rights, the first 10 amendments, to protect freedoms from a too-powerful government.",
+  "hint": "Read the first two sentences of the paragraph.",
+  "page": 4,
+  "tag": "Reading check · Reader page 4"
+ },
+ "check2": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-kn\">Adams led the <b>Federalists</b>. Jefferson led the <b>Democratic-Republicans</b>. They were the first two political parties.</span></span>When Adams became president, what does the book call one of his biggest wins?",
+  "right": "Keeping the U.S. out of a war with France",
+  "wrong": [
+   "Moving the capital city from New York to Boston",
+   "Writing the Bill of Rights with James Madison",
+   "Buying the Louisiana Territory from France"
+  ],
+  "why": "✓ Correct. A brand-new country with a small army could not afford a war. Adams chose peace, even though many in his own party wanted to fight.",
+  "hint": "Read the middle of the paragraph, after 'When Adams became president.'",
+  "tag": "Second check · Reader page 5"
+ },
+ "from": 4,
+ "to": 5,
+ "ref": "Reader pages 4–5"
+}
 ],
 questions:["The second man says \"the people's rights require greater protection.\" Which side was he on, and what did he want?", "Who won the fight to approve the Constitution: Federalists, Anti-Federalists, or both? Explain why.", "Pick ONE: separation of powers, checks and balances, federalism, or the Bill of Rights. Explain how it stops a power grab, with one example from the comic."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
@@ -171,10 +213,19 @@ buildAnswers(s){const a={Standard:"SS.9-12.US.2, SS.9-12.US.3","First-try correc
  this.questions.forEach((q,i)=>a[q]=s.answer(i+1));a["Reading checks"]="3 of 3 correct · tries: "+[1, 2, 3].map(i=>s.tries(i)||1).join(", ");return a}
 };
 </script>
+<script>/* Presidents book chapter (Fynn, 11-30): part 4 is checks only. */
+(function(){const F=window.FLIP,N=4,v0=F.validate,b0=F.buildAnswers,L=["[US.2] (Check) Presidents book: why is Madison the Father of the Constitution?", "[US.3] (Check) Presidents book: Adams's biggest win"];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N};return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),t1=s.tries(N)||1,t2=s.tries2(N)||1,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+(t1===1)+(t2===1))+" of "+(+y+2));
+ a[L[0]]=ft(t1);a[L[1]]=ft(t2);
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+2)+" of "+(+y+2)+" correct")+" · presidents book: "+t1+", "+t2;
+ return a}})();
+</script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
-(function(){const caps=["<b>1789.</b> The Constitution is the law now, but people still argue about it.", "<b>1791.</b> The Bill of Rights is added.", "<b>1790s.</b> The first two political parties form."];
+(function(){const caps=["<b>1789.</b> The Constitution is the law now, but people still argue about it.", "<b>1791.</b> The Bill of Rights is added.", "<b>1790s.</b> The first two political parties form.", "<b>A second book: a kids' book about the presidents.</b> James Madison, the 4th president.", "<b>John Adams</b>, the 2nd president and the first vice president."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();

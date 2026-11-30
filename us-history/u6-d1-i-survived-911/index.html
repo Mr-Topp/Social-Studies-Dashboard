@@ -41,7 +41,13 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 </style>
 <script src="../../shared/assignments.js?v=20261129dd1"></script><script src="../../shared/turnin.js?v=20261128t3"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script>
-</head><body>
+<style>/* Presidents book fix boxes (Fynn, 11-30) */
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.pbk-kn{background:#eef2f6}.pbk-kn::before{content:"Know this: ";font-weight:800;color:#18364a}
+</style></head><body>
 <!-- Fynn 11/28-29/26: "I want all the I Survived ones to look like my usual readings." Rebuilt from the read-it-in-Schoology version into the usual flip-reader
      layout (same as Nazi Invasion and Titanic). Same 5 parts, same 8 checks and 2 short answers (US.52, US.56), same assignment ID so turn-ins stay together.
      26 pages from Fynn's own scan in My Scans ("I Survived - The Attacks of September 11, 2001 - Scanned Copy"): book pp. 71-78, 89-96, 114-117, 126, 130-132,
@@ -56,7 +62,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <header class="gr-head" data-years="2001"><div class="gr-wrap">
 <div class="kicker">U.S. History · Unit 6 · Day 1 · Modern America</div>
 <h1>I Survived: September 11, 2001</h1>
-<p class="hook"><span class="dime">9/11/2001</span>A normal Tuesday morning in New York. Then everything changes. 34 pages · 12 checks · 2 short answers. <b>About 45 minutes.</b></p>
+<p class="hook"><span class="dime">9/11/2001</span>A normal Tuesday morning in New York. Then everything changes. 35 pages · 14 checks · 2 short answers. <b>About 50 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain what happened on September 11, 2001, how firefighters and the Flight 93 passengers showed civic virtue (putting others first), why the U.S. went to war in Afghanistan, and what the 9/11 Commission found about the warnings before and the changes after.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.52</b> — Evaluate American foreign policy after the Cold War.</p>
@@ -68,7 +74,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <nav class="route" aria-label="Your progress"><ol id="flipRoute"></ol></nav>
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages in order → get each check right → write 1–2 sentences in parts 4 and 5. Done = 7 green parts, then turn in at the bottom. The yellow line above a page tells you what's going on.</p>
+<p class="intro-line"><b>How it works:</b> read the comic pages in order → get each check right → write 1–2 sentences in parts 4 and 5. Done = 8 green parts, then turn in at the bottom. The yellow line above a page tells you what's going on.</p>
 <p class="content-note"><span><strong>Content note:</strong> <b>Lucas is made up. The attacks are real.</b> Nearly 3,000 people died on 9/11, but these pages show no one hurt up close. It's a kids' book, so part of your job is to catch what it gets wrong. <b>Parts 6–7</b> switch to a second book, <i>The 9/11 Report: A Graphic Adaptation</i>, a comic version of the real government report. Its pages are packed with small print, so tap <b>Make page bigger</b>. Reader page 27 shows a bombed building, and one rude word is covered.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
@@ -88,7 +94,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 </section>
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from I Survived the Attacks of September 11, 2001">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>Two graphic novels · 34 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>Two graphic novels · 35 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
@@ -102,7 +108,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Pages from <i>I Survived the Attacks of September 11, 2001: The Graphic Novel</i> (2021), by Lauren Tarshis, art by Corey Egbert (Graphix/Scholastic). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Parts 6–7: <i>The 9/11 Report: A Graphic Adaptation</i> (2006), by Sid Jacobson and Ernie Colón (Hill and Wang), pages from Mr. Toppert's own copy, kept in the same Linn-Mar-only folder. Used for classroom teaching. Fact files: 9/11 Commission Report (2004); FDNY; Brown University Costs of War project.</p>
+<p class="credits">Pages from <i>I Survived the Attacks of September 11, 2001: The Graphic Novel</i> (2021), by Lauren Tarshis, art by Corey Egbert (Graphix/Scholastic). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Parts 6–7: <i>The 9/11 Report: A Graphic Adaptation</i> (2006), by Sid Jacobson and Ernie Colón (Hill and Wang), pages from Mr. Toppert's own copy, kept in the same Linn-Mar-only folder. Used for classroom teaching. Fact files: 9/11 Commission Report (2004); FDNY; Brown University Costs of War project. Presidents chapter: pages from a kids' book about the U.S. presidents (about 2015), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong or out of date.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
@@ -144,12 +150,12 @@ window.FLIP={
   "https://drive.google.com/thumbnail?id=1ShfsDZZzZIzpf1LtBULwxhAjld_NNe8k&sz=w1600",
   "https://drive.google.com/thumbnail?id=1-bdfP-YbX3TQR46c8-ovN5IeoamCRx8O&sz=w1600",
   "https://drive.google.com/thumbnail?id=1MguzpWWFzaph89crXub1F1-m2HSn8uiL&sz=w1600"
- ],
+ , "https://drive.google.com/thumbnail?id=1wweizBkom4GH_yf-07ZS4O2M_Lg6stG5&sz=w1600"],
  "title": "Pages from I Survived the Attacks of September 11, 2001 (the graphic novel)",
  "prefix": "ush-u6-d1-911-flip-",
- "pages": 34,
+ "pages": 35,
  "readSeconds": 12,
- "pageSeconds": {
+ "pageSeconds": {"35": 30,
   "25": 40,
   "26": 40,
   "27": 30,
@@ -205,7 +211,7 @@ window.FLIP={
   "Book page 105. President Bush speaks to Congress on Sept. 20, 2001. Military plans for Afghanistan are approved, and the war (Operation Enduring Freedom) begins Oct. 7.",
   "Book page 130. Organizing America's defenses: a new Director of National Intelligence and the new Department of Homeland Security.",
   "Book page 131. Postscript: the 9/11 Commission's 2005 report card, grading the government's response with letter grades A through F."
- ],
+ , "Kids' book page: George W. Bush, 43rd president, 2001\u20132009. He won one of the closest elections in history. The biggest event of his presidency was the September 11, 2001 attacks. He signed the Patriot Act, and the U.S. went to war in Afghanistan and Iraq."],
  "assignmentId": "ush-u6-d1-i-survived-911",
  "api": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
  "lockedText": "This box opens when you get the check right.",
@@ -432,9 +438,42 @@ window.FLIP={
     "hint": "Find \"Privacy and civil liberties oversight board\" in the middle column. A D is a bad grade. What was that board supposed to protect?"
    }
   }
- ],
+ ,
+{
+ "short": "The president",
+ "title": "8. The president on 9/11",
+ "check": {
+  "q": "After the attacks, what law does the book say Bush signed?",
+  "right": "The Patriot Act, giving the government more power to fight terror",
+  "wrong": [
+   "The Homeland Act, closing every airport in the country for a year",
+   "The Peace Act, bringing all U.S. troops home from overseas",
+   "The Freedom Act, ending all government spying on phone calls"
+  ],
+  "why": "✓ Correct. That's the safety-vs.-freedom trade-off from part 7: more power to catch terrorists, less privacy for everyone.",
+  "hint": "Read the end of the long paragraph.",
+  "page": 35,
+  "tag": "Reading check · Reader page 35"
+ },
+ "check2": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">The U.S. went to war in Afghanistan and Iraq to fight terrorism.</span><span class=\"pbk-br\">Afghanistan's Taliban government hid al-Qaeda, the group behind 9/11. Iraq had nothing to do with 9/11. The U.S. invaded Iraq in 2003 over weapons that were never found.</span></span>Which war was aimed at the people who planned 9/11?",
+  "right": "Afghanistan, where al-Qaeda had its bases",
+  "wrong": [
+   "Iraq, where the 19 hijackers were trained",
+   "Both wars, because Iraq helped plan the attacks",
+   "Neither one, since al-Qaeda was in Europe"
+  ],
+  "why": "✓ Correct. Part 7 showed it too: Richard Clarke's memo found no strong link between Iraq and 9/11.",
+  "hint": "Read the Book says / Really box above the question.",
+  "tag": "Second check · Reader page 35"
+ },
+ "from": 35,
+ "to": 35,
+ "ref": "Reader page 35"
+}
+],
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 12 checks and 2 answers. You are done.",
+successText:"Turned in! Your teacher got your 14 checks and 2 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 questions:["(Check) What did Lucas realize after the 10-60 call?", "(Check) Why was it a big deal that firefighters went up the stairs?", "(Check) Where were the other two crashes on 9/11?", "(Check) Why did Flight 93 crash in a field?", "Pick the 9/11 firefighters or the Flight 93 passengers: what did they do, what did they risk, and who did it help?", "(Check) Why did al-Qaeda attack, and why did the U.S. go to war in Afghanistan in 2001?", "Why did the U.S. use military force in Afghanistan in 2001, and what happened?", "(Check) What did the U.S. do after the 1998 embassy bombings?", "(Check) Why didn't leaders strike bin Laden in Kandahar?", "(Check) What did Clarke's memo find about Iraq and 9/11?", "(Check) What did the report card's D for the privacy board tell you?"],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
@@ -465,10 +504,19 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
  a["Reading check tries"]="main checks: "+[1,2,3,4,5,6,7].map(t1).join(", ")+" · second checks: "+[1,2,3,6,7].map(t2).join(", ")+" (1 = right on first try)";return a}
 };
 </script>
+<script>/* Presidents book chapter (Fynn, 11-30): part 8 is checks only. */
+(function(){const F=window.FLIP,N=8,v0=F.validate,b0=F.buildAnswers,L=["[US.56] (Check) Presidents book: the law Bush signed after 9/11", "[US.56] (Check) Presidents book: which war targeted the 9/11 planners"];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N};return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),t1=s.tries(N)||1,t2=s.tries2(N)||1,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+(t1===1)+(t2===1))+" of "+(+y+2));
+ a[L[0]]=ft(t1);a[L[1]]=ft(t2);
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+2)+" of "+(+y+2)+" correct")+" · presidents book: "+t1+", "+t2;
+ return a}})();
+</script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption above each page.
-(function(){const caps=["<b>New York City, Tuesday morning, September 11, 2001.</b> Lucas skipped school to visit his <b>Uncle Benny</b> at the firehouse.", "", "", "", "", "", "", "Listen for Uncle Benny's call.", "<b>Later that morning.</b> Lucas is home alone, watching the news on TV.", "", "Watch what the firefighters are doing.", "", "", "", "", "", "", "Lucas and his dad run for cover.", "", "Inside the dust cloud.", "", "<b>Back at the firehouse.</b> Hours of waiting, and news on TV. (Reader page 22 has no page number printed. In your teacher's scan it was out of order; it goes here.)", "Firefighters come back, one by one.", "Hours pass. One person is still missing.", "<b>Real history</b> from the back of the book: the morning, minute by minute. Tap <b>Make page bigger</b> to read the small print.", "<b>Real history</b> from the back of the book: what came next.", "<b>A second book: The 9/11 Report (comic version).</b> 1998, three years before 9/11. Al-Qaeda bombs two U.S. embassies in Africa.", "<b>August 1998.</b> The U.S. strikes back.", "<b>1998–1999.</b> Talks with the Taliban, then secret missions.", "<b>1999.</b> A chance to get bin Laden in Kandahar, Afghanistan.", "<b>Right after 9/11.</b> Did Iraq have anything to do with it?", "<b>September 20, 2001.</b> President Bush speaks to Congress. The war in Afghanistan begins October 7.", "<b>After 9/11.</b> New offices to protect the country.", "<b>2005.</b> The 9/11 Commission grades how the government did. Tap <b>Make page bigger</b> to read the grades."];
+(function(){const caps=["<b>New York City, Tuesday morning, September 11, 2001.</b> Lucas skipped school to visit his <b>Uncle Benny</b> at the firehouse.", "", "", "", "", "", "", "Listen for Uncle Benny's call.", "<b>Later that morning.</b> Lucas is home alone, watching the news on TV.", "", "Watch what the firefighters are doing.", "", "", "", "", "", "", "Lucas and his dad run for cover.", "", "Inside the dust cloud.", "", "<b>Back at the firehouse.</b> Hours of waiting, and news on TV. (Reader page 22 has no page number printed. In your teacher's scan it was out of order; it goes here.)", "Firefighters come back, one by one.", "Hours pass. One person is still missing.", "<b>Real history</b> from the back of the book: the morning, minute by minute. Tap <b>Make page bigger</b> to read the small print.", "<b>Real history</b> from the back of the book: what came next.", "<b>A second book: The 9/11 Report (comic version).</b> 1998, three years before 9/11. Al-Qaeda bombs two U.S. embassies in Africa.", "<b>August 1998.</b> The U.S. strikes back.", "<b>1998–1999.</b> Talks with the Taliban, then secret missions.", "<b>1999.</b> A chance to get bin Laden in Kandahar, Afghanistan.", "<b>Right after 9/11.</b> Did Iraq have anything to do with it?", "<b>September 20, 2001.</b> President Bush speaks to Congress. The war in Afghanistan begins October 7.", "<b>After 9/11.</b> New offices to protect the country.", "<b>2005.</b> The 9/11 Commission grades how the government did. Tap <b>Make page bigger</b> to read the grades.", "<b>A third book: a kids' book about the presidents.</b> George W. Bush, president on September 11, 2001."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();

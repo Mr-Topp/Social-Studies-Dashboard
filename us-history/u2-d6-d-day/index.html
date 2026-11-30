@@ -41,7 +41,13 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 </style>
 <script src="../../shared/assignments.js?v=20261129dd1"></script><script src="../../shared/turnin.js?v=20261128t3"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script>
-</head><body>
+<style>/* Presidents book fix boxes (Fynn, 11-30) */
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.pbk-kn{background:#eef2f6}.pbk-kn::before{content:"Know this: ";font-weight:800;color:#18364a}
+</style></head><body>
 <!-- Fynn 11/29/26: new main reading for U.S. History Unit 2 Day 6 "How Did the Allies Beat Germany?" (Arsenal Race becomes the alternate).
      Same flip-reader layout as Nazi Invasion and Titanic. 18 pages from Fynn's own scan in My Scans ("I Survived - The Battle of D-Day, 1944 - Scanned Copy"):
      book pp. 14, 23, 32, 67, 69, 70, 73, 75, 76, 90, 92, 107, 117, 118, 121, 126, 141, plus the left half of the "Invasion and Beyond" real-history spread.
@@ -54,7 +60,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <header class="gr-head" data-years="1944"><div class="gr-wrap">
 <div class="kicker">U.S. History · Unit 2 · Day 6 · How Did the Allies Beat Germany?</div>
 <h1>I Survived: The Battle of D-Day</h1>
-<p class="hook"><span class="dime">1944</span>Paul lives in a small French town on the coast of Normandy, under Nazi rule. One night, he gets pulled into a secret mission the night before the biggest invasion in history. 18 pages · 9 checks · 1 short answer. <b>About 30 minutes.</b></p>
+<p class="hook"><span class="dime">1944</span>Paul lives in a small French town on the coast of Normandy, under Nazi rule. One night, he gets pulled into a secret mission the night before the biggest invasion in history. 19 pages · 11 checks · 1 short answer. <b>About 35 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how D-Day changed the war: how the Allies pulled it off, and what it led to.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.29</b> — Evaluate the multiple causes and effects of World War II.</p>
@@ -64,7 +70,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <nav class="route" aria-label="Your progress"><ol id="flipRoute"></ol></nav>
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages in order → get each check right → write 2–3 sentences in part 5. Done = 5 green parts, then turn in at the bottom. The yellow line above each page tells you what's going on.</p>
+<p class="intro-line"><b>How it works:</b> read the comic pages in order → get each check right → write 2–3 sentences in part 5. Done = 6 green parts, then turn in at the bottom. The yellow line above each page tells you what's going on.</p>
 <p class="content-note"><span><strong>Content note:</strong> This is historical fiction. Paul, his town, and the mission are made up, but D-Day is real. Some pages show war violence, like soldiers being shot on the beach (reader page 15). The worst scenes are left out.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help"><li><b>Allies</b> = the countries fighting Germany, like the U.S., Britain, Canada, and the Soviet Union</li><li><b>Nazis</b> = Hitler's party, which ruled Germany</li><li><b>Normandy</b> = a part of northern France on the sea</li><li><b>Resistance</b> = French people who secretly fought the Nazis</li><li><b>Invasion</b> = an army forcing its way into a place</li><li><b>Paratrooper</b> = a soldier who jumps out of a plane with a parachute</li><li><b>Nebelwerfer</b> (NAY-bul-vair-fer) = a German rocket cannon</li><li><b>BBC</b> = Britain's radio news, sent out from London</li><li><b>Mines</b> = bombs hidden in the ground that blow up when stepped on</li></ul></details>
@@ -72,7 +78,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 </section>
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from I Survived: The Battle of D-Day, 1944">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel · 18 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel · 19 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
@@ -86,7 +92,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Pages from <i>I Survived: The Battle of D-Day, 1944</i>, the graphic novel, by Lauren Tarshis, art by Brian Churilla (Scholastic Graphix). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. Fact files: The National WWII Museum; Imperial War Museums.</p>
+<p class="credits">Pages from <i>I Survived: The Battle of D-Day, 1944</i>, the graphic novel, by Lauren Tarshis, art by Brian Churilla (Scholastic Graphix). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. Fact files: The National WWII Museum; Imperial War Museums. Presidents chapter: pages from a kids' book about the U.S. presidents (about 2015), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong or out of date.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
@@ -112,12 +118,12 @@ window.FLIP={
   "https://drive.google.com/thumbnail?id=1ezbnd_1lUf7Xfsp41Y0fD8AkYVZIjz7e&sz=w1600",
   "https://drive.google.com/thumbnail?id=1ib0advyV1j4VOamzIjcA6b-J_mI81akZ&sz=w1600",
   "https://drive.google.com/thumbnail?id=1WBKV-fCG5elmJUXOOM7f7rKIDtITllHJ&sz=w1600"
-],
+, "https://drive.google.com/thumbnail?id=11nM_CBOLo4s-H-nCsHMQS5zsl8jYaDW4&sz=w1600"],
  "title": "Pages from I Survived: The Battle of D-Day, 1944 (the graphic novel)",
  "prefix": "ush-u2d6-dday-flip-",
- "pages": 18,
+ "pages": 19,
  "readSeconds": 12,
- "pageSeconds": {"18": 30},
+ "pageSeconds": {"19": 30,"18": 30},
  "lockSeconds": 10,
  "lockSteps": [10, 20, 30],
  "qReadWps": 2.5,
@@ -142,7 +148,7 @@ window.FLIP={
   "Comic page (book page 126). Three days later, Paul and Maman listen to a BBC report about the Allied landings on a radio powered by a bicycle.",
   "Comic page (book page 141). Fifteen years after the war, grown-up Paul sits outside. A picture shows his town in ruins in the weeks after D-Day.",
   "Real-history page from the back of the book: The Invasion and Beyond. Photos of American troops in a landing craft, French people welcoming Allied troops, American planes bombing Germany, and newspapers announcing Germany's surrender, with short notes about what happened after D-Day."
- ],
+ , "Kids' book page: Dwight D. Eisenhower, 34th president, 1953\u20131961. He was a World War II hero, a five-star general who commanded the U.S. and Allied forces. As president he ended the Korean War, started the interstate highways, signed the bill creating NASA, and the Supreme Court ordered schools to integrate."],
  "assignmentId": "ush-u2-d6-d-day",
  "api": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
  "lockedText": "This box opens when you get the check right.",
@@ -306,10 +312,43 @@ window.FLIP={
     "msg": "Say what D-Day led to (like freeing France or pushing into Germany) and ONE fact that shows how it worked (like the ships, the troops, or the Resistance)."
    }
   }
- ],
+ ,
+{
+ "short": "Ike",
+ "title": "6. The general in charge of D-Day",
+ "check": {
+  "q": "<span class=\"pbk\"><span class=\"pbk-kn\">Eisenhower was the general in charge of <b>D-Day</b>, June 6, 1944: about 156,000 Allied troops landed in Normandy, France.</span></span>What was Eisenhower's job in World War II?",
+  "right": "Commanding the U.S. and Allied forces",
+  "wrong": [
+   "Building planes in a factory back home",
+   "Leading the Navy in the Pacific Ocean",
+   "Running for president during the war"
+  ],
+  "why": "✓ Correct. As the five-star general in charge, he planned and gave the order for the D-Day invasion you just read about.",
+  "hint": "Read the first sentence of the paragraph.",
+  "page": 19,
+  "tag": "Reading check · Reader page 19"
+ },
+ "check2": {
+  "q": "Eisenhower was a war hero. What does the book say he believed about war?",
+  "right": "It should be avoided if at all possible",
+  "wrong": [
+   "It was the best way to settle every argument",
+   "Only generals should get to decide about it",
+   "The U.S. should never have entered WWII"
+  ],
+  "why": "✓ Correct. He saw how many soldiers died. As president, he ended the Korean War.",
+  "hint": "Read the sentence that starts 'Even though he was a war hero.'",
+  "tag": "Second check · Reader page 19"
+ },
+ "from": 19,
+ "to": 19,
+ "ref": "Reader page 19"
+}
+],
 questions:["(Check) Which big Ally was beating Germany from the east?", "(Check) What does reader page 3 show about France before D-Day?", "(Check) Where did the Allies land on D-Day?", "(Check) How does Mr. Leon describe the invasion?", "(Check) Which U.S. general led D-Day?", "(Check) What do Eisenhower's two D-Day messages show about him?", "(Check) How do the Resistance and the battleships both help the soldiers?", "(Check) About how many Allied soldiers landed on D-Day?", "(Check) What does the BBC report three days later?", "How did D-Day change the war? Say what it led to and one fact that shows how it worked."],
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 9 checks and 1 answer. You're done.",
+successText:"Turned in! Your teacher got your 11 checks and 1 answer. You're done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
  const mc=[1,2,3,4,5].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
@@ -331,10 +370,19 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
  a["Reading checks"]="9 of 9 correct · tries: "+[1,2,3,4,5].map(t1).join(", ")+" · second checks: "+[1,2,3,4].map(t2).join(", ");return a}
 };
 </script>
+<script>/* Presidents book chapter (Fynn, 11-30): part 6 is checks only. */
+(function(){const F=window.FLIP,N=6,v0=F.validate,b0=F.buildAnswers,L=["[US.29] (Check) Presidents book: Eisenhower's job in WWII", "[US.29] (Check) Presidents book: what Eisenhower believed about war"];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N};return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),t1=s.tries(N)||1,t2=s.tries2(N)||1,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+(t1===1)+(t2===1))+" of "+(+y+2));
+ a[L[0]]=ft(t1);a[L[1]]=ft(t2);
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+2)+" of "+(+y+2)+" correct")+" · presidents book: "+t1+", "+t2;
+ return a}})();
+</script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption above each page.
-(function(){const caps=["<b>Normandy, France, 1944.</b> Paul is a French kid. Nazi Germany has ruled his town for years. He remembers what happened to his best friend, <b>Gerard</b>.", "Paul's teacher, <b>Mr. Leon</b>, was shot by a Nazi guard. The Nazis call him a traitor. Maman tells Paul what he really was.", "How did the Nazis end up ruling France? And where is Papa?", "Paul finds an American soldier, <b>Victor</b>, and leads him to a hidden Resistance base, where Mr. Leon turns out to be alive. Now the group studies the <b>Nebelwerfers</b>, rocket cannons on the cliffs.", "Maman is secretly in the Resistance too. She has a question.", "Mr. Leon explains what the Allies are planning.", "This invasion is just the start.", "That night the house is crowded. Everyone is waiting for one message on the radio.", "The message has come. Now every Resistance group has a job.", "Victor is hurt, so Paul and Mr. Leon take the explosives to the cliffs themselves.", "Mr. Leon explains what the soldiers will face in the morning.", "They put the explosives in the cannons. Nazi soldiers spot them, so Mr. Leon throws a grenade.", "<b>Dawn, June 6, 1944.</b> Paul is alone, hiding near the cliffs.", "The first landing boats reach the beach.", "Paul watches from the bushes.", "<b>Three days later.</b> Paul and Maman listen for news on the radio.", "<b>Fifteen years later.</b> Paul is grown up. He looks back at his town.", "<b>Real history</b> from the back of the book. This page is not part of the story. Tap <b>Make page bigger</b> to read the small print."];
+(function(){const caps=["<b>Normandy, France, 1944.</b> Paul is a French kid. Nazi Germany has ruled his town for years. He remembers what happened to his best friend, <b>Gerard</b>.", "Paul's teacher, <b>Mr. Leon</b>, was shot by a Nazi guard. The Nazis call him a traitor. Maman tells Paul what he really was.", "How did the Nazis end up ruling France? And where is Papa?", "Paul finds an American soldier, <b>Victor</b>, and leads him to a hidden Resistance base, where Mr. Leon turns out to be alive. Now the group studies the <b>Nebelwerfers</b>, rocket cannons on the cliffs.", "Maman is secretly in the Resistance too. She has a question.", "Mr. Leon explains what the Allies are planning.", "This invasion is just the start.", "That night the house is crowded. Everyone is waiting for one message on the radio.", "The message has come. Now every Resistance group has a job.", "Victor is hurt, so Paul and Mr. Leon take the explosives to the cliffs themselves.", "Mr. Leon explains what the soldiers will face in the morning.", "They put the explosives in the cannons. Nazi soldiers spot them, so Mr. Leon throws a grenade.", "<b>Dawn, June 6, 1944.</b> Paul is alone, hiding near the cliffs.", "The first landing boats reach the beach.", "Paul watches from the bushes.", "<b>Three days later.</b> Paul and Maman listen for news on the radio.", "<b>Fifteen years later.</b> Paul is grown up. He looks back at his town.", "<b>Real history</b> from the back of the book. This page is not part of the story. Tap <b>Make page bigger</b> to read the small print.", "<b>A second book: a kids' book about the presidents.</b> Dwight D. Eisenhower, the general who led D-Day, later the 34th president."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
