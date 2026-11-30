@@ -337,7 +337,7 @@
     const tick = () => {
       if (!document.body.contains(msgEl)) { locked = false; return; }
       msgEl.innerHTML = `💭 Not quite. ${esc(text)} <span class="cd">${left}</span>`;
-      msgEl.className = "msg bad";
+      msgEl.className = "msg hint";
       if (left-- <= 0) { locked = false; msgEl.innerHTML = `💭 ${esc(text)} Try again.`; onDone(); return; }
       setTimeout(tick, 1000);
     };
@@ -348,8 +348,7 @@
     st.cash -= GUESS_COST;
     st.lockUntil = Date.now() + LOCK * 1000;
     st.lockMsg = why;
-    save(); hud(); bump(-GUESS_COST);
-    stamp("−$200", "bad");
+    save(); hud(); bump(-GUESS_COST);   // 11-30: no red stamp left on the scene after a wrong guess
     try { window.classFirstTry && window.classFirstTry.wrong(); } catch (e) {}
   }
   function markRight(step) {
@@ -395,7 +394,7 @@
   // ---- Sort: tag each row ----
   let bp = {}, curSort = null;
   function sort(step) {
-    shell(step, step.scene(), `<p class="ask">${esc(step.ask)}</p><div id="rows"></div><button type="button" class="go lock" id="lockBtn" disabled>Lock it in 🔒</button><p class="msg" id="qmsg" role="status" aria-live="polite"></p><div id="after"></div>`);
+    shell(step, step.scene(), `<p class="ask">${esc(step.ask)}</p><div id="rows"></div><div class="btnrow"><button type="button" class="go lock" id="lockBtn" disabled>Lock it in 🔒</button><p class="msg" id="qmsg" role="status" aria-live="polite"></p></div><div id="after"></div>`);
     $("lockBtn").onclick = () => lockIn(step);
     if (st.done[step.id]) return sorted(step, true);
     drawRows(step);
@@ -504,8 +503,8 @@
          <button type="button" class="mini" data-for="${p.id}">Use the starter</button>
          <textarea id="w_${p.id}" rows="3" placeholder="1–2 full sentences…">${esc(st.writing[p.id] || "")}</textarea>`).join("")}
          <p class="src">Go deeper: add a real number from the game, like 10% or $700 billion.</p>
-         <button type="button" class="go" id="sendBtn"${sent ? " disabled" : ""}>${sent ? "✓ Turned in" : "Turn in ▶"}</button>
-         <p id="sendMsg" class="msg${sent ? " good" : ""}" role="status" aria-live="polite">${sent ? "✓ Turned in." : ""}</p>
+         <div class="btnrow"><button type="button" class="go" id="sendBtn"${sent ? " disabled" : ""}>${sent ? "✓ Turned in" : "Turn in ▶"}</button>
+         <p id="sendMsg" class="msg${sent ? " good" : ""}" role="status" aria-live="polite">${sent ? "✓ Turned in." : ""}</p></div>
        </div>`);
     PROMPTS.forEach(p => {
       const box = $("w_" + p.id);

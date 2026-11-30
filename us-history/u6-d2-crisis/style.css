@@ -101,7 +101,7 @@ main{max-width:1120px;margin:auto;padding:14px 14px 50px}
 .reply{text-align:left;background:linear-gradient(170deg,#245d94,#17406b);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 13px;font-weight:800;font-size:1rem;line-height:1.25;box-shadow:0 4px 0 var(--ink);min-height:58px;transition:transform .12s}
 .reply:not(:disabled):hover{transform:translateY(-3px)}
 .reply:disabled{opacity:.5;cursor:not-allowed}
-.reply.wrong{background:var(--bad);animation:shake .45s;opacity:1}
+.reply.wrong{animation:shake .45s}  /* 11-30: a wrong pick is not turned red; it dims with the other choices until they re-mix */
 .reply.right{background:var(--good);transform:scale(1.04)}
 .sent{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .sent span{background:var(--good);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:9px 14px;font-weight:800;max-width:95%}
@@ -109,6 +109,11 @@ main{max-width:1120px;margin:auto;padding:14px 14px 50px}
 .msg{min-height:1.4em;font-weight:800;margin:8px 0 0}
 .msg .cd{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;margin-left:4px}
 .msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+/* 11-30: the hint after a wrong answer is amber (as on the other pages), never red. On the sort and writing screens the
+   message sits beside its button, so it is on screen on a Chromebook (under the button it was below the bottom edge). */
+.msg.hint{color:#7a4b12;background:#fdf3df;border-left:4px solid #d39b3a;border-radius:9px;padding:4px 10px}
+.btnrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 12px}.btnrow .go{flex:none}
+.btnrow .msg{flex:1 1 240px;min-width:0;margin:12px 0 0;font-size:.92rem;line-height:1.3}.btnrow .msg:empty{min-height:0;margin:0}
 
 /* sort rows */
 .brow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:#f7f8fc;border:2px solid #d5dae6;border-radius:14px;padding:6px 9px;margin:0 0 6px}
