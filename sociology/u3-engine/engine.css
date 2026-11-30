@@ -166,3 +166,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   .title-card .msg{margin-top:4px;min-height:0}
   .title-card .small-print{margin-top:6px}
 }
+
+/* 11-30 (review fix): on short screens, once the call is right the other choices fold away (Day 3 and Origin Story already
+   did this). On the book readings the pinned question box was taller than the screen after answering, so the hint after a
+   wrong prove-it tap and the Next button sat below the edge until the reader got to the end of the chapter. */
+@media (max-height:820px){
+  .choices:has(.choice.right) .choice:not(.right){display:none}
+}
