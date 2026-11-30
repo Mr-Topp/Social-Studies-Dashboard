@@ -117,7 +117,7 @@ window.CLASS_MUST_WATCH = {
     "2|6": [["OiqTffD5U2I","Why Did US Go to War with Vietnam"],["poE_nNW9-yk","The infamous and ingenious Ho Chi Minh Trail"]],
     "2|7": [["8_TYFfkc_1U","Ugly History: The Khmer Rouge murders"],["ke4kVFycpYY","How did South African Apartheid happen, and how did it finally end?"]],
     "2|8": [["8thC4hOn_C8","The Berlin Wall: A Short History of its Rise and Fall"],["oxEn63IJPqM","The Berlin Wall came down by mistake"]],
-    "3|1": [["DESE8x3p8Z0","Understanding Globalisation with a Smartphone"],["OTEVHykWZqk","CBS News finds children mining cobalt in Democratic Republic of Congo"]],
+    "3|1": [["DESE8x3p8Z0","Understanding Globalisation with a Smartphone"]],
     "3|2": [["FnQESSTouNU","The United Nations Is Created"],["ywJS7swbqeE","EU: All you need to know in under 2 minutes"]],
     "3|3": [["BSdEiOYvKpE","What are tariffs, and how do they work?"]],
     "3|4": [["nEkm96eHpoQ","How K-pop became a global phenomenon"]],
@@ -139,7 +139,10 @@ window.MUST_WATCH = (function () {
   // twin-experiments video). Old rows for them were still in the Sheet, and one was still a starred catch-up video.
   // A cut video is never shown to students as a catch-up video, whatever the Sheet says. To bring one back, take its
   // id off this list. (The teacher dashboard still lists a leftover row, so its ✕ can remove it and its slide link.)
-  var CUT = { Tov2tLSFq5k: 1, c0xkUFe21Rk: 1, y505KwHp4O4: 1, BOOPDY_jMC8: 1, GJwxa4rxjxM: 1, gdgPAetNY5U: 1 };
+  // 11-30 (Fynn: "Yes, remove them" after the slide check): the R-rated 2022 All Quiet on the Western Front armistice clip
+  // (WH Unit 1 Day 5) and the CBS cobalt-mining video (WH Unit 3 Day 1, left over from the old cobalt activity). Cut videos are
+  // now hidden on the teacher dashboard too (teacher-submissions/index.html, applyLinks), since they're off the slides.
+  var CUT = { Tov2tLSFq5k: 1, c0xkUFe21Rk: 1, y505KwHp4O4: 1, BOOPDY_jMC8: 1, GJwxa4rxjxM: 1, gdgPAetNY5U: 1, R_s0heq7olw: 1, OTEVHykWZqk: 1 };
   var isCut = function (url) { return !!CUT[ytId(url)]; };
   var isOn = function (l) { return !!l && String(l.title || "").indexOf(ON) === 0; };
   var isOff = function (l) { return !!l && l.title === OFF; };

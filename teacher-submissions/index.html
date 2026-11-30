@@ -10,7 +10,7 @@
 <script src="videos.js?v=20261129aud4"></script>
 <script src="video-channels.js?v=20261124wh2"></script>
 <script src="presentations.js?v=20261129sl2"></script>
-<script src="../shared/must-watch.js?v=20261129cut1"></script>
+<script src="../shared/must-watch.js?v=20261130cut2"></script>
 <script src="../shared/turnin.js?v=20261109nm1"></script>
 <style>
 :root{--navy:#19364b;--red:#a33d36;--green:#2f6b3a;--paper:#f4efe4;--card:#fffdf8;--ink:#22313b;--muted:#536571;--line:#d8cfbd}
@@ -1106,11 +1106,12 @@ function applyLinks() {
     if (l.removed || !l.url || !COURSES[l.course]) return;
     if (isStarMark(l)) return;   // must-watch stars (students' missed-day videos), not a video of their own
     if (isHideMark(l)) { HIDDEN[vidKey(l.course, l.part, l.unit, l.day, l.url)] = l; return; }
+    if (MW && MW.isCut(l.url)) return;   // videos Fynn cut for good (shared/must-watch.js CUT) stay off the dashboard too (11-30)
     if (isReviewMark(l)) { REVIEWED[(isSummMark(l) ? "summ|" : "") + l.course + (+l.part === 1 ? "|p1" : "") + "|" + l.unit + "|" + l.day] = l; return; }
     const video = VIDEO_URL.test(l.url) || /\(video\)/i.test(l.title);
     REG["todo-link-" + l.id] = Object.assign({ course: l.course, unit: +l.unit, day: +l.day, title: "Day " + l.day + " · " + l.title.replace(/\s*\(video\)\s*$/i, ""), path: l.url, turnIn: false, fromTodo: true, linkId: l.id }, video ? { video: true } : {}, +l.part === 1 ? { part: 1 } : {});
   });
-  Object.keys(REG).forEach(id => { const a = REG[id]; if (a.video && !a.fromTodo) a.hiddenVid = !!HIDDEN[vidKey(a.course, a.part, a.unit, a.day, a.path)]; });
+  Object.keys(REG).forEach(id => { const a = REG[id]; if (a.video && !a.fromTodo) a.hiddenVid = !!HIDDEN[vidKey(a.course, a.part, a.unit, a.day, a.path)] || !!(MW && MW.isCut(a.path)); });
 }
 // Same videos locked or unlocked (Fynn, 2026-11-05). Your video changes (added, swapped, removed) live in the Sheet.
 // Teacher Tools shares just those video rows (no student info) with "videos", so the locked dashboard shows them too.
