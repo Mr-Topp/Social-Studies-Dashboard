@@ -433,7 +433,7 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
   const sync=()=>document.body.classList.toggle("reading-now",t.textContent.trim()!=="");
   new MutationObserver(sync).observe(t,{childList:true,characterData:true,subtree:true});sync();
   document.getElementById("flipCards").addEventListener("click",e=>{if(!e.target.closest(".choice"))return;
-    setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].find(x=>x.textContent.trim());
+    setTimeout(()=>{const f=[...document.querySelectorAll(".flip-part:not([hidden]) .fb")].filter(x=>x.textContent.trim()).pop();
       if(f){const r=f.getBoundingClientRect();if(r.bottom>innerHeight-80||r.top<0)f.scrollIntoView({behavior:"smooth",block:"center"})}},120)});
 })();
 </script>
