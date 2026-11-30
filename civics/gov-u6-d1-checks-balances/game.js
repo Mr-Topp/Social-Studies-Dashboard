@@ -61,15 +61,15 @@
     { id:"c2", type:"check", r:0, std:"Gov.4", kicker:"Round 1 · Veto", short:"What is a veto?", stamp:"VETO",
       hit:{P:1}, hitText:"The President blocks a bill.",
       scene:()=>vs("P","C")+ex("THE BILL",ln("📜","Congress passes a bill")+ln("✒️","President says NO")),
-      ask:"What is the President's check?", options:["Veto the bill","Strike down a law","Confirm a judge","Impeach a member of Congress"],
-      miss:["That is the President's veto.","Courts can strike down laws.","The Senate confirms judges."],
+      ask:"What is the President's check?", options:["Refuse to sign the bill","Strike down a law","Confirm a judge","Impeach a member of Congress"],
+      miss:["Courts can strike down laws.","The Senate confirms judges.","Only the House can impeach."],
       hint:"The President can say no to a bill.", reveal:"A veto blocks a bill passed by Congress." },
 
     { id:"c3", type:"check", r:0, std:"Gov.4", kicker:"Round 1 · Override", short:"Can Congress override?", stamp:"VOTE",
       scene:()=>ex("OVERRIDE VOTE",voteRow("House",300,435,290)+voteRow("Senate",64,100,67)+"<p class=\"vkey\"><span class=\"needk\"></span> 2/3 needed in both</p>"),
       ask:"Does Congress override the veto?",
       options:["No. The Senate needs 67","Yes. Both got over half","No. The House needs 435","Yes. The House reached 290"],
-      miss:["The Senate is short of 67 votes.","An override needs 2/3, not just over half.","The House reached its 2/3 mark.","Both chambers must reach 2/3."],
+      miss:["An override needs 2/3, not just over half.","The House reached its 2/3 mark.","The House and the Senate must both reach 2/3."],
       hint:"Both bars must pass the line.", reveal:"Congress can override a veto with 2/3 of the House and Senate." },
 
     { id:"e1", type:"event", r:0, kicker:"Round 1 · Your move", short:"Respond to a veto",
@@ -79,15 +79,15 @@
         {icon:"📜",t:"Override now",line:"Vote again with the same numbers",fx:{C:-1,P:1},res:"The Senate still has only 64 votes. The veto stands.",cause:"Tried an override too soon"},
         {icon:"🏳️",t:"Drop the bill",line:"No new vote",fx:{C:-1,P:1},res:"The veto ends this bill.",cause:"Accepted the veto"}
       ],
-      reveal:"Use the override only when both chambers have 2/3." },
+      reveal:"Use the override only when the House and the Senate both have 2/3." },
 
     { id:"c4", type:"check", r:1, std:"Gov.4", kicker:"Round 2 · Court review", short:"What is judicial review?", stamp:"REVIEW",
       hit:{J:1}, hitText:"The Court blocks a law.",
       scene:()=>vs("J","C")+ex("NEW LAW",ln("📱","Police may search any phone")+ln("📜","No warrant needed")),
-      ask:"What check can the Court use?", options:["Judicial review","A veto","Senate confirmation","Power of the purse"],
-      miss:["Courts can review laws and strike ones that break the Constitution.","The President vetoes bills.","The Senate confirms the President's judge picks."],
+      ask:"What check can the Court use?", options:["Strike down the law","Refuse to sign the law","Vote against a judge","Cut off the money"],
+      miss:["That is the President's veto.","The Senate votes on the President's judge picks.","Cutting off money is Congress's power of the purse."],
       hint:"Courts can strike laws that break the Constitution.",
-      reveal:"Judicial review lets courts strike down unconstitutional laws.",
+      reveal:"Judicial review lets courts strike down laws that break the Constitution.",
       real:"In Riley v. California (2014), the Supreme Court said police usually need a warrant to search a phone." },
 
     { id:"e2", type:"event", r:1, kicker:"Round 2 · Open seat", short:"Check a judge pick",
@@ -104,8 +104,8 @@
       hit:{P:2}, hitText:"The President spends money Congress refused.",
       scene:()=>vs("P","C")+ex("FEDERAL FUNDS",ln("✒️","President orders $5 billion spent")+ln("📜","Congress did not approve it")),
       ask:"Which branch controls federal spending?",
-      options:["Congress, by passing spending laws","The President, in an emergency","Courts, in each case","State governors"],
-      miss:["Federal spending needs Congress's approval.","An emergency does not give the President Congress's spending power.","Courts decide cases, not the budget."],
+      options:["Congress, by passing laws","The President, in an emergency","Courts, in each case","Governors, in each state"],
+      miss:["An emergency does not give the President Congress's spending power.","Courts decide cases, not the budget.","Governors run states. This money is federal."],
       hint:"Who writes the laws that approve spending?", reveal:"Congress controls federal spending: the power of the purse." },
 
     { id:"e3", type:"event", r:2, kicker:"Round 3 · Your move", short:"Stop spending without approval",
@@ -121,15 +121,15 @@
     { id:"c6", type:"check", r:2, std:"Gov.4", kicker:"Round 3 · Removal", short:"Who can remove a president?", stamp:"TRIAL",
       scene:()=>ex("IMPEACHMENT",ln("📜","House votes to impeach")+ln("📜","Senate holds a trial")+ln("✓","2/3 of Senate needed to remove")),
       ask:"What must happen to remove a president?",
-      options:["2/3 of the Senate votes to convict","The House impeaches by itself","The Court orders removal","The President vetoes the charges"],
-      miss:["The Senate must convict by 2/3 vote to remove.","The House impeaches; the Senate holds the trial.","Courts do not remove a president.","A president cannot veto impeachment."],
+      options:["Two-thirds of senators vote guilty","The House impeaches by itself","The Supreme Court orders the removal","The President vetoes the charges"],
+      miss:["The House impeaches; the Senate holds the trial.","Courts do not remove a president.","A president cannot veto impeachment."],
       hint:"The House charges. The Senate holds the trial.", reveal:"The House impeaches. A 2/3 Senate vote removes the president." },
 
     { id:"c7", type:"check", r:2, std:"Gov.4", kicker:"Final check · Judges", short:"Who checks a judge pick?", stamp:"CONFIRM",
       scene:()=>vs("P","C")+ex("JUDGE PICK",ln("✒️","President names a judge")+ln("📜","Senate can approve or reject")),
       ask:"How does the Senate check the President?",
-      options:["Confirm or reject the judge","Veto the judge's court rulings","Choose the judge for the President","Remove the judge by impeachment"],
-      miss:["The Senate votes to confirm or reject the pick.","A veto applies to bills, not court rulings.","The President nominates. The Senate votes.","Impeachment is a separate process."],
+      options:["Vote to confirm the judge, or not","Veto the judge's court rulings","Choose the judge for the President","Remove the judge by impeachment"],
+      miss:["A veto applies to bills, not court rulings.","The President nominates. The Senate votes.","Impeachment is a separate process."],
       hint:"The President picks; the Senate votes.",
       reveal:"Senate confirmation is a check on the President's power to appoint judges." },
 
@@ -146,7 +146,7 @@
     { id:"check", short:"Checks and balances", label:"Name one check from the game. How did it limit a branch's power?",
       bank:["veto","override","judicial review","confirmation","spending law","impeachment"],
       stem:"One check is ___. It limits power by ___.", min:35, newWords:3,
-      mustAll:[["veto","override","judicial review","confirm","confirmation","spending","purse","impeach"],["because","stop","limit","block","check","prevent","keep"]],
+      mustAll:[["veto","override","judicial review","confirm","confirmation","spending","purse","impeach"],["because","stop","limit","block","check","prevent","keep","strike","cancel","reject","remove"]],
       mustMsg:"Name a check (like a veto or judicial review) and say how it limits power." }
   ];
 
@@ -396,7 +396,7 @@
     if (balanced()) e = { key: "No King Here", out: "Balanced: no king", icon: "⚖️", cls: "best", text: "Every branch got checked. Slow? Yes. Safe? Also yes. That's the point." };
     else {
       const top = ["P", "C", "J"].reduce((a, k) => v[k] > v[a] ? k : a, "P");
-      if (top === "P") e = { key: "President Becomes King", out: "Out of balance: President took over", icon: "👑", cls: "low", text: "The President spends, picks, and blocks at will. Congress just watches. Madison's nightmare." };
+      if (top === "P") e = { key: "President Becomes King", out: "Out of balance: President took over", icon: "👑", cls: "low", text: "The President spends, picks, and blocks at will. Congress just watches. Just what the Founders feared." };
       else if (top === "C") e = { key: "Congress Takes Over", out: "Out of balance: Congress took over", icon: "🏛️", cls: "mid", text: "Congress won every fight, even the ones it shouldn't. Now nobody checks Congress." };
       else e = { key: "Judges Rule", out: "Out of balance: Courts took over", icon: "🔨", cls: "mid", text: "The courts have the last word on everything. Nobody checks them." };
     }
@@ -422,7 +422,7 @@
   function writeStep(step) {
     const e = ending();
     const sent = st.turnedIn;
-    shell(step, `${mc("Reporter here. Two questions for the winner.")}<div class="typed"><p><b>Result:</b> ${e.icon} ${esc(e.key)}</p><p>${barsLine()}</p></div>`,
+    shell(step, `${mc("Reporter here. One question before you go.")}<div class="typed"><p><b>Result:</b> ${e.icon} ${esc(e.key)}</p><p>${barsLine()}</p></div>`,
       `<div class="write">${PROMPTS.map(p => `
          <label for="w_${p.id}">🎙️ ${esc(p.label)}</label>
          <p class="bank">${p.bank.map(b => `<span>${esc(b)}</span>`).join("")}</p>
