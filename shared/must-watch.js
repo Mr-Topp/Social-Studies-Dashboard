@@ -135,6 +135,12 @@ window.MUST_WATCH = (function () {
   var OFF = "Not must-watch (teacher key)";            // un-starred by Fynn
   var ytId = function (url) { var m = String(url || "").match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/)([\w-]{11})/); return m ? m[1] : ""; };
   var same = function (a, b) { var x = ytId(a), y = ytId(b); return x && y ? x === y : String(a || "") === String(b || ""); };
+  // Videos Fynn cut for good (11-29: the three Drunk History clips, the Joker analysis, AJ+ "Libertarian", BuzzFeed's
+  // twin-experiments video). Old rows for them were still in the Sheet, and one was still a starred catch-up video.
+  // A cut video is never shown to students as a catch-up video, whatever the Sheet says. To bring one back, take its
+  // id off this list. (The teacher dashboard still lists a leftover row, so its ✕ can remove it and its slide link.)
+  var CUT = { Tov2tLSFq5k: 1, c0xkUFe21Rk: 1, y505KwHp4O4: 1, BOOPDY_jMC8: 1, GJwxa4rxjxM: 1, gdgPAetNY5U: 1 };
+  var isCut = function (url) { return !!CUT[ytId(url)]; };
   var isOn = function (l) { return !!l && String(l.title || "").indexOf(ON) === 0; };
   var isOff = function (l) { return !!l && l.title === OFF; };
   var isMark = function (l) { return isOn(l) || isOff(l); };
@@ -152,7 +158,7 @@ window.MUST_WATCH = (function () {
     var back = function (url) { return mine.some(function (l) { return !/teacher key/i.test(l.title || "") && same(l.url, url); }); };
     var gone = function (url) { return mine.some(function (l) { return (isOff(l) || (l.title === HIDE && !back(url))) && same(l.url, url); }); };
     var add = function (url, title, starred) {
-      if ((!starred && out.length >= MAX) || !url || gone(url) || out.some(function (v) { return same(v.url, url); })) return;
+      if ((!starred && out.length >= MAX) || !url || isCut(url) || gone(url) || out.some(function (v) { return same(v.url, url); })) return;
       out.push({ url: url, title: String(title || "Video").replace(/\s*\(video\)\s*$/i, "") });
     };
     // 1) Fynn's stars come first.
@@ -163,5 +169,5 @@ window.MUST_WATCH = (function () {
     mine.filter(function (l) { return !/teacher key/i.test(l.title || "") && /youtube\.com|youtu\.be|vimeo\.com/i.test(l.url); }).forEach(function (l) { add(l.url, l.title); });
     return out;
   }
-  return { MAX: MAX, HIDE: HIDE, ON: ON, OFF: OFF, ytId: ytId, same: same, isOn: isOn, isOff: isOff, isMark: isMark, dayRows: dayRows, picks: picks };
+  return { MAX: MAX, HIDE: HIDE, ON: ON, OFF: OFF, ytId: ytId, same: same, isOn: isOn, isOff: isOff, isMark: isMark, isCut: isCut, dayRows: dayRows, picks: picks };
 })();

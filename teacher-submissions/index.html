@@ -10,7 +10,7 @@
 <script src="videos.js?v=20261129aud4"></script>
 <script src="video-channels.js?v=20261124wh2"></script>
 <script src="presentations.js?v=20261129aud2"></script>
-<script src="../shared/must-watch.js?v=20261129aud5"></script>
+<script src="../shared/must-watch.js?v=20261129cut1"></script>
 <script src="../shared/turnin.js?v=20261109nm1"></script>
 <style>
 :root{--navy:#19364b;--red:#a33d36;--green:#2f6b3a;--paper:#f4efe4;--card:#fffdf8;--ink:#22313b;--muted:#536571;--line:#d8cfbd}
@@ -374,11 +374,12 @@ async function load() {
   $("status").textContent = "Loading turn-ins…";
   const notes = [], got = [];
   const jobs = [];
+  let codeOk = false;   // did the Sheet accept the code? (11-29 review fix: a wrong code used to open the To-do tab anyway)
   if (GOOGLE) jobs.push(fetch(GOOGLE, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "list", code }) })
-    .then(r => r.json()).then(d => { if (!d.ok) throw new Error(d.error || "Google Sheet would not load."); const list = (d.submissions || []).map(x => normalize(x, "google")); got.push(...list); notes.push(list.length + " from your Google Sheet"); })
+    .then(r => r.json()).then(d => { if (!d.ok) throw new Error(d.error || "Google Sheet would not load."); codeOk = true; const list = (d.submissions || []).map(x => normalize(x, "google")); got.push(...list); notes.push(list.length + " from your Google Sheet"); })
     .catch(e => notes.push("<span class='warn'>Google Sheet: " + safe(e.message) + "</span>")));
   if (READ_OLD_SITE) jobs.push(fetch(OLD_API, { headers: { "X-Teacher-Key": code }, cache: "no-store" })
-    .then(async r => { const d = await r.json(); if (!r.ok) throw new Error(d.error || "Old site would not load."); oldRows = d.submissions || []; const list = oldRows.map(x => normalize(x, "old")); got.push(...list); notes.push(list.length + " from the old site"); })
+    .then(async r => { const d = await r.json(); if (!r.ok) throw new Error(d.error || "Old site would not load."); codeOk = true; oldRows = d.submissions || []; const list = oldRows.map(x => normalize(x, "old")); got.push(...list); notes.push(list.length + " from the old site"); })
     .catch(e => { oldRows = []; notes.push("<span class='warn'>Old site: " + safe(e.message) + "</span>"); }));
   await Promise.all(jobs);
 
@@ -395,8 +396,8 @@ async function load() {
   got.filter(r => r.kind === "link").sort((a, b) => a.submittedAt.localeCompare(b.submittedAt)).forEach(r => { const a = r.answers || {}; if (a.id) LINKS[a.id] = a; });
   // If the Sheet didn't answer (wrong code, no internet), keep the last video list instead of falling back to the old one.
   if (got.length) cacheVideos(videoLinksOnly(Object.values(LINKS))); else LINKS = cachedVideos();
-  applyLinks(); loaded = true;
-  if (sessionStorage.getItem("dash-tab") === "todo") tab = "todo";  // reopen To-do after the code goes in
+  applyLinks(); loaded = codeOk;
+  if (loaded && sessionStorage.getItem("dash-tab") === "todo") tab = "todo";  // reopen To-do after the code goes in
   // Paper columns, paper grades / EX / M, and "Exempt everyone" (rows saved from this dashboard). Newest row wins.
   PAPER = {}; MARKS = {}; COLEX = {};
   const asc = list => list.sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
@@ -1783,7 +1784,10 @@ async function copyOld() {
 $("teacherCode").value = sessionStorage.getItem("teacher-code") || "";
 $("teacherCode").addEventListener("keydown", e => { if (e.key === "Enter") load(); });
 $("loadBtn").onclick = load; $("refreshBtn").onclick = load;
-$("lockBtn").onclick = () => { sessionStorage.removeItem("teacher-code"); $("teacherCode").value = ""; rows = []; baseRows = []; oldRows = []; LINKS = cachedVideos(); PAPER = {}; MARKS = {}; COLEX = {}; loaded = false; applyLinks(); applyPaper(); $("importPanel").hidden = true; render(); $("status").textContent = "Dashboard locked."; loadPublicVideos(); };
+// Lock clears everything that can show a student's name (11-29 review fix): the class lists used to stay on screen
+// (every tab, Standards, "Edit class list") until the page was reloaded. Also the search box, any open grade menu,
+// and the paper-grades box.
+$("lockBtn").onclick = () => { sessionStorage.removeItem("teacher-code"); $("teacherCode").value = ""; rows = []; baseRows = []; oldRows = []; rosters = {}; rosterAlias = {}; rosterLines = {}; LINKS = cachedVideos(); PAPER = {}; MARKS = {}; COLEX = {}; loaded = false; $("search").value = ""; closePop(); $("paperBox").hidden = true; $("paperBox").innerHTML = ""; applyLinks(); applyPaper(); $("importPanel").hidden = true; render(); $("status").textContent = "Dashboard locked."; loadPublicVideos(); };
 $("gradesMode").onclick = () => { mode = "grades"; sessionStorage.setItem("dash-mode", mode); render(); };
 $("lessonsMode").onclick = () => { mode = "lessons"; sessionStorage.setItem("dash-mode", mode); render(); };
 $("gridView").onclick = () => { view = "grid"; render(); };
