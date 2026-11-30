@@ -24,6 +24,7 @@
 //       of the president's ideas done (no order signed, no law passed) costs every voter group IDLE
 //       points, and the next screen says why. (January of Year 1 keeps its own $5-gas cost instead.)
 //    3. The event buttons show in a mixed-up order, so the first button is not always the best one.
+//    4. A judge's block costs every voter group BLOCK points (3, was 1), so guessing the wrong power hurts.
 //
 //  The country carries over between days on the same Chromebook (KEY). A student who missed
 //  a day (or switched Chromebooks) starts that part from a steady country with a short note.
@@ -41,6 +42,7 @@
   const POWER = 3;
   const IDLE = 4;   // what every voter group drops when a turn ends with none of your ideas done...
   const WANT = 2;   // ...while fewer than this many ideas are done per year in office (a president with a record isn't punished)
+  const BLOCK = 3;  // what every voter group drops when a judge blocks an order (was 1; Fynn 11-30: button-mashing must not win)
   const isTestT = () => !!(window.classIsTestT && window.classIsTestT());
 
   const $ = id => document.getElementById(id);
@@ -370,7 +372,7 @@
         n.hl = "✒️ Order signed, but only a small version happened."; n.tone = "bad";
         n.lesson = idea.why; addLog("Order: " + idea.title + " (small version only)");
       } else {
-        apply(Object.assign(everyone(-1), { congress: -3 }));
+        apply(Object.assign(everyone(-BLOCK), { congress: -3 }));
         st.blocked[id] = (st.blocked[id] || 0) + 1;
         n.hl = "⚖️ BLOCKED. A judge stopped your order."; n.tone = "bad";
         n.lesson = "<b>Why:</b> " + idea.why; n.pike = "Ha! You can't just sign your way around Congress."; pt.sel = null;
