@@ -370,6 +370,57 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
   function blockWorkSaves() {
     try { Storage.prototype.setItem = function (k, v) { if (this === localStorage && !KEEP_KEY.test(String(k))) return; return rawSet.call(this, k, v); }; } catch (e) {}
   }
+  // --- Redo any activity, anytime (Fynn, 2026-11-29: "Make it so they can always redo and reassess") ---------
+  // Replaces the 11-05 "students never redo formatives" rule. The home page's "↻ Redo" button opens an activity
+  // with ?redo=1. This page then starts fresh: everything it saved on this Chromebook (its game, answers, first-try
+  // score, writing check, "turned in" lock) is cleared and it reloads clean. Their old turn-in stays in the Sheet;
+  // the teacher dashboard counts the student's BEST try (Fynn picked "highest counts").
+  // How it finds this page's saved work: while the page loads it watches which saved items the page reads or
+  // writes (activities name them all differently), then clears just those. Site settings (site-, hub-) stay.
+  try {
+    const qs = new URLSearchParams(location.search);
+    if (qs.has("redo") && !/teacher-submissions|setup-|update-teacher/.test(location.pathname) && !window.HUB_PAGE) {
+      const touched = new Set(["firsttry:" + location.pathname, "writingcheck:" + location.pathname]);
+      const P = Storage.prototype, realGet = P.getItem, realSet = P.setItem, realRem = P.removeItem;
+      // Device settings that aren't anyone's work stay: dark mode, the "Unlock pages" pass, video caches.
+      const REDO_KEEP = /^(ss-theme|readerPass|videoChannels|fd_muted)$|theme|vid.?cache/i;
+      const note = (st, k) => { if (st === localStorage && k != null && !KEEP_KEY.test(String(k)) && !REDO_KEEP.test(String(k))) touched.add(String(k)); };
+      P.getItem = function (k) { note(this, k); return realGet.call(this, k); };
+      P.setItem = function (k, v) { note(this, k); return realSet.call(this, k, v); };
+      P.removeItem = function (k) { note(this, k); return realRem.call(this, k); };
+      // Cover the page while it clears, so the old finished game never flashes.
+      const cover = () => {
+        if (!document.body || document.getElementById("siteRedoCover")) return;
+        const d = document.createElement("div");
+        d.id = "siteRedoCover"; d.setAttribute("role", "status");
+        d.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#fffdf8;color:#19364b;display:flex;align-items:center;justify-content:center;font:800 22px system-ui,Segoe UI,Arial,sans-serif;text-align:center;padding:20px";
+        d.textContent = window.SiteLang && window.SiteLang.isEs && window.SiteLang.isEs() ? "↻ Empezando de nuevo…" : "↻ Starting fresh…";
+        document.body.appendChild(d);
+      };
+      if (document.body) cover(); else document.addEventListener("DOMContentLoaded", cover);
+      const finish = () => setTimeout(() => {
+        // Pages read some saves only later (a part's answer when you reach it), so also clear the page's other
+        // saves that share a touched name's prefix ("wh-u2-d2-control-at" -> every "wh-u2-d2-control-…").
+        // Never from the site-wide first-try / writing-check names (those are one per page, cleared exactly).
+        // Only a prefix that 2+ of this page's saves share, so a one-save page ("ush-bell-u4-d3") never clears its
+        // neighbor ("ush-bell-u4-d4").
+        const count = new Map();
+        touched.forEach(k => { if (/^(firsttry|writingcheck):/.test(k)) return; const m = k.match(/^(.{6,}[-_:.])[^-_:./]+$/); if (m) count.set(m[1], (count.get(m[1]) || 0) + 1); });
+        const pre = [...count].filter(([, n]) => n >= 2).map(([p]) => p);
+        try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && !KEEP_KEY.test(k) && !REDO_KEEP.test(k) && pre.some(p => k.startsWith(p))) touched.add(k); } } catch (e) {}
+        touched.forEach(k => { try { realRem.call(localStorage, k); } catch (e) {} });
+        try { for (let i = sessionStorage.length - 1; i >= 0; i--) { const k = sessionStorage.key(i); if (k && !KEEP_KEY.test(k) && !/^testt-/.test(k)) sessionStorage.removeItem(k); } } catch (e) {}
+        // Stop the old game from saving itself again on the way out, then reload clean (no ?redo, same #day).
+        P.getItem = realGet; P.removeItem = realRem;
+        P.setItem = function (k, v) { if (this === localStorage && !KEEP_KEY.test(String(k))) return; return realSet.call(this, k, v); };
+        qs.delete("redo");
+        const q = qs.toString();
+        location.replace(location.pathname + (q ? "?" + q : "") + location.hash);
+      }, 1200);
+      if (document.readyState === "complete") finish(); else window.addEventListener("load", finish);
+    }
+  } catch (e) {}
+
   // "Erase the last student's work" now means "put it away under their name" (Fynn 11-09).
   function wipeOtherStudent(fallbackName) {
     let owner = "";
@@ -889,8 +940,8 @@ return isEs() ? "Agrega la inicial de tu apellido. Ejemplo: Jordan M." : "Add yo
 
   // --- Feedback card on the next activity ----------------------------------------------
   // After the hourly AI grader (or the teacher) grades a turn-in, the student sees a short card the
-  // next time they open any class activity: what went well, one next step, Got it. No "Fix it now": students never
-  // redo formatives (Fynn, 11-05).
+  // next time they open any class activity: what went well, one next step, Got it, and "↻ Redo it" (Fynn 11-29:
+  // students can always redo; their best try counts. Replaces the 11-05 "never redo" rule).
   const RECEIPTS = "class-feedback-receipts";
   function newReceipt() {
     const a = new Uint8Array(16);
@@ -933,6 +984,12 @@ return isEs() ? "Agrega la inicial de tu apellido. Ejemplo: Jordan M." : "Add yo
     const byToken = new Map(waiting.map(r => [r.token, r]));
     renderFeedback(ready, byToken, false);
   }
+  // "/sociology/x/#day2" -> "/sociology/x/?redo=1#day2" (the page clears its saved work and starts fresh).
+  function redoHref(page) {
+    const m = String(page || "").match(/^(\/[^?#]*)(?:\?[^#]*)?(#.*)?$/);
+    return m ? m[1] + "?redo=1" + (m[2] || "") : "";
+  }
+  window.classRedoHref = redoHref;
   // Draws the feedback card. preview = true: the teacher's test student sees a sample (nothing is saved or sent).
   function renderFeedback(ready, byToken, preview) {
     if (document.querySelector(".fb-wrap")) return;
@@ -953,7 +1010,7 @@ return isEs() ? "Agrega la inicial de tu apellido. Ejemplo: Jordan M." : "Add yo
       ready.map(x => {
         const r = byToken.get(x.token) || {}, lvl = "";   // no level numbers for students (grades live in PowerSchool)
         const msg = x.flagged ? "Your teacher wants to talk with you about this one." : (x.feedback || "Your teacher graded this one.");
-        return `<div class="fb-item"><b>${esc(x.title || r.title)}</b>${lvl}<p>${esc(msg)}</p><div class="fb-btns"><button class="fb-ok" data-t="${esc(x.token)}">Got it</button></div></div>`;
+        return `<div class="fb-item"><b>${esc(x.title || r.title)}</b>${lvl}<p>${esc(msg)}</p><div class="fb-btns"><button class="fb-ok" data-t="${esc(x.token)}">Got it</button>${redoHref(r.page) ? `<a class="fb-fix" href="${esc(redoHref(r.page))}" data-redo-t="${esc(x.token)}">↻ Redo it</a>` : ""}</div></div>`;
       }).join("") + `<button class="fb-ok fb-close" data-all="1">Got it, start today's work</button></div>`;
     document.body.appendChild(wrap);
     const done = token => {
@@ -965,6 +1022,7 @@ return isEs() ? "Agrega la inicial de tu apellido. Ejemplo: Jordan M." : "Add yo
       done(b.dataset.t);
       if (b.tagName === "BUTTON") { const item = b.closest(".fb-item"); item.remove(); if (!wrap.querySelector(".fb-item")) wrap.remove(); }
     }));
+    wrap.querySelectorAll("[data-redo-t]").forEach(a => a.addEventListener("click", e => { if (preview) { e.preventDefault(); return; } done(a.dataset.redoT); }));
     wrap.querySelector("[data-all]").addEventListener("click", () => { ready.forEach(x => done(x.token)); wrap.remove(); });
     // "Got it" unlocks after 2 seconds so the feedback gets read, not skipped.
     const oks = wrap.querySelectorAll(".fb-ok"); oks.forEach(b => { b.disabled = true; b.style.opacity = ".55"; });

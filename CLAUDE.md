@@ -47,9 +47,13 @@ commits, and don't undo another chat's work unless Fynn says to.
 Students see their grades in **PowerSchool**, not here. Fynn chose "no grades, no PINs."
 - The student home page and activities never show levels, scores, first-try scores, or paper grades. A turned-in
   activity shows "✓ Turned in" and the teacher's feedback tip.
-- **Students never redo formatives (Fynn, 2026-11-05).** No "Fix it", "Fix it now", "Redo", "fix these up" or
-  "practice these first" offers anywhere on the student site, including the feedback card and the test card.
-  Students stay in the moment with their missing and current work.
+- **Students can always redo and reassess (Fynn, 2026-11-29; replaces the 11-05 "never redo formatives" rule).**
+  Every turned-in online activity on the student home page has a "↻ Redo" button, and the feedback card has
+  "↻ Redo it". Both open the activity with `?redo=1`, which clears that page's saved work on the Chromebook and
+  starts it fresh (`shared/turnin.js`, "Redo any activity"). Every try saves to the Sheet; the teacher dashboard
+  counts each student's **best** try (`bestTry()` in `teacher-submissions/index.html`; ties go to the newest).
+  Unit tests: students can retake any part (standard), anytime, no prep required; Form B is the retake form and
+  the best score counts. Still no grades or scores on the student site.
 - Teacher Tools never sends grades, scores or answers to the public site, and never sends class lists (students type
   their name). **Changed by Fynn 2026-11-03 ("look up by name only"):** `my_work` returns, for the name a student
   types, only which activities that student turned in and which ones the teacher marked M (missing) or EX, so the

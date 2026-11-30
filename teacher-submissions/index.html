@@ -1460,7 +1460,7 @@ function wireVideoEdits(root) {
 const STDTXT = window.CLASS_STANDARDS || {};
 // One short color key for the grade views; the full explanation sits behind "How grades work".
 const KEYLINE = `<div class="keyline"><span><i class="sw" style="background:#dbe8fb"></i>4</span><span><i class="sw" style="background:#dff0e2"></i>3</span><span><i class="sw" style="background:#fff1c9"></i>2</span><span><i class="sw" style="background:#f8dcd8"></i>1</span><span>Check = not graded yet</span><span>⚠ = flagged</span><span>— = nothing yet</span><span>EX = exempt</span><span>M = missing</span></div>`;
-const HOWTO = `<details class="mini"><summary>How grades work</summary><p>Each activity gets one level: its first-try score (90%+ = 3, 70–89% = 2, under 70% = 1) averaged with the AI grade of the written answers (1–4), rounded down. Your own grade replaces the AI grade.</p><p>A real 3 needs a written answer. 90%+ with no written answer shows as “On track for 3.”</p><p>Hover a box for the details. Click it to read the student's answers and change the grade.</p><p><b>Paper work</b> (like iCivics printables) is never graded here. Once its day has passed it shows “Done in class” for every student and never counts as missing.</p><p><b>Exempt:</b> click a student's “—” box to exempt just them, or use a column's <b>⋮</b> menu to exempt everyone. Exempt work doesn't count in averages, standards or Missing.</p></details>`;
+const HOWTO = `<details class="mini"><summary>How grades work</summary><p>Each activity gets one level: its first-try score (90%+ = 3, 70–89% = 2, under 70% = 1) averaged with the AI grade of the written answers (1–4), rounded down. Your own grade replaces the AI grade.</p><p><b>Redos:</b> students can redo any activity, anytime (↻ Redo on their page). Their <b>best</b> try counts here; “best of 2” means they turned it in twice. Click the box to read every try.</p><p>A real 3 needs a written answer. 90%+ with no written answer shows as “On track for 3.”</p><p>Hover a box for the details. Click it to read the student's answers and change the grade.</p><p><b>Paper work</b> (like iCivics printables) is never graded here. Once its day has passed it shows “Done in class” for every student and never counts as missing.</p><p><b>Exempt:</b> click a student's “—” box to exempt just them, or use a column's <b>⋮</b> menu to exempt everyone. Exempt work doesn't count in averages, standards or Missing.</p></details>`;
 const STD_RE = /SS\.9-12\.(?:WH|US|Gov|Soc)\.\d+/g;
 const shortStd = c => c.replace("SS.9-12.", "");
 function stdsOf(r) { const got = String((r.answers || {}).Standard || "").match(STD_RE); return [...new Set(got && got.length ? got : (REG[r.assignmentId] && REG[r.assignmentId].std) || [])]; }
@@ -1486,6 +1486,13 @@ function dayGrade(r) {
   const n = ai && ai.teacher ? ai.n : roundDown(parts.reduce((a, b) => a + b, 0) / parts.length);
   return { n, f, ai, auto, pct: f ? Math.round(f.right / f.total * 100) : null };
 }
+// Students can redo anything, anytime (Fynn, 11-29: "highest counts"). Of one student's turn-ins for one activity
+// (newest first), the one with the highest level counts. Ties go to the newest. Nothing graded yet: the newest.
+function bestTry(hits) {
+  let best = null, bn = -1;
+  hits.forEach(r => { const g = dayGrade(r), n = g ? g.n : -1; if (n > bn) { best = r; bn = n; } });
+  return best || hits[0] || null;
+}
 // Level label: a 3+ needs a written (explain) piece to count as a real 3, otherwise it's "On track for 3".
 function levelLabel(n, hasWritten) { return n >= 3 && !hasWritten ? "On track for 3" : String(n); }
 function courseStandards(course) {
@@ -1495,12 +1502,12 @@ function courseStandards(course) {
   const num = c => { const m = c.match(/\.(\d+)$/); return m ? +m[1] : 0; };
   return order.sort((a, b) => num(a) - num(b));
 }
-// { student: { code: { items: [{title, g}], levels: [], written: bool, unscored } } } using each student's latest turn-in per assignment.
+// { student: { code: { items: [{title, g}], levels: [], written: bool, unscored } } } using each student's BEST turn-in per assignment (Fynn, 11-29).
 function masteryData(list) {
-  const latest = new Map();
-  counted(list).forEach(r => { const k = r.studentName + "|" + r.assignmentId; if (!latest.has(k)) latest.set(k, r); });
+  const tries = new Map();
+  counted(list).forEach(r => { const k = r.studentName + "|" + r.assignmentId; if (!tries.has(k)) tries.set(k, []); tries.get(k).push(r); });
   const out = {};
-  latest.forEach(r => {
+  tries.forEach(h => { const r = bestTry(h);
     const g = dayGrade(r), s = out[r.studentName] = out[r.studentName] || {};
     stdsOf(r).forEach(c => {
       const cell = s[c] = s[c] || { items: [], levels: [], written: false, unscored: 0 };
@@ -1643,7 +1650,8 @@ function renderGrid(list) {
     // M = missing on online work (Fynn, 11-03): red M box. Click it to clear or exempt. Doesn't lower averages.
     if (!hits.length && markOf(tab, id, s) === "M") return `<td class="miss mmon"><button class="mk box" data-s="${safe(s)}" data-a="${safe(id)}" title="Missing (M). Click to change."><b class="grade">M</b><span class="lvl">Missing</span><span class="when">&nbsp;</span></button></td>`;
     if (!hits.length) return doneAll(tab, id) ? `<td class="done inclass" title="${safe(doneAll(tab, id))} (everyone gets credit, no score)"><span class="ic"><b class="grade">✓</b><span class="lvl">${safe(doneAll(tab, id)).replace(/ in class$/, "<br>in class")}</span></span></td>` : `<td class="miss"><button class="mk box blank" data-s="${safe(s)}" data-a="${safe(id)}" title="Nothing turned in. Click to grade or exempt this student.">—</button></td>`;
-    const g = dayGrade(hits[0]), when = dateShort(hits[0].submittedAt) + (hits.length > 1 ? " · ×" + hits.length : "");
+    // Redos (Fynn, 11-29): the box shows their best try; "best of 2" means they turned it in twice.
+    const best = bestTry(hits), g = dayGrade(best), when = dateShort(best.submittedAt) + (hits.length > 1 ? " · best of " + hits.length : "");
     if (!g) return `<td class="done check"><button data-s="${safe(s)}" data-a="${safe(id)}" title="Not graded yet. Open to read their answers."><b class="grade">Check</b><span class="lvl">Not graded yet</span><span class="when">${when}</span></button></td>`;
     // Every graded box: big "Level N" / one short label saying what it is / turn-in day (Fynn picked "Same box, every time", 11-04).
     const label = g.ai && g.ai.teacher ? "Hand-graded" : g.f && g.ai ? g.pct + "% + written" : g.f ? (levelLabel(g.n, false) === "On track for 3" ? "On track · " : "Online ") + g.pct + "%" : "Written answer";
@@ -1657,7 +1665,7 @@ function renderGrid(list) {
     if (!ids.length) return `<td class="sum ex">EX</td>`;
     const done = new Set([...inUnit.filter(r => r.studentName === s && ids.includes(r.assignmentId)).map(r => r.assignmentId), ...ids.filter(id => doneAll(tab, id) || markOf(tab, id, s) === "IC")]);
     const lv = []; let written = false;
-    ids.forEach(id => { const r = list.find(x => x.studentName === s && x.assignmentId === id); const g = r && dayGrade(r); if (g) { lv.push(g.n); if (g.ai) written = true; } });
+    ids.forEach(id => { const r = bestTry(list.filter(x => x.studentName === s && x.assignmentId === id)); const g = r && dayGrade(r); if (g) { lv.push(g.n); if (g.ai) written = true; } });   // best try counts (Fynn, 11-29)
     const avg = lv.length ? lv.reduce((a, b) => a + b, 0) / lv.length : null, n = avg === null ? null : roundDown(avg);
     return `<td class="sum ${n ? LCLS(n) : ""}"><b>${done.size}/${ids.length}</b> done${n === null ? "" : `<span class="lvl">${levelLabel(n, written) === "On track for 3" ? "On track for 3" : "Level " + n} · avg ${avg.toFixed(1)}</span>`}</td>`;
   };

@@ -418,7 +418,8 @@ const unitOrder = k => (k.startsWith("p1|") ? 0 : 1000) + (+k.split("|").pop() |
 
 // ---------- No grades here ----------
 // Students see grades in PowerSchool, not on this site (Fynn's decision, 2026-11-02). A turned-in activity just
-// shows "✓ Turned in" and the teacher's feedback tip. No "Fix it" offers on past work (Fynn, 11-05).
+// shows "✓ Turned in" and the teacher's feedback tip, plus "↻ Redo" (Fynn 11-29: students can always redo past
+// work and their best try counts; replaces the 11-05 "never redo" rule). Still no grades here.
 function gradeOf(w) {
   if (!w) return null;
   if (w.exempt) return w.picked ? { exempt: true, picked: true } : { exempt: true };
@@ -734,6 +735,8 @@ const missing = sortItems(online.filter(isMissing));
   const aheadTodo = sortItems(online.filter(a => isAhead(a) && !mine[a.id]));
   const href = a => esc(a.path);
   const ext = a => /^https?:/.test(a.path) ? ` target="_blank" rel="noopener"` : "";
+  // "sociology/x/#day2" -> "sociology/x/?redo=1#day2": the activity clears its saved work and starts fresh (shared/turnin.js).
+  const redoLink = p => { const m = String(p || "").match(/^([^?#]+)(?:\?([^#]*))?(#.*)?$/); return m && !/^https?:/.test(p) ? m[1] + "?" + (m[2] ? m[2] + "&" : "") + "redo=1" + (m[3] || "") : ""; };
   const dayText = a => { const s = spanOf(a); return s ? `Days ${s[0]}–${s[1]}` : a.day ? `Day ${a.day}` : ""; };
   // "Wed, Oct 28" for the day an activity happened (or will happen), from the class-day calendar.
   const plans = {};
@@ -823,7 +826,7 @@ const missing = sortItems(online.filter(isMissing));
     const nDays = missedDays.size;
     status = `<section class="status miss" aria-label="What to do"><div class="shead"><h2>${welcome ? "Welcome back! " : ""}You're missing work from ${nDays} ${nDays === 1 ? "day" : "days"}</h2>${readBtn}</div><p>${welcome ? "Here's what the class did while you were gone. " : ""}Start at the top and work down.</p>${dayGroups}${todayRow}</section>`;
   } else {
-    // No "fix these up" list (Fynn, 11-05): students stay on missing and current work, never redoing past work.
+    // Fynn 11-29: students can redo any past activity (↻ Redo on each one below); their best try counts.
     status = `<section class="status done" aria-label="What to do"><div class="shead"><h2>${welcome ? "Welcome back! " : ""}You're all caught up! 🎉</h2>${readBtn}</div><p>${hasToday ? (classToday ? "Nothing missing. Here's today's work:" : "Nothing missing. Here's what's next:") : due.length ? "Nothing missing right now." : "Nothing is due yet."}</p>${todayRow}</section>`;
   }
   const cal = (CAL[course] || {})[nowKey.split("|").pop()];
@@ -838,15 +841,17 @@ const missing = sortItems(online.filter(isMissing));
     const when = daysToTest === 0 ? "today" : daysToTest === 1 ? "tomorrow" : new Date(testDay + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" });
     testCard = `<section class="testcard" aria-label="Test coming up"><h2>📅 ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} test ${esc(when)}${daysToTest === 0 ? "! Good luck." : ". Get ready!"}</h2>` +
       (review.length ? `<div class="qlabel">Review game</div>${review.map(a => quick(a, "Play")).join("")}` : "") +
-      `<p>Look back over this unit's work and your notes.</p>` +   // no redo links: students never redo formatives (Fynn, 11-05)
+      `<p>Look back over this unit's work and your notes. You can ↻ Redo any activity below. Your best try counts.</p>` +   // Fynn 11-29
       `</section>`;
   }
   const testLine = testDay ? `<p class="testline">📅 ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} test: <b>${esc(niceDate(testDay))}</b>${testDay === todayIso ? " (today!)" : ""} · on paper in class</p>` : "";
+  // Unit test retakes (Fynn, 11-29): any part (standard), anytime, on paper; best score counts.
+  const retakeLine = course === "civics" ? "" : `<p class="testline">🔁 <b>Retakes:</b> you can retake any part of a unit test, anytime. Just ask your teacher. Your best score counts.</p>`;
 
   // --- One activity row ---
   const row = (a, inUnit) => {
     const w = mine[a.id], g = gradeOf(w), on = isOnline(a), kw = kindWord(a);
-    let pill = "", btn = "Open";
+    let pill = "", btn = "Open", redo = false;
     const later = !isDue(a) && !isToday(a) && !isCleared(a);   // a day the class hasn't reached yet
     // Paper work is never graded or missing here (Fynn, 11-05): once the day has happened it says "Done in class"
     // for every student, the same as other in-class work. Today = "Today · in class", later days = "Coming up".
@@ -858,7 +863,7 @@ const missing = sortItems(online.filter(isMissing));
       return `<div class="row lite"><div class="info"><div class="day">Game</div><div class="title">🎮 ${esc(gameTitle(a))}</div></div><div class="act">${tp}<a class="btn open${isToday(a) ? "" : " soft"}" href="${href(a)}"${ext(a)}>Play ↗</a></div></div>`;
     }
     if (!on) { pill = later ? `<span class="pill p-wait">Coming up</span>` : isToday(a) ? `<span class="pill p-in">${classToday ? "Today · in class" : "Next class · in class"}</span>` : `<span class="pill p-class">Done in class</span>`; }
-    else if (w) { pill = gradePill(g); btn = g && g.exempt ? "Open" : "Look again"; }   // never "Fix it" on past work (Fynn, 11-05)
+    else if (w) { pill = gradePill(g); btn = g && g.exempt ? "Open" : "Look again"; redo = !(g && g.exempt); }   // ↻ Redo anytime, best try counts (Fynn, 11-29)
     else if (isMissing(a)) { pill = `<span class="pill p-miss">Missing</span>`; btn = "Start"; } // only your M marks (Fynn, 11-09)
     else if (isToday(a)) { pill = `<span class="pill p-in">${classToday ? "Today" : "Next class"}</span>`; btn = "Start"; }
     else if (isDue(a)) { btn = "Open"; } // a past day with no M: not missing, no label
@@ -868,7 +873,7 @@ else { pill = `<span class="pill p-wait">Coming up</span>`; btn = "Look ahead"; 
     const fb = w && (w.feedback || (g && g.talk)) ? `<p class="fb"><b>Feedback:</b> ${esc(g && g.talk ? "Your teacher wants to talk with you about this one." : w.feedback)}</p>` : "";
     const strong = on && !w && (isMissing(a) || isToday(a) || isAhead(a));
     return `<div class="row${on ? "" : " lite"}"><div class="info">${kw || on ? `<div class="day">${esc(kw || "Online")}</div>` : ""}<div class="title">${esc(cleanTitle(a.title))}</div>${ft}${fb}</div>
-      <div class="act">${pill}<a class="btn open${strong ? "" : " soft"}" href="${href(a)}"${ext(a)}>${btn}${/^https?:/.test(a.path) ? " ↗" : ""}</a></div></div>`;
+      <div class="act">${pill}<a class="btn open${strong ? "" : " soft"}" href="${href(a)}"${ext(a)}>${btn}${/^https?:/.test(a.path) ? " ↗" : ""}</a>${redo && redoLink(a.path) ? `<a class="btn open soft redo" href="${esc(redoLink(a.path))}" title="Start this activity over and turn it in again. Your best try counts.">↻ Redo</a>` : ""}</div></div>`;
   };
 
   // --- Every unit, in day order. The class's current unit starts open. ---
@@ -908,7 +913,7 @@ else { pill = `<span class="pill p-wait">Coming up</span>`; btn = "Look ahead"; 
     return `<section class="unitflat"><h3>${esc(unitLabel(course, k))}${isNow ? ` <span class="now">NOW</span>` : ""}<span class="count">${countTxt}${past && on.length && got === on.length ? " ✓" : ""}</span></h3>${dayBlocks}</section>`;
   }).join("");
 
-  return goalCard + (testCard ? testCard + status : status + testLine) + `<details class="allwork"${allOpen[course] ? " open" : ""}><summary>📋 All my ${esc(COURSES[course])} work</summary><div class="allinner">${units}</div></details>`;
+  return goalCard + (testCard ? testCard + status : status + testLine) + retakeLine + `<details class="allwork"${allOpen[course] ? " open" : ""}><summary>📋 All my ${esc(COURSES[course])} work</summary><div class="allinner">${units}</div></details>`;
 }
 const allOpen = {};
 
