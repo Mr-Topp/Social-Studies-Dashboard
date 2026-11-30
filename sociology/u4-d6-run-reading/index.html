@@ -22,6 +22,12 @@
 .credits{font-size:.8rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 .content-note{display:block}
+/* 11-30 (review fix): reader page 1 is a two-page spread. Shown whole it was 29% size, so the small boxes with numbers
+   that check 1 asks about could not be read. It now shows as two halves, one above the other, each as big as the other
+   pages (the book's fold is at 1167 of 2395px). Same picture file; "Make page bigger" still opens the whole spread. */
+.flip-stage:has(#flipImg[src$="p-01.jpg"]){flex-direction:column;align-items:stretch;gap:8px}
+#flipImg[src$="p-01.jpg"]{width:100%;height:auto;aspect-ratio:1167/1800;object-fit:cover;object-position:left center}
+.flip-stage:has(#flipImg[src$="p-01.jpg"])::after{content:"";display:block;width:100%;aspect-ratio:1228/1800;background:#fff url(pages/p-01.jpg) right center/cover no-repeat;box-shadow:0 2px 10px #0002}
 </style>
 <script src="../../shared/assignments.js?v=20261116run"></script><script src="../../shared/turnin.js?v=20261116run"></script></head><body>
 <!-- Fynn (11/22/26): checks re-aimed at the Unit 4 summative (Douglass, policy vs. community response, Kerner-style causes) and Soc.15; part 5 write asks for a Level 4 judgment with a limit. -->
@@ -62,7 +68,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button><button id="clearBtn" class="quiet" type="button">Start over</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Pages from <i>Run: Book One</i> (2021) by John Lewis and Andrew Aydin, art by L. Fury with Nate Powell, Abrams ComicArts. Photographed from your teacher's copy for classroom study. Reader page 1 is a two-page spread.</p>
+<p class="credits">Pages from <i>Run: Book One</i> (2021) by John Lewis and Andrew Aydin, art by L. Fury with Nate Powell, Abrams ComicArts. Photographed from your teacher's copy for classroom study. Reader page 1 is a two-page spread, shown as two halves (top, then bottom).</p>
 </section>
 </div></div></main>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
@@ -112,7 +118,7 @@ window.FLIP={
 "A big celebration of the new Voting Rights Act that lasted six days."
 ],
 "why": "✓ Correct. 34 died, 1,032 were hurt, and 3,952 were arrested. The page points out that almost everyone arrested was Black.",
-"hint": "Read the boxes with numbers on the right half of the page."
+"hint": "Scroll down to the second half of reader page 1. Read the boxes with numbers."
 },
 "check2": {
 "tag": "Use a Unit 4 word · Conflict theory",
@@ -259,7 +265,7 @@ window.FLIP={
 "page": 7,
 "tag": "Reading check · Reader page 7",
 "q": "Read the middle box on reader page 7. What did TV images of Watts do?",
-"right": "Stoked white fears about integration.",
+"right": "Made white fears about integration grow.",
 "wrong": [
 "Got most white Americans to join SNCC.",
 "Ended segregation in Los Angeles that same week.",
