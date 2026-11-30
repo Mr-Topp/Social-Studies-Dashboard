@@ -391,21 +391,13 @@
       tooFar: "The real ruling only covered crimes before age 18.",
       reveal: "The Court can <b>overturn</b> its own old ruling." },
 
-    { id: "end", type: "ending", c: 4, kicker: "Your record", short: "Ending" },
-    { id: "write", type: "write", c: 4, kicker: "One last thing", short: "Short answer" }
+    { id: "end", type: "ending", c: 4, kicker: "Your record", short: "Ending" }
   ];
 
   const TOTAL = STEPS.length;
   const CHECKS = STEPS.filter(s => s.type === "check");
   const RULES = STEPS.filter(s => s.type === "rule");
 
-  const PROMPTS = [
-    { id: "meaning", short: "Judicial review", label: "Pick one case. Was the law struck down or kept? Why?",
-      bank: ["Tinker", "Ewing", "Acton", "Simmons", "struck down", "kept", "judicial review"],
-      stem: "In the ___ case, the Court ___ the law because ___.", min: 40, newWords: 3,
-      mustAll: [["tinker", "ewing", "acton", "vernonia", "simmons", "roper"], ["struck", "strike", "stand", "stood", "stay", "upheld", "uphold", "overturn", "cancel", "threw", "kept", "keep", "allowed", "allow", "ended", "banned"]],
-      mustMsg: "Name the case (Tinker, Ewing, Acton, or Simmons) and say if the law was struck down or left standing." }
-  ];
 
   // ---------------- State ----------------
   const fresh = () => ({ name: "", step: -1, trust: START_TRUST, picks: {}, opened: {}, wrong: {}, done: {}, writing: {}, turnedIn: false, judge: cleanLook(day1Look() || DEFAULT_LOOK) });
@@ -700,60 +692,20 @@
       `${reveal("<b>Judicial review</b>: courts can strike down laws that break the Constitution. The Court claimed this power in 1803, in <b>Marbury v. Madison</b>.")}<p class="endm">${recordLine()}</p><div id="after"></div>`,
       { left: court(-1, st.name, { look: st.judge }) + `<div class="endcard ${e.cls}"><span class="eicon" aria-hidden="true">${e.icon}</span><h2>${esc(e.key)}</h2><p>${esc(e.text)}</p></div>`,
         mid: `<div class="cause"><p class="ch">Your record · each ruling moved public trust</p>${rows}</div>` });
-    const b = nextBtn(step); b.textContent = "✏️ One short answer ▶";
-    $("after").appendChild(b);
-  }
-
-  function writeStep(step) {
-    const e = ending();
+    // 11-30 (Fynn): no writing reflection. Students turn in right from the record screen.
     const sent = st.turnedIn;
-    shell(step,
-      `<div class="write">${PROMPTS.map(p => `
-         <label for="w_${p.id}">✏️ ${esc(p.label)}</label>
-         <p class="bank">${p.bank.map(b => `<span>${esc(b)}</span>`).join("")}</p>
-         <p class="stem">Starter: ${esc(p.stem)}</p>
-         <button type="button" class="mini" data-for="${p.id}">Use the starter</button>
-         <textarea id="w_${p.id}" rows="4" placeholder="Write 2 short sentences…">${esc(st.writing[p.id] || "")}</textarea>`).join("")}
-         <button type="button" class="go" id="sendBtn"${sent ? " disabled" : ""}>${sent ? "✓ Turned in" : "Turn in ▶"}</button>
-         <p id="sendMsg" class="msg${sent ? " good" : ""}" role="status" aria-live="polite">${sent ? "✓ Turned in. Court is adjourned." : ""}</p>
-       </div>`,
-      { left: court(-1, st.name, { look: st.judge }) + `<div class="endcard small ${e.cls}"><span class="eicon" aria-hidden="true">${e.icon}</span><h2>${esc(e.key)}</h2></div><div class="typed"><p><b>Tinker:</b> armband rule struck down.</p><p><b>Ewing:</b> three-strikes law stands.</p><p><b>Acton:</b> drug tests for athletes stand.</p><p><b>Simmons:</b> death penalty under 18 struck down.</p></div>`, mid: "" });
-    PROMPTS.forEach(p => {
-      const box = $("w_" + p.id);
-      box.addEventListener("input", () => { st.writing[p.id] = box.value; save(); });
-    });
-    document.querySelectorAll(".mini[data-for]").forEach(btn => btn.onclick = () => {
-      const p = PROMPTS.find(x => x.id === btn.dataset.for), box = $("w_" + p.id);
-      if (!box.value.trim()) { box.value = p.stem; st.writing[p.id] = box.value; save(); }
-      box.focus(); const i = box.value.indexOf("___"); if (i >= 0) box.setSelectionRange(i, i + 3);
-    });
+    $("after").innerHTML = `<button type="button" class="go" id="sendBtn"${sent ? " disabled" : ""}>${sent ? "✓ Turned in" : "Turn in ▶"}</button>
+      <p id="sendMsg" class="msg${sent ? " good" : ""}" role="status" aria-live="polite">${sent ? "✓ Turned in. Court is adjourned." : ""}</p>`;
     $("sendBtn").onclick = () => send(e);
   }
 
-  const plain = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   async function send(e) {
     const msg = $("sendMsg");
-    for (const p of (isTestT() ? [] : PROMPTS)) {
-      const box = $("w_" + p.id), v = (box.value || "").trim();
-      const bad = t => { msg.textContent = t; msg.className = "msg bad"; box.focus(); };
-      if (window.classJunkStop) {
-        const junk = window.classJunkStop(box, { starter: p.stem, source: "from today's cases" });
-        if (junk) { msg.textContent = junk; msg.className = "msg"; return; }
-      }
-      if (v.length < p.min) return bad("Write a little more (2 full sentences).");
-      if (/_{2,}/.test(v)) return bad("Fill in the blanks (___) with your own words.");
-      const stemWords = new Set(plain(p.stem).match(/[\p{L}']+/gu) || []);
-      const freshWords = new Set((plain(v).match(/[\p{L}']{3,}/gu) || []).filter(w => !stemWords.has(w)));
-      if (freshWords.size < p.newWords) return bad("Add more of your own ideas. Use details from the case.");
-      const has = w => new RegExp("(^|[^\\p{L}])" + plain(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu").test(plain(v) + " ");
-      if (p.mustAll.some(g => !g.some(has))) return bad(p.mustMsg);
-    }
     if (typeof window.classTurnIn !== "function") { msg.textContent = "Turn-in isn't working right now. Keep this page open and tell your teacher."; msg.className = "msg bad"; return; }
 
     const answers = { "Standard": STANDARD };
     answers["First-try correct"] = CHECKS.filter(c => !st.wrong[c.id]).length + " of " + CHECKS.length;
     answers["First-try by standard"] = "Gov.8: " + CHECKS.filter(c => !st.wrong[c.id]).length + " of " + CHECKS.length;
-    PROMPTS.forEach(p => { answers["Writing: " + p.short] = ($("w_" + p.id).value || "").trim(); });
     STEPS.forEach(s => {
       if (s.type === "rule") { const c = cardOf(s); if (c) answers["Vote · " + CASES[s.c].key] = c.t + " (" + SC[c.sc].long + ")"; }
       if (s.type === "check") {
@@ -789,8 +741,7 @@
     document.body.dataset.step = step.id;
     if (step.type === "check") return check(step);
     if (step.type === "rule") return rule(step);
-    if (step.type === "ending") return endingStep(step);
-    return writeStep(step);
+    return endingStep(step);
   }
 
   $("restartBtn").onclick = () => {
