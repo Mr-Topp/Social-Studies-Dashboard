@@ -46,6 +46,10 @@
   const save = () => { try { localStorage.setItem(G.key, JSON.stringify(st)); } catch (e) {} };
   const savePhotos = () => { try { localStorage.setItem(G.key + ":photos", JSON.stringify(photos)); photoSaveFailed = false; } catch (e) { photoSaveFailed = true; } };
   const E = id => (st.e[id] = st.e[id] || {});
+  // 11-30 (review fix): "asdf", "nothing", "idk1" and "idk idk idk idk" were saved in the short boxes (the person, the
+  // four groups, the headline) and then printed on the infographic. Those boxes go through the site's junk check now
+  // (shared/turnin.js); a short real answer is fine. Checked in capitals so a name like "NWA" isn't read as key mashing.
+  const junky = (v, need) => { if (!window.classWritingCheck) return false; const r = window.classWritingCheck(String(v || "").toUpperCase(), { phrase: need }); return !r.ok && r.reason !== "empty"; };
   const who = () => st.who.trim() || "your person";
   let timers = [];
   const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
@@ -165,8 +169,8 @@
     $("nextBtn").onclick = () => {
       const m = $("pMsg"); m.className = "msg bad";
       if (!isT()) {
-        if (!/\S+\s+\S+/.test(st.who.trim()) && st.who.trim().length < 4) { m.textContent = "Type your person's full name."; return; }
-        if (st.known.trim().length < 6) { m.textContent = "Say what they're known for."; return; }
+        if ((!/\S+\s+\S+/.test(st.who.trim()) && st.who.trim().length < 4) || junky(st.who, 1)) { m.textContent = "Type your person's full name."; return; }
+        if (st.known.trim().length < 6 || junky(st.known, 1)) { m.textContent = "Say what they're known for."; return; }
         if (!photos.main && !st.noPhoto) { m.textContent = "Add a photo of your person (or tap the link if your Chromebook won't save pictures)."; return; }
       }
       go(st.step + 1);
@@ -297,6 +301,7 @@
         if (v.length < f.min) return f.min > 10 ? "Write a full sentence for: " + short + "." : "Fill in: " + short + ".";
         const box = $("f_" + s.id + "_" + f.id);
         if (f.min > 10 && window.classJunkStop && box) { const j = window.classJunkStop(box, { source: "about your person" }); if (j) return j; }
+        if (f.min <= 10 && junky(v, 1)) return "Fill in: " + short + ". Name a real group.";
       }
       if (f.type === "write") {
         const box = $("f_" + s.id + "_" + f.id);
@@ -327,6 +332,7 @@
     $("nextBtn").onclick = () => {
       const v = st.headline.trim();
       if (!isT() && (v.split(/\s+/).length < 3 || v.length < 12)) { $("hlMsg").textContent = "Write a headline with at least 3 words."; $("hlMsg").className = "msg bad"; return; }
+      if (!isT() && junky(v, 2)) { $("hlMsg").textContent = "Write a real headline about your person."; $("hlMsg").className = "msg bad"; return; }
       go(st.step + 1);
     };
     solveFn = () => { if (!st.headline) st.headline = "Test T. sample headline"; save(); go(st.step + 1); };
@@ -366,7 +372,7 @@
     app.innerHTML = `<section class="scene anim"><p class="kicker noprint">Your infographic</p><h2 class="noprint">Case closed. Here's your infographic.</h2>
       <div class="posterwrap">${posterHtml()}</div>
       <div class="posteractions">${backBtn()}<button type="button" class="printbtn" id="printBtn">🖨️ Print it</button><button type="button" class="big" id="sendBtn"${st.turnedIn ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "Turn it in"}</button></div>
-      <p id="sendMsg" class="msg center" role="status" aria-live="polite">${st.turnedIn ? "" : "Check it over. Use ← Back to fix anything first."}</p>
+      <p id="sendMsg" class="msg center" role="status" aria-live="polite">${st.turnedIn ? "" : "Scroll down to check it over. Use ← Back to fix anything first."}</p>
       ${st.turnedIn ? `<p class="center"><span class="turned" id="turnedTag">✓ Turned in</span></p>` : ""}
       <p class="galnote mute noprint">This is your study sheet for the test. Every test word is on it.</p></section>`;
     bindBack();
