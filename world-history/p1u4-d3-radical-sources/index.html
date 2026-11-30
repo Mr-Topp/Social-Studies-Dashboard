@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/graphic-reading.css?v=3">
+<link rel="stylesheet" href="../../shared/ideas-chain.css?v=2">
 <style>
 .flip-layout{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}
 .flip-stage img{min-height:0;max-height:calc(100vh - 150px)}
@@ -36,7 +37,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">World History · Part 1 · Unit 4 Day 3 · Revolutions &amp; Industrialization</div>
 <h1>How Radical Was It? France vs. America</h1>
-<p class="hook"><span class="dime">1787–1807</span>France killed its king, invented the metric system, and ended up with an emperor. America kept most things the same. Look at real sources and decide which revolution changed more. 6 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1787–1807</span>France killed its king, invented the metric system, and ended up with an emperor. America kept most things the same. Look at real sources and decide which revolution changed more. 6 pages · 3 checks · 3 short answers · then add to your poster. <b>About 28 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Compare the American and French Revolutions and how much each one changed society.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.16</b> — Compare and contrast two or more revolutions, including the course of events and their periodizations in the period from 1750-1826.</p><p><b>Standard SS.9-12.WH.19</b> — Assess to what extent the revolutions changed political, economic, and/or social systems from 1750-1826.</p><p><b>Standard SS.9-12.WH.18</b> — Analyze how revolutions from 1750 to 1826 impacted various groups of people.</p>
@@ -48,7 +49,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the source pages → answer the question about today's big idea → read the fact file → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the source pages → answer the question about today's big idea → read the fact file → write 1–2 sentences → add your poster column. Done = all parts green and your column filled, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Republic</b> = a country with no king</li><li><b>The Terror</b> = 1793–1794, when France's leaders arrested and executed "enemies of the Revolution"</li><li><b>Coup</b> (KOO) = a sudden, illegal takeover of a government</li><li><b>Radical</b> = a huge change that goes to the roots</li><li><b>Primary source</b> = something made by people who lived at the time: a letter, a speech, a picture, a law</li>
@@ -172,6 +173,124 @@ buildAnswers(s){const a={Standard:"SS.9-12.WH.16, SS.9-12.WH.19, SS.9-12.WH.18",
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
+<script>
+// "From Ideas to Revolutions" poster, column 5: America vs. France, and who both revolutions left out (Fynn, 11-30).
+window.CHAIN={
+"col": "compare",
+"boxes": [
+{
+"type": "pick",
+"key": "A",
+"label": "What did France change?",
+"q": "What did the French Revolution change?",
+"right": "It ended nobles' special rights and the king's rule",
+"wrong": [
+"It kept the king but made him rule for life",
+"It gave women the same rights as men"
+],
+"why": "✓ Right. France tried to rebuild all of society, even how people measure things (page 3).",
+"hint": "Read page 5 and the Know this boxes.",
+"know": "From your French column: in 1789, France promised that everyone is born free and equal."
+},
+{
+"type": "pick",
+"key": "B",
+"label": "What did America keep?",
+"q": "What did the American Revolution keep the same?",
+"right": "Most of society, including slavery",
+"wrong": [
+"Its king, who stayed in charge of the colonies",
+"Britain's taxes, exactly the way they were"
+],
+"why": "✓ Right. America mostly broke away from a faraway king (page 6).",
+"hint": "Read page 6: Meanwhile, in America."
+},
+{
+"type": "match",
+"key": "C",
+"label": "Who mattered?",
+"q": "Match each person or group to what happened.",
+"pairs": [
+[
+"Louis XVI",
+"French king executed by guillotine in 1793"
+],
+[
+"Robespierre",
+"Led the Terror and called it justice"
+],
+[
+"Napoleon",
+"Seized power and crowned himself emperor"
+],
+[
+"Married women",
+"Gained the least from Napoleon's Code"
+]
+],
+"why": "✓ All matched. France swung from a king, to the Terror, to an emperor.",
+"hint": "Pages 1, 2, 4, and 5."
+},
+{
+"type": "order",
+"key": "D",
+"label": "What happened?",
+"q": "Put these events in France in order, first to last.",
+"items": [
+"Louis XVI is executed",
+"The Terror ends when Robespierre is executed",
+"Napoleon seizes power",
+"Napoleon crowns himself emperor"
+],
+"years": [
+"1793",
+"1794",
+"1799",
+"1804"
+],
+"why": "✓ Right order. Ten years of chaos ended with an emperor.",
+"hint": "Check the years on each page and in the Know this boxes."
+},
+{
+"type": "pick",
+"key": "E",
+"label": "Who got left out?",
+"q": "Who did BOTH revolutions leave out?",
+"right": "Women in France and enslaved people in America",
+"wrong": [
+"Nobles in France and farmers in America",
+"Soldiers who fought in both wars"
+],
+"why": "✓ Right. Both promised rights but left people out. Next time: enslaved people in Haiti who used France's own words to fight back.",
+"hint": "Read page 5 (the Code) and page 6 (America)."
+},
+{
+"type": "visual",
+"key": "F",
+"label": "Add a visual",
+"q": "Pick the source page that best shows how much France changed. It goes on your poster.",
+"pages": [
+2,
+3,
+4,
+5,
+6
+]
+},
+{
+"type": "write",
+"key": "★",
+"label": "Connection Challenge",
+"q": "America and France both used Enlightenment ideas. Why did they end up so different?",
+"prevFrom": "frrev",
+"prevLabel": "Your French Revolution connection said:",
+"know": "America mostly broke away from a king. France tried to remake all of society.",
+"starter": "Both revolutions used the Enlightenment idea that ___. But France ___, while America ___."
+}
+]
+};
+</script>
+<script src="../../shared/ideas-chain.js?v=2"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
 (function(){const caps=["<b>1793.</b> The king's execution.", "<b>1794.</b> Robespierre.", "<b>1790s.</b> The metric system.", "<b>1804.</b> Napoleon crowned.", "<b>1804.</b> The Civil Code.", "<b>1787.</b> The U.S. Constitution."];

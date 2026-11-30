@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/graphic-reading.css?v=3">
+<link rel="stylesheet" href="../../shared/ideas-chain.css?v=2">
 <style>
 .flip-layout{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}
 .flip-stage img{min-height:0;max-height:calc(100vh - 150px)}
@@ -36,7 +37,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">World History · Part 1 · Unit 4 Day 4 · Revolutions &amp; Industrialization</div>
 <h1>Opener of the Way: Toussaint Louverture</h1>
-<p class="hook"><span class="dime">1791–1804</span>France said all men are born free while it held half a million people in slavery in Haiti. Read a real 1942 comic about the man who led the fight, then check what it got wrong. 9 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1791–1804</span>France said all men are born free while it held half a million people in slavery in Haiti. Read a real 1942 comic about the man who led the fight, then check what it got wrong. 9 pages · 3 checks · 3 short answers · then finish your poster. <b>About 28 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the Haitian Revolution changed things, and who gained and who didn't.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.18</b> — Analyze how revolutions from 1750 to 1826 impacted various groups of people.</p><p><b>Standard SS.9-12.WH.19</b> — Assess to what extent the revolutions changed political, economic, and/or social systems from 1750-1826.</p>
@@ -48,7 +49,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences → add your poster column. Done = all parts green and your column filled, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Saint-Domingue</b> (san doh-MANG) = France's name for Haiti before 1804</li><li><b>Colony</b> = land ruled by a faraway country</li><li><b>Republic</b> = a country with no king, run by leaders the people choose</li><li><b>Louverture</b> (loo-ver-TOOR) = "the opening" in French</li><li><b>Negro</b> = an old word for Black people the comic uses. We don't use it today.</li><li><b>1942 comic</b> = made for American kids in the 1940s. It uses some old words and shows one point of view.</li>
@@ -172,6 +173,127 @@ buildAnswers(s){const a={Standard:"SS.9-12.WH.18, SS.9-12.WH.19","First-try corr
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
+<script>
+// "From Ideas to Revolutions" poster, column 6: the Haitian Revolution and the whole chain (Fynn, 11-30).
+window.CHAIN={
+"col": "haiti",
+"boxes": [
+{
+"type": "pick",
+"key": "A",
+"label": "Why did it start?",
+"q": "Why did the Haitian Revolution start?",
+"right": "Enslaved people demanded the freedom France promised",
+"wrong": [
+"Napoleon ordered Haiti to free all its workers",
+"Spain paid Haitians to attack the French"
+],
+"why": "✓ Right. They used France's own words, \"free and equal,\" against it.",
+"hint": "Read page 3.",
+"know": "From your last column: America and France both promised rights but left people out."
+},
+{
+"type": "pick",
+"key": "B",
+"label": "What did people want?",
+"q": "What did Toussaint and his soldiers fight for?",
+"right": "Freedom from slavery and equal rights for all",
+"wrong": [
+"To make Toussaint the king of the island",
+"To become a colony of Spain instead"
+],
+"why": "✓ Right. \"A constitution that gives equal rights to all\" (page 5). He even turned down a crown.",
+"hint": "Read page 5."
+},
+{
+"type": "match",
+"key": "C",
+"label": "Who mattered?",
+"q": "Match each person or group to what they did.",
+"pairs": [
+[
+"Enslaved workers",
+"Rose up in 1791 and fought for freedom first"
+],
+[
+"Toussaint Louverture",
+"General who led the fight and turned down a crown"
+],
+[
+"Napoleon",
+"Sent 21,000 soldiers and had Toussaint arrested"
+],
+[
+"Dessalines",
+"Declared Haiti free on January 1, 1804"
+]
+],
+"why": "✓ All matched. Toussaint didn't live to see it, but the fight he led won.",
+"hint": "Pages 3, 5, 7, and the Comic vs. real life boxes."
+},
+{
+"type": "order",
+"key": "D",
+"label": "What happened?",
+"q": "Put these events in order, first to last.",
+"items": [
+"Enslaved people rise up",
+"France ends slavery",
+"Toussaint dies in a French prison",
+"Haiti declares itself free"
+],
+"years": [
+"1791",
+"1794",
+"1803",
+"1804"
+],
+"why": "✓ Right order. Thirteen years from the uprising to a free Haiti.",
+"hint": "The years are in the Comic vs. real life boxes."
+},
+{
+"type": "pick",
+"key": "E",
+"label": "What changed?",
+"q": "What was the biggest change the Haitian Revolution left behind?",
+"right": "Enslaved people freed themselves and made a new nation",
+"wrong": [
+"France welcomed Haiti and helped it grow rich",
+"Slavery ended everywhere in the Americas"
+],
+"why": "✓ Right. But France made Haiti pay 150 million francs to the old slaveholders in 1825.",
+"hint": "Read the last Comic vs. real life box and the Know this box."
+},
+{
+"type": "visual",
+"key": "F",
+"label": "Add a visual",
+"q": "Pick the comic page that best shows the Haitian Revolution. It goes on your poster.",
+"pages": [
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+]
+},
+{
+"type": "write",
+"key": "★",
+"label": "Connection Challenge",
+"q": "Look at your whole poster. How did one idea lead to the next, from the Scientific Revolution all the way to Haiti?",
+"prevFrom": "compare",
+"prevLabel": "Your last connection said:",
+"know": "Tap \"See my whole poster\" below to look at every column first.",
+"starter": "The chain started when ___. That led to ___. In the end, people in Haiti ___."
+}
+]
+};
+</script>
+<script src="../../shared/ideas-chain.js?v=2"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
 (function(){const caps=["<b>1492–1700s.</b> How slavery came to Haiti.", "<b>1700s.</b> Toussaint's early life.", "<b>1789–1791.</b> News from France, and a revolt.", "<b>1790s.</b> Toussaint becomes a general.", "<b>1790s–1801.</b> Victories, and a constitution.", "<b>1801.</b> Toussaint runs the colony.", "<b>1802.</b> Napoleon sends an army.", "<b>1802.</b> Toussaint is arrested.", "<b>1802–1803.</b> Prison in France."];

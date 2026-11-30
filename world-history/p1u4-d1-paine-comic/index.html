@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/graphic-reading.css?v=3">
+<link rel="stylesheet" href="../../shared/ideas-chain.css?v=2">
 <style>
 .flip-layout{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}
 .flip-stage img{min-height:0;max-height:calc(100vh - 150px)}
@@ -36,7 +37,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">World History · Part 1 · Unit 4 Day 1 · Revolutions &amp; Industrialization</div>
 <h1>The Pen That Started a Revolution: Thomas Paine</h1>
-<p class="hook"><span class="dime">1774–1794</span>He wasn't a general or a king. He was a broke writer with a pen, and two countries' kings wanted him gone. Read a real 1945 comic about Thomas Paine, then check what it got wrong. 9 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1774–1794</span>He wasn't a general or a king. He was a broke writer with a pen, and two countries' kings wanted him gone. Read a real 1945 comic about Thomas Paine, then check what it got wrong. 9 pages · 3 checks · 3 short answers · then add to your poster. <b>About 28 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain why revolutions start, and how new ideas about rights spread across the Atlantic world.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.15</b> — Explain the causes of political revolutions in the period of 1750 to 1826.</p><p><b>Standard SS.9-12.WH.17</b> — Explain the intellectual context that shaped and spread revolutions in the Atlantic world from 1750 to 1826.</p>
@@ -48,7 +49,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences → add your poster column. Done = all parts green and your column filled, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Pamphlet</b> = a short, cheap booklet anyone could read</li><li><b>Tyranny</b> = cruel, unfair rule by someone with too much power</li><li><b>Tories</b> = colonists who stayed loyal to the British king</li><li><b>Treason</b> = betraying your own country or ruler</li><li><b>Directive</b> = a clear instruction about what to do</li><li><b>1945 comic</b> = made for American kids in the 1940s. It uses some old words and shows one point of view.</li>
@@ -172,6 +173,128 @@ buildAnswers(s){const a={Standard:"SS.9-12.WH.15, SS.9-12.WH.17","First-try corr
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
+<script>
+// "From Ideas to Revolutions" poster, column 3: how Enlightenment ideas pushed the American colonists to revolt (Fynn, 11-30).
+window.CHAIN={
+"col": "amrev",
+"boxes": [
+{
+"type": "pick",
+"key": "A",
+"label": "Why did it start?",
+"q": "Why did the American Revolution start?",
+"right": "Taxes with no vote, plus new ideas about rights",
+"wrong": [
+"The king tried to ban newspapers in the colonies",
+"France paid the colonists to attack Britain"
+],
+"why": "✓ Right. Taxes were the spark. Ideas about rights gave people a reason to fight.",
+"hint": "Look at page 2 (the taxes) and page 4 (Common Sense).",
+"know": "From your Enlightenment column: Locke said people are born with rights and can replace a government that breaks them."
+},
+{
+"type": "pick",
+"key": "B",
+"label": "What did people want?",
+"q": "What did the colonists in the comic say they wanted?",
+"right": "Freedom to govern themselves",
+"wrong": [
+"To pick a new British king of their own",
+"Cheaper tea and nothing more"
+],
+"why": "✓ Right. \"Freedom to govern ourselves! That's what we want!\" (page 4)",
+"hint": "Read the speech bubbles on page 4."
+},
+{
+"type": "match",
+"key": "C",
+"label": "Who mattered?",
+"q": "Match each person or group to what they did.",
+"pairs": [
+[
+"Thomas Paine",
+"Wrote Common Sense to tell people what they were fighting for"
+],
+[
+"King George III",
+"The British king the colonists rebelled against"
+],
+[
+"George Washington",
+"Led the army across the Delaware to Trenton"
+],
+[
+"Colonists in Boston",
+"Dumped British tea into the harbor"
+]
+],
+"why": "✓ All matched. A writer, a king, a general, and regular people all mattered.",
+"hint": "Pages 2, 4, and 5."
+},
+{
+"type": "order",
+"key": "D",
+"label": "What happened?",
+"q": "Put these events in order, first to last.",
+"items": [
+"Colonists dump British tea into the harbor",
+"Fighting breaks out at Concord",
+"Common Sense sweeps the colonies",
+"Washington crosses the Delaware to Trenton"
+],
+"years": [
+"1773",
+"1775",
+"Jan. 1776",
+"Dec. 1776"
+],
+"why": "✓ Right order. Anger came first. Then the ideas, then the long fight.",
+"hint": "Follow the comic: pages 2, 4, then 5."
+},
+{
+"type": "pick",
+"key": "E",
+"label": "What changed?",
+"q": "What was the biggest change the American Revolution left behind?",
+"right": "The colonies broke from the king and ruled themselves",
+"wrong": [
+"Every person in America got equal rights",
+"Britain kept ruling, but taxes went down"
+],
+"why": "✓ Right. They broke from the king. But not everyone got rights. Slavery stayed. You'll see that again on Day 3.",
+"hint": "Who rules America after the war: the king or the people?"
+},
+{
+"type": "visual",
+"key": "F",
+"label": "Add a visual",
+"q": "Pick the comic page that best shows the American Revolution. It goes on your poster.",
+"pages": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+]
+},
+{
+"type": "write",
+"key": "★",
+"label": "Connection Challenge",
+"q": "How did Enlightenment ideas push the American colonists to revolt?",
+"prevFrom": "enlight",
+"prevLabel": "Your Enlightenment connection said:",
+"know": "Common Sense put Enlightenment ideas, like people governing themselves, into plain words anyone could read.",
+"starter": "Enlightenment ideas pushed the colonists to revolt because ___. For example, ___."
+}
+]
+};
+</script>
+<script src="../../shared/ideas-chain.js?v=2"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
 (function(){const caps=["<b>1774.</b> A broke Englishman arrives in America.", "<b>1773–1775.</b> Tea, taxes, and the first shots.", "<b>1775.</b> \"What are we fighting for?\"", "<b>1776.</b> <i>Common Sense</i>.", "<b>1776–1778.</b> <i>The Crisis</i>.", "<b>1787–1791.</b> Taking revolution to Europe.", "<b>1791–1792.</b> England: wanted for treason.", "<b>1792.</b> Revolutionary France.", "<b>1793.</b> Jailed by the revolution."];

@@ -98,6 +98,21 @@
   #chainPrint .poster-col .pc-head{background:#fff!important;color:#000;border-bottom:2px solid #000}
   #chainPrint .poster-col .pc-head span{color:#000}
   #chainPrint .poster-col.later{opacity:1}
-  @page{size:landscape;margin:.35in}
+  #chainPrint .whole{padding:4px;border-radius:0}
+  #chainPrint .whole h3{font-size:14pt}
+  #chainPrint .whole .w-sub{font-size:8pt;margin:0 0 4px}
+  #chainPrint .whole .chain-arrow{flex:0 0 10px;padding-top:6px;font-size:9pt}
+  #chainPrint .poster-col{border-width:1.5px;border-radius:4px}
+  #chainPrint .poster-col .pc-head{padding:2px 5px}
+  #chainPrint .poster-col .pc-head b{font-size:8.5pt}
+  #chainPrint .poster-col .pc-head span{font-size:7pt}
+  #chainPrint .pc-box{padding:2px 4px;line-height:1.18;font-size:7pt;min-height:0}
+  #chainPrint .pc-box>br{display:none}
+  #chainPrint .pc-box .pc-label{display:block;width:max-content;margin-bottom:1px}
+  #chainPrint .pc-box .pc-label{font-size:6pt;padding:0 3px;margin:0;background:#fff;border:1px solid #000}
+  #chainPrint .pc-box .pc-text,#chainPrint .pc-box ol{font-size:7pt;line-height:1.18}
+  #chainPrint .pc-box ol{padding-left:13px}
+  #chainPrint .pc-box img{max-height:56px}
+  @page{size:letter landscape;margin:.3in}
 }
 body.reading-now .chain-step .choices{opacity:1;pointer-events:auto}  /* the reader dims its own choices while a page timer runs; not the poster */

@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/graphic-reading.css?v=3">
+<link rel="stylesheet" href="../../shared/ideas-chain.css?v=2">
 <style>
 .flip-layout{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}
 .flip-stage img{min-height:0;max-height:calc(100vh - 150px)}
@@ -36,7 +37,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="gr-wrap">
 <div class="kicker">World History · Part 1 · Unit 4 Day 2 · Revolutions &amp; Industrialization</div>
 <h1>Who Pays the Bill? France, 1789</h1>
-<p class="hook"><span class="dime">1789</span>In 1789, a poor farmer carried a priest and a noble on his back, at least in this cartoon. Look at real sources from that year and decide what really started the French Revolution. 6 pages · 3 checks · 3 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1789</span>In 1789, a poor farmer carried a priest and a noble on his back, at least in this cartoon. Look at real sources from that year and decide what really started the French Revolution. 6 pages · 3 checks · 3 short answers · then add to your poster. <b>About 28 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain the causes of the French Revolution.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.15</b> — Explain the causes of political revolutions in the period of 1750 to 1826.</p><p><b>Standard SS.9-12.WH.16</b> — Compare and contrast two or more revolutions, including the course of events and their periodizations in the period from 1750-1826.</p><p><b>Standard SS.9-12.WH.18</b> — Analyze how revolutions from 1750 to 1826 impacted various groups of people.</p>
@@ -48,7 +49,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the source pages → answer the question about today's big idea → read the fact file → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the source pages → answer the question about today's big idea → read the fact file → write 1–2 sentences → add your poster column. Done = all parts green and your column filled, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Estates</b> = the three social classes in old France</li><li><b>Clergy</b> = church leaders</li><li><b>Third Estate</b> = everyone who wasn't clergy or a noble, about 97% of the people</li><li><b>National Assembly</b> = the new lawmaking group the Third Estate created in 1789</li><li><b>Primary source</b> = something made by people who lived at the time: a letter, a speech, a picture, a law</li>
@@ -172,6 +173,125 @@ buildAnswers(s){const a={Standard:"SS.9-12.WH.15, SS.9-12.WH.16, SS.9-12.WH.18",
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
+<script>
+// "From Ideas to Revolutions" poster, column 4: how the American Revolution helped cause the French Revolution (Fynn, 11-30).
+window.CHAIN={
+"col": "frrev",
+"boxes": [
+{
+"type": "pick",
+"key": "A",
+"label": "Why did it start?",
+"q": "Why did the French Revolution start?",
+"right": "Common people paid the taxes but had no real voice",
+"wrong": [
+"Nobles wanted to pay more taxes to help the poor",
+"The king wanted to give power to the people"
+],
+"why": "✓ Right. Add in debt and bread prices, and France exploded.",
+"hint": "Look at the cartoon on page 1 and Sieyès on page 2.",
+"know": "From your American column: America broke from a king. France helped pay for that war, and it went broke."
+},
+{
+"type": "pick",
+"key": "B",
+"label": "What did people want?",
+"q": "What did the Third Estate want?",
+"right": "A real voice and equal rights for common people",
+"wrong": [
+"A stronger king with more power over nobles",
+"To move the capital away from Paris"
+],
+"why": "✓ Right. \"What does it want to be? Something.\" (Sieyès, page 2)",
+"hint": "Read Sieyès on page 2 and the Declaration on page 6."
+},
+{
+"type": "match",
+"key": "C",
+"label": "Who mattered?",
+"q": "Match each group or person to what they did.",
+"pairs": [
+[
+"The Third Estate",
+"Named itself the National Assembly and swore an oath"
+],
+[
+"Abbé Sieyès",
+"Wrote that common people deserve a real voice"
+],
+[
+"The Paris crowd",
+"Stormed the Bastille to get gunpowder"
+],
+[
+"Market women",
+"Marched 12 miles to Versailles over bread"
+]
+],
+"why": "✓ All matched. Regular people, not generals, pushed this revolution forward.",
+"hint": "Pages 2–5."
+},
+{
+"type": "order",
+"key": "D",
+"label": "What happened?",
+"q": "Put these events in order, first to last.",
+"items": [
+"A hailstorm smashes crops and bread prices shoot up",
+"The Third Estate swears the Tennis Court Oath",
+"A Paris crowd storms the Bastille",
+"Market women march on the king's palace"
+],
+"years": [
+"1788",
+"June 1789",
+"July 1789",
+"Oct. 1789"
+],
+"why": "✓ Right order. In about a year, the king lost control of France.",
+"hint": "The dates are on pages 3, 4, and 5. The hailstorm came the year before."
+},
+{
+"type": "pick",
+"key": "E",
+"label": "What changed?",
+"q": "What was the biggest change in 1789?",
+"right": "The king lost control, and France promised equal rights",
+"wrong": [
+"Women won the right to vote that same year",
+"The nobles took over and the king left France"
+],
+"why": "✓ Right. \"Men are born free and equal\" (page 6). But women still couldn't vote.",
+"hint": "Read page 6 and the Know this box about women."
+},
+{
+"type": "visual",
+"key": "F",
+"label": "Add a visual",
+"q": "Pick the source page that best shows the French Revolution. It goes on your poster.",
+"pages": [
+1,
+2,
+3,
+4,
+5,
+6
+]
+},
+{
+"type": "write",
+"key": "★",
+"label": "Connection Challenge",
+"q": "How did the American Revolution help cause the French Revolution?",
+"prevFrom": "amrev",
+"prevLabel": "Your American Revolution connection said:",
+"know": "France was broke, partly from helping the Americans beat Britain. And both revolutions talked about rights.",
+"starter": "The American Revolution helped cause the French Revolution because ___. Both revolutions wanted ___."
+}
+]
+};
+</script>
+<script src="../../shared/ideas-chain.js?v=2"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
 (function(){const caps=["<b>1789.</b> The three estates.", "<b>January 1789.</b> A famous pamphlet.", "<b>June 20, 1789.</b> The Tennis Court Oath.", "<b>July 14, 1789.</b> The Bastille.", "<b>October 5, 1789.</b> The march to Versailles.", "<b>August 1789.</b> The Declaration."];
