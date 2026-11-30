@@ -43,7 +43,8 @@ window.WS = {
         D("Secretary of the Treasury · Department of the Treasury","Collects taxes, prints _______, deals with the nation’s finances.","money"),
         D("Secretary of Defense · Department of Defense","Manages the _______ forces and conducts wars overseas.","armed"),
         D("Department of Justice","_______ General","Attorney"),
-        D("_______ General · Department of Justice","Enforces laws and represented the United States in _______ matters.","legal"),
+        // "represents" (typo fixed 11-30). short = the label this blank already has on the teacher's sheet, kept word for word so the label does not change.
+        Object.assign(D("_______ General · Department of Justice","Enforces laws and represents the United States in _______ matters.","legal"), {short:"Enforces laws and represented the United States in _______ matters."}),
         D("Secretary of the Interior · Department of the Interior","Manages and protects the nation’s _______.","public lands"),
         D("Secretary of Agriculture · Department of Agriculture","Works with _______ and regulates farm products.","farmers"),
         D("Secretary of Commerce · Department of Commerce","Supervises _______ and promotes U.S. businesses.","trade"),
