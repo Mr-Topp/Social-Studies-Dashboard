@@ -98,7 +98,7 @@
       reveal: "<b>Counties</b> run rural roads, the sheriff, elections, and property records." },
 
     { id: "i4", type: "sort", p: 0, std: "Gov.20", kicker: "Local · Calls 3–5", short: "County offices: auditor, treasurer, sheriff", stamp: "ALL CONNECTED",
-      scene: () => ex("Linn County Public Service Center · Directory", `<div class="doors">
+      scene: () => ex("Linn County Offices · Directory", `<div class="doors">
           <div class="door"><b>🗳️ Auditor</b>Elections, county records</div>
           <div class="door"><b>💵 Treasurer</b>Property taxes, car registrations</div>
           <div class="door"><b>🚓 Sheriff</b>Patrols outside cities, county jail</div>
