@@ -134,6 +134,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media(max-width:600px){.calls{grid-template-columns:1fr}.track li:not(.now){font-size:0;gap:0;padding:2px}.m-cell small{display:none}.card{padding:14px}h2,.storytext h2{font-size:1.3rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="chromebook-fit">/* 11-29: after you make your call, the story stays on the left and "what really happened", the hidden rule,
+   the quick check and Next sit on the right, so nothing lands below a Chromebook screen (1366x657).
+   Layout only, short wide screens only. Nothing is removed. */
+@media (max-height: 820px) and (min-width: 1100px){
+  html body main:has(.card.story > #after){max-width:1290px}
+  html body .card.story:has(> #after){display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:auto auto auto auto auto 1fr;column-gap:20px;align-items:start;padding:14px 18px}
+  html body .card.story:has(> #after) > .kicker{grid-column:1 / -1;grid-row:1}
+  html body .card.story:has(> #after) > .storyrow{grid-column:1;grid-row:2 / -1;grid-template-columns:1fr;gap:8px;margin-top:4px}
+  html body .card.story:has(> #after) > .storyrow .photo img{max-height:215px}
+  html body .card.story:has(> #after) > :not(.kicker):not(.storyrow){grid-column:2}
+  html body .card.story:has(> #after) > .callit{margin-top:4px;border-top:0;padding-top:0}
+  html body .card.story:has(> #after) .happened,html body .card.story:has(> #after) .rulebox{margin:8px 0;padding:8px 12px}
+  html body .card.story:has(> #after) .check{margin:10px 0 4px;padding:10px 12px}
+  html body .card.story:has(> #after) > #nextBtn{justify-self:start;margin-top:10px}
+}
+</style>
 <script src="../../shared/assignments.js?v=20261105fb1"></script>
 <script src="../../shared/turnin.js?v=20261105fb1"></script>
 <script src="../../shared/fit-screen.js?v=1129" defer></script>
