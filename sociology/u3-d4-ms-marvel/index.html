@@ -50,9 +50,12 @@ const CH = [
         ["Her family, her friends, and even Zoe all helped shape who she is.", "Being a hero, she decides, is about what you do, not how you look."]] }
 ];
 // One book page. proof = "p,s" (paragraph, sentence) of the sentence that proves the answer.
-function page(n, proof) {
+// 11-30 (review fix): 4 of 7 "prove it" taps marked a sentence that fits as wrong. also = other sentences that prove it
+// too. They count when tapped ([+ +] in the engine); the proof line sent to the teacher still quotes `proof`.
+function page(n, proof, also) {
   const c = CH[n - 1], i = c.img;
-  const body = c.p.map((para, pi) => "<p>" + para.map((s, si) => [].concat(proof).includes(pi + "," + si) ? "[[" + s + "]]" : "{{" + s + "}}").join(" ") + "</p>").join("");
+  const mark = (s, key) => [].concat(proof).includes(key) ? "[[" + s + "]]" : [].concat(also || []).includes(key) ? "[+" + s + "+]" : "{{" + s + "}}";
+  const body = c.p.map((para, pi) => "<p>" + para.map((s, si) => mark(s, pi + "," + si)).join(" ") + "</p>").join("");
   return `<div class="bookpage"><figure><img src="${i.src}" alt="${i.title}" loading="lazy"><figcaption>Photo: ${i.title}. By ${i.by}, <a href="${i.page}" target="_blank" rel="noopener">${i.lic}, Wikimedia Commons</a>. (A real place or picture, not from the comic.)</figcaption></figure>
     <p class="chap">Chapter ${c.n} of 6</p><h3>${c.t}</h3>${body}<p class="pg">— ${c.n} —</p></div>`;
 }
@@ -87,19 +90,19 @@ window.U3GAME = {
       proof: "Tap the sentence that shows step 3: how Kamala feels about herself.", proofHint: "Step 3 is a feeling. Find the sentence that says how she feels.",
       why: "Step 3. She imagined how kids like Zoe judge her (step 2), and now she feels bad about herself (step 3).",
       hint: "A feeling about yourself comes last, after you imagine the judgment." },
-    { kind: "q", id: "r3", label: "Ch. 2: Mead's I", std: "Soc.10", kicker: "Chapter 2", title: "No Party", left: page(2, "1,3"),
+    { kind: "q", id: "r3", label: "Ch. 2: Mead's I", std: "Soc.10", kicker: "Chapter 2", title: "No Party", left: page(2, "1,3", ["2,0", "2,1"]),
       tag: "Use the idea", q: "Mead said the \"I\" is the part of you that acts on what you want right now. The \"Me\" is the part that follows rules you learned from others. When Kamala climbs out the window, which one is in charge?",
       choices: ["The \"I\": she does what she wants right now", "The \"Me\": she follows the rules she learned", "Both equally, so neither one wins tonight", "Neither. Her parents are making the choice"], answer: 0,
       proof: "Tap the sentence that shows her \"I\" taking over.", proofHint: "Look for the part of her that doesn't care about the rules tonight.",
       why: "The \"I\" wins. Her \"Me\" knows the rules she grew up with, but tonight the part that wants to go right now takes over.",
       hint: "Is she following the rules she learned, or doing what she wants right now?" },
-    { kind: "q", id: "r4o", label: "Ch. 3: still an outsider", std: "Soc.10", kicker: "Chapter 3 · Use the idea", title: "The Party", left: page(3, "1,1"),
+    { kind: "q", id: "r4o", label: "Ch. 3: still an outsider", std: "Soc.10", kicker: "Chapter 3 · Use the idea", title: "The Party", left: page(3, "1,1", ["1,0", "1,2"]),
       tag: "Use the idea", q: "Kamala leaves the party feeling embarrassed and alone. Why does she feel that way about herself?",
       choices: ["Zoe's mocking shows the kids still see her as an outsider", "Her parents found out she snuck out, and now she's in trouble", "She knew very few kids there, so they left her alone", "The music was too loud, and she just wanted to go to sleep"], answer: 0,
       proof: "Tap the sentence that shows how the kids at the party see her.", proofHint: "Look for what Kamala realizes after Zoe makes fun of her.",
       why: "Other people's reactions shape how we see ourselves. Zoe's mocking shows Kamala how the kids see her, so she feels embarrassed. That's the looking-glass self again.",
       hint: "Look at what Kamala realizes right after Zoe makes fun of her." },
-    { kind: "q", id: "r5w", label: "Ch. 4: wanting to be Carol", std: "Soc.10", kicker: "Chapter 4 · Use the idea", title: "The Mist", left: page(4, "2,3"),
+    { kind: "q", id: "r5w", label: "Ch. 4: wanting to be Carol", std: "Soc.10", kicker: "Chapter 4 · Use the idea", title: "The Mist", left: page(4, "2,3", ["2,1", "2,2"]),
       tag: "Use the idea", q: "Why does Kamala wish to be Carol Danvers? Think about the Circle Q and the party.",
       choices: ["After feeling judged, she wants to be someone admired", "She wants Carol's powers so she can fight crime in the city", "Her parents told her that Carol is a good role model to follow", "She wants to leave her family and move to New York for good"], answer: 0,
       proof: "Tap the sentence that shows what Carol looks like to Kamala.", proofHint: "Look at the last sentence of the chapter.",
@@ -111,7 +114,7 @@ window.U3GAME = {
       proof: "Tap the sentence that shows how the new look feels.", proofHint: "Look at what happens inside her right after she changes, not what she looks like.",
       why: "The look she wished for doesn't feel like her. Saving Zoe, doing something good, is what feels right. A self isn't something you can copy.",
       hint: "Look at how she feels right after she changes." },
-    { kind: "q", id: "r7", label: "Ch. 6: the self is built", std: "Soc.10", kicker: "Chapter 6", title: "Her Own Hero", left: page(6, "2,0"),
+    { kind: "q", id: "r7", label: "Ch. 6: the self is built", std: "Soc.10", kicker: "Chapter 6", title: "Her Own Hero", left: page(6, "2,0", ["1,0", "1,1"]),
       tag: "Use the idea", q: "Mead said the self \"is not initially there, at birth, but arises in the process of social experience.\" What does Kamala's story show?",
       choices: ["The self grows through other people, not a new look.", "The self is mostly something you are born with.", "The self is shaped by your family, not by friends.", "The self is finished in childhood and stays the same."], answer: 0,
       proof: "Tap the sentence that shows other people shaping who she is.", proofHint: "Look for who helped make Kamala who she is.",
