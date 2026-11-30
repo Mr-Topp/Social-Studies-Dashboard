@@ -9,7 +9,7 @@
    <script src="part1-schoology.js?v=20261129aud5"></script>
 <script src="videos.js?v=20261129aud4"></script>
 <script src="video-channels.js?v=20261124wh2"></script>
-<script src="presentations.js?v=20261129aud2"></script>
+<script src="presentations.js?v=20261129sl2"></script>
 <script src="../shared/must-watch.js?v=20261129cut1"></script>
 <script src="../shared/turnin.js?v=20261109nm1"></script>
 <style>
@@ -44,6 +44,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .views button[aria-pressed=true]{background:var(--navy);color:#fff}
 .empty{background:var(--paper);border-radius:9px;padding:18px;color:var(--muted);text-align:center}
 .gridwrap{overflow-x:auto;overflow-y:visible;border:1px solid var(--line);border-radius:10px}
+/* 11-29 (review fix): a unit with 8 activities was 31px too wide for its box on a 1366px screen, so "Unit so far" was cut
+   off until you scrolled sideways. A little less side padding in the grade grids makes it fit. Boxes stay 96px. */
+.gridwrap th,.gridwrap td{padding-left:5px;padding-right:5px}
 table{border-collapse:collapse;font-size:.9rem;background:#fff}
 th,td{border-bottom:1px solid #eee6d6;border-right:1px solid #eee6d6;padding:6px 8px;text-align:center;white-space:nowrap}
 thead th{position:sticky;top:0;background:#f1ebde;color:var(--navy);z-index:1;max-width:140px;white-space:normal;vertical-align:bottom;font-size:.8rem}
