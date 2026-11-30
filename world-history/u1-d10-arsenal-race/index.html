@@ -234,14 +234,14 @@ body .start-over-zone.fixed{background:#17191799;border-color:#2b2f28}
 </style>
 <script src="../../shared/assignments.js?v=20261106ar4"></script>
 <script src="../../shared/turnin.js?v=20261106ar4"></script>
+<script src="../../shared/fit-screen.js?v=1129" defer></script>
 </head><body>
-<div class="top" aria-label="Your rank and missions">
+<div class="top" aria-label="Your missions">
   <div class="logo">ARSENAL RACE<small>U.S. HISTORY · UNIT 2 · DAY 6</small></div>
-  <div class="hud"><span class="rank" id="rankName">🎖 PRIVATE</span><div class="bar" aria-hidden="true"><span id="xpFill"></span></div><span class="mut" id="xpText">0 XP</span></div>
+  <div class="hud"><span class="rank" id="rankName"></span></div>
   <div class="pips" id="pips"></div>
   <button type="button" class="snd" id="sndBtn" aria-pressed="true">🔊 Sound</button>
 </div>
-<div id="toast" role="status" aria-live="polite"><small>PROMOTED</small><b id="toastRank"></b></div>
 <p class="welcome" id="welcome" hidden></p>
 <main id="app"></main>
 <div class="foot"><span>Progress saves on this device. Your teacher sees your work after you turn it in.</span> <button type="button" id="restartBtn">Start over</button></div>
@@ -479,16 +479,12 @@ const GAMES = { dive: "midway", factory: "stal", radar: "atl", beach: "dday" };
 // =====================================================================
 //  HUD
 // =====================================================================
-let lastRank = null, toastT = null;
+// Students never see a rank or XP (Fynn, 11-21): the top bar only says which mission you are on.
+// The rank is still worked out (rankOf / xpNow), only for the teacher's turn-in.
 function hud() {
-  const xp = xpNow(), ri = rankOf(xp), next = RANKS[ri + 1];
-  $("rankName").textContent = "🎖 " + RANKS[ri][1].toUpperCase();
-  $("xpText").textContent = next ? xp + " / " + next[0] + " XP" : xp + " XP · MAX";
-  $("xpFill").style.width = (next ? Math.round((xp - RANKS[ri][0]) / (next[0] - RANKS[ri][0]) * 100) : 100) + "%";
-  if (lastRank != null && ri > lastRank) { $("toastRank").textContent = "🎖 " + RANKS[ri][1]; $("toast").classList.add("show"); SFX.good(); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 2600); }
-  lastRank = ri;
   const o = outcomes(), cur = SCREENS[st.i] || {};
   const curM = SCREENS.slice(0, st.i + 1).filter(s => s.type === "mcard").length;
+  $("rankName").textContent = cur.type === "finale" ? "CAMPAIGN COMPLETE" : curM ? "MISSION " + curM + " OF 4" : "";
   $("pips").innerHTML = ["midway", "stalingrad", "atlantic", "dday"].map((k, n) => `<span class="pip ${o[k] || (curM === n + 1 && cur.type !== "finale" ? "now" : "")}" title="${["Midway", "Stalingrad", "The Atlantic", "D-Day"][n]}">M${n + 1}${o[k] === "win" ? " ✓" : o[k] === "loss" ? " ✗" : o[k] === "mid" ? " ~" : ""}</span>`).join("");
 }
 
@@ -948,7 +944,7 @@ function beach() {
 //  DEBRIEFS
 // =====================================================================
 function debriefHtml(r, yours, cause, lesson, realN, realT) {
-  return `<span class="stamp ${r}">${STAMP[r]}</span><div class="gains"><span>+${MXP[r]} XP</span></div>
+  return `<span class="stamp ${r}">${STAMP[r]}</span>
     <p class="yours">${yours}</p>${cause ? `<p class="cause"><b>Caused by:</b> ${cause}</p>` : ""}
     <div class="lesson"><span class="lb">What won it</span>${lesson}</div>
     <div class="real"><span class="lb">What really happened</span><div class="big"><span class="n">${realN}</span><p>${realT}</p></div></div>`;
@@ -986,10 +982,10 @@ function debriefScreen(s) {
 //  FINALE + TURN IN
 // =====================================================================
 function finale() {
-  const o = outcomes(), xp = xpNow(), ri = rankOf(xp), names = { midway: "Midway", stalingrad: "Stalingrad", atlantic: "The Atlantic", dday: "D-Day" };
+  const o = outcomes(), names = { midway: "Midway", stalingrad: "Stalingrad", atlantic: "The Atlantic", dday: "D-Day" };
   const sub = { midway: "📡 tech", stalingrad: "🏭 factories", atlantic: "📡 + 🏭", dday: "all three" };
   app.innerHTML = `<section class="stage"><div class="inner"><p class="kick">Campaign complete · ${esc(st.name)}</p><h2>Service record</h2>
-    <div class="split"><div class="panel"><div class="frank"><small>FINAL RANK</small>🎖 ${RANKS[ri][1]}</div><p class="mut" style="margin:6px 0">${xp} XP</p>
+    <div class="split"><div class="panel"><p class="ck">YOUR 4 MISSIONS</p>
       <div class="board">${Object.keys(names).map(k => `<div class="${o[k] || ""}">${names[k]}<br>${o[k] ? STAMP[o[k]] : "—"}<small>won by ${sub[k]}</small></div>`).join("")}</div>
       <div class="medals">${medals().filter(x => x[1]).map(([m]) => `<span>${m}</span>`).join("") || `<span class="off">No medals yet</span>`}${medals().some(x => !x[1]) ? `<span class="off">${medals().filter(x => !x[1]).length} more to unlock</span>` : ""}</div>
 </div>
@@ -1036,7 +1032,7 @@ $("restartBtn").onclick = () => {
   if (!confirm("Start over? This clears your work on this device.")) return;
   const name = st.name, snd = st.sound; st = fresh(); st.name = name; st.sound = snd; st.i = name ? 1 : 0;
   if (window.classFirstTry) window.classFirstTry.reset();
-  lastRank = null; save(); render(); window.scrollTo(0, 0);
+  save(); render(); window.scrollTo(0, 0);
 };
 if (st.i > 0 && st.name) {
   const w = $("welcome"); w.textContent = "Welcome back, " + st.name + " You're right where you left off.";
