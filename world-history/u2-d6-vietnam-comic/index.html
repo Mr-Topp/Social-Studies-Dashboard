@@ -27,12 +27,21 @@
 .credits{font-size:.8rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
 body.reading-now .choices{opacity:.45;pointer-events:none}
 </style>
-<script src="../../shared/assignments.js?v=20261114cc2"></script><script src="../../shared/turnin.js?v=20261114cc2"></script></head><body>
+<script src="../../shared/assignments.js?v=20261114cc2"></script><script src="../../shared/turnin.js?v=20261114cc2"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script><style>/* Vietnam history book chapters (Fynn, 11-30) */
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.pbk-kn{background:#eef2f6}.pbk-kn::before{content:"Know this: ";font-weight:800;color:#18364a}
+.login-help{background:#fff8e6;border:2px solid #e6bd64;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:650;line-height:1.45}.login-help a{font-weight:800}
+.pg-cap{margin:8px 2px 0;font-size:.95rem;line-height:1.35;background:#fff;border:1px solid #e6dcc8;border-left:4px solid #e6bd64;border-radius:8px;padding:6px 10px}
+.pg-cap:empty{display:none}
+</style></head><body>
 <header class="gr-head" data-years="1945">
 <div class="gr-wrap">
 <div class="kicker">World History · Unit 2 Day 6 · Southeast Asia</div>
 <h1>Vietnam: From Freedom Fight to Cold War</h1>
-<p class="hook"><span class="dime">1940–60</span>In 1945, Ho Chi Minh declared Vietnam free. Twenty years later, hundreds of thousands of American soldiers were fighting there. How did a fight against France become America's war? Read a real 1967 comic that argued against the war, then fact-check it. 6 pages · 7 checks · 3 short answers. <b>About 25 minutes.</b></p>
+<p class="hook"><span class="dime">1940–60</span>In 1945, Ho Chi Minh declared Vietnam free. Twenty years later, hundreds of thousands of American soldiers were fighting there. How did a fight against France become America's war? Read a real 1967 comic that argued against the war, then fact-check it. Then see how the war played out and ended in a history book. 14 pages · 11 checks · 3 short answers. <b>About 40 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how Ho Chi Minh led Vietnam's fight for independence, how it turned into a Cold War conflict involving the U.S., and why splitting Vietnam in 1954 led to more conflict.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.WH.36</b> — Analyze the causes of decolonization within the context of the Cold War.</p>
@@ -44,8 +53,8 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <nav class="route" aria-label="Your progress"><ol id="flipRoute"></ol></nav>
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences or answer a second check. Done = all parts green, then turn in at the bottom.</p>
-<p class="content-note"><span><strong>Content note:</strong> This comic was made in 1967 to argue against the Vietnam War. It is one-sided on purpose. Page 1 shows a man in chains, and page 5 shows a prisoner who is tied up and blindfolded. One panel on page 5 is covered because it prints a racist slur. A note tells you what it said.</span></p>
+<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences or answer a second check. Done = all parts green, then turn in at the bottom. Parts 6–7 are history book pages: checks only, no writing.</p>
+<p class="content-note"><span><strong>Content note:</strong> This comic was made in 1967 to argue against the Vietnam War. It is one-sided on purpose. Page 1 shows a man in chains, and page 5 shows a prisoner who is tied up and blindfolded. One panel on page 5 is covered because it prints a racist slur. A note tells you what it said. The history book pages (7–14) are real history: they show a bombed city, a survivor who lost five family members, and people fighting to board the last helicopters out of Saigon.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
 <li><b>Colony</b> = a land ruled by another country far away</li>
@@ -55,14 +64,20 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <li><b>17th parallel</b> = a line on the map where Vietnam was split</li>
 <li><b>Ho Chi Minh</b> (say "hoe chee min")</li>
 <li><b>Diem</b> (say "zee-em")</li>
+<li><b>Guerrilla</b> = a fighter who hides, then attacks by surprise</li>
+<li><b>Cease-fire</b> = an agreement to stop fighting</li>
+<li><b>Refugee</b> = someone who flees their country to be safe</li>
+<li><b>Saigon</b> = South Vietnam's capital (now Ho Chi Minh City)</li>
 </ul></details>
 <p class="welcome" id="welcome" role="status"></p>
 </section>
 <div class="flip-layout">
-<section class="flip-reader reading" id="flipReader" aria-label="Pages from the 1967 comic Vietnam by Julian Bond and T.G. Lewis">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A real 1967 comic · 6 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<section class="flip-reader reading" id="flipReader" aria-label="Pages from the 1967 comic Vietnam by Julian Bond and T.G. Lewis, and a Vietnam War history book">
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A 1967 comic + a history book · 14 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
-<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
+<div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg" referrerpolicy="no-referrer"></div>
+<p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="flip-cap">Click the page to make it bigger.</p>
 </section>
 
@@ -75,25 +90,34 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button><button id="clearBtn" class="quiet" type="button">Start over</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Comic: <i>Vietnam</i> (1967), written by Julian Bond, art by T.G. Lewis. An anti-war comic made for Black American readers. Scan: Internet Archive. Reader pages are the comic's pages 7&ndash;12. One panel on comic page 11 was covered for class because it prints a racist slur; the rest of the art is unchanged. Shown as a historical source for classroom study.</p>
+<p class="credits">Comic: <i>Vietnam</i> (1967), written by Julian Bond, art by T.G. Lewis. An anti-war comic made for Black American readers. Scan: Internet Archive. Reader pages are the comic's pages 7&ndash;12. One panel on comic page 11 was covered for class because it prints a racist slur; the rest of the art is unchanged. Shown as a historical source for classroom study. History book chapter (reader pages 7–14): pages 10, 11, 19, 36, 37, 38, 39, and 40 of an easy-reading Vietnam War history book (Express Edition), Mr. Toppert's own copy, kept in his Linn-Mar-only Google Drive. The "Book says / Really" boxes fix what it gets wrong or out of date.</p>
 </section>
 </div></div></main>
-<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
+<div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page" referrerpolicy="no-referrer"></div>
 <script>
 window.FLIP={
-title:"Pages from the 1967 comic Vietnam by Julian Bond and T.G. Lewis",prefix:"wh-u2-d6-vietnam-comic-",pages:6,readSeconds:8,lockSeconds:8,
+title:"Pages from the 1967 comic Vietnam by Julian Bond and T.G. Lewis, and a Vietnam War history book",prefix:"wh-u2-d6-vietnam-comic-",pages:14,readSeconds:8,pageSeconds:{"7": 25, "8": 25, "9": 25, "10": 25, "11": 25, "12": 25, "13": 25, "14": 25},lockSeconds:8,
+pageUrls:["pages/p-01.jpg", "pages/p-02.jpg", "pages/p-03.jpg", "pages/p-04.jpg", "pages/p-05.jpg", "pages/p-06.jpg", "https://drive.google.com/thumbnail?id=1nfasZ4KjSQlGqFm4PcpWIWWgp12Mkyyu&sz=w1600", "https://drive.google.com/thumbnail?id=1DgKH_o43DtaBzxwJvZRQrPbBR0cDrK8s&sz=w1600", "https://drive.google.com/thumbnail?id=1X4A23VB7ScMnhuioQLbXHgLKapa_inpV&sz=w1600", "https://drive.google.com/thumbnail?id=1odCJtnlMYJinIR1NfL7WcvolxyA7O30y&sz=w1600", "https://drive.google.com/thumbnail?id=1n4-RovH0gMfXUKWbgLgypKmaN51WTjt9&sz=w1600", "https://drive.google.com/thumbnail?id=1CiYOxwFNmwSY-U_1QFPvN-HxTu-BYemA&sz=w1600", "https://drive.google.com/thumbnail?id=1Wkw7tD3qANv8zkFr83bwBuuZuATqbEHm&sz=w1600", "https://drive.google.com/thumbnail?id=1L77RLKgz4vSkxpHyqr1HkOR_rDJPiaMW&sz=w1600"],
 alts:[
 "Four panels. 1: In 1860, when the United States was fighting a war to free the slaves, a Black man in chains raises his fist. 2: The French were fighting a war to make slaves of the people of Vietnam; the Vietnamese wanted to run their own country but could not beat the strong French armies. 3: During World War II, one group of Frenchmen friendly to Japan and Germany surrendered Vietnam to Japan without firing a shot. 4: The Japanese told the Vietnamese they could be free under Japanese rule, but a group under a man named Ho Chi Minh wanted freedom under their own rule. These men fought the Japanese.",
 "Four panels. 1: When World War II was over and Japan was beaten, an atomic mushroom cloud rises over the Japanese rising-sun flag. 2: The Vietnamese ruled the country. They had an election and Ho Chi Minh was elected president; crowds hold up posters of Ho. 3: The French wanted to take over the country again and captured the city of Hanoi; a map of Vietnam with a French flag on Hanoi. 4: By 1946, France and Vietnam were at war; soldiers ride a tank at night.",
 "Four panels. 1: Even though the Vietnamese people were fighting for independence and freedom against an outside force, a Vietnamese fighter waves. 2: The United States would not help them. Instead, we helped France; Uncle Sam stands with a French soldier. 3: Even with our help, modern weapons, and many men, the French could not win. Some men wanted us to take over the war when the French surrendered; a hand holds a bomb. 4: But Lyndon Johnson, then still a senator, said he was against sending American G.I.s on a blood-letting spree to perpetuate colonialism and white man's exploitation of Asia.",
 "Four panels. 1: In 1954, France and the Vietnamese agreed to stop fighting and to divide the country in half until an election could be held and the country united again; a map splits North and South Vietnam at the 17th parallel. 2: They also agreed no soldiers or weapons from any country would come into Vietnam; a giant hand stops soldiers. 3: France, Vietnam, China, England, Russia and others signed the agreement. The United States would not sign, but agreed not to overthrow it by force. 4: The United States didn't want an election. President Eisenhower said if an election was held, possibly 80 per cent of the people would have voted for the communist Ho Chi Minh as their leader.",
 "Four panels. 1: Because we didn't want the people of Vietnam to select a man we didn't like, we set up a man named Ngo Dinh Diem as president of South Vietnam and helped him hold two elections in the South. The elections violated the agreement that ended the fighting. 2: The Diem government arrested, tortured and killed many people who did not agree with it; a prisoner is tied and blindfolded. 3: In December 1960, the National Liberation Front was formed; young people carry star flags. 4: Panel covered by your teacher. It said some Americans called the NLF the Viet Cong as an insult, compared that name to a racist slur used against Black Americans, and showed Ku Klux Klan members with Confederate flags.",
-"Four panels. 1: The members of the National Liberation Front were doctors, lawyers, Catholics, Buddhists, Democrats, communists, students and members of three of the political parties in Vietnam; a crowd waves a star flag. 2: They began to fight against the government of South Vietnam. 3: The Diem government asked the United States for military advisers to help train the Vietnamese army. 4: There are now more than 400,000 American men fighting in Vietnam."
+"Four panels. 1: The members of the National Liberation Front were doctors, lawyers, Catholics, Buddhists, Democrats, communists, students and members of three of the political parties in Vietnam; a crowd waves a star flag. 2: They began to fight against the government of South Vietnam. 3: The Diem government asked the United States for military advisers to help train the Vietnamese army. 4: There are now more than 400,000 American men fighting in Vietnam.",
+"Book page 10, The United States Steps In. U.S. Special Forces were sent to teach the South Vietnamese army guerrilla warfare against the Viet Cong. A box on Ap Bac says that on January 2, 1963, 350 Viet Cong soldiers defeated a South Vietnamese force four times larger with better weapons. The main text tells how on June 6, 1964, the Viet Cong attacked a Special Forces camp at Nam Dong, and Captain Roger Donlon led the defense even after being shot. A photo shows South Vietnamese soldiers guarding two captured Viet Cong while an American soldier looks on.",
+"Book page 11. Donlon, wounded again, kept fighting and helped his men win at Nam Dong. He became the first American soldier in Vietnam to earn the Medal of Honor. The book says he is still alive today. A box on Agent Orange says that in 1962 U.S. planes began spraying the chemical over South Vietnam's jungles, killing thousands of trees so the Viet Cong would be easier to spot, and that it was later found to cause cancer and birth defects. A photo shows planes spraying the jungle.",
+"Book page 19, Early Clashes. In the Battle of Ia Drang, November 14 to 17, 1965, U.S. troops with air support from helicopter gunships and bombers pushed back the North Vietnamese army, which had more than 2,500 casualties. North Vietnam learned it could not match U.S. firepower, so it would use the same guerrilla tactics that beat the French and try to break the Americans' will to keep fighting. A box says South Korea sent more than 300,000 troops and Australia about 50,000 to help South Vietnam. A photo shows an Australian soldier in a jungle hat.",
+"Book page 36, The United States Pulls Out. Peace talks between the U.S. and North Vietnam began in 1968 and dragged on for years. In October 1972 they agreed on a deal, but South Vietnam refused to sign, and the talks stopped. On December 18, 1972, President Nixon ordered a massive bombing raid on Hanoi, the Christmas bombings. A box quotes Nguyen Thi Duc, who survived but lost five family members. A photo shows people in the ruins of Hanoi.",
+"Book page 37. Over twelve days, B-52 bombers dropped thousands of tons of bombs on Hanoi, and North Vietnam agreed to negotiate again. The U.S. and North Vietnam reached a new deal, and the last U.S. combat troops left Vietnam on March 29, 1973. More than 58,000 Americans had been killed and more than 300,000 wounded. A box lists the 1973 peace terms: a cease-fire, both armies keep the land they hold, U.S. troops leave within 60 days, and all prisoners of war are returned. A photo shows a freed U.S. prisoner of war greeted by his running family in March 1973.",
+"Book page 38. Both sides soon broke the peace agreement and fought for South Vietnam again. The U.S. had promised to help South Vietnam if the Communists broke the deal, but when fighting broke out the U.S. did not respond; American leaders no longer wanted to support the unpopular war. In early 1975 North Vietnam made a final attack and swept through South Vietnamese cities. A box on Operation Frequent Wind says that the day before Saigon fell, U.S. helicopters flew all day and night and saved about 8,000 people, but thousands were left behind. A photo shows people struggling to board a helicopter at the U.S. embassy.",
+"Book page 39, Saigon Falls. More than 500,000 refugees moved into Saigon, and by mid-April 1975 the North Vietnamese army surrounded it. On April 30, 1975, North Vietnamese tanks rolled into the capital and burst through the gates of the presidential palace. South Vietnam's president quickly surrendered, and the Communists renamed the city Ho Chi Minh City. After 30 years, the war was over. A box quotes North Vietnamese Colonel Bui Tin calling it the happiest day of their lives. A photo shows North Vietnamese troops on a tank with their flag at the palace.",
+"Book page 40, After the War. In October 1978, Chau Van Nguyen, his wife, and three children escaped Vietnam on a small, crowded boat that nearly flipped in a storm; a Taiwanese tanker saved them, and after a year in a refugee camp an American church paid for them to live in New York. A box on Boat people says the war left much of Vietnam in ruins, as many as three million Vietnamese may have died, people fled on boats, and more than one million Vietnamese settled in the United States. A photo shows a boat crowded with people in Saigon at the end of the war."
 ],
 assignmentId:"wh-u2-d6-vietnam-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 7 checks and 3 answers. You are done.",
+successText:"Turned in! Your teacher got your 11 checks and 3 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
 {
@@ -231,6 +255,72 @@ parts:[
 "stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">The NLF was doctors, lawyers, Catholics, Buddhists, and more.</span><span class=\"rl\">Many kinds of people joined, but North Vietnam's Communist Party created it in 1960 and secretly led it.</span></span><b class=\"kf\">Know this</b><span class=\"line\">The war killed 58,220 Americans and millions of Vietnamese.</span></span>Write 1–2 sentences. Start like this: <i>From the U.S. point of view, ___, but from Vietnam's point of view, ___.</i>",
 "stemText": "From the U.S. point of view, ___, but from Vietnam's point of view, ___.",
 "placeholder": "From the U.S. point of view, ___, but from Vietnam's point of view, ___."
+},
+{
+ "short": "Fighting a superpower",
+ "title": "6. A history book: fighting a superpower (1963–1965)",
+ "from": 7,
+ "to": 9,
+ "ref": "Reader pages 7–9 (book)",
+ "check": {
+  "page": 8,
+  "tag": "Reading check · Reader pages 7–8 (book)",
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">On June 6, 1964, the Viet Cong attacked Nam Dong. Donlon \"is still alive today.\"</span><span class=\"pbk-br\">The attack was on <b>July</b> 6, 1964. Donlon died in 2024, at age 89. His family said he had Parkinson's disease linked to Agent Orange.</span></span>Read the Ap Bac box. In 1963, 350 Viet Cong beat a South Vietnamese force four times bigger. What did that battle show?",
+  "right": "The Viet Cong were a powerful enemy",
+  "wrong": [
+   "South Vietnam's army could win alone",
+   "France was coming back to rule Vietnam",
+   "China had sent its whole army south"
+  ],
+  "why": "✓ Correct. Even with U.S. advisers and better weapons, South Vietnam's army was losing. That pushed the U.S. to send more and more help.",
+  "hint": "Go back to reader page 7 and read the box on the left side titled \"Ap Bac.\""
+ },
+ "check2": {
+  "page": 9,
+  "tag": "Second check · Reader page 9 (book)",
+  "q": "<span class=\"pbk\"><span class=\"pbk-kn\">Both sides had Cold War helpers. South Korea and Australia sent troops to the South. The Soviet Union and China sent the North weapons and money.</span></span>After losing at Ia Drang, how did North Vietnam decide to fight the U.S.?",
+  "right": "Guerrilla attacks to wear Americans down",
+  "wrong": [
+   "Giving up and joining South Vietnam",
+   "Asking France to come back and help",
+   "Only big battles out in the open"
+  ],
+  "why": "✓ Correct. They couldn't match U.S. firepower, so they used the same tactics that beat France: hit, hide, and wait for Americans to get tired of the war.",
+  "hint": "Read the second paragraph on reader page 9: \"The North Vietnamese lost the battle, but…\""
+ }
+},
+{
+ "short": "How it ended",
+ "title": "7. A history book: how the war ended (1972–1978)",
+ "from": 10,
+ "to": 14,
+ "ref": "Reader pages 10–14 (book)",
+ "check": {
+  "page": 11,
+  "tag": "Reading check · Reader page 11 (book)",
+  "q": "Read the \"Peace details\" box. What did the 1973 peace deal say?",
+  "right": "U.S. troops would leave Vietnam within 60 days",
+  "wrong": [
+   "Vietnam would be united under the South",
+   "France would rule Vietnam again for a while",
+   "U.S. troops would stay to guard the South"
+  ],
+  "why": "✓ Correct. The last U.S. combat troops left on March 29, 1973. South Vietnam now had to fight on alone.",
+  "hint": "Read the third bullet in the \"Peace details\" box."
+ },
+ "check2": {
+  "page": 13,
+  "tag": "Second check · Reader page 13 (book)",
+  "q": "<span class=\"pbk\"><span class=\"pbk-bs\">The United States had promised to help South Vietnam if the Communists broke the peace agreement.</span><span class=\"pbk-br\">Nixon made that promise in secret letters. But in 1973 Congress banned money for U.S. fighting in Vietnam, and Nixon quit in 1974.</span></span>What happened on April 30, 1975?",
+  "right": "North Vietnam took Saigon and won the war",
+  "wrong": [
+   "South Vietnam captured Hanoi and won the war",
+   "U.S. troops landed in Saigon to retake it",
+   "Vietnam finally held the 1956 unity vote"
+  ],
+  "why": "✓ Correct. Vietnam was united under communism, and Saigon was renamed Ho Chi Minh City. A fight that began against France in 1946 ended with one Communist Vietnam, and hundreds of thousands fled by boat (reader page 14).",
+  "hint": "Read the paragraph under \"Saigon falls.\""
+ }
 }
 ],
 questions:["(Check) Why did Ho Chi Minh's group fight Japan and then France?", "How did Ho Chi Minh lead Vietnam's fight for independence?", "(Check) Why did the U.S. help France?", "Why did splitting Vietnam in 1954 lead to more conflict instead of peace?", "Was the Vietnam War mostly a fight for independence or a Cold War battle? Explain using two points of view."],
@@ -251,7 +341,32 @@ buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
  a["Reading checks"]="7 of 7 correct · tries: "+[1,2,3,4,5].map(t1).join(", ")+" · second checks: "+t2(1)+", "+t2(3);return a}
 };
 </script>
-<script src="../../shared/flip-reader.js?v=3alt"></script>
+<script>/* Vietnam history book chapter (Fynn, 11-30): part 6 is checks only (book pp. 10, 11, 19). */
+(function(){const F=window.FLIP,N=6,v0=F.validate,b0=F.buildAnswers,L=["[WH.37] (Check) History book: what Ap Bac showed", "[WH.37, WH.34] (Check) History book: North Vietnam's guerrilla plan"];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N};return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),t1=s.tries(N)||1,t2=s.tries2(N)||1,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+(t1===1)+(t2===1))+" of "+(+y+2));
+ a[L[0]]=ft(t1);a[L[1]]=ft(t2);
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+2)+" of "+(+y+2)+" correct")+" · history book part "+N+": "+t1+", "+t2;
+ return a}})();
+</script>
+<script>/* Vietnam history book chapter (Fynn, 11-30): part 7 is checks only (book pp. 36, 37, 38, 39, 40). */
+(function(){const F=window.FLIP,N=7,v0=F.validate,b0=F.buildAnswers,L=["[WH.34] (Check) History book: the 1973 peace deal", "[WH.34, WH.36] (Check) History book: how the war ended in 1975"];
+F.validate=function(s){const r=v0?v0.call(this,s):null;if(r)return r;if(!s.checkDone(N))return{text:"Get the check right for part "+N+" first.",part:N};if(!s.check2Done(N))return{text:"Get the second check right for part "+N+" first.",part:N};return null};
+F.buildAnswers=function(s){const a=b0.call(this,s),t1=s.tries(N)||1,t2=s.tries2(N)||1,ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
+ if(a["First-try correct"]!=null)a["First-try correct"]=String(a["First-try correct"]).replace(/(\d+) of (\d+)/,(m,x,y)=>(+x+(t1===1)+(t2===1))+" of "+(+y+2));
+ a[L[0]]=ft(t1);a[L[1]]=ft(t2);
+ if(a["Reading checks"])a["Reading checks"]=String(a["Reading checks"]).replace(/(\d+) of (\d+) correct/,(m,x,y)=>(+x+2)+" of "+(+y+2)+" correct")+" · history book part "+N+": "+t1+", "+t2;
+ return a}})();
+</script>
+<script src="../../shared/flip-reader.js?v=5urls"></script>
+<script>
+// One-line "what's going on" caption under each page (same as the WWI reading).
+(function(){const caps=["<b>1860–1945.</b> The comic: Vietnam under France, then Japan.", "<b>1945–1946.</b> Ho Chi Minh takes over, and France comes back.", "<b>1946–1954.</b> The U.S. picks a side.", "<b>1954.</b> Vietnam is split in two.", "<b>1955–1960.</b> Diem's South Vietnam, and the NLF.", "<b>1960–1967.</b> From advisers to 400,000 U.S. troops.", "<b>A history book.</b> 1963–64: U.S. Special Forces get pulled into the fight.", "<b>1962–64.</b> The history book: a Medal of Honor, and Agent Orange.", "<b>1965.</b> The history book: North Vietnam learns a lesson.", "<b>1972.</b> The history book: peace talks fail, and the Christmas bombings.", "<b>1973.</b> The history book: a peace deal, and U.S. troops go home.", "<b>1975.</b> The history book: one last attack.", "<b>April 30, 1975.</b> The history book: Saigon falls.", "<b>1975–1978.</b> The history book: the boat people."];
+ const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
+ const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
+ new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
+</script>
 <script>
 // Choices wait for the read timer, and "Not quite" scrolls into view (same as U.S. History Unit 2 Day 7).
 (function(){
