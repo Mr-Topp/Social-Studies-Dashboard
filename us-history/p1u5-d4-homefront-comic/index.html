@@ -31,12 +31,18 @@
 body.reading-now .choices{opacity:.45;pointer-events:none}
 @media (max-height:780px) and (min-width:700px){.gr-head{padding:10px 0 8px}.gr-head .kicker{font-size:.68rem;padding:2px 8px}.gr-head h1{font-size:1.9rem;margin:5px 0 4px}.gr-head .hook{font-size:.95rem;margin:0 0 6px;max-width:none}.gr-head .goal{padding:6px 12px;font-size:.93rem}.gr-head .std-details{display:inline-block;margin:6px 22px 0 0;vertical-align:top}.gr-head .std-details[open]{display:block}.gr-head nav{display:inline-block}.gr-head .back{margin-top:6px}.gr-main{padding-top:6px}.gr-main>.card:first-child{padding:10px 16px;margin:6px 0 10px}.gr-main>.card:first-child .intro-line{margin:0 0 4px}}
 </style>
-<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script></head><body>
+<script src="../../shared/assignments.js?v=20261116m2"></script><script src="../../shared/turnin.js?v=20261116m2"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script><style>/* History book fix boxes (Fynn, 11-30) */
+.pbk{display:block;margin:0 0 8px;font-weight:600;font-size:.92rem;line-height:1.35}
+.pbk>span{display:block;margin:4px 0;padding:4px 8px;border-radius:6px}
+.pbk-bs{background:#fdecea}.pbk-bs::before{content:"\2717  Book says: ";font-weight:800;color:#a3271a}
+.pbk-br{background:#e6f4e9}.pbk-br::before{content:"\2713  Really: ";font-weight:800;color:#1d6b33}
+.login-help{background:#fff8e6;border:2px solid #e6bd64;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:650;line-height:1.45}.login-help a{font-weight:800}
+</style></head><body>
 <header class="gr-head" data-years="1918">
 <div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 5 Day 4 · Imperialism &amp; World War I</div>
 <h1>The Mighty Partnership: Who Won the War at Home?</h1>
-<p class="hook"><span class="dime">1917–1918</span>In 1918, Iowa's governor ordered that only English be spoken in public, even on the phone and in church. Read the 1953 comic's happy version of the home front, then find out what it left out. 2 pages · 2 checks · 2 short answers. <b>About 20 minutes.</b></p>
+<p class="hook"><span class="dime">1917–1918</span>In 1918, Iowa's governor ordered that only English be spoken in public, even on the phone and in church. Read the 1953 comic's happy version of the home front, then a history book's fuller story: who did the work, who paid, and who got hurt. 8 pages · 8 checks · 2 short answers. <b>About 30 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how the war changed life at home, from jobs and food to free speech.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.20</b> — Analyze how labor and government actions during imperialism and World War I influenced American economic systems, urbanization, and cultural development.</p><p><b>Standard SS.9-12.US.21</b> — Analyze diverse ideologies through primary and secondary sources, noting the impact on social, economic, and political institutions.</p><p><b>Standard SS.9-12.US.22</b> — Assess the impact of exemplary Americans and Iowans who displayed civic virtues during the expansion of the United States’ global role.</p>
@@ -48,18 +54,19 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages → answer the question about today's big idea → see what the comic got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
+<p class="intro-line"><b>How it works:</b> read the comic and book pages → answer the question about today's big idea → see what the comic or book got right and wrong → write 1–2 sentences. Done = all parts green, then turn in at the bottom.</p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help">
-<li><b>Home front</b> = life at home during a war</li><li><b>Liberty Bond</b> = a loan people gave the government to pay for the war</li><li><b>Propaganda</b> = messages that push people toward one side</li><li><b>Sedition</b> = stirring up rebellion against the government</li><li><b>Pandemic</b> = a disease that spreads across the whole world</li><li><b>Armistice</b> = a deal to stop fighting</li><li><b>Industry, labor, and agriculture</b> = factories, workers, and farms</li><li><b>1953 comic</b> = made by the U.S. government to tell America's story in other countries. It shows one point of view.</li>
+<li><b>Home front</b> = life at home during a war</li><li><b>Interest</b> = extra money paid back on a loan</li><li><b>Profit</b> = money a business makes after costs</li><li><b>Persecuted</b> = treated cruelly because of who you are</li><li><b>Descent</b> = family roots</li><li><b>Civilian</b> = not in the military</li><li><b>Isolationism</b> = staying out of other countries' problems</li><li><b>Liberty Bond</b> = a loan people gave the government to pay for the war</li><li><b>Propaganda</b> = messages that push people toward one side</li><li><b>Sedition</b> = stirring up rebellion against the government</li><li><b>Pandemic</b> = a disease that spreads across the whole world</li><li><b>Armistice</b> = a deal to stop fighting</li><li><b>Industry, labor, and agriculture</b> = factories, workers, and farms</li><li><b>1953 comic</b> = made by the U.S. government to tell America's story in other countries. It shows one point of view.</li>
 </ul></details>
 <p class="welcome" id="welcome" role="status"></p>
 </section>
 
 <div class="flip-layout">
-<section class="flip-reader reading" id="flipReader" aria-label="Pages from the 1953 comic A Picture Story of the United States">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A real 1953 comic · 2 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<section class="flip-reader reading" id="flipReader" aria-label="Pages from the 1953 comic A Picture Story of the United States and a World War I history book">
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A 1953 comic + a history book · 8 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
+<p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
 <div class="flip-stage"><img id="flipImg" alt="" src="pages/p-01.jpg"></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <p class="flip-cap">Click the page to make it bigger.</p>
@@ -74,83 +81,196 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
-<p class="credits">Comic: <i>A Picture Story of the United States</i> (1953), made for the United States Information Service, a U.S. government agency. Public domain. Scan: University of Nebraska–Lincoln Libraries, educational comics collection, via the Internet Archive.</p>
+<p class="credits">Comic: <i>A Picture Story of the United States</i> (1953), made for the United States Information Service, a U.S. government agency. Public domain. Scan: University of Nebraska–Lincoln Libraries, educational comics collection, via the Internet Archive. Reader pages 2–5, 7, and 8: pages 27, 20, 30, 31, 37, and 38 of an easy-reading World War I history book (Express Edition), Mr. Toppert's own copy, kept in his school Google Drive and open only for Linn-Mar accounts. The "Book says / Really" boxes fix what it gets wrong. Used for classroom teaching.</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
 </div></div></main>
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page"></div>
 <script>
 window.FLIP={
-title:"Pages from the 1953 comic A Picture Story of the United States",prefix:"ush-p1u5d4-homefront-comic-",pages:2,readSeconds:8,lockSeconds:8,
-alts:["Reader page 1. Giant smoking factories and trains. A box says: American industry, labor and agriculture, the mighty partnership, poured forth arms and supplies, sorely needed by the Allies after 3 years of struggle and sacrifice. Great convoys of troops followed.", "Reader page 2. A box says the armistice was signed on November 11, 1918. All over America, as in New York's Times Square, people celebrated the end of the war that they hoped would end war forever. A man waves his hat in a cheering crowd."],
+title:"Pages from the 1953 comic A Picture Story of the United States and a World War I history book",prefix:"ush-p1u5d4-homefront-comic-v2-",pages:8,readSeconds:8,pageSeconds:{"2":25,"3":25,"4":25,"5":25,"7":25,"8":25},lockSeconds:8,
+pageUrls:["pages/p-01.jpg", "https://drive.google.com/thumbnail?id=1TVHrNMZQTLH-flFmiAW15vZDmHjSGBmb&sz=w1600", "https://drive.google.com/thumbnail?id=1u1bQrWOHd29YjJiklzryy-VZMAO_QhY_&sz=w1600", "https://drive.google.com/thumbnail?id=1QJLnkphQo9f24mtgDeNpTzXHr-61JmRO&sz=w1600", "https://drive.google.com/thumbnail?id=1zo34kwA4IR9HgoLpygGbpQGnTYi_Q84c&sz=w1600", "pages/p-02.jpg", "https://drive.google.com/thumbnail?id=1hehucpVx9723x_5yRVBZ8jXyBYjinSzB&sz=w1600", "https://drive.google.com/thumbnail?id=1mH_5dCCWPbOjHd2Hk1NACVdxlwRdmHkq&sz=w1600"],
+alts:["Reader page 1. Giant smoking factories and trains. A box says: American industry, labor and agriculture, the mighty partnership, poured forth arms and supplies, sorely needed by the Allies after 3 years of struggle and sacrifice. Great convoys of troops followed.", "Reader page 2, a page from a World War I history book. Chapter 5, The Home Front. A poster says Warning! Consider the possible consequences if you are careless in your work, showing a crashed plane. A photo shows men making artillery shells in a factory. The text says factories stopped making most ordinary goods to make war supplies, President Wilson created the War Industries Board to decide who made what and how much, and some big companies made huge profits. People who profited from the war were called Paytriots.", "Reader page 3, from the same book. Titled Women and the War. A poster shows a woman telephone operator in uniform: Back our girls over there. The text says the Navy was the first branch to enlist women, as office workers. In August 1918 Opha Mae Johnson joined the Marine Corps, and more than 300 Marinettes joined. The Army recruited Hello Girls, telephone operators in France. They did not get the same respect or benefits as men. Thousands of women went overseas as civilians, as translators, ambulance drivers, and nurses.", "Reader page 4, from the same book. Titled Paying for the War. A photo shows a huge crowd of people standing in the shape of the words War Loan. The text says the government paid for the war with income taxes, taxes on tobacco and liquor, and mostly by selling Liberty Loan and Victory Loan bonds, which people could later cash in with interest. The Committee on Public Information worked like a huge ad agency. The Secretary of the Treasury said only a friend of Germany would not buy war bonds.", "Reader page 5, from the same book. Titled Selling the War. The text says the CPI made posters, cartoons, pamphlets, and movies showing Germans as savages and the U.S. as the savior of democracy. Its head was George Creel. Some Americans of German descent were persecuted, suspected of spying, arrested, hurt, and a few were murdered. People with antiwar views had to be careful. A box says everything German was stamped out: sauerkraut became liberty cabbage and hamburgers became liberty sandwiches. A Liberty Loan poster shows immigrants under a U.S. flag: Remember! The flag of liberty, support it! Buy U.S. Government Bonds.", "Reader page 6. A box says the armistice was signed on November 11, 1918. All over America, as in New York's Times Square, people celebrated the end of the war that they hoped would end war forever. A man waves his hat in a cheering crowd.", "Reader page 7, from the same book. Chapter 7, Effects of World War I, with a photo of a victory parade. The text says when the war ended, the economy fell like air going out of a balloon. Returning soldiers wanted their jobs back, and workers like African Americans, the last hired, were the first fired. America came out of the war richer and one of the most powerful countries. Women gave factory jobs back to men, but it now seemed foolish to keep them from voting. The book says Congress passed the Nineteenth Amendment in 1918 and in 1920 women could finally vote.", "Reader page 8, from the same book. Titled Back to Isolationism and Prosperity, with a photo of a woman driving her car in 1919. The text says after the war the U.S. tried to stay out of world affairs, even when dictators like Hitler came to power. There were more than 3,000 strikes in 1919 for better pay and shorter hours. Mass production made cars, radios, and washing machines affordable, and the U.S. became a consumer society. Some people believed World War I had been the war to end all wars."],
 assignmentId:"ush-p1u5-d4-homefront-comic",api:"https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
 lockedText:"This box opens when you get the check right.",
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 2 checks and 2 answers. You are done.",
+successText:"Turned in! Your teacher got your 8 checks and 2 answers. You are done.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 parts:[
-{
-"short": "Partnership",
-"ref": "Reader page 1",
-"title": "1. Who made it work?",
-"from": 1,
-"to": 1,
-"check": {
-"page": 1,
-"tag": "Reading check · Reader page 1",
-"q": "Why did winning World War I take more than soldiers?",
-"right": "Farms and factories made the supplies",
-"wrong": [
-"Soldiers had to grow their own food",
-"The Allies already had enough supplies",
-"Factories shut down so workers could fight"
-],
-"why": "✓ Correct. The whole country went to work for the war. Families even saved food, and Americans bought Liberty Bonds to pay for it.",
-"hint": "Read the yellow box: what did the \"mighty partnership\" pour forth?"
-},
-"prompt": "Who did the most to make the \"mighty partnership\" work? Pick one group or person, and explain why their work helped win the war.",
-"stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\"><b>Herbert Hoover</b>, born in West Branch, Iowa, ran the U.S. Food Administration. Saving food was called <b>Hooverizing</b>.</span><span class=\"line\">Women took factory jobs. About 500,000 Black Southerners moved north for work, the start of the <b>Great Migration</b>.</span></span>Write 1–2 sentences. Start like this: <i>___ did the most because ___.</i>",
-"stemText": "___ did the most because ___.",
-"placeholder": "___ did the most because ___."
-},
-{
-"short": "The cost",
-"ref": "Reader page 2",
-"title": "2. More free or less free?",
-"from": 2,
-"to": 2,
-"check": {
-"page": 2,
-"tag": "Reading check · Reader page 2",
-"q": "An armistice (a deal to stop fighting) was signed. What did the cheering crowds hope?",
-"right": "War would end forever",
-"wrong": [
-"Soldiers would stay in Europe",
-"Prices would go back down",
-"Germany would pay for the war"
-],
-"why": "✓ Correct. Wilson built on that hope with the League of Nations, where countries would talk out fights. The Senate said no, fearing more wars. Two ideas clashed: work with the world, or stay out.",
-"hint": "Read the green box at the bottom: \"the war that they hoped would...\""
-},
-"prompt": "Did the war make Americans less free? Explain why, using one law or order as evidence.",
-"stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">(Nothing about free speech.)</span><span class=\"rl\">The Sedition Act (1918) made \"disloyal\" words a crime. Eugene Debs got 10 years for an antiwar speech.</span></span><span class=\"fix\"><span class=\"cs\">(Nothing about Iowa.)</span><span class=\"rl\">Iowa's Babel Proclamation (May 1918) ordered English only in public, on the phone, and in church.</span></span><b class=\"kf\">Know this</b><span class=\"line\"><b>Heads up:</b> the 1918 flu killed about 675,000 Americans, more than died in the war.</span></span>Write 1–2 sentences. Start like this: <i>The war made Americans (more / less) free because ___.</i>",
-"stemText": "The war made Americans (more / less) free because ___.",
-"placeholder": "The war made Americans (more / less) free because ___."
-}
+ {
+  "short": "Factories",
+  "ref": "Reader pages 1–2",
+  "title": "1. Factories go to war",
+  "from": 1,
+  "to": 2,
+  "check": {
+   "page": 1,
+   "tag": "Reading check · Reader page 1",
+   "q": "Why did winning World War I take more than soldiers?",
+   "right": "Farms and factories made the supplies",
+   "wrong": [
+    "Soldiers had to grow their own food",
+    "The Allies already had enough supplies",
+    "Factories shut down so workers could fight"
+   ],
+   "why": "✓ Correct. The whole country went to work for the war. Families even saved food, and Americans bought Liberty Bonds to pay for it.",
+   "hint": "Read the yellow box: what did the \"mighty partnership\" pour forth?"
+  },
+  "check2": {
+   "q": "Look at the history book page. What did the <b>War Industries Board</b> do?",
+   "right": "Decided who made what, and how much",
+   "wrong": [
+    "Paid the families of soldiers",
+    "Picked which men got drafted",
+    "Built warships for the Navy"
+   ],
+   "why": "✓ Correct. Business and government teamed up. Factories switched from everyday goods to war supplies, and some big companies made huge profits.",
+   "hint": "Read the paragraph that starts 'The job of shifting.'",
+   "page": 2,
+   "tag": "Second check · Reader page 2"
+  }
+ },
+ {
+  "short": "Women",
+  "ref": "Reader page 3",
+  "title": "2. Who made it work?",
+  "from": 3,
+  "to": 3,
+  "check": {
+   "page": 3,
+   "tag": "Reading check · Reader page 3",
+   "q": "<span class=\"pbk\"><span class=\"pbk-bs\">It was their first time ever in the military.</span><span class=\"pbk-br\">Women had served as Army and Navy <b>nurses</b> since 1901 and 1908. World War I was the first time they could join for <b>other</b> jobs.</span></span>What jobs did women in uniform mostly do?",
+   "right": "Office and phone jobs",
+   "wrong": [
+    "Fighting in the trenches",
+    "Flying warplanes",
+    "Leading troops in battle"
+   ],
+   "why": "✓ Correct. Marinettes did office work so male Marines could go fight. The Hello Girls ran phone lines in France. They didn't get the same respect or benefits as men.",
+   "hint": "Read the first two paragraphs again."
+  },
+  "prompt": "Who did the most to make the \"mighty partnership\" work? Pick one group or person, and explain why their work helped win the war.",
+  "stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\"><b>Herbert Hoover</b>, born in West Branch, Iowa, ran the U.S. Food Administration. Saving food was called <b>Hooverizing</b>.</span><span class=\"line\">Women took factory jobs. About 500,000 Black Southerners moved north for work, the start of the <b>Great Migration</b>.</span></span>Write 1–2 sentences. Start like this: <i>___ did the most because ___.</i>",
+  "stemText": "___ did the most because ___.",
+  "placeholder": "___ did the most because ___."
+ },
+ {
+  "short": "Bonds",
+  "ref": "Reader page 4",
+  "title": "3. Paying for the war",
+  "from": 4,
+  "to": 4,
+  "noWrite": true,
+  "check": {
+   "page": 4,
+   "tag": "Reading check · Reader page 4",
+   "q": "Where did more than half the money for the war come from?",
+   "right": "Selling war bonds",
+   "wrong": [
+    "A tax on tobacco",
+    "Loans from Germany",
+    "Selling land out West"
+   ],
+   "why": "✓ Correct. A Liberty Bond was a loan: you paid now and got it back later with interest. The government said buying them was your patriotic duty.",
+   "hint": "Read the paragraph that starts 'More than half.'"
+  }
+ },
+ {
+  "short": "Free speech",
+  "ref": "Reader page 5",
+  "title": "4. More free or less free?",
+  "from": 5,
+  "to": 5,
+  "check": {
+   "page": 5,
+   "tag": "Reading check · Reader page 5",
+   "q": "The CPI's posters and movies pushed an anti-German message. What happened to some German Americans?",
+   "right": "Treated like spies, even attacked",
+   "wrong": [
+    "Given free war bonds",
+    "Made into Army officers",
+    "Sent back to Germany by law"
+   ],
+   "why": "✓ Correct. Innocent people were treated as spies. In 1918 a mob in Illinois killed a German-born man, Robert Prager. Even foods got new names, like \"liberty cabbage.\"",
+   "hint": "Read the paragraph that starts 'The head of CPI.'"
+  },
+  "prompt": "Did the war make Americans less free? Explain why, using one law or order as evidence.",
+  "stem": "<span class=\"declass\"><b>Fact file</b><b class=\"kf\">Know this</b><span class=\"line\">The <b>Sedition Act</b> (1918) made \"disloyal\" words about the government a crime. Eugene Debs got 10 years in prison for an antiwar speech.</span><span class=\"line\">Iowa's <b>Babel Proclamation</b> (May 1918) ordered English only in public, on the phone, and in church.</span></span>Write 1–2 sentences. Start like this: <i>The war made Americans (more / less) free because ___.</i>",
+  "stemText": "The war made Americans (more / less) free because ___.",
+  "placeholder": "The war made Americans (more / less) free because ___."
+ },
+ {
+  "short": "After",
+  "ref": "Reader pages 6–7",
+  "title": "5. The war ends",
+  "from": 6,
+  "to": 7,
+  "check": {
+   "page": 6,
+   "tag": "Reading check · Reader page 6",
+   "q": "An armistice (a deal to stop fighting) was signed. What did the cheering crowds hope?",
+   "right": "War would end forever",
+   "wrong": [
+    "Soldiers would stay in Europe",
+    "Prices would go back down",
+    "Germany would pay for the war"
+   ],
+   "why": "✓ Correct. The fighting stopped on November 11, 1918. Heads up: the 1918 flu killed about 675,000 Americans, more than died in the war.",
+   "hint": "Read the green box at the bottom: \"the war that they hoped would...\""
+  },
+  "check2": {
+   "q": "<span class=\"pbk\"><span class=\"pbk-bs\">Congress passed the Nineteenth Amendment in 1918.</span><span class=\"pbk-br\">The House voted yes in 1918, but the Senate said no. Congress passed it in June 1919. It became law in August 1920.</span></span>Why did it now seem \"foolish\" to keep women from voting?",
+   "right": "They had helped win the war",
+   "wrong": [
+    "Most men had died fighting",
+    "The Constitution already allowed it",
+    "Germany let its women vote first"
+   ],
+   "why": "✓ Correct. War work helped win the vote. But the book also shows who lost: African Americans, the last hired, were the first fired when soldiers came home.",
+   "hint": "Read the last paragraph of page 7.",
+   "page": 7,
+   "tag": "Second check · Reader page 7"
+  }
+ },
+ {
+  "short": "Stay out",
+  "ref": "Reader page 8",
+  "title": "6. Back to staying out",
+  "from": 8,
+  "to": 8,
+  "noWrite": true,
+  "check": {
+   "page": 8,
+   "tag": "Reading check · Reader page 8",
+   "q": "After the war, what did the U.S. try to do in world affairs?",
+   "right": "Stay out of other countries' fights",
+   "wrong": [
+    "Take over Germany",
+    "Join an alliance with Britain",
+    "Keep its army in France for good"
+   ],
+   "why": "✓ Correct. That's <b>isolationism</b>. The Senate even voted not to join Wilson's League of Nations. Many hoped this was \"the war to end all wars.\" World War II began in Europe just 21 years later.",
+   "hint": "Read the first paragraph on page 8."
+  }
+ }
+
 ],
 questions:["Who did the most to make the \"mighty partnership\" work? Pick one group or person, and explain why their work helped win the war.", "Did the war make Americans less free? Explain why, using one law or order as evidence."],
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1, 2].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const ma=[1, 2].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [1, 2]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
-buildAnswers(s){const a={Standard:"SS.9-12.US.20, SS.9-12.US.21, SS.9-12.US.22","First-try correct":[1, 2].filter(i=>(s.tries(i)||1)===1).length+" of 2"};
- this.questions.forEach((q,i)=>a[q]=s.answer(i+1));a["Reading checks"]="2 of 2 correct · tries: "+[1, 2].map(i=>s.tries(i)||1).join(", ");return a}
+ const mc=[1, 2, 3, 4, 5, 6].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const m2=[1, 5].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ const ma=[2, 4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [2, 4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}return null},
+buildAnswers(s){const P=[1, 2, 3, 4, 5, 6],C2=[1, 5],ft=t=>(t||1)===1;
+ const a={Standard:"SS.9-12.US.20, SS.9-12.US.21, SS.9-12.US.22","First-try correct":(P.filter(i=>ft(s.tries(i))).length+C2.filter(i=>ft(s.tries2(i))).length)+" of 8"};
+ a[this.questions[0]]=s.answer(2);a[this.questions[1]]=s.answer(4);
+ a["Reading checks"]="8 of 8 correct · tries: "+P.map(i=>s.tries(i)||1).join(", ")+" · second checks: "+C2.map(i=>s.tries2(i)||1).join(", ");return a}
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption under each page, for kids who missed the lecture.
-(function(){const caps=["<b>1917–1918.</b> American farms and factories go to work for the war.", "<b>November 11, 1918.</b> The war ends."];
+(function(){const caps=["<b>1917–1918.</b> American farms and factories go to work for the war.", "<b>A history book: the home front.</b> Factories switch to war supplies.", "<b>1917–1918.</b> The history book: women in uniform.", "<b>1917–1919.</b> The history book: how Americans paid for the war.", "<b>1917–1918.</b> The history book: selling the war, and who got hurt.", "<b>November 11, 1918.</b> The war ends.", "<b>1918–1920.</b> The history book: what the war changed at home. It has one mistake. Check the box.", "<b>1919–1920s.</b> The history book: America pulls back from the world."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":""};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
