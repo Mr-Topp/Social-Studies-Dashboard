@@ -942,6 +942,37 @@ window.classCourseFor = function (id) {
   return "world-history";
 };
 
+// ---- 2/3 rule for old missing work (Fynn, 2026-11-29) ----
+// Students need 2/3 of a unit's work done to take its test. Once the class has moved past a unit (the day after its
+// green-sheet test date), a student who finished at least 2/3 of that unit's ONLINE work gets their M's in that unit
+// forgiven: gone from their page, and a gray "Forgiven" box on the teacher dashboard (the M itself is kept, not deleted).
+// Counts: online work that turns in, not tests, slides, paper, alternates, or work the student is exempt from.
+// A "pick one" group counts once. Done = turned in, hand-graded, completed in class, or picked the other reading.
+// Only units with a green-sheet date (not Part 1, not Civics). Both dashboards call this, so they always agree.
+window.CLASS_FORGIVE_SHARE = 2 / 3;
+window.classUnitPast = function (course, unit, today) {
+  const c = ((window.CLASS_CALENDAR || {})[course] || {})[unit];
+  return !!(c && c.summative && today > c.summative);
+};
+window.classUnitCounted = function (course, unit) {
+  const out = [], picks = {};
+  Object.entries(window.CLASS_ASSIGNMENTS).forEach(([id, a]) => {
+    if (a.course !== course || a.part === 1 || +a.unit !== +unit || !a.path || a.turnIn === false || /^https?:/.test(a.path)) return;
+    if (a.alt || a.paper || a.teacherOnly || a.video || /-presentation$|-key$/.test(id) || /\(Slides\)/.test(a.title || "")) return;
+    if (/summative/i.test(a.title || "") && !/review/i.test(a.title || "")) return;
+    if (a.pick) { if (!picks[a.pick]) out.push(picks[a.pick] = [id]); else picks[a.pick].push(id); }
+    else out.push([id]);
+  });
+  return out;   // each entry = ids that count as one piece of work
+};
+// isDone(id) / isExempt(id) come from the page asking. Returns { done, total, ok }.
+window.classUnitForgive = function (course, unit, today, isDone, isExempt) {
+  if (!window.classUnitPast(course, unit, today)) return { done: 0, total: 0, ok: false };
+  const work = window.classUnitCounted(course, unit).filter(g => !g.every(id => isExempt(id) && !isDone(id)));
+  const done = work.filter(g => g.some(id => isDone(id))).length;
+  return { done, total: work.length, ok: work.length > 0 && done >= work.length * window.CLASS_FORGIVE_SHARE - 1e-9 };
+};
+
 // ---- Which lesson was the class's LAST class day? (Fynn, 11-05) ----
 // The feedback card only shows feedback on work from the class day before today, and only work the student
 // turned in. Same day-counting rules as the student home page (index.html: unitPlan / dayOnDate):
