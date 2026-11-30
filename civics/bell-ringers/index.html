@@ -15,6 +15,8 @@
 (function () {
   // ?r=courts (one reading) or ?r=courts,gault,equal (several readings, ONE turn-in; Fynn 11-15)
   var raw = (new URLSearchParams(location.search).get("r") || "").replace(/[^a-z0-9,-]/gi, "");
+  // 11-30 (Fynn): today's Unit 3 Day 1 bell ringer no longer includes the Gault reading. An old link still lands on the right page.
+  if (raw === "courts,gault,equal") { location.replace(location.pathname + "?r=courts,equal"); return; }
   var ids = raw.split(",").filter(Boolean);
   var reg = window.CLASS_ASSIGNMENTS || {}, aid = "";
   Object.keys(reg).forEach(function (k) { if (reg[k].path === "civics/bell-ringers/?r=" + ids.join(",")) aid = k; });
