@@ -53,3 +53,11 @@
   .foot{max-width:1180px;margin:16px auto 26px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
   .foot button{font:inherit;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--soft)}
   .err{background:#fdecec;border:1px solid #e8a3a3;border-radius:10px;padding:7px 12px;margin-top:8px;font-size:15px}
+
+/* 11-30 (review fix): on a Chromebook (about 657px tall) "Next check" and "Turn in" landed below the screen.
+   Once a check is right, the other choices fold away (same as the story games), and on the last step the photo
+   card steps aside, so the next button is always on screen. Short screens only; nothing changes on tall ones. */
+@media (max-height:780px) and (min-width:821px){
+  #qbox .choice:disabled:not([data-k="0"]){display:none}
+  .side:has(#go) .fig{display:none}
+}

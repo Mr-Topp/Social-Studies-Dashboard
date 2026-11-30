@@ -61,3 +61,10 @@ footer button{font:inherit;font-size:14px;background:#e6dfd3;color:var(--navy);b
 .nextread{background:var(--amberbg);border-left:4px solid var(--gold);border-radius:7px;padding:6px 12px;margin-bottom:8px;font-size:15px}
 .pick small{display:block;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 @media (max-width:820px){.layout{grid-template-columns:1fr}.steps{display:none}}
+/* 11-30 (review fix): on a Chromebook (about 657px tall) the Next and Turn in buttons landed below the screen.
+   Once a check is right, the other choices fold away (same as the story games), and on the last step the photo
+   card steps aside, so the next button is always on screen. Short screens only; nothing changes on tall ones. */
+@media (max-height:780px) and (min-width:821px){
+  #q .choice:disabled:not(.right){display:none}
+  .side:has(.picks) .fig,.side:has(#go) .fig{display:none}
+}
