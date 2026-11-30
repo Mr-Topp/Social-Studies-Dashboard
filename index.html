@@ -160,7 +160,7 @@ footer a{color:var(--muted)}
 </style>
 <script src="shared/theme.js?v=20261111dark1"></script>
 <script>window.HUB_PAGE = true;   // student home page: feedback card pops up here, name boxes are not auto-filled</script>
-<script src="shared/assignments.js?v=20261129u3r"></script>
+<script src="shared/assignments.js?v=20261129frg"></script>
 <script src="shared/recaps.js?v=20261115soc89"></script>
 <script src="shared/targets.js?v=20261129aud4"></script>
 <script src="teacher-submissions/presentations.js?v=20261129sl2"></script>
@@ -721,7 +721,16 @@ function homeBody(course, work) {
   // Paper work never counts as missing (Fynn, 11-05: it's always "Done in class").
   // Fynn 11-09: missing = ONLY the work the teacher marked M on the dashboard (the "missing" list from Teacher Tools).
 // Blank, graded, exempt, or "Completed in class" work is never missing, even after its day has passed.
-const isMissing = a => markedM.has(a.id) && !mine[a.id] && !exempt.has(a.id) && !(clr.label && isCleared(a));
+// 2/3 rule (Fynn, 11-29): once the class has moved past a unit, a student with 2/3 of its online work done
+// has their M's in that unit forgiven (window.classUnitForgive in shared/assignments.js; the teacher dashboard uses the same rule).
+const forgiveU = {};
+const forgiven = a => {
+  if (civ || a.part === 1 || !a.unit || !window.classUnitForgive) return false;
+  const u = +a.unit;
+  if (!(u in forgiveU)) forgiveU[u] = window.classUnitForgive(course, u, todayIso, id => !!mine[id] && !mine[id].exempt, id => exempt.has(id)).ok;
+  return forgiveU[u];
+};
+const isMissing = a => markedM.has(a.id) && !mine[a.id] && !exempt.has(a.id) && !(clr.label && isCleared(a)) && !forgiven(a);
 const missing = sortItems(online.filter(isMissing));
   const turnedIn = online.filter(a => mine[a.id]);
   const ahead = sortItems(online.filter(a => !isDue(a) && !mine[a.id] && unitOrder(unitKey(a)) === nowOrder));
