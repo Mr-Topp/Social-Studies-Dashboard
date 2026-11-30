@@ -1,4 +1,6 @@
 // iCivics "First Branch: Legislative" — activity pages online: A. Congressional Breakdown, B. Shaping Congress, C. Lawmaking, D/E. Your Representative/Senator and You.
+// D3 and E3 (Fynn, 11-30): iCivics asks about issues "important to you". Students are never asked for their own political opinions here,
+// so these ask about people in your district / your state. The short: labels (sent to the teacher) are unchanged on purpose.
 const BILL = `<p><b>1. The Proposal.</b> A representative writes a bill and gets support from others in the House.</p>
 <p><b>2. The Introduction.</b> The bill is assigned a number and is read aloud on the House floor.</p>
 <p><b>3. The Committee Report.</b> The bill is sent to a committee for a close review. If the committee approves, the bill will be sent to all members of the House.</p>
@@ -69,7 +71,7 @@ window.WS = {
          qs:[L("Name"), L("Age"), L("State/District Represented"), L("Party")]},
         {text:"Keep going on your representative’s page.", style:"long", short:"Representative record",
          qs:[L("Year Elected"), L("Terms Served"), L("Committee and Caucus Assignments")]},
-        {text:"1. Are your representative’s committee and caucus roles focused on issues that are important to you? Explain.", style:"long", qs:[{type:"write"}], short:"Representative’s roles and my issues"}
+        {text:"1. Are your representative’s committee and caucus roles focused on issues that are important to people in your district? Explain.", style:"long", qs:[{type:"write"}], short:"Representative’s roles and my issues"}
       ] },
     { key:"E", name:"Your Senator and You", plan:"Look up one of your U.S. Senators",
       dir:"<b>Your Senator and You.</b> Use the website below to locate your senators. Choose one and view their information. Then complete the chart and answer the question below.",
@@ -79,7 +81,7 @@ window.WS = {
          qs:[L("Name"), L("Age"), L("State Represented"), L("Party")]},
         {text:"Keep going on your senator’s page.", style:"long", short:"Senator record",
          qs:[L("Year Elected"), L("Terms Served"), L("Committee and Caucus Assignments")]},
-        {text:"1. Are your senator’s committee and caucus roles focused on issues that are important to you? Explain.", style:"long", qs:[{type:"write"}], short:"Senator’s roles and my issues"}
+        {text:"1. Are your senator’s committee and caucus roles focused on issues that are important to people in your state? Explain.", style:"long", qs:[{type:"write"}], short:"Senator’s roles and my issues"}
       ] }
   ]
 };
