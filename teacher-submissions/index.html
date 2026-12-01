@@ -464,6 +464,7 @@ const todayIsoT = (() => { const d = new Date(); return d.getFullYear() + "-" + 
 const forgiveFor = (course, id, s) => {
   const a = REG[id] || {};
   if (course === "civics" || a.part === 1 || !a.unit || !window.classUnitForgive) return null;
+  if (window.classKeepMId && markOf(course, window.classKeepMId(a.unit), s) === "M") return null;   // un-forgiven (Fynn, 12-01)
   return window.classUnitForgive(course, +a.unit, todayIsoT,
     x => ownTurnIn(course, x, s) || /^[1-4]$|^IC$/.test(markOf(course, x, s)) || !!doneAll(course, x),
     x => isEx(course, x, s));
@@ -623,8 +624,13 @@ function wireGridExtras(list) {
     const mine = /^[1-4]$/.test(markOf(tab, id, s)) ? markOf(tab, id, s) : ""; const isIC = markOf(tab, id, s) === "IC";
     const wk = mine ? null : workShows(tab, id, s, rows.filter(r => r.course === tab && r.studentName === s && r.assignmentId === id && r.kind !== "mark"));
     const gradeRow = `<p>${mine ? "Your grade: <b>Level " + mine + "</b>. Change it:" : wk ? (wk.today ? "Grade it now, or wait for them to turn it in:" : wk.partial ? "Change the grade, or mark it M (missing):" : "Grade it, or mark it M (missing):") : "Saw them do it, but it didn't turn in? Grade it, or mark it M (missing):"}</p><div class="gradebtns">${[1, 2, 3, 4].map(n => `<button data-do="${n}" class="${String(n) === mine ? "on" : ""}" aria-label="Level ${n}">${n}</button>`).join("")}<button data-do="${isM ? "un" : "m"}" class="gm${isM ? " on" : ""}" aria-label="${isM ? "Not missing anymore" : "Missing (M)"}" title="${isM ? "Not missing anymore" : "Missing (M). It doesn't lower their average."}">M</button></div>`;
-    popMenu(b, `<p><b>${safe(s)}</b> · ${safe(name)}</p>` + workMenuHtml(wk) + gradeRow + (isIC ? `<button data-do="un">Not completed in class anymore</button>` : `<button data-do="ic" class="icbtn">✓ Completed in class</button>`) + (mine ? `<button data-do="un">Remove my grade</button>` : "") + (isM ? `<button data-do="un">Not missing anymore</button>` : "") + (on ? `<button data-do="un">Not exempt anymore</button>` : `<button data-do="ex">Exempt ${safe(s)} (EX)</button><p>EX doesn't count for or against them, and it won't show as missing.</p>`) + `<button data-do="x" class="light">Cancel</button>`,
-      p => p.querySelectorAll("button").forEach(x => x.onclick = () => { closePop(); const d = x.dataset.do; if (d === "x") return; queueMark(tab, id, s, d === "ex" ? "EX" : d === "m" ? "M" : d === "ic" ? "IC" : /^[1-4]$/.test(d) ? d : ""); flushMarks(); renderKeep(); }));
+    // 2/3 rule switch for this student + unit (Fynn, 12-01): put forgiven M's back on their page, or let the rule forgive again.
+    const ua = REG[id] || {}, keepId = ua.unit && window.classKeepMId ? window.classKeepMId(ua.unit) : "", keepOn = keepId && markOf(tab, keepId, s) === "M";
+    const fgNow = isM && !keepOn ? forgiveFor(tab, id, s) : null;
+    const keepRow = fgNow && fgNow.ok ? `<button data-do="keepm">Put Unit ${+ua.unit} missing work back on ${safe(s)}'s page</button><p>Turns every Forgiven box in this unit back into M for ${safe(s)} only.</p>`
+      : keepOn ? `<button data-do="unkeepm" class="light">Let the 2/3 rule forgive ${safe(s)}'s Unit ${+ua.unit} work again</button>` : "";
+    popMenu(b, `<p><b>${safe(s)}</b> · ${safe(name)}</p>` + keepRow + workMenuHtml(wk) + gradeRow + (isIC ? `<button data-do="un">Not completed in class anymore</button>` : `<button data-do="ic" class="icbtn">✓ Completed in class</button>`) + (mine ? `<button data-do="un">Remove my grade</button>` : "") + (isM ? `<button data-do="un">Not missing anymore</button>` : "") + (on ? `<button data-do="un">Not exempt anymore</button>` : `<button data-do="ex">Exempt ${safe(s)} (EX)</button><p>EX doesn't count for or against them, and it won't show as missing.</p>`) + `<button data-do="x" class="light">Cancel</button>`,
+      p => p.querySelectorAll("button").forEach(x => x.onclick = () => { closePop(); const d = x.dataset.do; if (d === "x") return; if (d === "keepm" || d === "unkeepm") { queueMark(tab, keepId, s, d === "keepm" ? "M" : ""); flushMarks(); renderKeep(); return; } queueMark(tab, id, s, d === "ex" ? "EX" : d === "m" ? "M" : d === "ic" ? "IC" : /^[1-4]$/.test(d) ? d : ""); flushMarks(); renderKeep(); }));
   });
   // Column menu (⋮): exempt everyone, fill blanks with M, remove a paper column.
   out.querySelectorAll("button.colmenu").forEach(b => b.onclick = e => {

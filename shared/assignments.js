@@ -955,6 +955,9 @@ window.classCourseFor = function (id) {
 // A "pick one" group counts once. Done = turned in, hand-graded, completed in class, or picked the other reading.
 // Only units with a green-sheet date (not Part 1, not Civics). Both dashboards call this, so they always agree.
 window.CLASS_FORGIVE_SHARE = 2 / 3;
+// Fynn 12-01: "un-forgive" ONE student for one unit. Saved privately in Teacher Tools as an M mark on the pretend activity
+// "keepm-u<unit>" (no names in this public file). With it, that student's M's in that unit stay missing on both dashboards.
+window.classKeepMId = function (unit) { return "keepm-u" + (+unit); };
 window.classUnitPast = function (course, unit, today) {
   const c = ((window.CLASS_CALENDAR || {})[course] || {})[unit];
   return !!(c && c.summative && today > c.summative);

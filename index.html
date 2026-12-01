@@ -727,6 +727,7 @@ const forgiveU = {};
 const forgiven = a => {
   if (civ || a.part === 1 || !a.unit || !window.classUnitForgive) return false;
   const u = +a.unit;
+  if (window.classKeepMId && markedM.has(window.classKeepMId(u))) return false;   // Fynn un-forgave this student for this unit (12-01)
   if (!(u in forgiveU)) forgiveU[u] = window.classUnitForgive(course, u, todayIso, id => !!mine[id] && !mine[id].exempt, id => exempt.has(id)).ok;
   return forgiveU[u];
 };
