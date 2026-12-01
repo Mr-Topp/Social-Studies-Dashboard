@@ -1,6 +1,7 @@
 // Bell ringer readings (U.S. History, World History, Sociology).
 // Written in plain language from We the People, Level 2 (2000 ed.), with outdated facts fixed. Fact-checked 2026-11-15.
 // Each question lists the right answer FIRST (c[0]); the page shuffles the choices.
+// end = "pick the best ending" for the stem (right ending FIRST). No typing on bell ringers (Fynn, 12-01).
 // img.local = copy saved in this repo; img.file = the Wikimedia Commons original (public domain), used if the copy is missing.
 window.WTP_READINGS = {
  "england": {
@@ -33,6 +34,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The colonists cared about the Magna Carta and the English Bill of Rights because",
+  "end": [
+   "they grew up English and expected the same limits on the king.",
+   "those papers let the colonists elect their own king in America.",
+   "those papers said colonists never had to pay taxes.",
+   "colonists who moved back to England had written both of those papers."
+  ],
   "img": {
    "file": "Magna Carta (British Library Cotton MS Augustus II.106).jpg",
    "local": "img/england.jpg",
@@ -69,6 +76,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The colonists thought the new taxes were unfair because",
+  "end": [
+   "they had no one representing them in Parliament.",
+   "they had already voted on the taxes and said no.",
+   "the money went to France to pay off its war debts.",
+   "the king had promised never to tax anyone in the empire."
+  ],
   "img": {
    "file": "Paul Revere, after Henry Pelham, The Boston Massacre, 1770, NGA 11550.jpg",
    "local": "img/revolution.jpg",
@@ -105,6 +118,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "\"All men are created equal\" was a big promise, but in 1776",
+  "end": [
+   "it left out enslaved people, women, and Native Americans.",
+   "Congress voted it down until the war with Britain was over.",
+   "it only counted for people who still lived in Britain.",
+   "King George III agreed to it, so nothing really changed."
+  ],
   "img": {
    "file": "Declaration of Independence (1819), by John Trumbull.jpg",
    "local": "img/declaration.jpg",
@@ -141,6 +160,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Life in the 1780s depended on who you were because",
+  "end": [
+   "race, sex, and owning land decided your rights.",
+   "kings and nobles still owned most of the land in America.",
+   "people in cities had rights that farm families didn't have.",
+   "only people born in Europe were allowed to own a farm."
+  ],
   "img": {
    "file": "High Street from 9th Birch's Views Plate 12.jpg",
    "local": "img/life1780s.jpg",
@@ -177,6 +202,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The Articles of Confederation failed because",
+  "end": [
+   "Congress couldn't collect taxes or stop Shays' Rebellion.",
+   "the president had too much power and acted like a king.",
+   "big states got more votes and kept outvoting the small states.",
+   "national courts kept throwing out the laws the states passed."
+  ],
   "img": {
    "file": "Daniel Shays and Job Shattuck.jpg",
    "local": "img/articles.jpg",
@@ -213,6 +244,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The Great Compromise helped both big and small states because",
+  "end": [
+   "the House counts people and the Senate gives each state two.",
+   "every state got the same number of seats in both houses.",
+   "big states got the Senate and small states got the President.",
+   "each state could pick whichever plan it liked better for itself."
+  ],
   "img": {
    "file": "Washington Constitutional Convention 1787.jpg",
    "local": "img/compromise.jpg",
@@ -250,6 +287,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The original Constitution protected slavery by",
+  "end": [
+   "counting enslaved people as 3/5 and making escapees be returned.",
+   "banning the slave trade from overseas right away in 1787.",
+   "letting enslaved people vote in elections in the Southern states.",
+   "using the word \"slavery\" so it would be legal in every state."
+  ],
   "img": {
    "file": "Wedgwood - Anti-Slavery Medallion - Walters 482597.jpg",
    "local": "img/slavery.jpg",
@@ -286,6 +329,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The Anti-Federalists were worried because",
+  "end": [
+   "a strong national government could crush states and rights.",
+   "the new national government would be too weak to keep order.",
+   "the Federalist Papers said the states should all be shut down.",
+   "Benjamin Franklin refused to sign the new Constitution."
+  ],
   "img": {
    "file": "The Federalist (1st ed, 1788, vol I, title page).jpg",
    "local": "img/ratify.jpg",
@@ -322,6 +371,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Washington's choices mattered so much because",
+  "end": [
+   "as the first President, everything he did set an example.",
+   "he planned to rule for life, just like the king of England.",
+   "the Constitution let him write new rules for the job all alone.",
+   "Congress had no power over him until the 22nd Amendment."
+  ],
   "img": {
    "file": "Federal Hall. The seat of Congress LCCN2003664760.jpg",
    "local": "img/washington.jpg",
@@ -358,6 +413,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Washington and Madison worried about parties because",
+  "end": [
+   "groups might chase what's good for them, not the country.",
+   "the Constitution's necessary and proper clause banned them.",
+   "Hamilton and Jefferson were both secretly trying to become king.",
+   "parties would make the new national bank way too powerful."
+  ],
   "img": {
    "file": "Alexander Hamilton portrait by John Trumbull (c. 1806).jpg",
    "local": "img/parties.jpg",
@@ -394,6 +455,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The Reconstruction Amendments made big promises, but",
+  "end": [
+   "Southern states got around them with Jim Crow laws.",
+   "the Supreme Court threw out all three of them in 1877.",
+   "they only counted for people living in the Northern states.",
+   "Congress refused to pass any of them until the 1960s."
+  ],
   "img": {
    "file": "14th Amendment Pg1of2 AC.jpg",
    "local": "img/reconstruction.jpg",
@@ -431,6 +498,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Brown v. Board was a turning point because",
+  "end": [
+   "the Court said separate schools are unequal and unconstitutional.",
+   "it was the first court ruling anywhere to ban school segregation.",
+   "the Court said separate schools were fine if they were truly equal.",
+   "every state in the country ended segregation the very next day."
+  ],
   "img": {
    "file": "Operation Arkansas, Little Rock Nine.jpg",
    "local": "img/equal.jpg",
@@ -467,6 +540,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The fight for women's suffrage took so long because",
+  "end": [
+   "courts said citizens didn't automatically get the vote.",
+   "women didn't start asking for the right to vote until 1917.",
+   "the 14th Amendment said only men could ever be citizens.",
+   "no state in the country let women vote at all until 1920."
+  ],
   "img": {
    "file": "Mrs. Carrie Chapman Catt, half-length portrait, facing front LCCN94504767.jpg",
    "local": "img/suffrage.jpg",
@@ -503,6 +582,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The right to vote grew over time because",
+  "end": [
+   "amendments and laws kept adding people who were left out.",
+   "the Constitution gave every adult the right to vote from the start.",
+   "states kept making their property rules for voting even stricter.",
+   "the Supreme Court picked who could vote in each election."
+  ],
   "img": {
    "file": "Women suffragists picketing in front of the White house.jpg",
    "local": "img/voting.jpg",
@@ -539,6 +624,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "The 26th Amendment matters to people my age because",
+  "end": [
+   "citizens 18 and up can't be denied the vote because of age.",
+   "it lowered the age to be drafted into the military to 18.",
+   "it lets anyone who is in high school vote in state elections.",
+   "it makes every young person vote in each federal election."
+  ],
   "img": {
    "file": "26th Amendment Pg1of1 AC.jpg",
    "local": "img/youthvote.jpg",
@@ -575,6 +666,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Tinker v. Des Moines matters to students today because",
+  "end": [
+   "students keep free speech unless it seriously disrupts school.",
+   "schools can never punish anything a student says or wears.",
+   "students lose their free speech once they walk into school.",
+   "it only protects students who are already 18 or older."
+  ],
   "img": {
    "file": "SCOTUS Justice Abe Fortas.jpeg",
    "local": "img/tinker.jpg",
@@ -611,6 +708,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Enlightenment ideas were dangerous to kings because",
+  "end": [
+   "they said people can replace a government that breaks their rights.",
+   "they said God chose kings, so people must always obey them.",
+   "they said one ruler should hold all the power to keep order.",
+   "they said only nobles were smart enough to use reason."
+  ],
   "img": {
    "file": "Declaration of the Rights of Man and of the Citizen in 1789.jpg",
    "local": "img/enlightenment.jpg",
@@ -647,6 +750,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "People agree to have a government because",
+  "end": [
+   "they give up a little freedom so their rights are protected.",
+   "the strongest people force everyone else to obey them.",
+   "a government lets them keep all their freedom with no laws at all.",
+   "Locke said God chooses kings to rule over everyone else."
+  ],
   "img": {
    "file": "Godfrey Kneller - Portrait of John Locke (Hermitage).jpg",
    "local": "img/why-gov.jpg",
@@ -683,6 +792,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Even without kings, America in the 1780s was unequal because",
+  "end": [
+   "things you were born with, like race and sex, decided your rights.",
+   "small farmers weren't allowed to vote for their own leaders.",
+   "gentlemen were born nobles who could pass any law they wanted.",
+   "everyone had to earn their status, and most people failed."
+  ],
   "img": {
    "file": "Alms House Birch's Views Plate 25.jpg",
    "local": "img/stratify.jpg",
@@ -719,6 +834,12 @@ window.WTP_READINGS = {
    }
   ],
   "stem": "Social movements can change a society's norms by",
+  "end": [
+   "working together over time with protests, petitions, and lawsuits.",
+   "getting one powerful leader to change all the rules overnight.",
+   "keeping things the way they have always been done before.",
+   "refusing to accept any punishment for breaking an unfair law."
+  ],
   "img": {
    "file": "March on washington Aug 28 1963.jpg",
    "local": "img/movements.jpg",

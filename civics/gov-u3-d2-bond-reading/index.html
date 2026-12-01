@@ -227,39 +227,17 @@ window.FLIP={
 "hint": "Reread the second bullet.",
 "page": 5
 },
-"prompt": "<span class=\"qtag2\">Check 8 of 8 · In your words: </span>Finish this sentence using the reading:",
-"stem": "<b>The Supreme Court protected Julian Bond's rights by…</b>",
-"placeholder": "Finish the sentence in your own words.",
-"must": {
-"groups": [
-[
-"court",
-"justice",
-"ruled",
-"ruling",
-"9",
-"nine",
-"decid",
-"judicial",
-"saying", "told", "tell", "vot", "stop", "made", "mak", "let", "gave", "giv", "allow", "order", "forc",
-"protect", "defend", "agree", "overturn", "threw", "throw", "struck", "strik",
-"georgia", "house", "seat", "state", "constitution", "law", "right", "war", "sworn", "oath", "punish", "kick",
-"speech", "speach", "amendment"
-],
-[
-"speech",
-"first amendment",
-"1st amendment",
-"said",
-"say",
-"speak",
-"vietnam",
-"opinion",
-"words",
-"speach", "spoke", "talk", "war"
-]
-],
-"msg": "Say what the Court did AND name the right it protected (free speech)."
+"check2": {
+ "tag": "Check 8 of 8 · Finish the sentence",
+ "q": "Pick the best way to finish this sentence: <b>The Supreme Court protected Julian Bond's rights by…</b>",
+ "right": "using judicial review to stop Georgia from punishing his speech.",
+ "wrong": [
+  "ordering Georgia to hold a brand-new election for his seat.",
+  "ruling that lawmakers are never allowed to speak about a war.",
+  "letting the Georgia House vote again on whether he could stay."
+ ],
+ "why": "Right! The Court used judicial review, the power from Marbury, to stop Georgia from breaking the First Amendment.",
+ "hint": "Read the \"Think back\" line on the last page."
 }
 }
 ],
@@ -267,7 +245,7 @@ window.FLIP={
 "(Marbury) What power did the Court claim?",
 "Which right did Georgia take from Bond?",
 "Why take it to court?",
-"Finish the sentence: The Supreme Court protected Julian Bond's rights by…"
+"Finish the sentence (picked): The Supreme Court protected Julian Bond's rights by…"
 ]
 ,
 clearConfirm:"Start over? This clears this bell ringer's progress on this device.",
@@ -276,20 +254,17 @@ wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not
 validate(s){if(!s.name)return{text:"Type your first name and last initial at the top, like Jordan M.",focus:"studentName"};
  const mc=[1,2,3,4].find(i=>!s.checkDone(i));if(mc)return{text:"Finish reading "+mc+"'s check first.",part:mc};
  const m2=[1,2,3].find(i=>!s.check2Done(i));if(m2)return{text:"Finish reading "+m2+"'s second check first.",part:m2};
- if(!s.answer(4))return{text:"Finish the sentence before you turn in.",part:4,focus:"answer4"};
- const a=document.getElementById("answer4"),w=a.value.trim().split(/\s+/).filter(Boolean).length;
- if(!window.classIsTestT||!window.classIsTestT()){if(w<8)return{text:"Write at least 8 words (you have "+w+").",part:4,focus:"answer4"}}
- const j=window.classJunkStop&&window.classJunkStop(a);if(j)return{text:j,part:4};
- const f=s.mustProblem&&s.mustProblem(4);if(f)return{text:f,part:4,focus:"answer4"};return null},
+ if(!s.check2Done(4))return{text:"Pick the best ending for the last sentence before you turn in.",part:4};
+ return null},
 buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
- const first=[1,2,3,4].filter(i=>t1(i)===1).length+[1,2,3].filter(i=>t2(i)===1).length;
+ const first=[1,2,3,4].filter(i=>t1(i)===1).length+[1,2,3,4].filter(i=>t2(i)===1).length;
  const ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
- const a={Standard:"SS.9-12.Gov.8",Reading:"Bell ringer: Marbury v. Madison + Julian Bond (Run: Book One)","First-try correct":first+" of 7"};
+ const a={Standard:"SS.9-12.Gov.8",Reading:"Bell ringer: Marbury v. Madison + Julian Bond (Run: Book One)","First-try correct":first+" of 8"};
  a["[Gov.8] "+this.questions[0]]=ft(t2(1));
  a["[Gov.8] "+this.questions[1]]=ft(t2(2));
  a["[Gov.8] "+this.questions[2]]=ft(t2(3));
- a["[Gov.8] "+this.questions[3]]="The Supreme Court protected Julian Bond's rights by "+s.answer(4).replace(/^the supreme court protected julian bond'?s rights by\s*/i,"");
- a["Reading checks"]="tries: "+[1,2,3,4].map(t1).join(", ")+" · second checks: "+[1,2,3].map(t2).join(", ");return a}
+ a["[Gov.8] "+this.questions[3]]="The Supreme Court protected Julian Bond's rights by "+this.parts[3].check2.right+" ("+ft(t2(4)).toLowerCase()+")";
+ a["Reading checks"]="tries: "+[1,2,3,4].map(t1).join(", ")+" · second checks: "+[1,2,3,4].map(t2).join(", ");return a}
 };
 </script>
 <script src="../../shared/flip-reader.js?v=8one"></script>

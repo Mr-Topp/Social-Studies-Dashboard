@@ -14,7 +14,8 @@ const R = [
  qs:[
   {q:"In a state of nature, why would nobody feel safe?",c:["Nothing protects people's rights from the strong","The government takes too much of people's property","Too many laws make everyday life confusing and slow","A king would own all the land and make every rule"],why:"With no laws or police, the strong can take whatever they want.",hint:"Reread the part about what happens when there are no laws."},
   {q:"In the social contract, what do people give up, and what do they get?",c:["Some freedom, in return for protection of their rights","Their property, in return for a safe place to live","Their right to vote, in return for lower taxes","Their natural rights, in return for a vote in elections"],why:"People trade a little freedom for a government that protects their rights.",hint:"Look for the paragraph that starts \"So people make a deal.\""}],
- stem:"People agree to have a government because"},
+ stem:"People agree to have a government because",
+ end:["they give up a little freedom so their rights are protected.", "the strongest people force everyone else to obey them.", "a government lets them keep all their freedom with no laws at all.", "Locke said God chooses kings to rule over everyone else."]},
 
 {id:"republic", title:"Who Holds the Power?", book:"Book Lessons 2–3",
  goal:"Tell the difference between a republic, limited government, and one-person rule.",
@@ -27,7 +28,8 @@ const R = [
  qs:[
   {q:"Based on the reading, what makes a government a republic?",c:["Citizens choose leaders to work for the common good","A king makes the laws, but he listens to advisers first","Any country with a constitution is a republic","Leaders can do whatever they want once they win"],why:"In a republic, citizens choose leaders who work for everyone.",hint:"Reread the first paragraph about Rome."},
   {q:"A country has a written constitution, but its leader ignores it and jails critics. What kind of government is it?",c:["Autocratic, because the limits aren't really followed","Constitutional, because it has a written constitution","A republic, because the leader was once chosen","Limited, because its constitution lists rights"],why:"Having a constitution isn't enough. The limits have to actually be obeyed.",hint:"Look at \"Here's the catch.\""}],
- stem:"Limited government matters because"},
+ stem:"Limited government matters because",
+ end:["leaders must obey the limits, like needing a warrant to search.", "any country with a written constitution is automatically free.", "one ruler can act fast and do whatever he thinks is best.", "police can search any home they want without a judge's permission."]},
 
 {id:"england", title:"Rules for Kings", book:"Book Lesson 5",
  goal:"Explain how English history taught Americans that leaders must follow the law.",
@@ -39,7 +41,8 @@ const R = [
  qs:[
   {q:"What big idea came from the Magna Carta?",c:["Even the king has to obey the law","The king can tax people when he wants","Nobles should pay for the king's wars","Parliament should choose the next king"],why:"That's the rule of law: nobody, not even a king, is above it.",hint:"Look at the 1215 paragraph."},
   {q:"Under the English Bill of Rights, what could the king no longer do on his own?",c:["Tax people without Parliament agreeing","Sign peace treaties with other countries","Choose the advisers who work for him","Name new lords to sit in Parliament"],why:"The king needed Parliament's okay to tax people.",hint:"Look at the 1689 paragraph."}],
- stem:"The colonists cared about the Magna Carta and the English Bill of Rights because"},
+ stem:"The colonists cared about the Magna Carta and the English Bill of Rights because",
+ end:["they grew up English and expected the same limits on the king.", "those papers let the colonists elect their own king in America.", "those papers said colonists never had to pay taxes.", "colonists who moved back to England had written both of those papers."]},
 
 {id:"revolution", title:"Road to Revolution", book:"Book Lesson 6",
  goal:"Explain why colonists said \"no taxation without representation.\"",
@@ -54,7 +57,8 @@ const R = [
  qs:[
   {q:"Why did Parliament start taxing the colonies after 1763?",c:["Britain was in debt from a war with France","Colonists asked for more British soldiers","Colonists stopped trading with Britain","The king wanted to pay for colonial roads"],why:"The war with France left Britain deep in debt.",hint:"Look at the 1763 sentence."},
   {q:"What did \"no taxation without representation\" mean?",c:["Only lawmakers we elect should be able to tax us","Colonists should pay lower taxes than the British","Britain should send more settlers to America","Only the king, not Parliament, should tax us"],why:"Colonists had no representatives in Parliament, so they said it had no right to tax them.",hint:"Read the sentence right before the slogan."}],
- stem:"The colonists thought the new taxes were unfair because"},
+ stem:"The colonists thought the new taxes were unfair because",
+ end:["they had no one representing them in Parliament.", "they had already voted on the taxes and said no.", "the money went to France to pay off its war debts.", "the king had promised never to tax anyone in the empire."]},
 
 {id:"declaration", title:"The Declaration of Independence", book:"Book Lesson 7",
  goal:"Explain the main ideas of the Declaration of Independence.",
@@ -66,7 +70,8 @@ const R = [
  qs:[
   {q:"According to the Declaration, where does a government's power come from?",c:["From the people who agree to be governed","From the king who inherits the throne by birth","From the army that protects the whole country","From the wealthy people who own the most land"],why:"\"Consent of the governed\" means the people give government its power.",hint:"Find the words \"consent of the governed.\""},
   {q:"Why did Jefferson list complaints about King George III?",c:["To prove the king broke his deal with the people","To ask the king for lower taxes and more trade","To show Britain the colonies could pay their debts","To explain why the colonies needed a new king"],why:"If the king broke the deal, the people could replace that government.",hint:"Read the sentence about the complaints."}],
- stem:"\"All men are created equal\" was a big promise, but in 1776"},
+ stem:"\"All men are created equal\" was a big promise, but in 1776",
+ end:["it left out enslaved people, women, and Native Americans.", "Congress voted it down until the war with Britain was over.", "it only counted for people who still lived in Britain.", "King George III agreed to it, so nothing really changed."]},
 
 {id:"articles", title:"The Articles of Confederation Flop", book:"Book Lesson 10",
  goal:"Explain why the Articles of Confederation failed.",
@@ -80,7 +85,8 @@ const R = [
  qs:[
   {q:"Why did Congress run out of money under the Articles?",c:["It could only ask states for money; they often said no","It spent too much paying the president and national judges","Big states got more votes and kept most of the tax money","The British king still collected taxes in many states"],why:"Congress had no power to tax. It could only ask.",hint:"Look at the last bullet."},
   {q:"What did Shays' Rebellion show leaders?",c:["The national government was too weak to keep order","The farmers wanted a strong king to run the country","The states had too little power over their own people","Congress had kept too many soldiers in Massachusetts"],why:"Congress had no army, so it couldn't stop the uprising.",hint:"Read the last two paragraphs."}],
- stem:"The Articles of Confederation failed because"},
+ stem:"The Articles of Confederation failed because",
+ end:["Congress couldn't collect taxes or stop Shays' Rebellion.", "the president had too much power and acted like a king.", "big states got more votes and kept outvoting the small states.", "national courts kept throwing out the laws the states passed."]},
 
 {id:"compromise", title:"Big States vs. Small States", book:"Book Lessons 11–12",
  goal:"Explain the Great Compromise and why Congress has two houses.",
@@ -96,7 +102,8 @@ const R = [
  qs:[
   {q:"Why did small states like the New Jersey Plan?",c:["Every state would get an equal vote","Bigger states would get more votes","Seats would depend on each state's land","Small states would pay less tax"],why:"Equal votes meant big states couldn't outvote them.",hint:"Look at the New Jersey Plan bullet."},
   {q:"Under the Great Compromise, which part of Congress gives every state the same number of members?",c:["The Senate, with two members per state","The House, with seats based on population","Both, with ten members from each state","Neither, because seats depend on wealth"],why:"Every state gets two senators, big or small.",hint:"Look at the two Great Compromise bullets."}],
- stem:"The Great Compromise helped both big and small states because"},
+ stem:"The Great Compromise helped both big and small states because",
+ end:["the House counts people and the Senate gives each state two.", "every state got the same number of seats in both houses.", "big states got the Senate and small states got the President.", "each state could pick whichever plan it liked better for itself."]},
 
 {id:"slavery", title:"The Slavery Compromises", book:"Book Lesson 13", serious:true,
  goal:"Explain how the original Constitution protected slavery, and why the delegates agreed to it.",
@@ -109,7 +116,8 @@ const R = [
  qs:[
   {q:"Why did Southern states want enslaved people counted when deciding House seats?",c:["Counting more people meant more seats and power","Enslaved people would then be allowed to vote too","It would lower the taxes their states had to pay","Northern states had demanded that they be counted"],why:"House seats are based on population, so counting enslaved people gave the South more seats.",hint:"Look at the Three-Fifths bullet."},
   {q:"Why did most delegates agree to these deals?",c:["They wanted the new government more than a fight over slavery","Most delegates wanted slavery to spread into the new states","The Constitution said slavery would have to end by the year 1808","The Northern states had already ended slavery everywhere"],why:"Three Southern states threatened to stay out, and most delegates chose the union over the fight.",hint:"Reread paragraph 2. (1808 only ended the overseas trade.)"}],
- stem:"The original Constitution protected slavery by"},
+ stem:"The original Constitution protected slavery by",
+ end:["counting enslaved people as 3/5 and making escapees be returned.", "banning the slave trade from overseas right away in 1787.", "letting enslaved people vote in elections in the Southern states.", "using the word \"slavery\" so it would be legal in every state."]},
 
 {id:"checks", title:"Checks and Balances", book:"Book Lessons 4, 14–15",
  goal:"Explain how separation of powers and checks and balances keep any branch from getting too powerful.",
@@ -127,7 +135,8 @@ const R = [
  qs:[
   {q:"The President vetoes a bill. What can Congress do next?",c:["Override it with two-thirds of both houses","Vote again and pass it with a simple majority","Ask the Vice President to sign it into law instead","Send it to the state legislatures to approve"],why:"A two-thirds vote in both the House and Senate overrides a veto.",hint:"Find the bullet about the President's veto."},
   {q:"Why did the Founders accept a slow government?",c:["Slow was safer than one that could crush rights","They wanted Congress to hold most of the power","They thought the government had little to do","They wanted the President to act alone"],why:"Making each branch check the others slows things down, but it protects rights.",hint:"Read the last paragraph."}],
- stem:"Checks and balances protect people because"},
+ stem:"Checks and balances protect people because",
+ end:["each branch can block the others, so none gets too strong.", "they let the President make laws fast without waiting for Congress.", "they put all the power in Congress, since the people elect it.", "they let the courts choose who gets to be the next President."]},
 
 {id:"ratify", title:"The Fight to Ratify", book:"Book Lessons 16–17",
  goal:"Compare the Federalists and Anti-Federalists, and explain the deal that won.",
@@ -139,7 +148,8 @@ const R = [
  qs:[
   {q:"What was George Mason's biggest complaint about the Constitution?",c:["It had no bill of rights to protect people","It gave small states too many senators","It made the President too weak to lead","It let the states keep their own separate armies"],why:"Mason refused to sign mainly because rights weren't listed.",hint:"Read the first paragraph."},
   {q:"What deal helped the Constitution get ratified?",c:["Federalists promised to add a bill of rights","Anti-Federalists picked the first President","Small states got more seats in the House","States could ignore laws they didn't like"],why:"Promising a bill of rights won over enough doubters.",hint:"Read the last paragraph."}],
- stem:"The Anti-Federalists were worried because"},
+ stem:"The Anti-Federalists were worried because",
+ end:["a strong national government could crush states and rights.", "the new national government would be too weak to keep order.", "the Federalist Papers said the states should all be shut down.", "Benjamin Franklin refused to sign the new Constitution."]},
 
 {id:"billofrights", title:"The Bill of Rights", book:"Book Lessons 19, 23–24",
  goal:"Explain what the Bill of Rights protects.",
@@ -153,7 +163,8 @@ const R = [
  qs:[
   {q:"Which of these is one of the five First Amendment freedoms?",c:["Gathering peacefully with other people","Getting a free education from the state","Owning a business without paying taxes","Driving a car without getting a license"],why:"Gathering peacefully is called \"assembly.\"",hint:"Look at the list of five freedoms."},
   {q:"Why is the 9th Amendment important?",c:["Rights not on the list are still protected","States can take away rights on the list","Congress can add new taxes at any time","The President can ignore court rulings"],why:"The list isn't the only rights people have.",hint:"Look at the 9th Amendment bullet."}],
- stem:"One First Amendment freedom that protects people is"},
+ stem:"One First Amendment freedom that protects people is",
+ end:["freedom of speech, so I can say what I think about leaders.", "the right to a fast trial with a jury if I'm accused of a crime.", "the right to own property that no state is allowed to tax.", "the right to vote in every election as soon as I turn 18."]},
 
 {id:"federalism", title:"Federalism: Who's in Charge?", book:"Book Lesson 18",
  goal:"Sort powers between the national government and state governments like Iowa.",
@@ -167,7 +178,8 @@ const R = [
  qs:[
   {q:"Which of these does Iowa's state government control?",c:["Driver's licenses","Printing paper money","Declaring war","Running the Post Office"],why:"Driver's licenses are a state power. The other three are federal.",hint:"Look at the state governments bullet."},
   {q:"Iowa passes a law that clashes with a federal law. Which one wins?",c:["The federal law, because of the supremacy clause","Iowa's law, because the states came first","The newer law, because it replaces the old one","Neither one, until Iowa voters get to decide"],why:"The supremacy clause makes the Constitution and federal laws win.",hint:"Find \"supremacy clause.\""}],
- stem:"Federalism means"},
+ stem:"Federalism means",
+ end:["power is split between the national government and the states.", "power is split among Congress, the President, and the courts.", "the states hold almost all the power, like under the Articles.", "the national government runs the schools and driver's licenses."]},
 
 {id:"iowa", title:"Iowa's Constitution", book:"Book Lesson 8",
  goal:"Compare the first state governments to how Iowa's government works today.",
@@ -178,7 +190,8 @@ const R = [
  qs:[
   {q:"Why did most early states keep their governors weak?",c:["They feared strong leaders after dealing with a king","Governors cost the states too much money to pay each year","Congress ordered the states to keep governors weak","Voters wanted the state courts to write the laws"],why:"Memories of the king made them afraid of strong leaders.",hint:"Read the first paragraph."},
   {q:"How is Iowa's government like Massachusetts' 1780 plan?",c:["The governor can veto, and lawmakers can override","The legislature holds the power, not the governor","The governor picks the lawmakers for each district","The state courts choose who becomes the governor"],why:"Both use a governor's veto with a two-thirds override.",hint:"Find what the Massachusetts governor could do."}],
- stem:"Giving almost all the power to one branch is risky because"}
+ stem:"Giving almost all the power to one branch is risky because",
+ end:["nothing can stop laws that help one group and hurt others.", "the governor could veto every single law the lawmakers passed.", "the people would have to vote on every single new law themselves.", "the courts would have to approve each law before it could pass."]}
 ];
 
 const R2 = [
@@ -193,7 +206,8 @@ const R2 = [
  qs:[
   {q:"Why did Jefferson oppose the national bank?",c:["The Constitution didn't clearly give that power","He wanted each state to print its own paper money","He thought Britain should run America's bank","He wanted the bank built in Virginia instead"],why:"Jefferson read the Constitution strictly, and it never mentions banks.",hint:"Read the paragraph about the bank."},
   {q:"Today, Congress wants to pay for something the Constitution never mentions, like a space program. Whose way of reading the Constitution says that is allowed?",c:["Hamilton, because he read the Constitution loosely","Jefferson, because he read the Constitution strictly","Jefferson, because he wanted power kept in the states","Neither, because Washington closed the national bank"],why:"Reading the Constitution loosely means Congress can do things it doesn't list, if they're needed.",hint:"Find the words \"loosely\" and \"strictly.\""}],
- stem:"Washington and Madison worried about parties because"},
+ stem:"Washington and Madison worried about parties because",
+ end:["groups might chase what's good for them, not the country.", "the Constitution's necessary and proper clause banned them.", "Hamilton and Jefferson were both secretly trying to become king.", "parties would make the new national bank way too powerful."]},
 
 {id:"voting", title:"Who Gets to Vote?", book:"Book Lesson 25",
  goal:"Explain how the right to vote expanded over time.",
@@ -208,7 +222,8 @@ const R2 = [
  qs:[
   {q:"How did many Southern states keep Black men from voting after the 15th Amendment?",c:["Poll taxes, literacy tests, and threats","A new U.S. amendment that canceled the 15th","Counting Black votes as three-fifths","Requiring a college degree to vote"],why:"These tricks blocked voters without saying \"race\" out loud.",hint:"Look at the 1870 bullet."},
   {q:"What argument helped lower the voting age to 18?",c:["Old enough to be drafted, old enough to vote","Eighteen-year-olds pay the most in taxes","Most 18-year-olds had already finished college","The Constitution first set the age at 18"],why:"Young men were being drafted to fight in Vietnam but couldn't vote.",hint:"Look at the 1971 bullet."}],
- stem:"The right to vote grew over time because"},
+ stem:"The right to vote grew over time because",
+ end:["amendments and laws kept adding people who were left out.", "the Constitution gave every adult the right to vote from the start.", "states kept making their property rules for voting even stricter.", "the Supreme Court picked who could vote in each election."]},
 
 {id:"participate", title:"How Citizens Take Part", book:"Book Lesson 28",
  goal:"Describe ways citizens can take part in government and which rights are for citizens only.",
@@ -225,7 +240,8 @@ const R2 = [
  qs:[
   {q:"Which right is only for U.S. citizens?",c:["Voting in federal elections","Freedom of speech and the press","Getting a fair trial with a lawyer","Freedom of religion and worship"],why:"Speech, religion, and fair trials protect everyone here. Voting in federal elections is citizens only.",hint:"Look at the second paragraph."},
   {q:"In the mechanic example, what is voting like?",c:["Hiring the mechanic, or firing them for bad work","Paying the mechanic once the work is done","Fixing the car yourself to save some money","Selling the old car and buying a brand-new one"],why:"Voting is how citizens choose leaders and replace them.",hint:"Read the last paragraph."}],
- stem:"One way I could take part in government is"},
+ stem:"One way I could take part in government is",
+ end:["contacting my representatives about an issue I care about.", "ignoring the news so I don't get the wrong idea about anything.", "letting other citizens vote for me so I can stay out of it.", "refusing to serve on a jury if I'm ever called to court."]},
 
 {id:"responsibility", title:"Rights Come With Responsibilities", book:"Book Lesson 29",
  goal:"Explain citizens' responsibilities and what civil disobedience is.",
@@ -238,7 +254,8 @@ const R2 = [
  qs:[
   {q:"What is civil disobedience?",c:["Peacefully breaking an unjust law and accepting punishment","Breaking any law you dislike and hoping not to get caught","Signing a petition that asks Congress to change an unjust law","Moving to another state to get away from an unfair law"],why:"It's on purpose, peaceful, and the person accepts the consequences.",hint:"Read the third paragraph."},
   {q:"Why did Thoreau go to jail?",c:["He refused to pay a tax he said supported slavery and war","He led an armed revolt against the U.S. government","He printed a newspaper that attacked the President","He refused to serve in the army during a war with Mexico"],why:"He refused the tax as a protest.",hint:"Look at the Thoreau bullet."}],
- stem:"Civil disobedience is different from just breaking the law because"}
+ stem:"Civil disobedience is different from just breaking the law because",
+ end:["people break an unjust law peacefully and accept the punishment.", "people break any law they don't like and try not to get caught.", "people use violence to force the government to change a law.", "people only break a law after a court says it's okay to do."]}
 ];
 
 const R3 = [
@@ -254,7 +271,8 @@ const R3 = [
  qs:[
   {q:"Why didn't Marbury get his job?",c:["Jefferson's team refused to deliver his papers","Congress voted to remove him from the new job","The Supreme Court said he wasn't qualified for it","Adams changed his mind and gave the job to a friend"],why:"Jefferson told Madison not to deliver them.",hint:"Read the first paragraph."},
   {q:"What power did the Court claim in Marbury v. Madison?",c:["Throwing out laws that break the Constitution","Choosing who becomes the next President","Writing laws when Congress refuses to act","Firing federal judges who make bad rulings"],why:"That's judicial review.",hint:"Find the words \"judicial review.\""}],
- stem:"Judicial review is a check on Congress because"},
+ stem:"Judicial review is a check on Congress because",
+ end:["courts can throw out a law Congress passed if it's unconstitutional.", "courts can write new laws whenever Congress is moving too slow.", "courts can fire members of Congress who break the law.", "courts can veto a bill before Congress even gets to vote on it."]},
 
 {id:"interpret", title:"How Do Judges Decide?", book:"Book Lesson 22",
  goal:"Describe the different ways judges interpret the Constitution.",
@@ -269,7 +287,8 @@ const R3 = [
  qs:[
   {q:"A judge asks, \"What were the people who wrote this trying to do?\" Which method is that?",c:["Looking at the Framers' intent","Looking at the words alone","Looking at how it fits today","Looking at older court cases"],why:"Asking what the writers meant to do is the Framers' intent method.",hint:"Look at the three methods."},
   {q:"What is precedent?",c:["Earlier court decisions on similar cases","The first written draft of the Constitution","A judge's personal opinion on a case","The final vote count when judges decide"],why:"Judges look back at how similar cases were decided.",hint:"Find the word \"precedent.\""}],
- stem:"Judges sometimes disagree about what the Constitution means because"},
+ stem:"Judges sometimes disagree about what the Constitution means because",
+ end:["it uses big, fuzzy phrases, and judges read them different ways.", "the Constitution clearly explains every situation, even phones.", "each judge is allowed to follow a different version of the Constitution.", "the Framers wrote down exactly what they meant and all agreed."]},
 
 {id:"courts", title:"How the Courts Are Set Up", book:"Book Lessons 15, 19",
  goal:"Describe how federal courts are organized and why judges serve for life.",
@@ -283,7 +302,8 @@ const R3 = [
  qs:[
   {q:"You lose your case in a federal district court. What can you do next?",c:["Appeal and ask a higher court to review it","Ask Congress to vote to change the ruling","Start the same case over in the same court","Ask your state's governor to overturn the ruling"],why:"An appeal sends the case up to a higher court.",hint:"Read the second paragraph."},
   {q:"Why do federal judges serve for life?",c:["So they can make unpopular rulings and not lose their jobs","So one President can't appoint too many judges to the Court","Because the Constitution sets the number of judges at nine","So the President can fire them if they ever rule against him"],why:"Job security lets judges follow the law, not popularity.",hint:"Read the paragraph about how judges are chosen."}],
- stem:"Being able to appeal a case is important because"},
+ stem:"Being able to appeal a case is important because",
+ end:["if you lose, a higher court can review it and fix a mistake.", "it lets you skip district court and go straight to the Supreme Court.", "it means the Supreme Court has to hear every case that asks it to.", "it lets the losing side pick a new judge for the same exact trial."]},
 
 {id:"tinker", title:"Tinker v. Des Moines", book:"Book Lesson 23",
  goal:"Explain students' free speech rights at school and their limits.",
@@ -295,7 +315,8 @@ const R3 = [
  qs:[
   {q:"Why did the Court side with the students?",c:["The armbands were quiet and didn't disrupt school","The school had no rule about wearing armbands","Their parents had given them permission to protest","Students have unlimited speech rights at school"],why:"No real disruption meant the school couldn't punish their message.",hint:"Find \"The armbands were quiet.\""},
   {q:"Based on Tinker, when CAN a school limit student speech?",c:["When it seriously disrupts school or others' rights","Whenever a teacher or principal dislikes the message","Whenever the speech is about war or the government","When a parent complains to the principal"],why:"Disruption is the line the Court drew.",hint:"Find \"But there's a limit.\""}],
- stem:"Tinker v. Des Moines matters to students today because"},
+ stem:"Tinker v. Des Moines matters to students today because",
+ end:["students keep free speech unless it seriously disrupts school.", "schools can never punish anything a student says or wears.", "students lose their free speech once they walk into school.", "it only protects students who are already 18 or older."]},
 
 {id:"equal", title:"Separate Is Not Equal", book:"Book Lesson 26", serious:true,
  goal:"Explain how the Supreme Court's view of equal protection changed from Plessy to Brown.",
@@ -307,7 +328,8 @@ const R3 = [
  qs:[
   {q:"What did \"separate but equal\" allow?",c:["States to keep the races apart if things were \"equal\"","Black and white students to pick any school they wanted","Congress to end segregation in the Southern states","Each state to decide if Black citizens could vote"],why:"Plessy let segregation stand as long as facilities were supposedly equal.",hint:"Read the Plessy paragraph."},
   {q:"How was Brown v. Board different from Plessy?",c:["It said separate schools could never be truly equal","It said segregation was fine on trains and buses only","It let each school vote on whether to segregate","It agreed with Plessy but sped up the changes"],why:"Brown overturned the idea of \"separate but equal\" in schools.",hint:"Read the Brown paragraph."}],
- stem:"Brown v. Board was a turning point because"},
+ stem:"Brown v. Board was a turning point because",
+ end:["the Court said separate schools are unequal and unconstitutional.", "it was the first court ruling anywhere to ban school segregation.", "the Court said separate schools were fine if they were truly equal.", "every state in the country ended segregation the very next day."]},
 
 {id:"gault", title:"Due Process: The Gerald Gault Case", book:"Book Lesson 27",
  goal:"Explain what due process means and how it applies to teens.",
@@ -322,7 +344,8 @@ const R3 = [
  qs:[
   {q:"Which unfair step happened in Gerald's case?",c:["The neighbor who complained never came to court","He was forced to take a lawyer he didn't even want","A jury of adults from his own town found him guilty","His hearing was shown live on the town's TV news"],why:"He never got to face or question his accuser.",hint:"Look at the bullet list."},
   {q:"What did In re Gault decide?",c:["Teens in juvenile court get due process rights too","Juvenile courts should use a jury of teenagers","Teens accused of crimes go to adult court","Adults, but not teens, have a right to a lawyer"],why:"The Court said juveniles get fair-process rights like a lawyer and notice.",hint:"Read the last paragraph."}],
- stem:"Due process is important because"}
+ stem:"Due process is important because",
+ end:["government must follow fair steps before taking your freedom.", "it means teens in juvenile court don't need a lawyer.", "it lets a judge decide fast without hearing from any witnesses.", "it only protects adults who are charged with serious crimes."]}
 ];
 
 const RL = [
@@ -339,7 +362,8 @@ const RL = [
  qs:[
   {q:"Why is it called the \"elastic\" clause?",c:["It stretches Congress's power to fit what's needed","It lets Congress change the Constitution any time","It lets the states snap back the powers they gave away","It shrinks the President's power during a war"],why:"Like elastic, it stretches the listed powers to cover what's needed to carry them out.",hint:"Read the paragraph about the necessary and proper clause."},
   {q:"Which of these is an enumerated power of Congress?",c:["Declaring war","Running schools","Issuing licenses","Choosing court cases"],why:"Declaring war is on the list. Schools and licenses belong to the states.",hint:"Look at the bullet list."}],
- stem:"Congress needed the power to collect taxes because"},
+ stem:"Congress needed the power to collect taxes because",
+ end:["under the Articles, states often refused to send it money.", "the elastic clause said Congress could never borrow money.", "the states had no way at all to collect any taxes of their own.", "the President needed Congress to pay his own salary every year."]},
 
 {id:"rep-choice", title:"The Representative's Choice", book:"Book Lesson 29",
  goal:"Explain why representatives face hard choices between their district and the common good.",
@@ -352,7 +376,8 @@ const RL = [
  qs:[
   {q:"In this story, who would the tariff help?",c:["Workers at the shoe factories in the district","Families in the district who want cheaper shoes","Shoe factories in other countries with low wages","Stores that sell shoes made in other countries"],why:"The tariff makes foreign shoes cost more, so local factories can compete.",hint:"Look at \"If it passes.\""},
   {q:"In this story, who would the tariff hurt?",c:["Shoppers, because shoes would cost more","Workers, because they'd lose their pay","The government, because it loses tax money","U.S. shoe makers, because they'd sell less"],why:"Everyone buying shoes would pay higher prices.",hint:"Look at \"But.\""}],
- stem:"A representative's choice on a bill like this is hard because"}
+ stem:"A representative's choice on a bill like this is hard because",
+ end:["helping their district could hurt people somewhere else.", "the Constitution says representatives must vote with the President.", "every family in the district wants the exact same thing.", "Congress isn't allowed to make any rules at all about trade."]}
 ];
 
 const RE = [
@@ -370,7 +395,8 @@ const RE = [
   {q:"The President signs a treaty with another country. What else has to happen?",c:["Two-thirds of the Senate must approve it","The House must vote to approve it first","The Supreme Court must approve it too","The state governors must agree to it"],why:"Treaties need Senate approval.",hint:"Look at the treaties bullet."},
   {q:"What does it mean when the House impeaches a President?",c:["It formally accuses the President of wrongdoing","The President is removed from office at once","The President loses the power to veto bills","Voters hold a brand-new election within weeks"],why:"Impeaching is accusing. Removal takes a Senate trial and a two-thirds vote.",hint:"Read the impeachment paragraph."},
   {q:"The kids' book says Clinton was impeached but \"was not voted out of office.\" Why did he stay President?",c:["Fewer than two-thirds of senators voted to remove him","The Supreme Court threw out the whole impeachment","The House changed its mind and took the charges back","Voters held a new election and picked him again"],why:"Impeachment is only the accusation. Removing a President takes two-thirds of the Senate, and that has never happened.",hint:"Read the book page's long paragraph, then the impeachment paragraph above it."}],
- stem:"The Framers shared the President's powers with Congress because"},
+ stem:"The Framers shared the President's powers with Congress because",
+ end:["they feared one leader having too much power, like a king.", "they wanted the President to be stronger than Congress.", "Congress was supposed to pick a new President every year.", "the President was only supposed to handle the military."]},
 
 {id:"washington", title:"Washington Sets the Example", book:"Book Lesson 19",
  goal:"Explain how Washington's choices shaped the presidency and the Cabinet.",
@@ -388,7 +414,8 @@ const RE = [
   {q:"Why didn't Washington use the title \"His Highness\"?",c:["It sounded too much like a king's title","Congress said the title cost too much","Jefferson refused to work for a \"Highness\"","Other countries made fun of the title"],why:"Americans had just broken away from a king.",hint:"Read the second paragraph."},
   {q:"How did the two-term limit start?",c:["Washington chose to step down after two terms","The Constitution set it from the very start","Congress passed it after Washington won","The Supreme Court ruled on it back in 1789"],why:"It began as Washington's example and became law in 1951.",hint:"Read the last paragraph."},
   {q:"The kids' book says Washington's job was to \"figure out the power of the presidency.\" Why did that fall to him?",c:["He was the first, so every choice became an example","The Constitution listed every single thing to do","Congress had already written all of his rules","He had been a king before he was President"],why:"No one had done the job before. That's what a precedent is.",hint:"Read the book page's long paragraph, near \"As the first leader.\""}],
- stem:"Washington's choices mattered so much because"}
+ stem:"Washington's choices mattered so much because",
+ end:["as the first President, everything he did set an example.", "he planned to rule for life, just like the king of England.", "the Constitution let him write new rules for the job all alone.", "Congress had no power over him until the 22nd Amendment."]}
 ];
 
 const IMAGES = {
