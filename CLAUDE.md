@@ -74,3 +74,18 @@ Fynn chose "in the grade boxes" + "count it if they leave".
 - Teacher dashboard: today = yellow dashed "4 of 9 · now" box (refreshes every 30 s); an earlier day = partial grade
   (first-try right ÷ whole activity) with a dashed outline, counted in "Unit so far" and Standards. His M / EX / own grade always wins.
 - New games: if they don't use `classFirstTry`, call `classProgress.step()` on each correct answer so they show a count.
+
+## Always: one site per day (Fynn decided 2026-12-01)
+
+Students felt asked for too much when a day had separate assignments. **If a lesson day has two (or more)
+assignments, not counting the bell ringer, combine them into ONE site with ONE turn-in.** Exit tickets count
+as an assignment and go inside the day's site too.
+- Use `shared/day-bundle.js` (how-to at the top of that file; examples: `civics/gov-u3-d2-judicial-review/`,
+  `civics/gov-u4-d1-legislative/`). Parts go in strict order with a "Part 1 → Part 2" bar; earlier parts say
+  "Finish Part 1 ▶" and the last part sends one turn-in with every part's answers (`shared/turnin.js`,
+  "ONE SITE, MANY PARTS").
+- Keep the FIRST part's activity id for the combined day (point its `path` at the new page) and comment out the
+  other entries in `shared/assignments.js` as "combined into …; page kept, unlinked".
+- iCivics/outside games: an `outside` step (open the game, 2 quick questions that open after a few minutes of play).
+- Live class games Fynn hosts (floot.app games): a `live` step with a Join button, no questions, skippable.
+- Fynn chose to leave days that already happened alone (2026-12-01).

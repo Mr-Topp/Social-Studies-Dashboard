@@ -868,7 +868,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     const BUN = window.CLASS_BUNDLE;
     if (BUN && body.kind !== "progress") {
       try {
-        if (BUN.part < BUN.of) { BUN.host.partDone(BUN.part, JSON.parse(JSON.stringify(body))); return fakeResponse(200, { ok: true, part: true }); }
+        if (BUN.part < BUN.of) { BUN.host.partDone(BUN.part, JSON.parse(JSON.stringify(body))); try { window.classProgress.done(); } catch (e) {} return fakeResponse(200, { ok: true, part: true }); }
         body = BUN.host.merge(BUN.part, JSON.parse(JSON.stringify(body)));
       } catch (e) {
         return fakeResponse(503, { error: "This part didn't save. Refresh the page and try again." });
