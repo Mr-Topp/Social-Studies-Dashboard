@@ -35,7 +35,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
         if (/^turn( it)? in/i.test(t) && t !== "Finish Part " + B.part + " ▶") b.textContent = "Finish Part " + B.part + " ▶";
         else if (/^✓\s*turned in/i.test(t)) b.textContent = "✓ Part " + B.part + " done";
       }
-      if (m && /turned in/i.test(m.textContent)) m.textContent = "✓ Part " + B.part + " done. Part " + (B.part + 1) + " is next.";
+      if (m && /turned in/i.test(m.textContent)) m.textContent = "✓ Part " + B.part + " done" + (B.host.keepIds ? " and saved" : "") + ". Part " + (B.part + 1) + " is next.";
     };
     const start = () => { fix(); new MutationObserver(fix).observe(document.body, { childList: true, subtree: true, characterData: true }); };
     if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
@@ -715,7 +715,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     const here = location.pathname.replace(/index\.html?$/i, ""), hash = location.hash;
     const ID_KEY = "site-actid:" + location.pathname + hash;   // remembered after a turn-in (pages shared by two activities)
     function activityId() {
-      if (BUN && BUN.host && BUN.host.id) return BUN.host.id;
+      if (BUN && BUN.host) { const bid = BUN.host.idFor ? BUN.host.idFor(BUN.part) : BUN.host.id; if (bid) return bid; }
       if (window.CLASS_ACTIVITY_ID) return String(window.CLASS_ACTIVITY_ID);
       const REG = window.CLASS_ASSIGNMENTS || {};
       const hits = Object.keys(REG).filter(id => {
@@ -866,7 +866,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     // Inside a combined day (see "ONE SITE, MANY PARTS" at the top): earlier parts hand their work to the
     // combined page; the last part sends one turn-in with every part's answers.
     const BUN = window.CLASS_BUNDLE;
-    if (BUN && body.kind !== "progress") {
+    if (BUN && body.kind !== "progress" && !BUN.host.keepIds) {
       try {
         if (BUN.part < BUN.of) { BUN.host.partDone(BUN.part, JSON.parse(JSON.stringify(body))); try { window.classProgress.done(); } catch (e) {} return fakeResponse(200, { ok: true, part: true }); }
         body = BUN.host.merge(BUN.part, JSON.parse(JSON.stringify(body)));
@@ -897,7 +897,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     body.action = "submit";
     body.course = window.classCourseFor ? window.classCourseFor(body.assignmentId) : "";
     if (!body.assignmentTitle && meta) body.assignmentTitle = meta.title;
-    body.page = BUN ? BUN.host.page : location.pathname;
+    body.page = BUN && !BUN.host.keepIds ? BUN.host.page : location.pathname;
 
     try {
       const res = await fetch(GOOGLE_SAVER_URL, {
@@ -908,7 +908,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
         redirect: "follow"
       });
       const data = await res.json().catch(() => ({}));
-      if (data && data.ok) { saveReceipt(receipt, body); try { window.classProgress.done(body.assignmentId); } catch (e) {} if (BUN) try { BUN.host.finished(); } catch (e) {} return fakeResponse(200, data); }
+      if (data && data.ok) { saveReceipt(receipt, body); try { window.classProgress.done(body.assignmentId); } catch (e) {} if (BUN) try { if (BUN.host.keepIds) BUN.host.partSent(BUN.part); else BUN.host.finished(); } catch (e) {} return fakeResponse(200, data); }
       return fakeResponse(400, { error: (data && data.error) || "Your work did not save. Try again." });
     } catch (e) {
       return fakeResponse(503, { error: "Could not reach the turn-in system. Check your internet and try again." });

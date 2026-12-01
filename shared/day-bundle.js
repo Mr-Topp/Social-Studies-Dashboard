@@ -16,7 +16,12 @@
 //    { live: true, name, url, pitch }
 //        A live class game the teacher hosts (Congress Drop, Capitol Crisis). A "Join" button and
 //        a Done button. Opens anytime, no questions; students who missed class can skip it (Fynn 12-01).
-//  DAY_BUNDLE.noTurnIn: true when every part is live (nothing to turn in).
+//    { link: true, name, url, kind, pitch, open }
+//        A handout, doc or outside game with nothing to turn in here. Open button + Done.
+//  DAY_BUNDLE.noTurnIn: true when every part is live/link (nothing to turn in).
+//  DAY_BUNDLE.keepIds: true for days that already had grades (Fynn 12-01, "keep both columns"): each part turns
+//    in under its OWN activity id, like before, so no grade column moves. Parts open in any order, and a part the
+//    student already turned in shows ✓. Each part needs its id: { id: "…", name, path }.
 //  Rules:
 //   - Parts go in strict order (live parts open anytime). Test T. can jump anywhere.
 //   - Earlier parts say "Finish Part 1 ▶" instead of "Turn in". The last part's turn-in sends ONE
@@ -31,7 +36,8 @@
   if (!D || !Array.isArray(D.parts) || !D.parts.length) return;
   const OF = D.parts.length;
   const P = n => D.parts[n - 1];
-  const isLive = n => !!P(n).live;
+  const KEEP = !!D.keepIds;
+  const isLive = n => !!(P(n).live || P(n).link);
   const isOutside = n => !!P(n).outside;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const isTestT = () => !!(window.classIsTestT && window.classIsTestT());
@@ -66,12 +72,18 @@
   let rec = load(who);
   const save = () => ls.set(keyFor(who), rec);
   const switchTo = name => { name = short(name); if (name && name !== who) { const old = rec; who = name; rec = load(who); if (!Object.keys(rec.out).length && old.out) rec.out = old.out; } };
+  if (KEEP) try {
+    const c = window.classCourseFor ? window.classCourseFor(D.parts.map(p => p.id).find(Boolean)) : "";
+    const mw = JSON.parse(localStorage.getItem("hub-saved:my_work:" + c + ":" + String(who || "").trim().toLowerCase()) || "null");
+    const mine = mw && mw.d && mw.d.mine ? [].concat(mw.d.mine).map(x => typeof x === "string" ? x : x && x.id) : [];
+    D.parts.forEach((p, i) => { if (p.id && mine.includes(p.id) && !rec.parts[i + 1]) rec.parts[i + 1] = { before: true }; });
+  } catch (e) {}
   const isDone = n => isLive(n) ? !!rec.live[n] : !!rec.parts[n];
   const workParts = D.parts.map((p, i) => i + 1).filter(n => !isLive(n));
   const lastWork = workParts[workParts.length - 1] || 0;
-  const turnsInHere = n => !D.noTurnIn && n === lastWork;
+  const turnsInHere = n => !D.noTurnIn && !KEEP && n === lastWork;
   // Open when every earlier (non-live) part is done. Live parts open anytime.
-  const canOpen = n => isTestT() || isLive(n) || workParts.filter(k => k < n).every(isDone);
+  const canOpen = n => KEEP || isTestT() || isLive(n) || workParts.filter(k => k < n).every(isDone);
   const firstOpen = () => { for (let n = 1; n <= OF; n++) if (!isDone(n)) return n; return lastWork || OF; };
 
   // ---------- Merge every part into one turn-in ----------
@@ -114,10 +126,13 @@
 
   // What the parts call (shared/turnin.js, "ONE SITE, MANY PARTS").
   window.classBundle = {
-    id: D.id,
+    id: KEEP ? "" : D.id,
+    idFor: n => KEEP ? (P(n) && P(n).id) || "" : D.id,
+    keepIds: KEEP,
     page: location.pathname,
     partDone,
     merge,
+    partSent(n) { rec.parts[n] = { sent: true }; save(); setTimeout(() => showNext(n), 700); },
     finished() { rec.sent = true; save(); drawBar(); }
   };
 
@@ -239,8 +254,8 @@
     const next = n + 1 <= OF ? n + 1 : 0;
     const c = document.createElement("div"); c.className = "db-cover"; c.setAttribute("role", "dialog"); c.setAttribute("aria-label", "Part " + n + " done");
     if (!next) {
-      if (!D.noTurnIn) return;
-      c.innerHTML = '<div class="db-card"><div class="big">✅</div><h2>All done for today!</h2><p>Nice work. Nothing to turn in on this one.</p></div>';
+      if (!D.noTurnIn && !KEEP) return;
+      c.innerHTML = '<div class="db-card"><div class="big">✅</div><h2>All done for this day!</h2><p>Nice work. ' + (KEEP ? "Your work is saved for your teacher." : "Nothing to turn in on this one.") + "</p></div>";
       stage.appendChild(c); return;
     }
     const p = P(next);
@@ -257,17 +272,19 @@
 
   // ---------- Live class game (teacher hosts) ----------
   function livePanel(n) {
-    const p = P(n);
+    const p = P(n), live = !!p.live;
     const v = document.createElement("div"); v.className = "db-panel";
+    const icon = live ? "🔴" : /game/i.test(p.kind || "") ? "🎮" : "📄";
+    const steps = live
+      ? '<li>Wait for your teacher to start the game.</li><li>Press <b>Join</b>. The game opens in a new tab.</li><li>When the game ends, come back to this tab and press <b>Done</b>.</li>'
+      : (p.steps || ["Press <b>" + esc(p.open || "Open") + "</b>. It opens in a new tab.", "When you're finished, come back to this tab and press <b>Done</b>."]).map(x => "<li>" + x + "</li>").join("");
     v.innerHTML = '<div class="db-pwrap one"><div class="db-box">' +
-      '<div class="db-kick">Part ' + n + " · Live class game</div>" +
-      '<h2 tabindex="-1">🔴 ' + esc(p.name) + "</h2>" + (p.pitch ? "<p>" + esc(p.pitch) + "</p>" : "") +
-      '<ol class="db-list"><li>Wait for your teacher to start the game.</li>' +
-      "<li>Press <b>Join</b>. The game opens in a new tab.</li>" +
-      "<li>When the game ends, come back to this tab and press <b>Done</b>.</li></ol>" +
-      '<p><a class="db-open live" href="' + esc(p.url) + '" target="_blank" rel="noopener">Join ' + esc(p.name) + " ↗</a></p>" +
-      '<button type="button" class="db-go" data-done>' + (rec.live[n] ? "✓ Done" : "✓ I'm done with " + esc(p.name)) + "</button>" +
-      '<p class="db-note">Missed this in class? You can skip it. Just press Done.</p></div></div>';
+      '<div class="db-kick">Part ' + n + " · " + esc(live ? "Live class game" : p.kind || "Handout") + "</div>" +
+      '<h2 tabindex="-1">' + icon + " " + esc(p.name) + "</h2>" + (p.pitch ? "<p>" + esc(p.pitch) + "</p>" : "") +
+      '<ol class="db-list">' + steps + "</ol>" +
+      '<p><a class="db-open' + (live ? " live" : "") + '" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + (live ? "Join " + esc(p.name) : esc(p.open || "Open")) + " ↗</a></p>" +
+      '<button type="button" class="db-go" data-done>' + (rec.live[n] ? "✓ Done" : "✓ I'm done with this part") + "</button>" +
+      (live ? '<p class="db-note">Missed this in class? You can skip it. Just press Done.</p>' : "") + "</div></div>";
     const btn = v.querySelector("[data-done]");
     if (rec.live[n]) btn.disabled = true;
     btn.onclick = () => { rec.live[n] = true; save(); btn.disabled = true; btn.textContent = "✓ Done"; showNext(n); };

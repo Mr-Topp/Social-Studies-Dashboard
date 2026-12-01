@@ -88,4 +88,8 @@ as an assignment and go inside the day's site too.
   other entries in `shared/assignments.js` as "combined into …; page kept, unlinked".
 - iCivics/outside games: an `outside` step (open the game, 2 quick questions that open after a few minutes of play).
 - Live class games Fynn hosts (floot.app games): a `live` step with a Join button, no questions, skippable.
-- Fynn chose to leave days that already happened alone (2026-12-01).
+- Past days that already had grades use `keepIds: true` (Fynn chose "keep both columns", 2026-12-01): each part
+  turns in under its own id, the kept entry's `path` points at the combined page, and the other entries get
+  `hideLink: true, inBundle: "<kept id>"` (still graded on the teacher dashboard; students only see them alone when
+  marked M). Done for Soc U1 D2/D4, Gov U1 D5/D6/D9, U2 D5, U3 D1. Skipped on purpose: reference handouts
+  (My Country example, Cinderella Man material) and the optional Pew quiz.
