@@ -14,6 +14,35 @@ const GOOGLE_SAVER_URL = "https://script.google.com/macros/s/AKfycbwWV93yudtLuny
 const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dqnwqka-s8eCDvzhh2B-riUzfU80vlIu4CtejXpxgzXiP-pqlqOY-M6o5g/exec";
 
 // =====================================================================
+//  ONE SITE, MANY PARTS (Fynn, 2026-12-01: "if there's ever two assignments for the day, not counting
+//  the bellringer, just combine into one site"). A combined day page (shared/day-bundle.js) shows each
+//  activity inside itself as Part 1, Part 2, ... An activity opened that way (?bundle=1&part=N&of=M)
+//  doesn't turn in on its own: Parts 1..M-1 hand their work to the combined page ("Finish Part 1 ▶"),
+//  and the last part's turn-in sends ONE turn-in with every part's answers, under the combined day's id.
+// =====================================================================
+(function () {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("bundle") !== "1" || window.parent === window || !window.parent.classBundle) return;
+    const B = window.CLASS_BUNDLE = { part: +q.get("part") || 1, of: +q.get("of") || 1, host: window.parent.classBundle };
+    window.NO_FEEDBACK_POPUP = true;   // no "Not you?" bar or feedback card inside a part: the combined page has them
+    if (B.part >= B.of) return;
+    // Earlier parts: their "Turn in" button says "Finish Part N" instead, so the whole day has one turn-in.
+    const fix = () => {
+      const b = document.getElementById("sendBtn"), m = document.getElementById("sendMsg");
+      if (b) {
+        const t = b.textContent.trim();
+        if (/^turn( it)? in/i.test(t) && t !== "Finish Part " + B.part + " ▶") b.textContent = "Finish Part " + B.part + " ▶";
+        else if (/^✓\s*turned in/i.test(t)) b.textContent = "✓ Part " + B.part + " done";
+      }
+      if (m && /turned in/i.test(m.textContent)) m.textContent = "✓ Part " + B.part + " done. Part " + (B.part + 1) + " is next.";
+    };
+    const start = () => { fix(); new MutationObserver(fix).observe(document.body, { childList: true, subtree: true, characterData: true }); };
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  } catch (e) {}
+})();
+
+// =====================================================================
 //  JUNK-WRITING CHECK (one check for every writing box on the site)
 //  Blocks "idk", "bruh lol", keyboard mashing, the same word over and over,
 //  filler, the question copied back, an empty sentence starter, and a bare
@@ -735,6 +764,18 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     if (!name || !/ [A-Z]\.$/.test(name)) return fakeResponse(400, { error: NAME_HELP });
     body.studentName = name;
 
+    // Inside a combined day (see "ONE SITE, MANY PARTS" at the top): earlier parts hand their work to the
+    // combined page; the last part sends one turn-in with every part's answers.
+    const BUN = window.CLASS_BUNDLE;
+    if (BUN && body.kind !== "progress") {
+      try {
+        if (BUN.part < BUN.of) { BUN.host.partDone(BUN.part, JSON.parse(JSON.stringify(body))); return fakeResponse(200, { ok: true, part: true }); }
+        body = BUN.host.merge(BUN.part, JSON.parse(JSON.stringify(body)));
+      } catch (e) {
+        return fakeResponse(503, { error: "This part didn't save. Refresh the page and try again." });
+      }
+    }
+
     // Old site: same as before, just with the shorter name.
     if (!GOOGLE_SAVER_URL) {
       const res = await fetch(oldUrl, Object.assign({}, options, { body: JSON.stringify(body) }));
@@ -757,7 +798,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     body.action = "submit";
     body.course = window.classCourseFor ? window.classCourseFor(body.assignmentId) : "";
     if (!body.assignmentTitle && meta) body.assignmentTitle = meta.title;
-    body.page = location.pathname;
+    body.page = BUN ? BUN.host.page : location.pathname;
 
     try {
       const res = await fetch(GOOGLE_SAVER_URL, {
@@ -768,7 +809,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
         redirect: "follow"
       });
       const data = await res.json().catch(() => ({}));
-      if (data && data.ok) { saveReceipt(receipt, body); return fakeResponse(200, data); }
+      if (data && data.ok) { saveReceipt(receipt, body); if (BUN) try { BUN.host.finished(); } catch (e) {} return fakeResponse(200, data); }
       return fakeResponse(400, { error: (data && data.error) || "Your work did not save. Try again." });
     } catch (e) {
       return fakeResponse(503, { error: "Could not reach the turn-in system. Check your internet and try again." });
