@@ -691,11 +691,110 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     if (!st || typeof st !== "object" || !st.done) st = { done: {}, miss: false };
     const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} };
     return {
-      wrong() { st.miss = true; save(); },
-      right(id) { id = String(id); if (!(id in st.done)) st.done[id] = !st.miss; st.miss = false; save(); },
+      wrong() { st.miss = true; save(); if (window.classProgress) window.classProgress.poke(); },
+      right(id) { id = String(id); if (!(id in st.done)) st.done[id] = !st.miss; st.miss = false; save(); if (window.classProgress) window.classProgress.poke(); },
       count() { const v = Object.values(st.done); return { right: v.filter(Boolean).length, total: v.length }; },
       text() { const c = this.count(); return c.right + " of " + c.total; },
       reset() { st = { done: {}, miss: false }; save(); }
+    };
+  })();
+
+  // --- Work in progress (Fynn, 2026-12-01) --------------------------------------
+  // "If they do part of an assignment I'll be able to see that on my dashboard." While a student works,
+  // this sends the teacher's Sheet a short update: questions answered, how many were right on the first
+  // try, and writing so far. The dashboard shows it as a yellow "4 of 9" box; if they leave without
+  // turning it in, the next day it becomes a partial grade Fynn can keep or change.
+  //   - Pages using classFirstTry report by themselves.
+  //   - Other games call classProgress.step("item-id", rightOnFirstTry) and classProgress.total(n).
+  //   - Writing boxes count by themselves (3+ words).
+  // Never shown to students. Test T. never sends. Nothing is sent until something has been answered or typed.
+  window.classProgress = (function () {
+    const noop = { poke() {}, step() {}, total() {}, done() {} };
+    if (/teacher-submissions/.test(location.pathname) || window.HUB_PAGE || !GOOGLE_SAVER_URL) return noop;
+    const BUN = window.CLASS_BUNDLE;
+    const here = location.pathname.replace(/index\.html?$/i, ""), hash = location.hash;
+    const ID_KEY = "site-actid:" + location.pathname + hash;   // remembered after a turn-in (pages shared by two activities)
+    function activityId() {
+      if (BUN && BUN.host && BUN.host.id) return BUN.host.id;
+      if (window.CLASS_ACTIVITY_ID) return String(window.CLASS_ACTIVITY_ID);
+      const REG = window.CLASS_ASSIGNMENTS || {};
+      const hits = Object.keys(REG).filter(id => {
+        const p = String(REG[id].path || "");
+        if (!p || /^[a-z]+:/i.test(p)) return false;
+        const [pp, ph] = p.split("#"), clean = pp.replace(/^\.?\//, "").replace(/index\.html?$/i, "");
+        return !!clean && here.endsWith("/" + clean) && (!ph || "#" + ph === hash);
+      });
+      if (hits.length === 1) return hits[0];
+      let mem = ""; try { mem = localStorage.getItem(ID_KEY) || ""; } catch (e) {}
+      return hits.includes(mem) ? mem : "";
+    }
+    const KEY = "prog:" + location.pathname + hash;
+    let st; try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!st || typeof st !== "object" || !st.items) st = { items: {}, total: null };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+    let sentSig = "", lastSent = 0, timer = 0, turnedIn = false, touched = false, lastBeat = 0, taps = 0;
+
+    function who() {
+      let n = ""; try { n = shortName(localStorage.getItem("site-student-name") || ""); } catch (e) {}
+      if (!n) for (const el of document.querySelectorAll("input")) if (isNameBox(el) && nameState(el.value) === "ok") { n = shortName(el.value); break; }
+      return n && / [A-Z]\.$/.test(n) ? n : "";
+    }
+    function promptOf(t) {
+      let txt = "";
+      if (t.id) { const l = document.querySelector('label[for="' + (window.CSS && CSS.escape ? CSS.escape(t.id) : t.id) + '"]'); if (l) txt = l.textContent; }
+      if (!txt) { const l = t.closest("label"); if (l) txt = l.textContent; }
+      return (txt || t.getAttribute("aria-label") || t.placeholder || "Writing").replace(/\s+/g, " ").trim().slice(0, 140);
+    }
+    function snapshot() {
+      // First-try items from classFirstTry pages plus any game that reported steps.
+      const ft = window.classFirstTry ? window.classFirstTry.count() : { right: 0, total: 0 };
+      const steps = Object.values(st.items);
+      const answered = ft.total + steps.length, right = ft.right + steps.filter(Boolean).length;
+      const writing = {};
+      document.querySelectorAll("textarea:not([data-junk-skip])").forEach((t, i) => {
+        const v = String(t.value || "").trim();
+        if (v.split(/\s+/).filter(Boolean).length >= 3) writing[(i + 1) + ". " + promptOf(t)] = v.slice(0, 1500);
+      });
+      return { answered, right, total: st.total, writing };
+    }
+    function send(final) {
+      clearTimeout(timer); timer = 0;
+      if (turnedIn) return;
+      try { if (window.classIsTestT && window.classIsTestT()) return; } catch (e) {}
+      const id = activityId(), name = who();
+      if (!id || !name) return;
+      const s = snapshot(), nw = Object.keys(s.writing).length;
+      if (!s.answered && !nw && taps < 4) return;   // just opened it: nothing yet (games that don't report answers still show "Started" once they play)
+      const sig = [name, id, s.answered, s.right, s.total, JSON.stringify(s.writing).length].join("|");
+      const beat = touched && Date.now() - lastBeat > 90000;   // still working, nothing new: a "still here" every 90 s
+      if (sig === sentSig && !beat && !(final && touched)) return;
+      if (!final && Date.now() - lastSent < 20000) { timer = setTimeout(send, 20000 - (Date.now() - lastSent)); return; }
+      const answers = Object.assign({}, s.writing);
+      const body = JSON.stringify({ action: "working", studentName: name, assignmentId: id, course: window.classCourseFor ? window.classCourseFor(id) : "",
+        part: BUN ? "part " + BUN.part : location.pathname + hash, answered: s.answered, right: s.right, total: s.total, writing: nw, answers });
+      sentSig = sig; lastSent = lastBeat = Date.now(); touched = false;
+      try {
+        if (final && navigator.sendBeacon && navigator.sendBeacon(GOOGLE_SAVER_URL, new Blob([body], { type: "text/plain;charset=utf-8" }))) return;
+        fetch(GOOGLE_SAVER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: body.length < 60000 }).catch(() => {});
+      } catch (e) {}
+    }
+    const soon = () => { if (!timer) timer = setTimeout(send, 4000); };
+    // Writing: send a few seconds after they stop typing.
+    document.addEventListener("input", e => { if (e.target && e.target.tagName === "TEXTAREA") { touched = true; clearTimeout(timer); timer = setTimeout(send, 5000); } }, true);
+    document.addEventListener("pointerdown", () => { touched = true; taps++; }, { capture: true, passive: true });
+    document.addEventListener("keydown", () => { touched = true; }, { capture: true, passive: true });
+    setInterval(() => { if (touched && document.visibilityState === "visible") send(); }, 30000);
+    // Leaving the page (closing the tab, Chromebook lid): one last update.
+    window.addEventListener("pagehide", () => send(true));
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") send(true); });
+    return {
+      poke() { touched = true; soon(); },
+      // A game's question was answered correctly: right = true if it was the first try.
+      step(itemId, right) { itemId = String(itemId); if (!(itemId in st.items)) { st.items[itemId] = !!right; save(); } touched = true; soon(); },
+      // How many questions the whole activity has (so the dashboard can show "4 of 9").
+      total(n) { n = Math.floor(Number(n)); if (n > 0 && st.total !== n) { st.total = n; save(); } },
+      // Turned in: stop sending (the Sheet clears this activity's lines). A redo starts again.
+      done(id) { turnedIn = true; clearTimeout(timer); if (id) try { localStorage.setItem(ID_KEY, id); } catch (e) {} }
     };
   })();
 
@@ -809,7 +908,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
         redirect: "follow"
       });
       const data = await res.json().catch(() => ({}));
-      if (data && data.ok) { saveReceipt(receipt, body); if (BUN) try { BUN.host.finished(); } catch (e) {} return fakeResponse(200, data); }
+      if (data && data.ok) { saveReceipt(receipt, body); try { window.classProgress.done(body.assignmentId); } catch (e) {} if (BUN) try { BUN.host.finished(); } catch (e) {} return fakeResponse(200, data); }
       return fakeResponse(400, { error: (data && data.error) || "Your work did not save. Try again." });
     } catch (e) {
       return fakeResponse(503, { error: "Could not reach the turn-in system. Check your internet and try again." });

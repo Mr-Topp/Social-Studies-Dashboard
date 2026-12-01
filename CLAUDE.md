@@ -61,3 +61,16 @@ Students see their grades in **PowerSchool**, not here. Fynn chose "no grades, n
   see that to-do list. Feedback cards are still reached only with the private receipt kept on the student's Chromebook.
 - Never write a student's name, language status, background, or accommodations into any file here. This site is public.
 - Grades, paper grades and EX stay on the teacher dashboard, behind the teacher code.
+
+## Work in progress shows on the teacher dashboard (Fynn decided 2026-12-01)
+
+Fynn chose "in the grade boxes" + "count it if they leave".
+- `shared/turnin.js` → `window.classProgress` sends a short "working" update (answered, first-try right, total, writing so far)
+  to the saver's `working` action while a student works. Pages using `classFirstTry` report by themselves; other games call
+  `classProgress.step(itemId, rightOnFirstTry)` and `classProgress.total(n)` (already wired into flip-reader, reading-reader,
+  icivics engine, bell-ringers/bell.js). Writing boxes (3+ words) count by themselves. Test T. never sends.
+- `shared/google-saver/Code.gs` keeps ONE row per student + activity + part on the "Working" tab (updated in place);
+  a turn-in deletes that student's rows for the activity. Rows older than 120 days are tidied away.
+- Teacher dashboard: today = yellow dashed "4 of 9 · now" box (refreshes every 30 s); an earlier day = partial grade
+  (first-try right ÷ whole activity) with a dashed outline, counted in "Unit so far" and Standards. His M / EX / own grade always wins.
+- New games: if they don't use `classFirstTry`, call `classProgress.step()` on each correct answer so they show a count.

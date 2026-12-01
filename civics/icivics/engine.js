@@ -246,7 +246,7 @@ function check(part){
       setL(pk,i,qi); return;
     }
     const ok=isRight(q,v);
-    const k=i+"."+qi; if(!(k in S.first[pk])) S.first[pk][k]=ok;
+    const k=i+"."+qi; if(!(k in S.first[pk])){ S.first[pk][k]=ok; if(window.classProgress){ let n=0; W.parts.forEach(p=>p.items.forEach(it=>qsOf(p,it).forEach(x=>{ if(x.type!=="write"&&!x.free&&!x.line) n++; }))); classProgress.total(n); classProgress.step(pk+"."+k, ok); } }
     if(ok) setL(pk,i,qi); else wrong.push([i,qi]);
   }));
   FIX[pk]={}; bad.forEach(b=>{ if(b.i in FIX[pk]) return; const boxes=bad.filter(x=>x.i===b.i&&x.box).map(x=>x.box);

@@ -133,6 +133,7 @@
     const q = CHECKS[st.step].q;
     if (k === 0) {
       $("q").querySelectorAll(".choice").forEach(b => { b.disabled = true; if (+b.dataset.k === 0) b.classList.add("right"); });
+      if (window.classProgress) { window.classProgress.total(N); window.classProgress.step("b" + st.step, !st.wrong[st.step]); }   // dashboard "working on it" box (Fynn, 12-01)
       const last = st.step === N - 1, nextNew = !last && CHECKS[st.step + 1].p !== CHECKS[st.step].p;
       $("fb").innerHTML = `<div class="fb good"><span><b>Right!</b> ${esc(q.why)}</span><button class="btn" id="nx" type="button">${nextNew ? "Next reading →" : "Next →"}</button></div>`;
       $("nx").onclick = () => { st.step++; view = -1; save(); draw(); };

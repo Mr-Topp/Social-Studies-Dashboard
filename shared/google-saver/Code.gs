@@ -39,6 +39,8 @@ function doPost(e) {
     if (body.action === "list")   return json(list(body));
     if (body.action === "version") return json({ ok: true, layout: "by-name" }); // columns found by header name
     if (body.action === "import") return json(importRows(body));
+    if (body.action === "working")      return json(working(body));
+    if (body.action === "working_list") return json(workingList(body));
     if (body.action === "arena_post")  return json(arenaPost(body));
     if (body.action === "arena_event") return json(arenaEvent(body));
     return json({ ok: false, error: "Unknown request." });
@@ -62,7 +64,70 @@ function submit(b) {
     assignmentTitle: clean(b.assignmentTitle, 120), kind: clean(b.kind || "turn-in", 20), page: clean(b.page, 200), source: "student"
   };
   withLock(function (sh) { sh.appendRow(toRow(cols(sh), rec, answers)); });
+  // Turned in: their "working on it" lines for this activity aren't needed anymore.
+  if (rec.kind !== "progress") try { clearWorking(name, id); } catch (err) {}
   return { ok: true, saved: true };
+}
+
+// ---------- Work in progress (Fynn, 2026-12-01) ----------
+// While a student works, their activity sends a short update: how many questions they've answered,
+// how many were right on the first try, and any writing so far. ONE line per student + activity + part
+// on the "Working" tab, updated in place (never piles up). Turning the activity in clears its lines.
+// The dashboard shows these as yellow "4 of 9" boxes, and the next day as a partial grade.
+var WORK_SHEET = "Working";
+var WORK_HEADERS = ["Key", "Updated", "Student", "Class", "Activity ID", "Part", "Answered", "First-try right", "Total", "Writing", "Answers"];
+var WORK_KEEP_DAYS = 120;
+function workSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(WORK_SHEET) || ss.insertSheet(WORK_SHEET);
+  if (sh.getLastRow() === 0) { sh.appendRow(WORK_HEADERS); sh.setFrozenRows(1); sh.getRange(1, 1, 1, WORK_HEADERS.length).setFontWeight("bold"); }
+  return sh;
+}
+function num(v, max) { v = Math.floor(Number(v)); return isFinite(v) && v >= 0 ? Math.min(v, max) : 0; }
+function working(b) {
+  var name = clean(b.studentName, 40);
+  if (!/^\S+ [A-Z]\.$/.test(name)) return { ok: false, error: "name" };
+  var id = String(b.assignmentId || "").trim();
+  if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) return { ok: false, error: "id" };
+  var part = clean(b.part, 120) || "main";
+  var answers = JSON.stringify(b.answers && typeof b.answers === "object" ? b.answers : {});
+  if (answers.length > 12000) answers = "{}";
+  var key = name.toLowerCase() + "|" + id + "|" + part;
+  var row = [key, new Date().toISOString(), name, clean(b.course, 30), id, part,
+             num(b.answered, 999), num(b.right, 999), b.total == null || b.total === "" ? "" : num(b.total, 999), num(b.writing, 99), answers].map(safeCell);
+  var lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    var sh = workSheet(), found = sh.getRange("A:A").createTextFinder(key).matchEntireCell(true).findNext();
+    if (found && found.getRow() > 1) sh.getRange(found.getRow(), 1, 1, row.length).setValues([row]);
+    else sh.appendRow(row);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+function clearWorking(name, id) {
+  var start = name.toLowerCase() + "|" + id + "|";
+  var lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    var sh = workSheet(), n = sh.getLastRow();
+    if (n < 2) return;
+    var keys = sh.getRange(2, 1, n - 1, 1).getValues();
+    for (var i = keys.length - 1; i >= 0; i--) if (String(keys[i][0]).indexOf(start) === 0) sh.deleteRow(i + 2);
+  } finally { lock.releaseLock(); }
+}
+function workingList(b) {
+  if (!codeOk(b.code)) return { ok: false, error: "That teacher code is not right. (After 10 wrong tries it locks for 15 minutes.)" };
+  var sh = workSheet(), n = sh.getLastRow();
+  if (n < 2) return { ok: true, working: [] };
+  var v = sh.getRange(2, 1, n - 1, WORK_HEADERS.length).getValues(), cutoff = Date.now() - WORK_KEEP_DAYS * 864e5, out = [], old = [];
+  v.forEach(function (r, i) {
+    var at = toIso(r[1]);
+    if (new Date(at).getTime() < cutoff) { old.push(i + 2); return; }
+    var ans; try { ans = JSON.parse(r[10] || "{}"); } catch (e) { ans = {}; }
+    out.push({ updatedAt: at, studentName: unCell(r[2]), course: unCell(r[3]), assignmentId: unCell(r[4]), part: unCell(r[5]),
+               answered: Number(r[6]) || 0, right: Number(r[7]) || 0, total: r[8] === "" ? null : Number(r[8]), writing: Number(r[9]) || 0, answers: ans });
+  });
+  // Old lines (from finished units) are tidied away so the tab stays small.
+  if (old.length) { var lock = LockService.getScriptLock(); if (lock.tryLock(5000)) try { for (var j = old.length - 1; j >= 0; j--) sh.deleteRow(old[j]); } finally { lock.releaseLock(); } }
+  return { ok: true, working: out };
 }
 
 // ---------- Teacher dashboard ----------

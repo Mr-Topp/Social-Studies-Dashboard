@@ -92,7 +92,7 @@ function renderChoices2(p){const c=p.check2,box=$("choices2_"+p.n),d=check2Done(
   const f=$("fb2_"+p.n);if(d){f.className="fb ok";f.textContent=c.why}}
 function pick(p,t,k){const two=k===2,c=two?p.check2:p.check,f=$(two?"fb2_"+p.n:"fb"+p.n);
   if(two)ls.set("tries2_"+p.n,String(tries2(p.n)+1));else ls.set("tries"+p.n,String(tries(p.n)+1));
-  if(t===c.right){ls.set(two?"check2_"+p.n:"check"+p.n,"1");renderChoices(p);refresh();const a=$("answer"+p.n);if(a&&!C.noAutoFocus)a.focus({preventScroll:true});return}
+  if(t===c.right){ls.set(two?"check2_"+p.n:"check"+p.n,"1");if(window.classProgress){classProgress.total(parts.reduce((n,x)=>n+(x.check?1:0)+(x.check2?1:0),0));classProgress.step((two?"c2-":"c1-")+p.n,(two?tries2(p.n):tries(p.n))===1)}renderChoices(p);refresh();const a=$("answer"+p.n);if(a&&!C.noAutoFocus)a.focus({preventScroll:true});return}
   f.className="fb no";
   if(C.lockSeconds){locked=true;renderChoices(p);const miss=two?tries2(p.n):tries(p.n);let left=C.lockSteps?C.lockSteps[Math.min(miss,C.lockSteps.length)-1]:C.lockSeconds;const tick=()=>{f.textContent=C.wrongText(c,left)};tick();clearInterval(lockTimer);
     lockTimer=setInterval(()=>{left--;if(left<=0){clearInterval(lockTimer);locked=false;renderChoices(p);f.textContent=C.wrongText(c,0)}else tick()},1000)}

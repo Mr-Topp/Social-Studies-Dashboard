@@ -248,6 +248,16 @@ td.ex button.mk.box,td.ex .box{background:#ecebe8;color:#5d6670;border:0;box-sha
 td.miss button.mk.box.blank{background:transparent;color:#b9ad97}td.miss button.mk.box.blank:hover{background:#f1ebde;color:var(--navy)}
 td.ex:has(.box){background:none}
 td.done button{position:relative}td.done .flag{position:absolute;top:3px;right:4px;font-size:.66rem;line-height:1;color:#8a5a00}
+/* Working on it right now (Fynn, 12-01): yellow dashed box "4 of 9 · now". Left unfinished: dashed box with a partial grade. */
+td.working button.mk.box{background:#fff4c2;color:#6b4e00;box-shadow:inset 0 0 0 2px #e2b100;border-radius:8px}
+td.working button.mk.box:hover{background:#ffeca0}
+td.working .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9e4f;margin-right:4px;vertical-align:1px;animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){td.working .live{animation:none}}
+td.partial button.mk.box{outline:2px dashed #9b8a62;outline-offset:-3px}
+td.partial.l1 button.mk.box{background:#f8dcd8;color:#8e2a20}td.partial.l2 button.mk.box{background:#fff1c9;color:#7a5a00}td.partial.l3 button.mk.box{background:#dff0e2;color:#1f5e2c}
+td.partial.left button.mk.box{background:#e4ecf5;color:#24496d}
+.popwork{max-height:220px;overflow:auto;margin:6px 0;padding:6px 8px;background:#f6f1e7;border-radius:6px;font-size:.8rem;font-weight:600;white-space:pre-wrap}
 th .papertag{display:block;font-size:.68rem;font-weight:900;color:#7a5a00;letter-spacing:.04em}
 th .extag{display:block;font-size:.68rem;font-weight:900;color:#5d6670}
 th.exall{background:#e9e7e1!important;color:#5d6670}
@@ -377,6 +387,7 @@ async function load() {
   $("status").textContent = "Loading turn-ins…";
   const notes = [], got = [];
   const jobs = [];
+  const workJob = GOOGLE ? fetchWorkingRaw(code) : Promise.resolve(null);   // "working on it" boxes (Fynn, 12-01)
   let codeOk = false;   // did the Sheet accept the code? (11-29 review fix: a wrong code used to open the To-do tab anyway)
   if (GOOGLE) jobs.push(fetch(GOOGLE, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "list", code }) })
     .then(r => r.json()).then(d => { if (!d.ok) throw new Error(d.error || "Google Sheet would not load."); codeOk = true; const list = (d.submissions || []).map(x => normalize(x, "google")); got.push(...list); notes.push(list.length + " from your Google Sheet"); })
@@ -414,6 +425,9 @@ async function load() {
   });
   baseRows = [...seen.values()];
   rebuildRows();
+  Object.keys(SHAPE).forEach(k => delete SHAPE[k]);
+  applyWorking(codeOk ? await workJob : null);
+  if (codeOk) startWorkingTimer();
   if (got.length) sessionStorage.setItem("teacher-code", code);
   $("status").innerHTML = rows.length + " turn-ins loaded" + (notes.some(n => /warn/.test(n)) ? " (" + notes.join(" · ") + ")" : "") + ".";
   $("importPanel").hidden = !(GOOGLE && READ_OLD_SITE && oldRows.length);
@@ -607,8 +621,9 @@ function wireGridExtras(list) {
     const s = b.dataset.s, id = b.dataset.a, on = markOf(tab, id, s) === "EX", isM = markOf(tab, id, s) === "M", name = titleOf({ assignmentId: id }).replace(/^Days? [\d–-]+ · /, "");
     // Grade it here when the turn-in didn't save but you saw them do the work (Fynn, 11-04).
     const mine = /^[1-4]$/.test(markOf(tab, id, s)) ? markOf(tab, id, s) : ""; const isIC = markOf(tab, id, s) === "IC";
-    const gradeRow = `<p>${mine ? "Your grade: <b>Level " + mine + "</b>. Change it:" : "Saw them do it, but it didn't turn in? Grade it, or mark it M (missing):"}</p><div class="gradebtns">${[1, 2, 3, 4].map(n => `<button data-do="${n}" class="${String(n) === mine ? "on" : ""}" aria-label="Level ${n}">${n}</button>`).join("")}<button data-do="${isM ? "un" : "m"}" class="gm${isM ? " on" : ""}" aria-label="${isM ? "Not missing anymore" : "Missing (M)"}" title="${isM ? "Not missing anymore" : "Missing (M). It doesn't lower their average."}">M</button></div>`;
-    popMenu(b, `<p><b>${safe(s)}</b> · ${safe(name)}</p>` + gradeRow + (isIC ? `<button data-do="un">Not completed in class anymore</button>` : `<button data-do="ic" class="icbtn">✓ Completed in class</button>`) + (mine ? `<button data-do="un">Remove my grade</button>` : "") + (isM ? `<button data-do="un">Not missing anymore</button>` : "") + (on ? `<button data-do="un">Not exempt anymore</button>` : `<button data-do="ex">Exempt ${safe(s)} (EX)</button><p>EX doesn't count for or against them, and it won't show as missing.</p>`) + `<button data-do="x" class="light">Cancel</button>`,
+    const wk = mine ? null : workShows(tab, id, s, rows.filter(r => r.course === tab && r.studentName === s && r.assignmentId === id && r.kind !== "mark"));
+    const gradeRow = `<p>${mine ? "Your grade: <b>Level " + mine + "</b>. Change it:" : wk ? (wk.today ? "Grade it now, or wait for them to turn it in:" : wk.partial ? "Change the grade, or mark it M (missing):" : "Grade it, or mark it M (missing):") : "Saw them do it, but it didn't turn in? Grade it, or mark it M (missing):"}</p><div class="gradebtns">${[1, 2, 3, 4].map(n => `<button data-do="${n}" class="${String(n) === mine ? "on" : ""}" aria-label="Level ${n}">${n}</button>`).join("")}<button data-do="${isM ? "un" : "m"}" class="gm${isM ? " on" : ""}" aria-label="${isM ? "Not missing anymore" : "Missing (M)"}" title="${isM ? "Not missing anymore" : "Missing (M). It doesn't lower their average."}">M</button></div>`;
+    popMenu(b, `<p><b>${safe(s)}</b> · ${safe(name)}</p>` + workMenuHtml(wk) + gradeRow + (isIC ? `<button data-do="un">Not completed in class anymore</button>` : `<button data-do="ic" class="icbtn">✓ Completed in class</button>`) + (mine ? `<button data-do="un">Remove my grade</button>` : "") + (isM ? `<button data-do="un">Not missing anymore</button>` : "") + (on ? `<button data-do="un">Not exempt anymore</button>` : `<button data-do="ex">Exempt ${safe(s)} (EX)</button><p>EX doesn't count for or against them, and it won't show as missing.</p>`) + `<button data-do="x" class="light">Cancel</button>`,
       p => p.querySelectorAll("button").forEach(x => x.onclick = () => { closePop(); const d = x.dataset.do; if (d === "x") return; queueMark(tab, id, s, d === "ex" ? "EX" : d === "m" ? "M" : d === "ic" ? "IC" : /^[1-4]$/.test(d) ? d : ""); flushMarks(); renderKeep(); }));
   });
   // Column menu (⋮): exempt everyone, fill blanks with M, remove a paper column.
@@ -727,9 +742,9 @@ const firstKey = n => String(n || "").split(" ")[0].toLowerCase().replace(/[^a-z
 const nameKey = n => { const p = String(n || "").trim().split(/\s+/); return firstKey(n) + "|" + (p.length > 1 ? p[p.length - 1].replace(/[^A-Za-z]/g, "").charAt(0).toLowerCase() : ""); };
 // Same student typed two ways ("Sam" and "Sam T.") counts as one person: match to the class list first,
 // then to another turn-in in the same class with the same first name.
-function mergeNames() {
+function mergeNames(target) {
   const byCourse = {};
-  rows.forEach(r => (byCourse[r.course] = byCourse[r.course] || []).push(r));
+  (target || rows).forEach(r => (byCourse[r.course] = byCourse[r.course] || []).push(r));
   Object.entries(byCourse).forEach(([course, list]) => {
     const roster = rosterOf(course), byKey = new Map(roster.map(n => [nameKey(n), n]));
     const full = [...new Set(list.map(r => r.studentName).filter(n => nameKey(n).split("|")[1]))];
@@ -1476,8 +1491,8 @@ function wireVideoEdits(root) {
 // 90%+ = on track for 3 (teacher confirms 3/4 with written work or the unit test) · 70–89% = 2 · under 70% = 1 · nothing turned in = no evidence (credit needs at least a 1).
 const STDTXT = window.CLASS_STANDARDS || {};
 // One short color key for the grade views; the full explanation sits behind "How grades work".
-const KEYLINE = `<div class="keyline"><span><i class="sw" style="background:#dbe8fb"></i>4</span><span><i class="sw" style="background:#dff0e2"></i>3</span><span><i class="sw" style="background:#fff1c9"></i>2</span><span><i class="sw" style="background:#f8dcd8"></i>1</span><span>Check = not graded yet</span><span>⚠ = flagged</span><span>— = nothing yet</span><span>EX = exempt</span><span>M = missing</span></div>`;
-const HOWTO = `<details class="mini"><summary>How grades work</summary><p>Each activity gets one level: its first-try score (90%+ = 3, 70–89% = 2, under 70% = 1) averaged with the AI grade of the written answers (1–4), rounded down. Your own grade replaces the AI grade.</p><p><b>Redos:</b> students can redo any activity, anytime (↻ Redo on their page). Their <b>best</b> try counts here; “best of 2” means they turned it in twice. Click the box to read every try.</p><p>A real 3 needs a written answer. 90%+ with no written answer shows as “On track for 3.”</p><p>Hover a box for the details. Click it to read the student's answers and change the grade.</p><p><b>Paper work</b> (like iCivics printables) is never graded here. Once its day has passed it shows “Done in class” for every student and never counts as missing.</p><p><b>Exempt:</b> click a student's “—” box to exempt just them, or use a column's <b>⋮</b> menu to exempt everyone. Exempt work doesn't count in averages, standards or Missing.</p></details>`;
+const KEYLINE = `<div class="keyline"><span><i class="sw" style="background:#dbe8fb"></i>4</span><span><i class="sw" style="background:#dff0e2"></i>3</span><span><i class="sw" style="background:#fff1c9"></i>2</span><span><i class="sw" style="background:#f8dcd8"></i>1</span><span>Check = not graded yet</span><span><i class="sw" style="background:#fff4c2;box-shadow:inset 0 0 0 2px #e2b100"></i>Working on it now</span><span>Dashed = left unfinished (partial grade)</span><span>⚠ = flagged</span><span>— = nothing yet</span><span>EX = exempt</span><span>M = missing</span></div>`;
+const HOWTO = `<details class="mini"><summary>How grades work</summary><p>Each activity gets one level: its first-try score (90%+ = 3, 70–89% = 2, under 70% = 1) averaged with the AI grade of the written answers (1–4), rounded down. Your own grade replaces the AI grade.</p><p><b>Redos:</b> students can redo any activity, anytime (↻ Redo on their page). Their <b>best</b> try counts here; “best of 2” means they turned it in twice. Click the box to read every try.</p><p>A real 3 needs a written answer. 90%+ with no written answer shows as “On track for 3.”</p><p>Hover a box for the details. Click it to read the student's answers and change the grade.</p><p><b>Working on it:</b> a yellow dashed box means they started but haven't turned it in yet (“4 of 9” = questions answered; the green dot = active in the last 3 minutes). It updates by itself every 30 seconds. If they leave without turning it in, the next day the box shows a <b>partial grade</b>: right answers out of the whole activity, so skipped questions count as not right. Click it to read what they did and keep or change it. Your own M, EX or grade always wins.</p><p><b>Paper work</b> (like iCivics printables) is never graded here. Once its day has passed it shows “Done in class” for every student and never counts as missing.</p><p><b>Exempt:</b> click a student's “—” box to exempt just them, or use a column's <b>⋮</b> menu to exempt everyone. Exempt work doesn't count in averages, standards or Missing.</p></details>`;
 const STD_RE = /SS\.9-12\.(?:WH|US|Gov|Soc)\.\d+/g;
 const shortStd = c => c.replace("SS.9-12.", "");
 function stdsOf(r) { const got = String((r.answers || {}).Standard || "").match(STD_RE); return [...new Set(got && got.length ? got : (REG[r.assignmentId] && REG[r.assignmentId].std) || [])]; }
@@ -1522,13 +1537,13 @@ function courseStandards(course) {
 // { student: { code: { items: [{title, g}], levels: [], written: bool, unscored } } } using each student's BEST turn-in per assignment (Fynn, 11-29).
 function masteryData(list) {
   const tries = new Map();
-  counted(list).forEach(r => { const k = r.studentName + "|" + r.assignmentId; if (!tries.has(k)) tries.set(k, []); tries.get(k).push(r); });
+  counted(list.concat(partialRows(tab, list))).forEach(r => { const k = r.studentName + "|" + r.assignmentId; if (!tries.has(k)) tries.set(k, []); tries.get(k).push(r); });
   const out = {};
   tries.forEach(h => { const r = bestTry(h);
     const g = dayGrade(r), s = out[r.studentName] = out[r.studentName] || {};
     stdsOf(r).forEach(c => {
       const cell = s[c] = s[c] || { items: [], levels: [], written: false, unscored: 0 };
-      cell.items.push({ title: titleOf(r), g });
+      cell.items.push({ title: titleOf(r) + (r.kind === "partial" ? " (left unfinished: partial grade)" : ""), g });
       if (g) { cell.levels.push(g.n); if (g.ai) cell.written = true; } else cell.unscored++;
     });
   });
@@ -1641,6 +1656,127 @@ function currentUnit(course) {
   if (!nums.length) return null;
   return nums.find(u => cal[u].summative >= today) || nums[nums.length - 1];
 }
+// ================= Working on it (Fynn, 12-01) =================
+// "If they do part of an assignment I'll be able to see that on my dashboard." Activities send a short update to the
+// "Working" tab of your Sheet while a student works (shared/turnin.js, classProgress). Turning it in clears it.
+// Today: a yellow dashed "4 of 9 · now" box. Fynn chose "count it if they leave": after that day, the box becomes a
+// partial grade (first-try right ÷ the whole activity, so skipped questions count as not right). His M / EX / own grade wins.
+let WORKING = {}, workSig = "", workTimer = 0;
+const wkKey = (course, id, s) => course + "|" + id + "|" + s;
+async function fetchWorkingRaw(code) {
+  if (!GOOGLE || !code) return null;
+  try {
+    const d = await (await fetch(GOOGLE, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "working_list", code }) })).json();
+    return d && d.ok && Array.isArray(d.working) ? d.working : null;   // an older saver without this part: just no yellow boxes
+  } catch (e) { return null; }
+}
+async function fetchWorking(code) { const raw = await fetchWorkingRaw(code); return raw ? applyWorking(raw) : false; }
+// Turns the Sheet's lines into one entry per class + activity + student (parts of a combined day added up). True if anything changed.
+function applyWorking(raw) {
+  if (!raw) { const had = workSig !== ""; WORKING = {}; workSig = ""; return had; }
+  {
+    const list = raw.map(w => ({ studentName: window.classShortName(w.studentName) || "", typedName: String(w.studentName || ""), assignmentId: String(w.assignmentId || ""),
+      course: COURSES[w.course] ? w.course : window.classCourseFor(w.assignmentId), w })).filter(x => x.studentName && x.assignmentId && !isTestStudent(x.studentName) && !isTestStudent(x.typedName));
+    mergeNames(list);
+    const out = {};
+    list.forEach(x => {
+      const k = wkKey(x.course, x.assignmentId, x.studentName), w = x.w, o = out[k] = out[k] || { answered: 0, right: 0, writing: 0, total: 0, totalKnown: true, at: "", texts: {}, parts: 0 };
+      o.answered += w.answered || 0; o.right += w.right || 0; o.writing += w.writing || 0; o.parts++;
+      if (w.total > 0) o.total += w.total; else o.totalKnown = false;
+      if (w.updatedAt > o.at) o.at = w.updatedAt;
+      Object.entries(w.answers || {}).forEach(([q, a]) => { o.texts[(o.parts > 1 ? w.part + " · " : "") + q] = a; });
+    });
+    const sig = JSON.stringify(out);
+    WORKING = out;
+    if (sig === workSig) return false;
+    workSig = sig; return true;
+  }
+}
+// Every 30 seconds while the Grades view is open: get fresh "working" boxes. Skips while a menu is open.
+function startWorkingTimer() {
+  clearInterval(workTimer);
+  workTimer = setInterval(async () => {
+    const code = $("teacherCode").value.trim();
+    if (!loaded || !code || document.visibilityState !== "visible" || mode !== "grades" || tab === "todo" || view !== "grid") return;
+    if (await fetchWorking(code) && !$("pop") && !(document.activeElement && document.activeElement.matches && document.activeElement.matches("input.pg"))) renderKeep();
+  }, 30000);
+}
+// How many first-try questions / written questions an activity has, learned from turn-ins already in (most common wins).
+const SHAPE = {};
+function shapeOf(id) {
+  if (SHAPE[id]) return SHAPE[id];
+  const ft = {}, wq = {};
+  rows.forEach(r => {
+    if (r.assignmentId !== id || r.kind === "mark") return;
+    const f = ftOf(r); if (f) ft[f.total] = (ft[f.total] || 0) + 1;
+    const q = (r.answers || {})["Questions on the page"]; if (Array.isArray(q)) wq[q.length] = (wq[q.length] || 0) + 1;
+  });
+  const top = m => { const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? +e[0] : 0; };
+  return SHAPE[id] = { ft: top(ft), wq: top(wq) };
+}
+const localDay = iso => { const d = new Date(iso); return isNaN(d) ? "" : isoOf(d); };
+function agoText(iso) {
+  const m = Math.floor((Date.now() - new Date(iso)) / 60000);
+  if (m < 2) return "now";
+  if (m < 60) return m + " min ago";
+  return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+// What one student has done on one activity without turning it in, or null.
+// { today, live, answered, right, writing, done, of, ftTotal, partial: { n, pct } | null }
+function workOf(course, id, s) {
+  const w = WORKING[wkKey(course, id, s)];
+  if (!w) return null;
+  const sh = shapeOf(id), ftTotal = w.totalKnown && w.total ? w.total : sh.ft;
+  const done = w.answered + w.writing, knownOf = (ftTotal || 0) + (sh.wq || 0), of = knownOf ? Math.max(done, knownOf) : 0;
+  const today = localDay(w.at) === TODAY, live = Date.now() - new Date(w.at) < 180000;
+  let partial = null;
+  if (!today && w.answered > 0 && ftTotal) { const pct = Math.round(Math.min(w.right, ftTotal) / ftTotal * 100); partial = { n: levelOf(pct).n, pct }; }
+  return { today, live, at: w.at, answered: w.answered, right: w.right, writing: w.writing, done, of, ftTotal, partial, texts: w.texts };
+}
+// Should a work-in-progress line show for this box? Only when nothing else is there: no turn-in, and none of your marks.
+function workShows(course, id, s, hits) {
+  if (hits.length || colEx(course, id) || doneAll(course, id) || (REG[id] || {}).paper || markOf(course, id, s)) return null;
+  return workOf(course, id, s);
+}
+// Partial grades as pretend turn-ins, for Standards and averages (left unfinished on an earlier day, with a score).
+function partialRows(course, list) {
+  const out = [];
+  Object.keys(WORKING).forEach(k => {
+    const [c, id, ...rest] = k.split("|"), s = rest.join("|");
+    if (c !== course || !REG[id]) return;
+    const hits = list.filter(r => r.studentName === s && r.assignmentId === id && r.kind !== "mark");
+    const w = workShows(c, id, s, hits);
+    if (!w || !w.partial) return;
+    out.push({ studentName: s, typedName: s, assignmentId: id, assignmentTitle: REG[id].title, course: c, submittedAt: w.at, kind: "partial", source: "google",
+      answers: { "First-try correct": Math.min(w.right, w.ftTotal) + " of " + w.ftTotal, "Partial": "Left unfinished: answered " + w.answered + " of " + w.ftTotal } });
+  });
+  return out;
+}
+function workCell(s, id, w) {
+  const name = safe(s);
+  if (w.today) {
+    const big = w.of ? w.done + " of " + w.of : w.done ? w.done + " done" : "Started";
+    const tip = `${s} is working on this and hasn't turned it in.\n` + (w.answered ? w.answered + " question" + (w.answered === 1 ? "" : "s") + " answered (" + w.right + " right on the first try)" : "No questions answered yet") + (w.writing ? "\n" + w.writing + " writing box" + (w.writing === 1 ? "" : "es") + " started" : "") + "\nLast active: " + agoText(w.at) + "\nClick to read what they have so far.";
+    return `<td class="working"><button class="mk box" data-s="${name}" data-a="${safe(id)}" title="${safe(tip)}"><b class="grade">${safe(big)}</b><span class="lvl">${w.live ? '<i class="live" aria-hidden="true"></i>' : ""}Working</span><span class="when">${safe(agoText(w.at))}</span></button></td>`;
+  }
+  const day = dateShort(w.at);
+  if (w.partial) {
+    const tip = `Left unfinished on ${day}: answered ${w.answered} of ${w.ftTotal}, ${Math.min(w.right, w.ftTotal)} right on the first try (${w.partial.pct}% of the whole activity).\nPartial grade: Level ${w.partial.n}. Click to read it, keep it, or change it.`;
+    return `<td class="partial ${LCLS(w.partial.n)}"><button class="mk box" data-s="${name}" data-a="${safe(id)}" title="${safe(tip)}"><b class="grade">Level ${w.partial.n}</b><span class="lvl">Partial · ${w.answered} of ${w.ftTotal}</span><span class="when">left ${day}</span></button></td>`;
+  }
+  const tip = `Left unfinished on ${day}. ` + (w.answered ? "Answered " + w.answered + " question" + (w.answered === 1 ? "" : "s") + ". " : "") + (w.writing ? "Started " + w.writing + " writing box" + (w.writing === 1 ? "" : "es") + ". " : "") + "There isn't enough to score it by itself. Click to read it and grade it.";
+  return `<td class="partial left"><button class="mk box" data-s="${name}" data-a="${safe(id)}" title="${safe(tip)}"><b class="grade">Check</b><span class="lvl">Unfinished</span><span class="when">left ${day}</span></button></td>`;
+}
+// The top of the click menu for a working / unfinished box: what they did, and their writing so far.
+function workMenuHtml(w) {
+  if (!w) return "";
+  const lines = [];
+  lines.push(w.today ? `<p><b>Working on it now</b> (last active ${safe(agoText(w.at))}). Not turned in yet.</p>` : `<p><b>Left unfinished</b> on ${dateShort(w.at)}.${w.partial ? ` Partial grade: <b>Level ${w.partial.n}</b> (${Math.min(w.right, w.ftTotal)} right out of ${w.ftTotal} = ${w.partial.pct}%). Keep it, or pick a different grade below.` : " Pick a grade below if you want it to count."}</p>`);
+  lines.push(`<p>${w.answered} question${w.answered === 1 ? "" : "s"} answered${w.answered ? ", " + w.right + " right on the first try" : ""}${w.writing ? " · " + w.writing + " writing box" + (w.writing === 1 ? "" : "es") + " started" : ""}.</p>`);
+  const t = Object.entries(w.texts || {});
+  if (t.length) lines.push(`<div class="popwork">${t.map(([q, a]) => "<b>" + safe(q) + "</b>\n" + safe(a)).join("\n\n")}</div>`);
+  return lines.join("");
+}
 function renderGrid(list) {
   const students = [...new Set([...rosterOf(tab), ...list.map(r => r.studentName)])].sort((a, b) => a.localeCompare(b));
   const cell = (s, id) => {
@@ -1669,6 +1805,9 @@ function renderGrid(list) {
     // Same rule as the student page (window.classUnitForgive). Gray box like EX; the M is kept, click to change.
     if (!hits.length && markOf(tab, id, s) === "M") { const fg = forgiveFor(tab, id, s); if (fg && fg.ok) return `<td class="ex"><button class="mk box" data-s="${safe(s)}" data-a="${safe(id)}" title="Forgiven: the class moved on and ${safe(s)} did ${fg.done} of ${fg.total} (2/3 or more) of this unit's online work. It's off their page. Click to change."><b class="grade">Forgiven</b><span class="lvl">Did 2/3+</span><span class="when">&nbsp;</span></button></td>`; }
     if (!hits.length && markOf(tab, id, s) === "M") return `<td class="miss mmon"><button class="mk box" data-s="${safe(s)}" data-a="${safe(id)}" title="Missing (M). Click to change."><b class="grade">M</b><span class="lvl">Missing</span><span class="when">&nbsp;</span></button></td>`;
+    // Started but not turned in (Fynn, 12-01): yellow "working" box today, partial grade after that.
+    const wk = workShows(tab, id, s, hits);
+    if (wk) return workCell(s, id, wk);
     if (!hits.length) return doneAll(tab, id) ? `<td class="done inclass" title="${safe(doneAll(tab, id))} (everyone gets credit, no score)"><span class="ic"><b class="grade">✓</b><span class="lvl">${safe(doneAll(tab, id)).replace(/ in class$/, "<br>in class")}</span></span></td>` : `<td class="miss"><button class="mk box blank" data-s="${safe(s)}" data-a="${safe(id)}" title="Nothing turned in. Click to grade or exempt this student.">—</button></td>`;
     // Redos (Fynn, 11-29): the box shows their best try; "best of 2" means they turned it in twice.
     const best = bestTry(hits), g = dayGrade(best), when = dateShort(best.submittedAt) + (hits.length > 1 ? " · best of " + hits.length : "");
@@ -1685,7 +1824,7 @@ function renderGrid(list) {
     if (!ids.length) return `<td class="sum ex">EX</td>`;
     const done = new Set([...inUnit.filter(r => r.studentName === s && ids.includes(r.assignmentId)).map(r => r.assignmentId), ...ids.filter(id => doneAll(tab, id) || markOf(tab, id, s) === "IC")]);
     const lv = []; let written = false;
-    ids.forEach(id => { const r = bestTry(list.filter(x => x.studentName === s && x.assignmentId === id)); const g = r && dayGrade(r); if (g) { lv.push(g.n); if (g.ai) written = true; } });   // best try counts (Fynn, 11-29)
+    ids.forEach(id => { const h = list.filter(x => x.studentName === s && x.assignmentId === id), r = bestTry(h); const g = r && dayGrade(r); if (g) { lv.push(g.n); if (g.ai) written = true; } else if (!h.length) { const w = workShows(tab, id, s, h); if (w && w.partial) lv.push(w.partial.n); } });   // best try counts (Fynn, 11-29); left unfinished = partial grade (Fynn, 12-01)
     const avg = lv.length ? lv.reduce((a, b) => a + b, 0) / lv.length : null, n = avg === null ? null : roundDown(avg);
     return `<td class="sum ${n ? LCLS(n) : ""}"><b>${done.size}/${ids.length}</b> done${n === null ? "" : `<span class="lvl">${levelLabel(n, written) === "On track for 3" ? "On track for 3" : "Level " + n} · avg ${avg.toFixed(1)}</span>`}</td>`;
   };
@@ -1806,7 +1945,7 @@ $("loadBtn").onclick = load; $("refreshBtn").onclick = load;
 // Lock clears everything that can show a student's name (11-29 review fix): the class lists used to stay on screen
 // (every tab, Standards, "Edit class list") until the page was reloaded. Also the search box, any open grade menu,
 // and the paper-grades box.
-$("lockBtn").onclick = () => { sessionStorage.removeItem("teacher-code"); $("teacherCode").value = ""; rows = []; baseRows = []; oldRows = []; rosters = {}; rosterAlias = {}; rosterLines = {}; LINKS = cachedVideos(); PAPER = {}; MARKS = {}; COLEX = {}; loaded = false; $("search").value = ""; closePop(); $("paperBox").hidden = true; $("paperBox").innerHTML = ""; applyLinks(); applyPaper(); $("importPanel").hidden = true; render(); $("status").textContent = "Dashboard locked."; loadPublicVideos(); };
+$("lockBtn").onclick = () => { sessionStorage.removeItem("teacher-code"); $("teacherCode").value = ""; rows = []; baseRows = []; oldRows = []; rosters = {}; rosterAlias = {}; rosterLines = {}; LINKS = cachedVideos(); PAPER = {}; MARKS = {}; COLEX = {}; WORKING = {}; workSig = ""; clearInterval(workTimer); loaded = false; $("search").value = ""; closePop(); $("paperBox").hidden = true; $("paperBox").innerHTML = ""; applyLinks(); applyPaper(); $("importPanel").hidden = true; render(); $("status").textContent = "Dashboard locked."; loadPublicVideos(); };
 $("gradesMode").onclick = () => { mode = "grades"; sessionStorage.setItem("dash-mode", mode); render(); };
 $("lessonsMode").onclick = () => { mode = "lessons"; sessionStorage.setItem("dash-mode", mode); render(); };
 $("gridView").onclick = () => { view = "grid"; render(); };
