@@ -958,6 +958,26 @@ window.CLASS_FORGIVE_SHARE = 2 / 3;
 // Fynn 12-01: "un-forgive" ONE student for one unit. Saved privately in Teacher Tools as an M mark on the pretend activity
 // "keepm-u<unit>" (no names in this public file). With it, that student's M's in that unit stay missing on both dashboards.
 window.classKeepMId = function (unit) { return "keepm-u" + (+unit); };
+// ---- Review focus (Fynn, 2026-12-02) ----
+// For ONE student: their page shows only a past unit's review + their missing work in the class's current unit
+// (no other old missing work, no next-class work). Once every review activity below is turned in (or hand-graded),
+// their page goes back to normal and their other M's in that review's unit are forgiven (gray box, M kept).
+// Saved privately in Teacher Tools as an M mark on the pretend activity "focus-u<unit>" (no names in this public file).
+window.CLASS_UNIT_REVIEW = {
+  "world-history": { 1: ["wh-u1-d12-showdown", "wh-u1-d13-showdown"] }   // Unit Showdown, both halves
+};
+window.classFocusId = function (unit) { return "focus-u" + (+unit); };
+// hasMark(id): the student has an M on that pretend id. isDone(id): turned in / hand-graded.
+// Returns null, or { unit, review: [ids], on: still working on the review, done: review finished }.
+window.classFocus = function (course, hasMark, isDone) {
+  const R = (window.CLASS_UNIT_REVIEW || {})[course] || {};
+  for (const u of Object.keys(R)) {
+    if (!hasMark(window.classFocusId(u))) continue;
+    const done = R[u].every(isDone);
+    return { unit: +u, review: R[u].slice(), on: !done, done };
+  }
+  return null;
+};
 window.classUnitPast = function (course, unit, today) {
   const c = ((window.CLASS_CALENDAR || {})[course] || {})[unit];
   return !!(c && c.summative && today > c.summative);

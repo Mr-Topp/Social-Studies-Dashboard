@@ -464,11 +464,17 @@ const todayIsoT = (() => { const d = new Date(); return d.getFullYear() + "-" + 
 const forgiveFor = (course, id, s) => {
   const a = REG[id] || {};
   if (course === "civics" || a.part === 1 || !a.unit || !window.classUnitForgive) return null;
+  // Finished the review Fynn set (review focus, 12-02): the rest of that unit's M's are forgiven, even with the 12-01 lock.
+  const fc = focusFor(course, s);
+  if (fc && fc.done && fc.unit === +a.unit) return { done: fc.review.length, total: fc.review.length, ok: true, focus: true };
   if (window.classKeepMId && markOf(course, window.classKeepMId(a.unit), s) === "M") return null;   // un-forgiven (Fynn, 12-01)
   return window.classUnitForgive(course, +a.unit, todayIsoT,
     x => ownTurnIn(course, x, s) || /^[1-4]$|^IC$/.test(markOf(course, x, s)) || !!doneAll(course, x),
     x => isEx(course, x, s));
 };
+// Review focus (Fynn, 12-02): see window.classFocus in shared/assignments.js. Done = turned in, hand-graded, completed in class.
+const focusDone = (course, x, s) => ownTurnIn(course, x, s) || /^[1-4]$|^IC$/.test(markOf(course, x, s)) || !!doneAll(course, x);
+const focusFor = (course, s) => course === "civics" || !window.classFocus ? null : window.classFocus(course, x => markOf(course, x, s) === "M", x => focusDone(course, x, s));
 const counted = list => list.filter(r => !isEx(r.course, r.assignmentId, r.studentName));
 // Turn-ins + one pretend "turn-in" per paper grade (so averages, standards and CSVs treat paper work like any other day).
 function rebuildRows() {
@@ -629,8 +635,13 @@ function wireGridExtras(list) {
     const fgNow = isM && !keepOn ? forgiveFor(tab, id, s) : null;
     const keepRow = fgNow && fgNow.ok ? `<button data-do="keepm">Put Unit ${+ua.unit} missing work back on ${safe(s)}'s page</button><p>Turns every Forgiven box in this unit back into M for ${safe(s)} only.</p>`
       : keepOn ? `<button data-do="unkeepm" class="light">Let the 2/3 rule forgive ${safe(s)}'s Unit ${+ua.unit} work again</button>` : "";
-    popMenu(b, `<p><b>${safe(s)}</b> · ${safe(name)}</p>` + keepRow + workMenuHtml(wk) + gradeRow + (isIC ? `<button data-do="un">Not completed in class anymore</button>` : `<button data-do="ic" class="icbtn">✓ Completed in class</button>`) + (mine ? `<button data-do="un">Remove my grade</button>` : "") + (isM ? `<button data-do="un">Not missing anymore</button>` : "") + (on ? `<button data-do="un">Not exempt anymore</button>` : `<button data-do="ex">Exempt ${safe(s)} (EX)</button><p>EX doesn't count for or against them, and it won't show as missing.</p>`) + `<button data-do="x" class="light">Cancel</button>`,
-      p => p.querySelectorAll("button").forEach(x => x.onclick = () => { closePop(); const d = x.dataset.do; if (d === "x") return; if (d === "keepm" || d === "unkeepm") { queueMark(tab, keepId, s, d === "keepm" ? "M" : ""); flushMarks(); renderKeep(); return; } queueMark(tab, id, s, d === "ex" ? "EX" : d === "m" ? "M" : d === "ic" ? "IC" : /^[1-4]$/.test(d) ? d : ""); flushMarks(); renderKeep(); }));
+    // Review focus switch (Fynn, 12-02): this student's page shows only a past unit's review + their missing work in the current unit.
+    const fcNow = focusFor(tab, s), rvU = ua.unit && ua.part !== 1 && (((window.CLASS_UNIT_REVIEW || {})[tab] || {})[+ua.unit]) ? +ua.unit : 0;
+    const focusRow = fcNow && fcNow.on ? `<p>🎯 Review focus is on: ${safe(s)}'s page shows only the Unit ${fcNow.unit} review and their missing work in this unit.</p><button data-do="unfocus" class="light">Turn off review focus for ${safe(s)}</button>`
+      : !fcNow && rvU && window.classUnitPast(tab, rvU, todayIsoT) && !window.CLASS_UNIT_REVIEW[tab][rvU].every(x => focusDone(tab, x, s)) ? `<button data-do="focus">Review focus: show ${safe(s)} only the Unit ${rvU} review + current missing work</button><p>When the review is turned in, their page goes back to normal and their other Unit ${rvU} M's are forgiven.</p>` : "";
+    const focusId = fcNow ? window.classFocusId(fcNow.unit) : rvU ? window.classFocusId(rvU) : "";
+    popMenu(b, `<p><b>${safe(s)}</b> · ${safe(name)}</p>` + focusRow + keepRow + workMenuHtml(wk) + gradeRow + (isIC ? `<button data-do="un">Not completed in class anymore</button>` : `<button data-do="ic" class="icbtn">✓ Completed in class</button>`) + (mine ? `<button data-do="un">Remove my grade</button>` : "") + (isM ? `<button data-do="un">Not missing anymore</button>` : "") + (on ? `<button data-do="un">Not exempt anymore</button>` : `<button data-do="ex">Exempt ${safe(s)} (EX)</button><p>EX doesn't count for or against them, and it won't show as missing.</p>`) + `<button data-do="x" class="light">Cancel</button>`,
+      p => p.querySelectorAll("button").forEach(x => x.onclick = () => { closePop(); const d = x.dataset.do; if (d === "x") return; if (d === "keepm" || d === "unkeepm") { queueMark(tab, keepId, s, d === "keepm" ? "M" : ""); flushMarks(); renderKeep(); return; } if (d === "focus" || d === "unfocus") { queueMark(tab, focusId, s, d === "focus" ? "M" : ""); flushMarks(); renderKeep(); return; } queueMark(tab, id, s, d === "ex" ? "EX" : d === "m" ? "M" : d === "ic" ? "IC" : /^[1-4]$/.test(d) ? d : ""); flushMarks(); renderKeep(); }));
   });
   // Column menu (⋮): exempt everyone, fill blanks with M, remove a paper column.
   out.querySelectorAll("button.colmenu").forEach(b => b.onclick = e => {

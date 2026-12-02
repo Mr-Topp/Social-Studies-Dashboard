@@ -723,15 +723,23 @@ function homeBody(course, work) {
 // Blank, graded, exempt, or "Completed in class" work is never missing, even after its day has passed.
 // 2/3 rule (Fynn, 11-29): once the class has moved past a unit, a student with 2/3 of its online work done
 // has their M's in that unit forgiven (window.classUnitForgive in shared/assignments.js; the teacher dashboard uses the same rule).
+// Review focus (Fynn, 12-02; window.classFocus in shared/assignments.js): Fynn set this student to finish one unit's review
+// first. While it's on, only that review + this unit's missing work show. Once the review is done, that unit's other M's are forgiven.
+const FOCUS = civ || !window.classFocus ? null : window.classFocus(course, id => markedM.has(id), id => !!mine[id] && !mine[id].exempt && !mine[id].cleared);
+const focusOn = !!(FOCUS && FOCUS.on && !isTestT);
+const inFocus = a => FOCUS.review.includes(a.id) || (a.part !== 1 && unitKey(a) === nowKey);
 const forgiveU = {};
 const forgiven = a => {
   if (civ || a.part === 1 || !a.unit || !window.classUnitForgive) return false;
   const u = +a.unit;
+  if (FOCUS && FOCUS.done && u === FOCUS.unit) return true;   // finished the review Fynn set: the rest of that unit is forgiven (12-02)
   if (window.classKeepMId && markedM.has(window.classKeepMId(u))) return false;   // Fynn un-forgave this student for this unit (12-01)
   if (!(u in forgiveU)) forgiveU[u] = window.classUnitForgive(course, u, todayIso, id => !!mine[id] && !mine[id].exempt, id => exempt.has(id)).ok;
   return forgiveU[u];
 };
-const isMissing = a => markedM.has(a.id) && !mine[a.id] && !exempt.has(a.id) && !(clr.label && isCleared(a)) && !forgiven(a);
+const isMissing0 = a => markedM.has(a.id) && !mine[a.id] && !exempt.has(a.id) && !(clr.label && isCleared(a)) && !forgiven(a);
+// Review focus: the review shows as missing until it's turned in (even without an M); other units' missing work waits.
+const isMissing = a => !focusOn ? isMissing0(a) : !inFocus(a) ? false : FOCUS.review.includes(a.id) ? !mine[a.id] || !!mine[a.id].cleared : isMissing0(a);
 const missing = sortItems(online.filter(isMissing));
   const turnedIn = online.filter(a => mine[a.id]);
   const ahead = sortItems(online.filter(a => !isDue(a) && !mine[a.id] && unitOrder(unitKey(a)) === nowOrder));
@@ -774,7 +782,7 @@ const missing = sortItems(online.filter(isMissing));
   const gameQuick = (a, kind) => `<div class="qrow"><div>${kind === "today" ? `<span class="qday">${esc(shortWhere(a))}</span>` : ""}<span class="qtitle">🎮 ${esc(gameTitle(a))}</span><span class="qkind">${kind === "today" ? "Game · play it on " + esc(gameSite(a)) : "Game · you can play it here"}</span></div><a class="btn qgo${kind === "today" ? "" : " soft"}" href="${href(a)}"${ext(a)}>Play ↗</a></div>`;
   const aheadRow = () => !aheadTodo.length ? "" : `<div class="qlabel">🚀 Work ahead · ${esc([...aheadKeys].map(k => unitLabel(course, k)).join(", "))}</div>${aheadTodo.map(a => quick(a, "Start")).join("")}`;
   const todayRow0 = hasToday ? `<div class="qlabel">${classToday ? "Today's work" : "Next class · " + esc(longDate(nextClassIso))}</div>${todays.map(a => quick(a, "Start")).join("")}${todaysGames.map(a => gameQuick(a, "today")).join("")}${todaysPaper.map(a => paperQuick(a, "today")).join("")}` : "";
-  const todayRow = todayRow0 + aheadRow();
+  const todayRow = focusOn ? "" : todayRow0 + aheadRow();   // review focus: no next-class work until the review is done (12-02)
   // Learning goals in Fynn's own kid-friendly words, from his scale docs (shared/targets.js): the day's "I can"
   // targets plus what a 3 (Proficient) looks like. Shown for today and for each day a student missed.
   const TARGETS = (window.CLASS_TARGETS || {})[course] || (civ && window.CIVICS_TARGETS) || {};
@@ -927,6 +935,8 @@ else { pill = `<span class="pill p-wait">Coming up</span>`; btn = "Look ahead"; 
     return `<section class="unitflat"><h3>${esc(unitLabel(course, k))}${isNow ? ` <span class="now">NOW</span>` : ""}<span class="count">${countTxt}${past && on.length && got === on.length ? " ✓" : ""}</span></h3>${dayBlocks}</section>`;
   }).join("");
 
+  // Review focus (Fynn, 12-02): just the plan, the review and this unit's missing work. Everything else comes back once the review is done.
+  if (focusOn) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review first, then your missing ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} work. The rest of your page comes back when the review is done.</p></section>` + status + testLine + retakeLine;
   return goalCard + (testCard ? testCard + status : status + testLine) + retakeLine + `<details class="allwork"${allOpen[course] ? " open" : ""}><summary>📋 All my ${esc(COURSES[course])} work</summary><div class="allinner">${units}</div></details>`;
 }
 const allOpen = {};
