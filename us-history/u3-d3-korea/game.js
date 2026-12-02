@@ -20,7 +20,15 @@
     standard: "SS.9-12.US.35, SS.9-12.US.37, SS.9-12.US.40",
     oldApi: "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit"
   };
-  const LOCK = 5;
+  // Short path (Fynn, 12-02): ?short=1 turns it on for this page (saved on this Chromebook), ?short=0 turns it off.
+  // Same 7 cause → effect picks, no source proofs, no writing, shorter lock. Turns in on the same id with "Short path: Yes".
+  const SHORT = (function () {
+    let q = null; try { q = new URLSearchParams(location.search).get("short"); } catch (e) {}
+    const k = "short:" + location.pathname;
+    try { if (q === "1") localStorage.setItem(k, "1"); else if (q === "0") localStorage.removeItem(k); return localStorage.getItem(k) === "1"; }
+    catch (e) { return q === "1"; }
+  })();
+  const LOCK = SHORT ? 3 : 5;
   const L = s => s;
   const F = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
   const $ = id => document.getElementById(id);
@@ -166,6 +174,7 @@
       hint: "Was Korea ever reunited? Is it still split today?",
       link: "MacArthur fired", key: "<b>Armistice</b> = an agreement to stop fighting. No peace treaty was ever signed. Korea is still split near the 38th." }
   ];
+  if (SHORT) ROUNDS.forEach(r => { delete r.proof; });   // short path: no "prove it with a source" picks
   const STEPS = ROUNDS.length + 2;   // rounds, then ending, then memo
 
   // ---------- state ----------
@@ -173,6 +182,7 @@
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!st || st.v !== 4) st = fresh();
+  if (SHORT && st.ph === "proof") st.ph = "done";   // started the long version on a proof, then switched to short
   try {
     const signedIn = window.classShortName ? window.classShortName(localStorage.getItem("site-student-name") || "") : "";
     if (signedIn && st.name && signedIn.toLowerCase() !== st.name.toLowerCase()) st = fresh();
@@ -308,14 +318,14 @@
         <p>🕯️ About 36,500 Americans died.</p><p>🕯️ Millions of Koreans died, many of them civilians.</p>
         <p>🗺️ Korea is still split near the 38th parallel today.</p>
         <p class="src">U.S. Department of Defense; Office of the Historian. South Korea was ruled by dictators until 1987 and is now a democracy. North Korea is still a communist dictatorship.</p></div>
-      <div class="reveal"><span class="nw">💡 NEXT TIME</span><p><b>Korea → Vietnam</b>: the same cause (containment), but very different effects.</p></div>` + nextBtn("Write your story →");
+      <div class="reveal"><span class="nw">💡 NEXT TIME</span><p><b>Korea → Vietnam</b>: the same cause (containment), but very different effects.</p></div>` + nextBtn(SHORT ? "Turn it in →" : "Write your story →");
     app.innerHTML = scene({ title: "Your Front Page", map: false, job: jobStrip(["See your front page", "Read the real cost", "Write your story"], 1), body });
     $("nextBtn").onclick = () => goStep(STEPS);
   }
 
   // ---------- writing + turn in ----------
   const KW = ["38th", "split", "north korea", "south korea", "invade", "invasion", "un ", "u.n", "united nations", "truman", "inchon", "pusan", "china", "chinese", "stalemate", "macarthur", "fired", "armistice", "treaty", "contain", "communis", "yalu", "seoul", "troops", "soldiers", "border", "hills"];
-  const PROMPTS = [
+  const PROMPTS = SHORT ? [] : [
     { id: "link", short: "One link in the chain", label: "1. Pick one link in your chain. Explain how the cause led to the effect.",
       stem: "___ caused ___ because ___.", min: 50, newWords: 5,
       mustAll: [KW, ["because", "since", "so ", "led to", "caused"]],
@@ -327,10 +337,10 @@
   ];
   function memoScreen(app) {
     const page = p => `<div class="vpage"><label for="w_${p.id}">${esc(p.label)}</label><p class="stem">${esc(p.stem)}</p><textarea id="w_${p.id}" rows="4">${esc(st.writing[p.id] || "")}</textarea></div>`;
-    const body = `<div class="memo"><p class="vm-h">YOUR STORY FOR TOMORROW'S PAPER</p>${chainHtml(ROUNDS.length)}` + PROMPTS.map(page).join("") +
+    const body = `<div class="memo"><p class="vm-h">${SHORT ? "YOUR CHAIN IS DONE. TURN IT IN." : "YOUR STORY FOR TOMORROW'S PAPER"}</p>${chainHtml(ROUNDS.length)}` + PROMPTS.map(page).join("") +
       `<label for="nameBox2" class="namel">Your name</label><input id="nameBox2" maxlength="60" autocomplete="off" placeholder="First name + last initial (like Jordan M.)" value="${esc(st.name)}">` +
       `<div class="vrow"><button type="button" class="go" id="sendBtn"${st.turnedIn ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "📮 Turn in"}</button></div><p id="sendMsg" class="msg${st.turnedIn ? " good" : ""}" role="status" aria-live="polite">${st.turnedIn ? "✓ Turned in." : ""}</p></div>`;
-    app.innerHTML = scene({ title: "Write Your Story", map: false, job: jobStrip(["Answer question 1", "Answer question 2", "Turn in"], 0), body });
+    app.innerHTML = scene({ title: SHORT ? "Turn It In" : "Write Your Story", map: false, job: jobStrip(SHORT ? ["Check your name", "Turn in"] : ["Answer question 1", "Answer question 2", "Turn in"], 0), body });
     PROMPTS.forEach(p => $("w_" + p.id).addEventListener("input", e => { st.writing[p.id] = e.target.value; save(); }));
     if (!st.turnedIn) $("sendBtn").onclick = sendWork;
   }
@@ -359,6 +369,7 @@
     const ids = [];
     ROUNDS.forEach(r => { ids.push(r.id); if (r.proof) ids.push(r.id + "p"); });
     const answers = { "Standard": CFG.standard };
+    if (SHORT) { answers["Short path"] = "Yes — easier version (fewer questions, 3 choices, no writing)"; answers["Questions on the page"] = []; answers["Writing check"] = "No writing (short path)"; }
     answers["First-try correct"] = ids.filter(id => !st.wrong[id]).length + " of " + ids.length;
     PROMPTS.forEach(p => { answers["Writing: " + p.short] = ($("w_" + p.id).value || "").trim(); });
     ROUNDS.forEach(r => {
@@ -385,8 +396,8 @@
         <p class="t-kick">U.S. History · Unit 3 · Day 2</p>
         <h1>The Line That Moved: Korea</h1>
         <p class="hook">1950. You're a war reporter in Korea. Every event causes the next one. Get the chain right, and don't print the spin.</p>
-        <ol class="how"><li><b>Read</b> what happened</li><li><b>Pick</b> what it caused</li><li><b>Prove</b> it with a real source</li></ol>
-        <div class="t-chips"><span>🔗 7 events</span><span>📄 3 proofs</span><span>⏱️ 15–20 min</span></div>
+        <ol class="how"><li><b>Read</b> what happened</li><li><b>Pick</b> what it caused</li>${SHORT ? "" : "<li><b>Prove</b> it with a real source</li>"}</ol>
+        <div class="t-chips"><span>🔗 7 events</span>${SHORT ? "" : "<span>📄 3 proofs</span>"}<span>⏱️ ${SHORT ? "10 min" : "15–20 min"}</span></div>
         <p class="goal"><b>Goal:</b> explain the causes and effects of the Korean War, and why the U.S. fought it to contain communism.</p>
         <div class="t-start"><label for="nameBox">Your name</label>
         <div class="t-row"><input id="nameBox" maxlength="60" autocomplete="off" placeholder="First name + last initial (like Jordan M.)" value="${esc(st.name)}">
@@ -435,6 +446,12 @@
       location.reload();
     };
   }
+  if (SHORT && !$("shortBanner")) {
+    const b = document.createElement("p"); b.id = "shortBanner"; b.setAttribute("role", "note");
+    b.style.cssText = "margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#eef6ff;border:1px solid #b9d4f2;color:#1d3d5f;font-weight:600;font-size:15px";
+    b.textContent = "⚡ Short version: fewer questions, 3 choices, no writing.";
+    const m = document.querySelector("main"); if (m) m.prepend(b);
+  }
   window.addEventListener("resize", () => { if (st.step >= 1) document.documentElement.style.setProperty("--hudH", $("hud").offsetHeight + "px"); });
   render();
 
@@ -443,7 +460,7 @@
     (window.classTestHooks = window.classTestHooks || []).push({
       count: () => STEPS,
       index: () => Math.max(0, Math.min(st.step, STEPS) - 1),
-      label: i => i < ROUNDS.length ? (i + 1) + ". " + ROUNDS[i].title : i === ROUNDS.length ? "Your front page" : "Write your story",
+      label: i => i < ROUNDS.length ? (i + 1) + ". " + ROUNDS[i].title : i === ROUNDS.length ? "Your front page" : SHORT ? "Turn in" : "Write your story",
       go: i => {
         if (!st.name) st.name = "Test T.";
         // Fill in earlier rounds as solved so the chain and map look right.

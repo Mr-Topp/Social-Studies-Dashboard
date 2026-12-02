@@ -12,21 +12,59 @@
 // =====================================================================
 (function () {
   "use strict";
-  const R = window.SHOWDOWN_ROUNDS;
-  const KEY = "wh-u1-showdown-v2";
+  // ---- SHORT PATH (Fynn, 12-02: "a little easier" for kids who struggle to get through) ----
+  // ?short=1 turns it on for this Chromebook (saved), ?short=0 turns it off. Without it, nothing changes.
+  // Each round: bet → Source Snap → Build It (fewer rows) → 2 Lightning → results. No Second Source, no Fix It,
+  // no Explain It writing. Max 3 choices. Shorter locks. Same turn-in ids, so Fynn's M clears.
+  const SHORT_FLAG = "wh-u1-showdown-short";
+  const SHORT = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get("short");
+      if (q === "1") localStorage.setItem(SHORT_FLAG, "1");
+      if (q === "0") localStorage.removeItem(SHORT_FLAG);
+      return localStorage.getItem(SHORT_FLAG) === "1";
+    } catch (e) { return false; }
+  })();
+  // What each round keeps: build rows (by index) and lightning questions (by index). Snap keeps the right
+  // answer + 2 wrongs (first 3 options); proofs are already 3.
+  const SHORT_CUT = [
+    { rows: [0, 1, 2], light: [0, 1] },   // R1 WH.24: all 3 reasons
+    { rows: [0, 1, 3], light: [0, 1] },   // R2 WH.25: drop the China row (sphere stays in Lightning)
+    { rows: [0, 1, 2], light: [0, 1] },   // R3 WH.27
+    { rows: [0, 1, 3, 4], light: [0, 1] },// R4 WH.29: 4-step chain (drops "Russia gets its army ready")
+    { rows: [0, 1, 2], light: [1, 2] },   // R5 WH.30: one Stalin row, not two
+    { rows: [0, 1, 2], light: [0, 2] },   // R6 WH.31: drop the UN row
+    { rows: [0, 1, 2], light: [0, 1] },   // R7 WH.32: drop radar
+    { rows: [1, 2, 3], light: [0, 1] }    // R8 WH.33: drop the trench soldier (WWI trenches are in Round 7)
+  ];
+  function shortRounds(all) {
+    return all.map((r, i) => {
+      const c = SHORT_CUT[i] || { rows: null, light: [0, 1] }, x = Object.assign({}, r);
+      const three = s => s ? Object.assign({}, s, { options: s.options.slice(0, 3), proof: s.proof ? s.proof.slice(0, 3) : s.proof, alt: s.alt ? Object.assign({}, s.alt, { options: s.alt.options.slice(0, 3) }) : s.alt }) : s;
+      x.snap = three(r.snap);
+      const b = Object.assign({}, r.build);
+      if (c.rows && b.rows) b.rows = c.rows.map(k => r.build.rows[k]).filter(Boolean);
+      if (b.labels && b.type !== "order") { const used = new Set(b.rows.map(y => y.a).concat((b.prove || []).map(y => y.a))); b.labels = b.labels.filter(l => used.has(l)); }
+      x.build = b;
+      x.lightning = c.light.map(k => r.lightning[k]).filter(Boolean).map(q => Object.assign({}, q, { options: q.options.slice(0, 3) }));
+      return x;
+    });
+  }
+  const R = SHORT ? shortRounds(window.SHOWDOWN_ROUNDS) : window.SHOWDOWN_ROUNDS;
+  const KEY = SHORT ? "wh-u1-showdown-v2-short" : "wh-u1-showdown-v2";
   const ARENA = "wh-u1-showdown";
   const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
   const HALVES = {
     1: { id: "wh-u1-d12-showdown", title: "World History · Unit 1 · Day 12 · Unit Showdown: Halftime (Rounds 1–4: WH.24, 25, 27, 29)", from: 0, to: 4, name: "Halftime" },
     2: { id: "wh-u1-d13-showdown", title: "World History · Unit 1 · Day 13 · Unit Showdown: Final (Rounds 5–8: WH.30, 31, 32, 33)", from: 4, to: 8, name: "Final" }
   };
-  const LOCKS = [5, 15, 30], LIGHT_LOCKS = [3, 10, 20], LIGHT_PTS = 50, WRITE_PTS = 250, BANK_PTS = 100, STEAL_PTS = 150;
+  const LOCKS = SHORT ? [3, 8, 15] : [5, 15, 30], LIGHT_LOCKS = SHORT ? [2, 5, 10] : [3, 10, 20], LIGHT_PTS = 50, WRITE_PTS = 250, BANK_PTS = 100, STEAL_PTS = 150;
   const BETS = {
     safe: { icon: "🛡️", name: "Play it safe", win: 100, lose: 0, line: "+100 per first-try answer. No risk." },
     bold: { icon: "🔥", name: "Go bold", win: 200, lose: 100, line: "+200 per first-try answer. −100 per miss." },
     allin: { icon: "💣", name: "All in", win: 300, lose: 200, line: "+300 per first-try answer. −200 per miss." }
   };
-  const BETCHECKS = ["s", "b", "t", "f"];   // snap, build, second source, fix
+  const BETCHECKS = SHORT ? ["s", "b"] : ["s", "b", "t", "f"];   // snap, build, second source, fix (short: snap + build)
   const CHECKNAME = { s: "📸 Source Snap", b: "🧩 Build It", t: "🔎 Second Source", f: "🛠️ Fix It" };
 
   const $ = id => document.getElementById(id);
@@ -38,7 +76,7 @@
   // ---------------- Screens ----------------
   const SCR = [];
   R.forEach((r, i) => {
-    ["bet", "snap", "build", "snap2", "fix", "light", "result"].forEach(k => SCR.push({ k, r: i }));
+    (SHORT ? ["bet", "snap", "build", "light", "result"] : ["bet", "snap", "build", "snap2", "fix", "light", "result"]).forEach(k => SCR.push({ k, r: i }));
     if (i === 3) SCR.push({ k: "write", h: 1 });
   });
   SCR.push({ k: "write", h: 2 }, { k: "done" });
@@ -95,7 +133,7 @@
   }
 
   // ---------------- HUD ----------------
-  function stageName() { const s = SCR[st.step]; return !s ? "" : s.r != null ? "Round " + (s.r + 1) : s.k === "write" ? HALVES[s.h].name + " Explain It" : "Finished"; }
+  function stageName() { const s = SCR[st.step]; return !s ? "" : s.r != null ? "Round " + (s.r + 1) : s.k === "write" ? HALVES[s.h].name + (SHORT ? " Turn in" : " Explain It") : "Finished"; }
   const roundDone = i => BETCHECKS.every(c => st.done[i + c]);
   const roundPerfect = i => BETCHECKS.every(c => st.done[i + c] && !st.miss[i + c]);
   function hud() {
@@ -104,12 +142,12 @@
     $("score").textContent = st.score.toLocaleString();
     const s = SCR[st.step] || {};
     const dot = i => `<span class="${roundDone(i) ? (roundPerfect(i) ? "dot perfect" : "dot done") : (s.r === i ? "dot on" : "dot")}" title="Round ${i + 1}: ${esc(R[i].title)}">${i + 1}</span>`;
-    const wdot = hh => `<span class="dot fin ${st.turnedIn[hh] ? "done" : ""} ${s.k === "write" && s.h === hh ? "on" : ""}" title="${HALVES[hh].name} Explain It">✍️</span>`;
+    const wdot = hh => `<span class="dot fin ${st.turnedIn[hh] ? "done" : ""} ${s.k === "write" && s.h === hh ? "on" : ""}" title="${HALVES[hh].name} ${SHORT ? "Turn in" : "Explain It"}">${SHORT ? "📨" : "✍️"}</span>`;
     $("dots").innerHTML = [0, 1, 2, 3].map(dot).join("") + wdot(1) + `<span class="dsep" aria-hidden="true"></span>` + [4, 5, 6, 7].map(dot).join("") + wdot(2);
     const b = s.r != null && st.bets[s.r] ? BETS[st.bets[s.r]] : null;
     $("betChip").textContent = b ? b.icon + " " + b.name : "";
     $("betChip").hidden = !b;
-    $("stepTxt").textContent = s.r != null ? `Round ${s.r + 1} of 8 · ${R[s.r].std}` : s.k === "write" ? HALVES[s.h].name + " Explain It" : s.k === "done" ? "Done" : "";
+    $("stepTxt").textContent = s.r != null ? `Round ${s.r + 1} of 8 · ${R[s.r].std}` : s.k === "write" ? HALVES[s.h].name + (SHORT ? " Turn in" : " Explain It") : s.k === "done" ? "Done" : "";
     paintRace();
   }
   function pop(txt, cls) {
@@ -185,14 +223,20 @@
     app.innerHTML = `<section class="card title">
       <div class="marquee"><p class="tk">World History · Unit 1 Review · Days 12–13</p><h1>UNIT SHOWDOWN</h1><p class="tsub">Empires → World Wars → Peace</p></div>
       <p class="hook">Thursday's test has 8 parts. This Showdown has 8 rounds, one for each part. Your class is racing you.</p>
-      <div class="plan">
+      ${SHORT ? `<div class="plan">
+        <div><b>🎲 Bet</b><span>How sure are you?</span></div>
+        <div><b>📸 Source</b><span>Read one real source.</span></div>
+        <div><b>🧩 Build</b><span>Sort or order the evidence.</span></div>
+        <div><b>⚡ Lightning</b><span>2 quick questions.</span></div>
+      </div>
+      <p class="what">Rounds 1–4, then 📨 turn in Halftime. Rounds 5–8, then 📨 turn in the Final. No writing. Your progress saves on this Chromebook.</p>` : `<div class="plan">
         <div><b>🎲 Bet</b><span>How sure are you?</span></div>
         <div><b>📸 Sources</b><span>Read real sources from the unit.</span></div>
         <div><b>🧩 Build</b><span>Sort or order the evidence.</span></div>
         <div><b>🛠️ Fix It</b><span>Catch the mistake in a test answer.</span></div>
         <div><b>⚡ Lightning</b><span>3 quick bonus questions.</span></div>
       </div>
-      <p class="what">Rounds 1–4 today, then a ✍️ Halftime Explain It (turn in). Rounds 5–8 next class, then a ✍️ Final Explain It (turn in). Your progress saves on this Chromebook.</p>
+      <p class="what">Rounds 1–4 today, then a ✍️ Halftime Explain It (turn in). Rounds 5–8 next class, then a ✍️ Final Explain It (turn in). Your progress saves on this Chromebook.</p>`}
       <p class="goal">🎯 <b>Goal:</b> show you're ready for all 8 parts of the Unit 1 test.</p>
       <p class="rules">Points only count on your <b>first try</b>. Wrong answers lock for a few seconds and mix up. Guessing costs you.</p>
       <div class="startrow"><label for="nameBox">Your name</label><input id="nameBox" maxlength="60" autocomplete="off" placeholder="First name + last initial (like Jordan M.)" value="${esc(nm)}"><button type="button" class="go big" id="startBtn">Enter the Showdown →</button></div>
@@ -213,7 +257,7 @@
     const cards = Object.keys(BETS).map(k => { const b = BETS[k]; return `<button type="button" class="betcard ${k}" data-k="${k}"><span class="bi" aria-hidden="true">${b.icon}</span><b>${b.name}</b><span>${b.line}</span></button>`; }).join("");
     shell(roundTop(i, "Place your bet"),
       `<p class="ican">🎯 ${esc(r.ican)}</p>
-       <p class="betq"><b>How sure are you on this topic?</b> Your bet counts on 4 challenges: two sources (answer + proof), Build It, and Fix It. Bet big if you know it. Play safe if you don't.</p>
+       <p class="betq"><b>How sure are you on this topic?</b> ${SHORT ? "Your bet counts on 2 challenges: the source (answer + proof) and Build It." : "Your bet counts on 4 challenges: two sources (answer + proof), Build It, and Fix It."} Bet big if you know it. Play safe if you don't.</p>
        <div class="bets">${cards}</div>`, "betscreen");
     app.querySelectorAll(".betcard").forEach(b => b.onclick = () => { st.bets[i] = b.dataset.k; next(); });
   }
@@ -280,7 +324,7 @@
       else if (mf) { const c = curCase(); rows.innerHTML = b.rows.map(x => `<div class="row done named"><span class="ri" aria-hidden="true">${x.icon}</span><p>${esc(x.t)}<small>${esc(b.mean[x.a])}</small></p><span class="lab">${esc(x.a)}</span></div>`).join("") + `<div class="row done named"><span class="ri" aria-hidden="true">${c.icon}</span><p>${esc(c.t)}<small>New case. You named it.</small></p><span class="lab">${esc(c.a)}</span></div>`; }
       else rows.innerHTML = b.rows.map(x => `<div class="row done"><span class="ri" aria-hidden="true">${x.icon}</span><p>${esc(x.t)}</p><span class="lab">${esc(x.a)}</span></div>`).join("");
       fb.className = "fb good"; fb.innerHTML = "✓ " + b.why;
-      $("after").innerHTML = nextBtn("Next: 🔎 Second Source"); wire();
+      $("after").innerHTML = nextBtn(SHORT ? "Next: ⚡ Lightning" : "Next: 🔎 Second Source"); wire();
     }
     function drawSort() {
       if (st.done[id]) return done();
@@ -407,7 +451,7 @@
     const r = R[i], L = r.lightning;
     const k = L.findIndex((q, n) => !st.done[i + "l" + n]);
     shell(roundTop(i, "⚡ Lightning"),
-      `<div class="lightning"><p class="qtag">⚡ Lightning bonus · +${LIGHT_PTS} each on the first try</p>
+      `<div class="lightning"><p class="qtag">⚡ Lightning${SHORT ? "" : " bonus"} · +${LIGHT_PTS} each on the first try</p>
        <div class="lnum">${L.map((q, n) => `<span class="${st.done[i + "l" + n] ? "ok" : n === k ? "on" : ""}">${n + 1}</span>`).join("")}</div>
        ${k < 0 ? `<p class="answered">⚡ Lightning done!</p>` : `<h3>${esc(L[k].q)}</h3><div class="opts" id="opts"></div>`}
        <p class="fb" id="fb" aria-live="polite"></p><div id="after"></div></div>`, "lightscreen");
@@ -426,7 +470,7 @@
          <button type="button" class="pcard" data-p="steal"><span aria-hidden="true">⚡</span><b>Steal ${STEAL_PTS}</b><span>Take them from the leader${L ? ": " + esc(L.name) : ""}.</span></button>
          <button type="button" class="pcard" data-p="bank"><span aria-hidden="true">💰</span><b>Bank +${BANK_PTS}</b><span>Safe points. No drama.</span></button></div></div>`;
     const nxt = SCR[st.step + 1];
-    const label = nxt.k === "write" ? `✍️ ${HALVES[nxt.h].name} Explain It` : `Round ${i + 2}: ${esc(R[i + 1].title)}`;
+    const label = nxt.k === "write" ? (SHORT ? `📨 Turn in ${HALVES[nxt.h].name}` : `✍️ ${HALVES[nxt.h].name} Explain It`) : `Round ${i + 2}: ${esc(R[i + 1].title)}`;
     shell(roundTop(i, "Results"),
       `<div class="res ${perfect ? "perfect" : ""}"><p class="big">${perfect ? "🔥 PERFECT ROUND" : "Round " + (i + 1) + " done"}</p>
         <p class="betline">You bet <b>${bt.icon} ${bt.name}</b>.</p>
@@ -450,7 +494,20 @@
   }
 
   // ---------------- Explain It (halftime + final) ----------------
+  // Short path: no writing. A plain turn-in screen for the half, same id as the normal game.
+  function shortTurnIn(h) {
+    const H = HALVES[h];
+    const after = st.turnedIn[h] ? (h === 1 ? nextBtn("Keep going: Round 5") : nextBtn("See the final standings")) : "";
+    app.innerHTML = `<section class="card final"><div class="rtop"><span class="ricon" aria-hidden="true">📨</span><div><p class="kick">${H.name} · Rounds ${H.from + 1}–${H.to}</p><h2>Turn in your ${H.name}</h2></div></div>
+      <div class="body"><p class="ican">${h === 1 ? "Rounds 1–4 done. Turn them in, then keep going to Round 5." : "All 8 rounds done. Turn in your Final."}</p>
+      <button type="button" class="go big" id="sendBtn"${st.turnedIn[h] ? " disabled" : ""}>${st.turnedIn[h] ? "✓ Turned in" : "Turn in my " + H.name}</button>
+      <p id="sendMsg" class="msg ${st.turnedIn[h] ? "good" : ""}" role="status" aria-live="polite">${st.turnedIn[h] ? "✓ Turned in." : ""}</p>
+      <div id="after">${after}</div></div></section>`;
+    wire();
+    $("sendBtn").onclick = () => send(h);
+  }
   function write(h) {
+    if (SHORT) return shortTurnIn(h);
     const H = HALVES[h], list = R.slice(H.from, H.to), pick = st.pick[h];
     const r = pick != null ? R[pick] : null;
     const choices = list.map((x, n) => { const idx = H.from + n; return `<button type="button" class="topic ${pick === idx ? "on" : ""}" data-n="${idx}"><span aria-hidden="true">${x.icon}</span><b>${esc(x.std)}</b> ${esc(x.title)}</button>`; }).join("");
@@ -473,40 +530,45 @@
   }
 
   async function send(h) {
-    const H = HALVES[h], msg = $("sendMsg"), box = $("wbox"), r = R[st.pick[h]];
-    const v = (box.value || "").trim();
-    if (!TT()) {
+    const H = HALVES[h], msg = $("sendMsg"), box = $("wbox"), r = SHORT ? null : R[st.pick[h]];
+    const v = SHORT ? "" : (box.value || "").trim();
+    if (!TT() && !SHORT) {
       if (window.classJunkStop) { const junk = window.classJunkStop(box, { starter: r.write.stem, source: "from the unit" }); if (junk) { msg.textContent = junk; msg.className = "msg bad"; return; } }
       if (v.split(/\s+/).filter(Boolean).length < 15) { msg.textContent = "Write a little more: use the starter, then add a fact and a “because.” (2 full sentences)"; msg.className = "msg bad"; box.focus(); return; }
       if (/_{2,}/.test(v)) { msg.textContent = "Fill in the blanks (___) with your own words."; msg.className = "msg bad"; box.focus(); return; }
     }
     if (typeof window.classTurnIn !== "function") { msg.textContent = "Turn-in isn't working right now. Keep this page open and tell your teacher."; msg.className = "msg bad"; return; }
     const list = R.map((x, n) => ({ x, n })).slice(H.from, H.to);
-    const ids = n => BETCHECKS.map(c => n + c).concat([0, 1, 2].map(k => n + "l" + k));
+    const ids = n => BETCHECKS.map(c => n + c).concat(R[n].lightning.map((q, k) => n + "l" + k));
     const firstRight = n => ids(n).filter(id => st.done[id] && !st.miss[id]).length;
     const answers = { "Standard": list.map(o => "SS.9-12." + o.x.std).join(", ") };
     const played = list.filter(o => ids(o.n).some(id => st.done[id]));
-    answers["First-try correct"] = played.reduce((a, o) => a + firstRight(o.n), 0) + " of " + played.length * 7;
-    answers["First-try by standard"] = list.map(o => o.x.std + ": " + (ids(o.n).some(id => st.done[id]) ? firstRight(o.n) + " of 7" : "not played")).join(" · ");
-    answers["Bet vs. results (confidence check)"] = list.map(o => o.x.std + " bet " + (st.bets[o.n] ? BETS[st.bets[o.n]].name : "—") + " → " + BETCHECKS.filter(c => st.done[o.n + c] && !st.miss[o.n + c]).length + "/4").join(" · ");
+    if (SHORT) { answers["Short path"] = "Yes — easier version (fewer questions, 3 choices, no writing)"; answers["Questions on the page"] = []; answers["Writing check"] = "No writing (short path)"; }
+    answers["First-try correct"] = played.reduce((a, o) => a + firstRight(o.n), 0) + " of " + played.reduce((a, o) => a + ids(o.n).length, 0);
+    answers["First-try by standard"] = list.map(o => o.x.std + ": " + (ids(o.n).some(id => st.done[id]) ? firstRight(o.n) + " of " + ids(o.n).length : "not played")).join(" · ");
+    answers["Bet vs. results (confidence check)"] = list.map(o => o.x.std + " bet " + (st.bets[o.n] ? BETS[st.bets[o.n]].name : "—") + " → " + BETCHECKS.filter(c => st.done[o.n + c] && !st.miss[o.n + c]).length + "/" + BETCHECKS.length).join(" · ");
     list.forEach(o => {
       const tag = id => !st.done[id] ? "not done" : st.miss[id] ? "after " + st.miss[id] + " wrong " + (st.miss[id] === 1 ? "try" : "tries") : "first try";
       answers[o.x.std + " · 📸 " + plain(o.x.snap.ask).slice(0, 70) + "…"] = o.x.snap.options[0] + " · proof: " + o.x.snap.proof[0] + " (" + tag(o.n + "s") + ")";
       answers[o.x.std + " · 🧩 " + o.x.build.ask] = tag(o.n + "b");
-      answers[o.x.std + " · 🔎 " + plain(o.x.snap2.ask).slice(0, 70) + "…"] = o.x.snap2.options[0] + " · proof: " + o.x.snap2.proof[0] + " (" + tag(o.n + "t") + ")";
-      answers[o.x.std + " · 🛠️ Fix It (spot + fix the mistake)"] = tag(o.n + "f");
-      answers[o.x.std + " · ⚡ Lightning"] = [0, 1, 2].map(k => tag(o.n + "l" + k)).join(" · ");
+      if (!SHORT) {
+        answers[o.x.std + " · 🔎 " + plain(o.x.snap2.ask).slice(0, 70) + "…"] = o.x.snap2.options[0] + " · proof: " + o.x.snap2.proof[0] + " (" + tag(o.n + "t") + ")";
+        answers[o.x.std + " · 🛠️ Fix It (spot + fix the mistake)"] = tag(o.n + "f");
+      }
+      answers[o.x.std + " · ⚡ Lightning"] = o.x.lightning.map((q, k) => tag(o.n + "l" + k)).join(" · ");
     });
     if (h === 2 && st.skipped1) answers["Note"] = "Started at Round 5 on this Chromebook (said Halftime was turned in on another one).";
-    answers["Explain It topic"] = "SS.9-12." + r.std + " · " + r.title;
-    answers["Writing: Explain It (" + r.std + ")"] = v;
+    if (!SHORT) {
+      answers["Explain It topic"] = "SS.9-12." + r.std + " · " + r.title;
+      answers["Writing: Explain It (" + r.std + ")"] = v;
+    }
     answers["Showdown points"] = String(st.score);
     $("sendBtn").disabled = true; msg.textContent = "Sending your work…"; msg.className = "msg";
     try {
       const res = await window.classTurnIn(OLD_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentName: st.name, assignmentId: H.id, assignmentTitle: H.title, answers }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Your work did not save. Try again.");
-      if (!st.turnedIn[h]) addPts(WRITE_PTS);
+      if (!st.turnedIn[h] && !SHORT) addPts(WRITE_PTS);
       st.turnedIn[h] = true; save(); write(h); hud();
     } catch (err) { msg.textContent = err.message || "Could not turn in. Try again."; msg.className = "msg bad"; $("sendBtn").disabled = false; }
   }
@@ -514,10 +576,10 @@
   function doneScreen() {
     const b = board(), place = b.rows.findIndex(x => x.me) + 1;
     app.innerHTML = `<section class="card done"><div class="marquee small"><p class="tk">All 8 rounds complete</p><h1>${place === 1 ? "🏆 CHAMPION" : "SHOWDOWN OVER"}</h1><p class="tsub">${st.score.toLocaleString()} points · #${place} ${b.isLive ? "in your class right now" : "vs. the bots"}</p></div>
-      <div class="body"><p class="turned">${st.turnedIn[2] ? "✓ Turned in. Your teacher can see your work." : "Don't forget to turn in your Final Explain It."}</p>
+      <div class="body"><p class="turned">${st.turnedIn[2] ? "✓ Turned in. Your teacher can see your work." : SHORT ? "Don't forget to turn in your Final." : "Don't forget to turn in your Final Explain It."}</p>
       <ol class="final-board">${b.rows.slice(0, 8).map((x, n) => `<li class="${x.me ? "me" : ""}"><span>${n + 1}. ${esc(x.name)}</span><b>${x.s.toLocaleString()}</b></li>`).join("")}</ol>
       <p class="next">You've practiced all 8 parts of the Unit 1 test. Next up: the real thing.</p>
-      <button type="button" class="light" id="backFinal">← Back to my Final Explain It</button></div></section>`;
+      <button type="button" class="light" id="backFinal">← Back to my Final ${SHORT ? "turn-in" : "Explain It"}</button></div></section>`;
     $("backFinal").onclick = () => { st.step = SCR.length - 2; save(); render(); };
   }
 
@@ -547,6 +609,13 @@
     try { window.classFirstTry && window.classFirstTry.reset(); } catch (e) {}
     save(); render(); window.scrollTo(0, 0);
   };
+  if (SHORT && !$("shortBanner")) {
+    const sb = document.createElement("p");
+    sb.id = "shortBanner"; sb.setAttribute("role", "note");
+    sb.style.cssText = "grid-column:1/-1;margin:0 auto 6px;max-width:1300px;padding:4px 12px;border-radius:10px;background:#eef4fb;color:#19364b;border:1px solid #c9d9ec;font:700 14px/1.3 system-ui,Segoe UI,Arial,sans-serif;text-align:center";
+    sb.textContent = "⚡ Short version: fewer questions, 3 choices, no writing.";
+    $("wrap").prepend(sb);
+  }
   if (st.step >= 0) startArena();
   render();
 
@@ -560,13 +629,13 @@
       if (s.k === "build") st.done[s.r + "b"] = true;
       if (s.k === "snap2") st.done[s.r + "t"] = true;
       if (s.k === "fix") st.done[s.r + "f"] = true;
-      if (s.k === "light") [0, 1, 2].forEach(k => st.done[s.r + "l" + k] = true);
+      if (s.k === "light") R[s.r].lightning.forEach((q, k) => st.done[s.r + "l" + k] = true);
       if (s.k === "result" && roundPerfect(s.r) && !st.power[s.r]) st.power[s.r] = "bank";
     });
     (window.classTestHooks = window.classTestHooks || []).push({
       count: () => SCR.length,
       index: () => Math.max(0, Math.min(st.step, SCR.length - 1)),
-      label: n => { const s = SCR[n]; return s.r != null ? "R" + (s.r + 1) + " " + R[s.r].std + " · " + LBL[s.k] : s.k === "write" ? "✍️ " + HALVES[s.h].name + " Explain It" : "Done"; },
+      label: n => { const s = SCR[n]; return s.r != null ? "R" + (s.r + 1) + " " + R[s.r].std + " · " + LBL[s.k] : s.k === "write" ? (SHORT ? "📨 " + HALVES[s.h].name + " Turn in" : "✍️ " + HALVES[s.h].name + " Explain It") : "Done"; },
       go: n => { if (!st.name) st.name = "Test T."; solveTo(n); st.step = n; st.lockUntil = 0; save(); render(); window.scrollTo(0, 0); },
       solve: () => {
         const s = SCR[st.step]; if (!s) return;
@@ -576,9 +645,9 @@
         else if (s.k === "build") { const bb = R[s.r].build; if (bb.mean && bb.prove && !st.done[s.r + "b"] && (st.bp[s.r] || 1) < 3) st.bp[s.r] = (st.bp[s.r] || 1) + 1; else right(s.r + "b", s.r); }
         else if (s.k === "snap2") right(s.r + "t", s.r);
         else if (s.k === "fix") right(s.r + "f", s.r);
-        else if (s.k === "light") [0, 1, 2].forEach(k => right(s.r + "l" + k, s.r, true));
+        else if (s.k === "light") R[s.r].lightning.forEach((q, k) => right(s.r + "l" + k, s.r, true));
         else if (s.k === "result" && roundPerfect(s.r) && !st.power[s.r]) st.power[s.r] = "bank";
-        else if (s.k === "write" && st.pick[s.h] == null) st.pick[s.h] = HALVES[s.h].from;
+        else if (s.k === "write" && !SHORT && st.pick[s.h] == null) st.pick[s.h] = HALVES[s.h].from;
         save(); render();
       }
     });

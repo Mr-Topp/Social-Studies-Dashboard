@@ -7,6 +7,29 @@ const pad=n=>String(n).padStart(2,"0");
 const img=n=>(C.pageUrls&&C.pageUrls[n-1])||((C.pageDir||"pages")+"/p-"+pad(n)+".jpg");  // C.pageDir opt-in (Fynn, 11-16: re-scanned page folder); C.pageUrls opt-in = full image links, e.g. Library of Congress cartoons (11-21)
 const ls={get:k=>{try{return localStorage.getItem(P+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(P+k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(P+k)}catch(e){}}};
 if(C.migrate)C.migrate(ls);
+/* Short path (Fynn, 12-02): opt-in with ?short=1 (remembered on this Chromebook for this page; ?short=0 turns it off).
+   For kids who need an easier way through: writing boxes become check-only, 3 answer choices, shorter read timers and
+   lockouts. Same activity id and turn-in, so the teacher's M clears; the turn-in says "Short path" on the dashboard.
+   Without ?short=1 nothing changes. */
+const SPM="(short path · no writing)";
+const SP=(()=>{try{const q=new URLSearchParams(location.search).get("short");if(q==="1")localStorage.setItem(P+"short","1");if(q==="0")localStorage.removeItem(P+"short");return localStorage.getItem(P+"short")==="1"}catch(e){return false}})();
+if(SP){
+  C.parts.forEach(p=>{if(!p.check2&&!p.noWrite){p.noWrite=true;p._sp=true}
+    [p.check,p.check2].forEach(c=>{if(c&&c.wrong&&c.wrong.length>2)c.wrong=c.wrong.slice(0,2)})});
+  C.readSeconds=Math.max(4,Math.round((C.readSeconds||8)/2));
+  if(C.pageSeconds){const ps={};Object.keys(C.pageSeconds).forEach(k=>ps[k]=Math.max(4,Math.round(C.pageSeconds[k]/2)));C.pageSeconds=ps}
+  if(C.lockSeconds)C.lockSeconds=Math.min(C.lockSeconds,4);C.lockSteps=null;
+  if(C.qReadWps){C.qReadWps*=2;C.qMin=4}
+  C.validate=s=>{if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
+    const mc=s.parts.find(p=>!s.checkDone(p.n));if(mc)return{text:"Get the check right for part "+mc.n+" first.",part:mc.n};
+    const m2=s.parts.find(p=>p.check2&&!s.check2Done(p.n));if(m2)return{text:"Get the second check right for part "+m2.n+" first.",part:m2.n};return null};
+  const build=C.buildAnswers;
+  C.buildAnswers=function(s){const a=build.call(this,s)||{};Object.keys(a).forEach(k=>{if(String(a[k]).includes(SPM))delete a[k]});
+    a["Short path"]="Yes — easier version (3 choices, no writing)";return a};
+  const addBanner=()=>{const m=document.querySelector("main");if(!m||document.getElementById("spBanner"))return;const b=document.createElement("p");b.id="spBanner";b.className="welcome";b.style.display="block";
+    b.textContent="⚡ Short version: 3 choices, no writing.";m.prepend(b)};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addBanner);else addBanner();
+}
 let read=new Set();try{read=new Set((JSON.parse(ls.get("read")||"[]")||[]).map(Number))}catch(e){}
 const parts=C.parts.map((p,i)=>Object.assign({n:i+1},p));
 const partOf=pg=>parts.find(p=>pg>=p.from&&pg<=p.to);
@@ -18,7 +41,7 @@ const check2Done=i=>ls.get("check2_"+i)==="1";
 const tries2=i=>Number(ls.get("tries2_"+i)||0);
 // Check-only parts (Fynn, 11-29): a part with "noWrite" has just its reading check, no writing box.
 const noW=i=>!!(parts[i-1]&&parts[i-1].noWrite);
-const answer=i=>noW(i)?(checkDone(i)?"✓":""):has2(i)?(check2Done(i)?"✓":""):($("answer"+i)?$("answer"+i).value:(ls.get("answer"+i)||""));
+const answer=i=>noW(i)?(checkDone(i)?(parts[i-1]._sp?SPM:"✓"):""):has2(i)?(check2Done(i)?"✓":""):($("answer"+i)?$("answer"+i).value:(ls.get("answer"+i)||""));
 const partDone=i=>checkDone(i)&&answer(i).trim()!=="";
 // Predict, Then See (Fynn, 11-16): a part with "predict" asks for a prediction (no wrong answer) on predict.page before the reveal pages open.
 const predOf=i=>ls.get("pred"+i);const predDone=i=>!(parts[i-1]&&parts[i-1].predict)||predOf(i)!==null;
@@ -57,6 +80,9 @@ parts.forEach(p=>{
    p.noWrite?'<div class="flip-write" id="write'+p.n+'" hidden><p class="lockmsg" id="unlock'+p.n+'"></p></div>':
    '<div class="flip-write" id="write'+p.n+'"><label class="prompt" for="answer'+p.n+'">'+p.prompt+'</label><p class="stem">'+p.stem+'</p>'
    +(p.stemText?'<button class="stemBtn quiet" type="button" data-for="'+p.n+'">Use the sentence starter</button>':'')+'<textarea id="answer'+p.n+'" placeholder="'+p.placeholder.replace(/"/g,"&quot;")+'"></textarea><p class="lockmsg" id="unlock'+p.n+'"></p></div>');
+  // Short path: the writing box is gone, but its fact file still shows (read-only) once the check is right.
+  if(p._sp&&p.stem){const t=document.createElement("div");t.innerHTML=p.stem;const keep=[...t.children].filter(x=>/declass|fact|file/.test(x.className||""));
+    if(keep.length){const k=document.createElement("div");k.className="flip-write sp-know";k.id="spk"+p.n;k.hidden=true;k.innerHTML='<p class="stem"></p>';keep.forEach(x=>k.firstChild.appendChild(x));s.appendChild(k)}}
   qcol.appendChild(s);
   // 11-30: when the stem area holds more than the starter (a "Know this" box, or only directions), tell the shared junk
   // note what the real starter is. Before, "Try this starter:" showed the whole Know-this box and "Use it" pasted it in.
@@ -144,6 +170,7 @@ function refresh(){
   $("wait"+p.n).hidden=showCheck;
   const a=$("answer"+p.n),done=checkDone(p.n);
   if(a)a.disabled=!done&&!TT();const sb=$("q"+p.n).querySelector(".stemBtn");if(sb)sb.disabled=!done;$("unlock"+p.n).textContent=done||TT()?"":C.lockedText;
+  {const k=$("spk"+p.n);if(k)k.hidden=!(done||TT())}
   $("write"+p.n).hidden=noW(p.n)||!(done||(cur===p.to&&(!C.oneAtATime||checkDone(p.n)))||TT());  // C.oneAtATime opt-in (Fynn, 11-16): next question shows after the first is right
   // nav
   // "Next page" only shows while this part still has more pages to read.
