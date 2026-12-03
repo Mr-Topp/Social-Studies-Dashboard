@@ -60,7 +60,7 @@
     return { p: st.place, ph: st.ex.ph, h: st.ex.h.slice(0, HEAD_MAX), f: st.ex.f.slice(0, 3), w: st.ex.w, y: st.ex.y.slice(0, WHY_MAX) };
   }
   function joinWall() {
-    if (joined || !window.Arena || !st.hung || isTestT()) return;
+    if (joined || !window.Arena || !st.hung) return;   // Test T. joins too (to watch the wall) but never posts an exhibit
     const nm = short(st.name);
     if (!/^\S+ [A-Z]\.$/.test(nm)) return;
     joined = true;
@@ -78,7 +78,7 @@
         if (st.screen === 4) render();
       }
     });
-    window.Arena.update({ score: Object.keys(st.visits).length, stage: "exhibit", extra: exhibitData() });
+    window.Arena.update({ score: Object.keys(st.visits).length, stage: "exhibit", extra: isTestT() ? {} : exhibitData() });
   }
   function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3200); }
 
@@ -282,7 +282,7 @@
     }
     st.hung = true; save();
     try { window.classProgress && window.classProgress.poke && window.classProgress.poke(); } catch (e) {}
-    if (joined && window.Arena) window.Arena.update({ extra: exhibitData() }); else joinWall();
+    if (joined && window.Arena) window.Arena.update({ extra: isTestT() ? {} : exhibitData() }); else joinWall();
     st.justHung = true;
     go(4);
   }
@@ -433,7 +433,7 @@
         const [, scr, day] = SCREENS[i];
         if (!st.name) st.name = "Test T.";
         if (scr >= 2 && !st.place) st.place = day && day !== 1 ? "berlin" : "congo";
-        if (scr >= 4 && !st.hung) { const e = curator(st.place); st.ex = { ph: 0, h: e.ex.h, f: e.ex.f.slice(), w: 0, y: e.ex.y }; st.hung = true; }
+        if (scr >= 4 && !st.hung) { const e = curator(st.place); st.ex = { ph: 0, h: e.ex.h, f: e.ex.f.slice(), w: 0, y: e.ex.y }; st.hung = true; joinWall(); }
         if (scr === 5) { const c = curator(dayOf(day).places[0]); st.visiting = { day, key: c.key, curator: true, ex: c.ex, label: "Curator's pick · " + PL[c.ex.p].name }; }
         st.screen = scr; save(); render();
       },
