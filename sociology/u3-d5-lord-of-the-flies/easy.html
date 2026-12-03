@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord of the Flies, Retold (Easy Read) | Sociology Unit 3 Day 5</title>
+<meta name="description" content="The story of Lord of the Flies, retold as a short illustrated book. Use today's group ideas to explain how the boys split into us and them.">
+<link rel="stylesheet" href="../u3-engine/engine.css?v=20261130e2">
+<style>body{--a:#2c7a4b;--a2:#e0f4e7;--a3:#17482a}
+.bookpage .words{background:#eef7f1;border:2px solid #b9dcc6;border-radius:12px;padding:8px 12px;margin:0 0 12px;font:.95rem/1.45 system-ui,sans-serif;color:#1d2b22}
+.bookpage .words .wt{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--a3);margin-bottom:3px}
+.bookpage .words .wd{margin:2px 0}.bookpage .words .wd b{color:var(--a3)}</style>
+<script src="../../shared/assignments.js?v=20261105fb1"></script>
+<script src="../../shared/turnin.js?v=20261105fb1"></script>
+<script src="../../shared/lang.js?v=20261103c"></script>
+</head><body>
+<script>
+// Sociology Unit 3 Day 5 · Lord of the Flies, Retold (Reading) (SS.9-12.Soc.10, SS.9-12.Soc.11).
+// Fynn (11/15/26): keep the Lord of the Flies story, make it feel like reading a real book with real long text and
+// real images from online (not AI-made). William Golding's novel (1954) and Aimée de Jongh's graphic novel (2024)
+// are copyrighted with no free copy, so the plot is retold here in plain words (no text or art copied), and every
+// picture is a real photo from Wikimedia Commons with its credit and license under it.
+// Plot follows Golding: plane crash, conch, Ralph elected, Jack's choir becomes hunters; the first fire; the huts-vs-hunting
+// quarrel; face paint; the twins leave the fire to hunt and a ship passes; the "beast"; Jack's failed vote, his own tribe at
+// Castle Rock; Simon killed in the storm dance; Piggy's glasses stolen; Piggy killed; the island set on fire; the naval officer.
+// Each chapter here lists which of Golding's 12 chapters it covers, so it lines up with a real copy of the novel.
+// 11/15/26 rework: longer, more book-like chapters; questions swapped to match BOTH Day 5 decks (part 1 + "us vs. them"):
+// secondary groups, Simmel group size, Robbers Cave competition, prejudice vs. discrimination, reference groups (Soc.10),
+// in-/out-groups, groupthink, superordinate goals.
+// Pictures are saved in this page's img/ folder so a school filter can't block them (Fynn, 11-21).
+// The credit under each one still links to the original on Wikimedia Commons.
+const IMG = (file, title, by, lic, local) => ({ src: "img/" + local, page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file), title, by, lic });
+const CH = [
+  { n: 1, t: "The Shell", g: "1", w: [["conch", "a big sea shell you can blow like a horn"], ["lagoon", "calm, shallow water near a beach"], ["secondary group", "a group that forms to do a job, with a leader and members"]], img: IMG("Mvey0290.jpg", "A small Pacific island from the air", "NOAA (Ben Mieremet)", "Public domain", "p1.jpg"),
+    p: [["During a war, a plane full of British schoolboys is shot down.", "It crashes on a small island.", "There are no grown-ups anywhere.", "The oldest boys are about 12. The youngest are about 6."], ["A boy named Ralph walks out of the jungle onto the beach.", "A heavy boy with thick glasses follows him.", "He tells Ralph that kids at school called him Piggy, and he asks Ralph not to tell anyone.", "Ralph tells everyone anyway, and the name sticks."], ["In the water, the two boys find a big shell.", "It is called a conch.", "Piggy shows Ralph how to blow it like a horn.", "The sound is loud, and boys come running out of the trees.", "There are dozens of boys, and they all talk at once."], ["Then a line of choir boys marches up the beach in black cloaks.", "They came to the island as a school choir with one job, singing, and they still follow their leader's orders.", "Their leader is a tall, tough boy named Jack."], ["Jack says he should be chief because he leads the choir.", "The boys vote, and Ralph wins.", "To keep the peace, Ralph tells Jack he can still lead the choir.", "Jack decides the choir will be hunters."], ["The boys make their first rule. Whoever holds the conch gets to talk, and no one can cut them off.", "Later, Jack finds a baby pig stuck in some vines.", "He raises his knife, but he freezes, and the pig gets away.", "Jack swears that next time, he will not stop."]] },
+  { n: 2, t: "Painted Faces", g: "2 to 4", w: [["signal fire", "a smoky fire so a ship or plane will see you"], ["rivalry", "when two sides compete and each wants to win"], ["Robbers Cave", "a 1954 summer camp study. Two groups of boys became enemies once they had to compete."]], img: IMG("Sus_scrofa_-Whipsnade_Zoo,_Bedfordshire,_England_-adult_female-8a.jpg", "A wild pig", "Spencer Wright", "CC BY 2.0", "p2.jpg"),
+    p: [["Ralph has a plan.", "The boys will build huts on the beach and keep a smoky fire going on the mountain so ships can see them.", "They light the first fire with Piggy's glasses."], ["At first, even Jack wants rules.", "He says they are English, and the English do things the right way."], ["But the boys pile on too much wood.", "The fire gets out of control and burns part of the forest.", "After that, one of the little kids is missing. No one ever sees him again."], ["Days go by.", "Only Ralph and a quiet boy named Simon are still building huts.", "Everyone else would rather swim, play, or hunt with Jack."], ["Ralph and Jack start to fight.", "Ralph wants the boys to spend their time on huts and the fire.", "Jack wants them to spend it hunting for meat.", "Each one wants the other boys on his side, and only one of them can win."], ["Jack still has not killed a pig.", "So he paints his face with mud and black ash to hide from the pigs.", "He looks at himself in the water and sees a scary stranger."], ["With the paint on, he does not feel shy anymore.", "He laughs, dances, and acts wilder than ever.", "Soon the other hunters paint their faces too.", "They start to look, sound, and act like one group."]] },
+  { n: 3, t: "The Ship", g: "4", w: [["prejudice", "an unfair belief about someone because of their group or how they look (a thought)"], ["discrimination", "treating someone unfairly because of that belief (an action)"], ["asthma", "a lung problem that makes it hard to breathe"]], img: IMG("Koh_Mak_(island),_Thailand,_Palms_on_the_beach.jpg", "A tropical beach", "Vyacheslav Argenberg", "CC BY 4.0", "p3.jpg"),
+    p: [["Jack takes the hunters on a big hunt.", "He even takes the twins, Sam and Eric, who were supposed to watch the fire.", "While they are gone, the fire goes out."], ["Then Ralph sees smoke far out on the ocean.", "It is a ship.", "He runs up the mountain with Piggy behind him, but the fire is out.", "The ship sails away without seeing them."], ["The hunters come back chanting, with painted faces, carrying a dead pig.", "Jack is proud of his first kill.", "Ralph only says that they let the fire go out."], ["The bigger boys never really listen to Piggy.", "They think he is weak and useless because he is fat, wears glasses, and has asthma.", "So they leave him out of the hunts, laugh when he talks, and tell him to shut up, even when he holds the conch."], ["Piggy yells at Jack.", "Jack gets mad, hits Piggy, and knocks his glasses off.", "One of the lenses breaks.", "Now Piggy can only see well out of one eye."], ["They had a chance to go home, and the hunters threw it away for a pig.", "Jack's hunters care most about their own group winning.", "Getting rescued, which would help everyone, came second."]] },
+  { n: 4, t: "Two Tribes", g: "5 to 8", w: [["out-group", "a group you are not in and may compete with: \"them\""], ["reference group", "a group you compare yourself to, even if you're not in it"], ["parachute", "a big cloth that lets a person float down from a plane"]], img: IMG("(Ocean_view_from_Kauai_Island,_United_States)_-_DPLA_-_113107283a2e4c18a666d024f1f10319.jpg", "Rocky cliffs on an island", "Sherwin Carlquist", "CC BY 4.0", "p4.jpg"),
+    p: [["The little kids start having bad dreams about a \"beast\" on the island.", "Ralph calls a meeting, but it falls apart.", "Jack yells that the rules don't matter, and boys run off yelling into the dark."], ["Piggy is upset.", "He keeps asking what grown-ups would think if they saw the boys now.", "He tries to act the way grown-ups would, even though he is not one."], ["One night, the twins see something big and dark on the mountain.", "It is really a dead pilot hanging from his parachute, but in the dark they think it is the beast.", "Now even the big boys are scared."], ["Jack calls a meeting and asks the boys to vote Ralph out.", "No one raises a hand.", "Jack is embarrassed and angry. He walks off into the forest to start his own tribe."], ["Jack promises hunting, meat, and fun, with no rules and no chores.", "One by one, boys sneak off to join him.", "His tribe lives at a rocky cliff they call Castle Rock.", "They kill a pig and leave its head on a stick as a gift for the beast."], ["That night, painted hunters run into Ralph's camp and steal burning sticks from his fire.", "Now Ralph, Piggy, and the few boys left with them are \"the others.\"", "Jack's tribe treats them like rivals to beat, not friends to help."]] },
+  { n: 5, t: "The Storm", g: "9", w: [["groupthink", "when a group wants to agree so much that no one speaks up about a bad idea"], ["feast", "a big meal for a lot of people"], ["tide", "the ocean moving up and down the beach each day"]], img: IMG("Ficus_watkinsiana_canopy_complex_notophyll_vine_forest_Victoria_Park_Nature_Reserve_Alstonville_NSW_P1050669.jpg", "A thick rainforest", "John Robert McPherson", "CC BY-SA 4.0", "p5.jpg"),
+    p: [["Simon goes up the mountain alone.", "He finds the \"beast\" and sees it is only the dead pilot, moving in the wind.", "He frees the body and heads down to tell the others the truth."], ["Meanwhile, Jack's tribe has a big meal on the beach.", "Even Ralph and Piggy come for the meat.", "Jack sits like a king, with his face painted, and asks who will join his tribe."], ["A storm rolls in.", "As thunder cracks, the boys make a circle and dance, chanting about killing the beast.", "Ralph and Piggy join in at the edge of the circle."], ["Simon comes out of the dark forest, trying to shout the news.", "In the dark and the noise, the crowd thinks he is the beast.", "The boys rush at him and kill him.", "No one stops to think, and no one steps away from the group."], ["The ocean carries Simon's body away.", "The next day, Ralph and Piggy can barely talk about what they did.", "Piggy keeps saying it was an accident."]] },
+  { n: 6, t: "Rescue", g: "10 to 12", w: [["naval officer", "a leader in a country's navy (the military at sea)"], ["boulder", "a huge rock"], ["superordinate goal", "a goal both groups need that neither one can reach alone"]], img: IMG("Chalk_Mountain_Fire_junipers_burning_at_night.jpg", "A forest fire at night", "National Interagency Fire Center", "Public domain", "p6.jpg"),
+    p: [["Only Ralph, Piggy, and the twins are left in Ralph's group.", "One night, Jack's hunters attack their hut in the dark.", "They steal Piggy's glasses so they can make fire.", "Now Piggy can barely see."], ["Ralph, Piggy, and the twins walk to Castle Rock to get the glasses back.", "Piggy holds up the conch and asks the tribe which is better: rules, or hunting and killing.", "A boy named Roger, high up on the rocks, pushes a huge rock down.", "It hits Piggy, and he falls and dies.", "The conch smashes into pieces."], ["The tribe grabs the twins and makes them join.", "Then the hunters chase Ralph across the island like he is a pig.", "They set the forest on fire to smoke him out."], ["Ralph runs onto the beach and falls at the feet of a navy officer.", "A ship saw the giant fire.", "The officer stares at the painted, dirty boys holding sharp sticks.", "He says he thought British boys would act better than this.", "Ralph starts to cry for Piggy and for everything they lost."], ["The boys had one goal that could have saved them all: keep the signal fire going so everyone could go home.", "In the end, they were rescued because of a fire set to hunt a boy."]] }
+];
+// 11-30 (review fix): "prove it" taps marked sentences wrong that the hint itself describes ("Jack gets angry, hits
+// Piggy..." for what the boys DO; "The boys rush at him and kill him." for what the whole crowd does). also = other
+// sentences that prove it too. They count when tapped ([+ +] in the engine); the proof line sent to the teacher still quotes `proof`.
+function page(n, proof, also) {
+  const c = CH[n - 1], i = c.img;
+  const mark = (s, key) => [].concat(proof).includes(key) ? "[[" + s + "]]" : [].concat(also || []).includes(key) ? "[+" + s + "+]" : "{{" + s + "}}";
+  const body = c.p.map((para, pi) => "<p>" + para.map((s, si) => mark(s, pi + "," + si)).join(" ") + "</p>").join("");
+  return `<div class="bookpage"><figure><img src="${i.src}" alt="${i.title}" loading="lazy"><figcaption>Photo: ${i.title}. By ${i.by}, <a href="${i.page}" target="_blank" rel="noopener">${i.lic}, Wikimedia Commons</a>. (A real place or thing, not art from the book.)</figcaption></figure>
+    <p class="chap">Chapter ${c.n} of 6 · the novel's chapter${c.g.includes(" ") ? "s" : ""} ${c.g}</p><h3>${c.t}</h3><div class="words"><b class="wt">📘 Words to know</b>${c.w.map(x => `<div class="wd"><b>${x[0]}</b>: ${x[1]}</div>`).join("")}</div>${body}<p class="pg">— ${c.n} —</p></div>`;
+}
+window.U3GAME = {
+  // READING SUPPORT version (Fynn, 12-03): same story, same 9 questions and right answers, same proof sentences,
+  // same written answer and turn-in. Easier words and shorter sentences (about a 2nd-3rd grade reading level).
+  key: "soc-u3-d5-lord-of-the-flies-easy-v1",
+  pace: 250, minRead: 5, wrongLocks: [3, 5, 8, 10], readBook: 5,
+  assignmentId: "soc-u3-d5-lord-of-the-flies",
+  title: "Sociology · Unit 3 · Day 5 · Lord of the Flies, Retold (Reading)",
+  standard: "SS.9-12.Soc.10, SS.9-12.Soc.11",
+  stdText: [["SS.9-12.Soc.10", "Explain the process of the social construction of the self."], ["SS.9-12.Soc.11", "Explain the social construction of groups and their impact on the life chances of individuals."]],
+  brand: "LORD OF THE FLIES",
+  eyebrow: "Sociology · Unit 3 · Day 5 · Reading",
+  titleHtml: "LORD OF THE FLIES<small>the story, retold in six chapters</small>",
+  hook: "A plane crashes. A group of boys lands on an island with no adults. Watch one group turn into two, and then into enemies.",
+  chips: ["🐚 The conch", "🎨 Painted faces", "🔥 The fire", "⚔️ Two tribes"],
+  tiles: ["📖 <b>6</b> short chapters", "✓ <b>9</b> questions", "🔎 Prove every answer", "✍️ <b>1</b> short answer", "⏱ <b>40</b> min"],
+  book: "📖 This is the story of the novel <b>Lord of the Flies</b> by William Golding (1954), told in easy words. The pictures are real photos, not art from the book. Heads up: some parts are violent.",
+  goal: "Explain how groups change the way people act, and how \"us vs. them\" starts.",
+  how: ["Read one chapter. It's short.", "Answer the question. Then tap the sentence that proves it.", "Write one answer and turn it in."],
+  startLabel: "Open the book",
+  stepWord: "Step",
+  steps: [
+    { kind: "q", id: "f1", label: "Ch. 1: the choir is a secondary group", std: "Soc.11", kicker: "Chapter 1", title: "The Shell", left: page(1, "3,1", ["3,2"]),
+      tag: "Use the idea", q: "When Jack's choir lands on the island, what kind of group is it?",
+      choices: ["A secondary group: formed for a job, with a leader", "A primary group: close friends who care about each other", "An aggregate: strangers in one place who don't talk", "A category: people who share a trait but never meet"], answer: 0,
+      proof: "Tap the sentence that shows what holds the choir together.", proofHint: "Look for the choir's job and who they follow.",
+      why: "The choir formed to do a job (singing). It has a leader and members. That's a secondary group. Watch it change into something much stronger.",
+      hint: "Is the choir held together by close friendship, or by a job and a leader?" },
+    { kind: "q", id: "f2p", label: "Ch. 1: Piggy's nickname (looking-glass self)", std: "Soc.10", kicker: "Chapter 1 · Use the idea", title: "A name that sticks", left: page(1, "1,2"), samePage: true,
+      tag: "Use the idea", q: "Piggy begs Ralph not to tell anyone his nickname. Which idea from class explains why he cares so much?",
+      choices: ["Looking-glass self: he pictures how the boys judge him", "The \"I\": he does what he wants right now, no matter what", "Groupthink: he hides his doubts so the group agrees", "Prejudice: he has an unfair belief about the other boys"], answer: 0,
+      proof: "Tap the sentence that shows Piggy worried about his nickname.", proofHint: "Find what Piggy asks Ralph.",
+      why: "Piggy knows how kids at school judged him. He can picture these boys doing the same. That's the looking-glass self. When Ralph tells everyone, the name sticks.",
+      hint: "He's worried about what the other boys will think of him. Which idea is about that?" },
+    { kind: "q", id: "f3", label: "Ch. 2: competition starts a rivalry (Robbers Cave)", std: "Soc.11", kicker: "Chapter 2", title: "Painted Faces", left: page(2, "4,3"),
+      tag: "Use the idea", q: "At Robbers Cave, two groups of boys became enemies when they competed for prizes only one group could win. What starts the fight between Ralph and Jack?",
+      choices: ["Each wants the boys' time for his own plan", "Piggy tells the boys to stop listening to Jack", "The boys vote to split the island in half", "Jack's hunters came from a different school"], answer: 0,
+      proof: "Tap the sentence that shows only one of them can win.", proofHint: "Find the sentence where both of them want the same thing.",
+      why: "Ralph and Jack both want the same prize: the other boys. Like at Robbers Cave, when only one side can win, people turn into rivals.",
+      hint: "What do Ralph and Jack BOTH want that only one of them can have?" },
+    { kind: "q", id: "f4i", label: "Ch. 3: in-group first", std: "Soc.11", kicker: "Chapter 3 · Use the idea", title: "The Ship", left: page(3, "5,1", ["5,0", "5,2"]),
+      tag: "Use the idea", q: "The twins leave the fire to hunt with Jack, and a ship sails past. Which idea explains their choice?",
+      choices: ["In-group loyalty: the hunters' win came before rescue", "Groupthink: the boys voted to let the fire go out", "Prejudice: the hunters thought the fire was Piggy's job", "Primary group: the hunters cared for each other"], answer: 0,
+      proof: "Tap the sentence that shows what the hunters care about most.", proofHint: "Look near the end of the chapter for what the hunters put first.",
+      why: "The hunters put their own group's win ahead of what would help everyone. Loyalty to your in-group (\"us\") can make you forget the bigger group.",
+      hint: "What did the hunters care about more than the fire?" },
+    { kind: "q", id: "f4b", label: "Ch. 3: prejudice vs. discrimination", std: "Soc.11", kicker: "Chapter 3 · Use the idea", title: "How they treat Piggy", left: page(3, "3,2", ["3,0", "4,1"]), samePage: true,
+      tag: "Use the idea", q: "Prejudice is a thought. Discrimination is an action. Which one shows discrimination against Piggy?",
+      choices: ["They leave him out of hunts and tell him to shut up", "They think he is weak and useless because of his looks", "They believe he can't keep up because he has asthma", "They see him as different from the bigger boys"], answer: 0,
+      proof: "Tap the sentence that shows what the boys DO to Piggy.", proofHint: "Find actions, not thoughts. What do the boys actually do?",
+      why: "Thinking Piggy is useless is prejudice (a thought). Leaving him out and telling him to shut up is discrimination (an action). The thought leads to the action.",
+      hint: "One choice is a thought in the boys' heads. Which one is something they actually do?" },
+    { kind: "q", id: "f5", label: "Ch. 4: out-group", std: "Soc.11", kicker: "Chapter 4", title: "Two Tribes", left: page(4, "5,2", ["5,0", "5,1"]),
+      tag: "Use the idea", q: "After the split, how do Jack's hunters see Ralph's group?",
+      choices: ["As an out-group: \"them,\" a group to beat", "As their primary group: close and caring", "As a reference group they want to copy", "As an aggregate: people they barely notice"], answer: 0,
+      proof: "Tap the sentence that shows how Jack's tribe treats Ralph's group.", proofHint: "Look at how Jack's tribe acts toward Ralph's boys.",
+      why: "Out-group. One island, two groups. Now it's \"us\" vs. \"them.\"",
+      hint: "Are the hunters still part of Ralph's group? How do they treat it?" },
+    { kind: "q", id: "f5g", label: "Ch. 4: grown-ups in Piggy's head (generalized other)", std: "Soc.10", kicker: "Chapter 4 · Use the idea", title: "What would grown-ups think?", left: page(4, "1,2", ["1,1"]), samePage: true,
+      tag: "Use the idea", q: "No grown-ups are on the island. But Piggy still acts the way grown-ups would want. Which idea from Mead is this?",
+      choices: ["Generalized other: what society expects of him", "The \"I\": doing what he wants right now", "The play stage: trying one role, then another", "Groupthink: hiding doubts so the group agrees"], answer: 0,
+      proof: "Tap the sentence that shows Piggy acting the way grown-ups would.", proofHint: "Look for how Piggy tries to act.",
+      why: "Piggy carries grown-ups' rules in his head, even with no grown-up around. Mead called that the generalized other: what society expects of you.",
+      hint: "Is anyone watching Piggy? Whose rules is he following anyway?" },
+    { kind: "q", id: "f6", label: "Ch. 5: no one stops it (groupthink)", std: "Soc.11", kicker: "Chapter 5", title: "The Storm", left: page(5, "3,3", ["2,1", "2,2", "3,1", "3,2"]),
+      tag: "Use the idea", q: "Why doesn't anyone stop the attack on Simon?",
+      choices: ["Caught up in the group, no one stands apart.", "The boys planned the attack days ahead.", "Simon broke the conch rule, so he was punished.", "Ralph told the hunters to go after Simon."], answer: 0,
+      proof: "Tap the sentence that shows the group taking over.", proofHint: "Look at what the whole crowd does, not just one boy.",
+      why: "In the crowd and the chanting, no one breaks away from the group. Like groupthink, going along with the group wins over stopping to think.",
+      hint: "Was this a plan, or did it happen in the middle of the crowd?" },
+    { kind: "q", id: "f7", label: "Ch. 6: shared goal (Robbers Cave)", std: "Soc.11", kicker: "Chapter 6", title: "Rescue", left: page(6, "4,0"),
+      tag: "Use the idea", q: "At Robbers Cave, the fighting stopped when both groups had to work on goals they could not reach alone. Which island goal could have worked like that?",
+      choices: ["Keeping the fire going so all could go home", "Letting the hunters compete to kill the most pigs", "Splitting the island between the two tribes", "Picking a new chief every time a vote went badly"], answer: 0,
+      proof: "Tap the sentence that names the goal that could have saved them all.", proofHint: "Look for a goal every boy needed.",
+      why: "Rescue was a goal every boy needed, and no group could reach it alone. That's called a superordinate goal.",
+      hint: "At Robbers Cave, the goals were ones BOTH groups needed and neither could do alone." }
+  ],
+  end: {
+    kicker: "The island", title: "How one group became two",
+    html: () => `<div class="cards3">
+        <div class="mini"><b>🐚 Piggy's name</b><span>How others judge you shapes how you see yourself</span></div>
+        <div class="mini"><b>🐗 The hunt</b><span>Fighting for one prize makes rivals</span></div>
+        <div class="mini"><b>⚔️ The split</b><span>In-group vs. out-group</span></div>
+        <div class="mini"><b>🔥 The fire</b><span>The shared goal they dropped</span></div></div>
+      <p class="bigidea">Groups can make us loyal and brave. They can also make "them" look like enemies. <b>Shared goals pull people back together.</b></p>`
+  },
+  write: {
+    id: "w1", short: "How a group changed the boys + a shared goal", heading: "Explain the island",
+    label: "Pick Jack's hunters or Ralph's group. Explain WHY being in that group changed how the boys acted. Give one moment from the story. Then name a shared goal that could have ended the fight, and why.",
+    help: "Pick a chapter: The Shell, Painted Faces, The Ship, Two Tribes, The Storm, or Rescue.",
+    stem: "Being part of ___ changed how the boys acted because ___. For example, ___. A shared goal that could have helped is ___, because ___.",
+    min: 90, more: "Use a real moment from the story.",
+    mustAll: [{ words: ["jack", "ralph", "piggy", "simon", "hunter", "tribe", "conch", "fire", "paint", "dance", "island"], msg: "Use a moment from the story. Name Jack, Ralph, the hunters, the conch, the fire, or the dance." },
+              { words: ["goal", "rescue", "fire", "together", "both", "everyone"], msg: "Name a shared goal both groups needed." },
+              { words: ["because", "since"], msg: "Say why. Use the word \"because.\"" }]
+  }
+};
+</script>
+<script src="../u3-engine/engine.js?v=20261130t1"></script>
+</body></html>
