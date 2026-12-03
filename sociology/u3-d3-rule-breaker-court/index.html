@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rule Breaker Court | Sociology Unit 3 Day 3</title>
-<meta name="description" content="Six real rule-breakers. You are the judge. Use deviance, sanctions, and the theories to rule on each case.">
-<link rel="stylesheet" href="../u3-engine/engine.css?v=20261130e2">
+<meta name="description" content="Eight real rule-breakers. You are the judge. Use deviance, sanctions, and the theories to rule on each case, then prove it from the case file.">
+<link rel="stylesheet" href="../u3-engine/engine.css?v=20261203v">
 <style>body{--a:#5b3fb8;--a2:#ece6ff;--a3:#33207a}
 /* Fits one Chromebook screen (Fynn, 11-22): once the ruling is right, the other choices fold away so "what happened next" and Next stay in view. */
 .choices:has(.choice.right) .choice:not(.right){display:none}
+/* 12-03: case files are longer now (Fynn: "too easy"), so the text is a touch smaller and tighter. */
+.fact{font-size:1.04rem;line-height:1.42;margin:0 0 7px}
 @media (min-width:761px) and (max-height:830px){
   .scene{padding:10px 18px 12px;margin-top:4px}.scene h2{font-size:1.35rem;margin:0 0 6px}
-  .panel{padding:10px 14px}.who{margin-bottom:4px}.fact{font-size:1.04rem;margin:6px 0}
+  .panel{padding:10px 14px}.who{margin-bottom:4px}.who .icon{width:52px;height:52px;font-size:36px}.fact{font-size:.99rem;margin:0 0 5px}
   .qbox .qt{font-size:1.08rem;margin:4px 0 6px}.choice{padding:7px 10px;font-size:.98rem}
   .reveal{margin-top:6px;padding:6px 10px}.rowend{margin-top:6px}
 }
@@ -19,11 +21,16 @@
 </head><body>
 <script>
 // Sociology Unit 3 Day 3 · Rule Breaker Court (SS.9-12.Soc.4, SS.9-12.Soc.9) · Fynn picked this 11/14/26.
-// Uses only Day 3 slide ideas: deviance is relative, sanctions (formal/informal, positive/negative),
-// Merton's strain theory, Sutherland's differential association, Becker's labeling theory, stigma.
+// 12-03 (Fynn: "the readings are too easy, make them prove it from the text"): every case file is now a short
+// article where EVERY sentence can be tapped, so the proof means finding the one sentence that backs the ruling.
+// Added Case 2 Milgram (on the Day 3 slides) and Case 4 Anna Delvey. Added the 📘 Vocab tab (Day 3 slide words).
+// Uses only Day 3 slide ideas: deviance is relative, sanctions (formal/informal, positive/negative), obedience (Milgram),
+// Merton's strain theory, Sutherland's differential association, Becker's labeling theory, stereotype, stigma.
 // Real cases: Rosa Parks (1955, fined $10 + $4 court costs; Browder v. Gayle 1956; Congressional Gold Medal 1999);
-// 2019 college admissions scandal (Lori Loughlin, $500,000, USC rowing, 2 months in prison, 2020);
-// the 2022 TikTok Kia/Hyundai theft trend (free anti-theft software update, 2023); "devious licks" (Sept 2021);
+// Milgram, Yale 1961 (26 of 40 to 450 volts; with two fake partners who quit, 4 of 40);
+// 2019 college admissions scandal (Lori Loughlin, $500,000, USC rowing, Rick Singer, 2 months in prison, 2020);
+// Anna Sorokin "Anna Delvey" (guilty April 2019, 4-12 years, restitution ~$199,000; Netflix paid $320,000; DWTS 2024 with ankle monitor);
+// the 2022 TikTok Kia/Hyundai theft trend (no immobilizer; free anti-theft software update, 2023); "devious licks" (Sept 2021);
 // Frances Haugen (Facebook documents, Senate testimony Oct 5, 2021); Devah Pager's 2003 Milwaukee job study.
 window.U3GAME = {
   key: "soc-u3-d3-rule-breaker-court-v1",
@@ -34,82 +41,130 @@ window.U3GAME = {
   stdText: [["SS.9-12.Soc.4", "Explain the sociological theories that are the basis of sociology."], ["SS.9-12.Soc.9", "Describe the process of socialization across the life course."]],
   brand: "⚖️ RULE BREAKER COURT",
   eyebrow: "Sociology · Unit 3 · Day 3",
-  titleHtml: "⚖️ RULE BREAKER COURT<small>You are the judge. Six real cases.</small>",
-  hook: "A civil rights hero. A TV star. Kids on TikTok. They all broke a rule. Now you rule on them.",
-  chips: ["🚌 1955", "🎓 2019", "🚗 2022", "📱 2021"],
-  tiles: ["📁 <b>6</b> real case files", "⚖️ <b>6</b> rulings", "🔎 Prove every ruling", "🔮 <b>1</b> prediction", "✍️ <b>1</b> short answer", "⏱ <b>20</b> min"],
+  titleHtml: "⚖️ RULE BREAKER COURT<small>You are the judge. Eight real cases.</small>",
+  hook: "A civil rights hero. A fake heiress. A shock machine. Kids on TikTok. They all broke a rule. Now you rule on them.",
+  chips: ["🚌 1955", "⚡ 1961", "👜 2019", "🚗 2022"],
+  tiles: ["📁 <b>8</b> real case files", "⚖️ <b>8</b> rulings", "🔎 Prove every ruling", "🔮 <b>1</b> prediction", "✍️ <b>1</b> short answer", "⏱ <b>30</b> min"],
   goal: "Explain why people break norms, how society reacts, and why deviance depends on time and place.",
-  how: ["Read the case file. It's short and it's real.", "Make your ruling with today's ideas. Then prove it: tap the words in the case file that back you up.", "See what really happened. Then write one answer and turn it in."],
+  how: ["Read the whole case file. Every sentence matters.", "Make your ruling. Then prove it: tap the ONE sentence in the case file that backs you up.", "Stuck on a word? Open the 📘 Vocab tab on the side. Then write one answer and turn it in."],
   startLabel: "Open the first case",
   stepWord: "Step",
+  vocab: [
+    { t: "Norm", d: "A rule for how people are expected to act in a group." },
+    { t: "Deviance", d: "Breaking a social norm. It is not always a crime, and it is not always bad." },
+    { t: "Deviance is relative", d: "Whether an act counts as deviant depends on the time, the place, and who is judging.", ex: "Yelling is deviant in a library but normal at a football game." },
+    { t: "Sanction", d: "A reaction that rewards or punishes behavior." },
+    { t: "Positive vs. negative sanction", d: "Positive = a reward. Negative = a punishment." },
+    { t: "Informal sanction", d: "Comes from everyday people.", ex: "A dirty look, a laugh, or a like." },
+    { t: "Formal sanction", d: "Comes from an official group.", ex: "A speeding ticket, a suspension, a diploma, or a raise." },
+    { t: "Obedience", d: "Following orders from someone in authority.", ex: "Milgram's 1961 shock study at Yale." },
+    { t: "Strain theory (Merton)", d: "People who can't reach their goals the fair way find another way." },
+    { t: "Conformity", d: "Strain response: keep the goal and follow the rules anyway." },
+    { t: "Innovation", d: "Strain response: keep the goal but break the rules to reach it.", ex: "Copying answers to pass." },
+    { t: "Retreatism", d: "Strain response: give up on the goal AND the rules." },
+    { t: "Rebellion", d: "Strain response: reject the goal and the rules, and push for new ones." },
+    { t: "Differential association (Sutherland)", d: "People learn to break rules from the people around them.", ex: "Friends who skip every Friday make skipping feel normal." },
+    { t: "Labeling theory (Becker)", d: "A group decides what counts as deviant. Once a label sticks, people may start to live up to it.", ex: "A kid called a \"troublemaker\" starts acting like one." },
+    { t: "Stereotype", d: "A belief that everyone in a group is the same.", ex: "\"All teens are lazy.\"" },
+    { t: "Stigma", d: "Shame or rejection aimed at someone seen as different." }
+  ],
   steps: [
     { kind: "q", id: "c1", label: "Rosa Parks: why deviant", std: "Soc.9", kicker: "Case 1 · Montgomery, Alabama · 1955", title: "The bus seat",
       left: `<div class="who"><span class="icon">🚌</span><div><b><span class="real">REAL</span>Rosa Parks</b><span>December 1, 1955</span></div></div>
-        <p class="fact">{{In 1955,}} [[a Montgomery law made Black riders give up bus seats to white riders.]]</p>
-        <p class="fact">{{The driver told Rosa Parks to move.}} {{She <b>said no</b> and stayed in her seat.}}</p>`,
-      proof: "Tap the words that show the norm she broke.", proofHint: "Which words name the rule of that time and place?",
+        <p class="fact">{{In 1955, the city of Montgomery, Alabama, had a law about its buses.}} [[Black riders had to give up their seats to white riders when the front of the bus filled up.]] {{Breaking that law could get you arrested.}}</p>
+        <p class="fact">{{Rosa Parks was riding home from her job as a seamstress.}} {{The driver told her and three other Black riders to move.}} {{The other three got up.}} {{Parks <b>stayed in her seat</b>.}}</p>
+        <p class="fact">{{The driver called the police, and they arrested her.}} {{Today, schools across the country teach her story as an act of courage.}}</p>`,
+      proof: "Prove it: tap the ONE sentence that states the norm she broke.", proofHint: "Not what she did. Find the sentence that states the rule itself.",
       tag: "Your ruling", q: "Today she's a hero. So why do sociologists still call what she did deviance?",
       choices: ["She broke a norm of her time and place.", "She hurt the other riders on the bus.", "Deviance means any act that is bad.", "She broke a rule that is still law today."], answer: 0,
       why: "Deviance is breaking a social norm. It isn't always bad. Whether it counts depends on the time and place.",
       hint: "Deviance is breaking a norm. It doesn't have to hurt anyone.",
       revealTitle: "What happened next",
-      reveal: "She was arrested and fined $10 plus $4 in court costs. That's a <b>formal negative sanction</b>. In 1999, Congress gave her its Gold Medal, a <b>formal positive sanction</b>. Same act, different time." },
+      reveal: "She was fined $10 plus $4 in court costs. That's a <b>formal negative sanction</b>. In 1999, Congress gave her its Gold Medal, a <b>formal positive sanction</b>. Same act, different time." },
     { kind: "pick", id: "v1", label: "Prediction: the bus law", kicker: "Case 1 · Your prediction", title: "What happens to the rule?", tag: "Your prediction", note: "Make your best guess. Then see what really happened.",
       left: `<p class="fact">Howard Becker said groups "create deviance by making the rules."</p><p class="fact">Montgomery made the rule. Rosa Parks broke it.</p>`,
       q: "Predict: what happened to that bus law after her arrest?",
       options: ["It stayed the law for decades.", "The Supreme Court struck it down.", "The city just stopped enforcing it."],
       afterTitle: "What really happened",
       after: "Her arrest started the Montgomery Bus Boycott. In 1956, the Supreme Court ruled that bus segregation broke the Constitution. Breaking a norm can push society to change it." },
-    { kind: "q", id: "c2", label: "College scandal: strain theory", std: "Soc.4", kicker: "Case 2 · Los Angeles · 2019", title: "The fake rowers",
-      left: `<div class="who"><span class="icon">🎓</span><div><b><span class="real">REAL</span>Lori Loughlin</b><span>Actress, Full House</span></div></div>
-        <p class="fact">{{Loughlin and her husband}} {{wanted their daughters to get into USC, a top college.}}</p>
-        <p class="fact">[[They paid <b>$500,000</b> to get the girls in as rowing team recruits. <b>Neither daughter rowed.</b>]]</p>`,
-      proof: "Tap the words that show them breaking the rules to reach the goal.", proofHint: "The goal is a top college. Which words show the illegal way they tried to get there?",
+    { kind: "q", id: "c7", label: "Milgram: who broke the norm", std: "Soc.9", kicker: "Case 2 · New Haven, Connecticut · 1961", title: "The shock machine",
+      left: `<div class="who"><span class="icon">⚡</span><div><b><span class="real">REAL</span>Stanley Milgram's study</b><span>Yale University, 1961</span></div></div>
+        <p class="fact">{{Men came to a Yale lab for what they were told was a memory study.}} {{Each one had to give a "learner" an electric shock for every wrong answer.}} {{The shocks went up 15 volts at a time, all the way to <b>450 volts</b>.}}</p>
+        <p class="fact">{{The learner was an actor, and the shocks were fake.}} {{The volunteers didn't know that.}} {{When they wanted to stop, a man in a gray lab coat told them, "The experiment requires that you continue."}}</p>
+        <p class="fact">{{26 of the 40 men kept going to the very last switch.}} [[The other 14 stopped before the end and told the man in the lab coat no.]]</p>`,
+      proof: "Prove it: tap the ONE sentence that shows people breaking the lab's norm.", proofHint: "In this lab, obeying was normal. Find the sentence about the people who didn't.",
+      tag: "Your ruling", q: "Inside that lab, everyone was expected to obey. So who was breaking the norm?",
+      choices: ["The men who refused to keep going.", "The men who went all the way to 450.", "The actor who kept giving wrong answers.", "The man in the coat giving the orders."], answer: 0,
+      why: "Deviance is relative. In that room, obeying was the norm, so the men who said no were the deviant ones. Most of us would call them right.",
+      hint: "Deviance means breaking what is expected in that place. What did the man in the coat expect?",
+      revealTitle: "What Milgram found next",
+      reveal: "Milgram ran it again with two fake partners who quit first. This time only <b>4 of 40</b> obeyed to the end. Breaking a rule is easier when someone goes first. Today's ethics rules would not allow the study as he ran it." },
+    { kind: "q", id: "c2", label: "College scandal: strain theory", std: "Soc.4", kicker: "Case 3 · Los Angeles · 2019", title: "The fake rowers",
+      left: `<div class="who"><span class="icon">🎓</span><div><b><span class="real">REAL</span>Lori Loughlin</b><span>Actress, <i>Full House</i></span></div></div>
+        <p class="fact">{{Lori Loughlin and her husband wanted their two daughters to go to USC, a top college in Los Angeles.}} {{Getting in is hard. USC turns down most students who apply.}}</p>
+        <p class="fact">{{The parents hired a college admissions helper named Rick Singer.}} [[They paid <b>$500,000</b> to get the girls in as rowing team recruits, even though <b>neither girl rowed</b>.]] [+The girls posed on rowing machines for photos sent to the school.+]</p>
+        <p class="fact">{{Both daughters got in.}} {{Many other rich families had paid Singer too.}}</p>`,
+      proof: "Prove it: tap the ONE sentence that shows them breaking the rules to reach the goal.", proofHint: "The goal is a top college. Find the sentence that shows the dishonest way they got there.",
       tag: "Your ruling", q: "In Merton's strain theory, which response fits the parents?",
       choices: ["Innovation: kept the goal, broke the rules.", "Conformity: kept the goal, followed the rules.", "Retreatism: gave up the goal and the rules.", "Rebellion: swapped in a new goal and new rules."], answer: 0,
       why: "Innovation. The goal (a top college) stayed the same. They just used an illegal way to get there.",
       hint: "Did they keep the goal of a top college? Did they follow the rules?",
       revealTitle: "What happened next",
       reveal: "In 2020 Loughlin pleaded guilty and spent 2 months in prison. That's a <b>formal negative sanction</b>. More than 50 people were charged in the scandal." },
-    { kind: "q", id: "c3", label: "Kia challenge: differential association", std: "Soc.4", kicker: "Case 3 · Cities across the U.S. · 2022", title: "The car-theft videos",
+    { kind: "q", id: "c8", label: "Anna Delvey: labeling theory", std: "Soc.4", kicker: "Case 4 · New York City · 2013–2019", title: "The fake heiress",
+      left: `<div class="who"><span class="icon">👜</span><div><b><span class="real">REAL</span>Anna Sorokin, "Anna Delvey"</b><span>Born in Russia, moved to Germany as a teen</span></div></div>
+        <p class="fact">{{In New York, Anna Sorokin called herself <b>Anna Delvey</b>.}} {{She told people she was a rich German heiress with millions waiting for her.}} {{She lived in fancy hotels and tried to get a <b>$22 million</b> loan with fake bank papers.}}</p>
+        <p class="fact">{{In 2019, a jury found her guilty of cheating banks and hotels out of about $200,000.}} {{She was sentenced to 4 to 12 years in prison.}}</p>
+        <p class="fact">{{After prison, she did not hide from the name.}} [[She sold her art as "Anna Delvey," the famous scammer, and went on <i>Dancing with the Stars</i> wearing her ankle monitor.]] {{Netflix had already paid her $320,000 for her story.}}</p>`,
+      proof: "Prove it: tap the ONE sentence that shows her living up to her label.", proofHint: "Skip the crimes. Find what she DID with the scammer name after prison.",
+      tag: "Your ruling", q: "What she did after prison fits which theory best?",
+      choices: ["Labeling theory: she lived up to her label.", "Strain theory: she gave up on money as a goal.", "Differential association: learned it from cellmates.", "Conformity: she followed every rule after prison."], answer: 0,
+      why: "Labeling theory. Once the \"scammer\" label stuck, she made it who she was, and even sold it.",
+      hint: "After prison, did she drop the \"fake heiress\" name or use it?",
+      revealTitle: "Look closer",
+      reveal: "Before prison, her lies fit <b>strain theory: innovation</b>. She kept the goal (a rich life) and broke the rules to get it. Prison was a <b>formal negative sanction</b>. The fans and fame after were more like an <b>informal positive sanction</b>." },
+    { kind: "q", id: "c3", label: "Kia challenge: differential association", std: "Soc.4", kicker: "Case 5 · Cities across the U.S. · 2022", title: "The car-theft videos",
       left: `<div class="who"><span class="icon">🚗</span><div><b><span class="real">REAL</span>The "Kia Boys" trend</b><span>TikTok, 2022</span></div></div>
-        <p class="fact">{{Videos spread online showing how to start some Kia and Hyundai cars <b>with a USB cable</b>.}} {{Many were made by teens.}}</p>
-        <p class="fact">[[Kids learned the trick from the videos and from friends who were doing it.]] {{<b>Thefts of those cars shot up.</b>}}</p>`,
-      proof: "Tap the words that show who the kids learned it from.", proofHint: "Sutherland says you learn deviance from people around you. Which words say who taught them?",
+        <p class="fact">{{In 2022, videos spread online showing how to start some Kia and Hyundai cars <b>with a USB cable</b>.}} {{Many of those cars were built without a part that stops thieves from starting the engine.}}</p>
+        <p class="fact">[[Teens learned the trick from the videos and from friends who were already doing it.]] {{Some posted their own joyrides to show off.}} {{<b>Thefts of those cars shot up</b> in cities across the country.}}</p>
+        <p class="fact">{{Car owners sued the companies for making cars that were too easy to steal.}}</p>`,
+      proof: "Prove it: tap the ONE sentence that shows where the teens learned it.", proofHint: "Sutherland's theory is about WHO teaches you. Find the sentence that names who taught them.",
       tag: "Your ruling", q: "Which theory best explains how these teens learned to steal cars?",
       choices: ["Differential association: learned from people around them.", "Strain theory: no fair way to a job, so they stole.", "Labeling theory: stole after being called criminals.", "Conformity: followed norms most of society shares."], answer: 0,
       why: "Differential association (Sutherland): you learn deviance from the people around you, the same way you learn anything else.",
       hint: "Look at where they learned it: the videos and the kids making them.",
       revealTitle: "What happened next",
       reveal: "Police arrested many teens: <b>formal negative sanctions</b>. In 2023, Kia and Hyundai gave owners a free software update to stop the trick." },
-    { kind: "q", id: "c4", label: "Devious licks: sanction type", std: "Soc.9", kicker: "Case 4 · Schools everywhere · 2021", title: "Devious licks",
+    { kind: "q", id: "c4", label: "Devious licks: sanction type", std: "Soc.9", kicker: "Case 6 · Schools everywhere · 2021", title: "Devious licks",
       left: `<div class="who"><span class="icon">📱</span><div><b><span class="real">REAL</span>"Devious licks"</b><span>TikTok, September 2021</span></div></div>
-        <p class="fact">{{Students filmed themselves stealing or wrecking things from school bathrooms,}} {{like <b>soap dispensers</b>.}}</p>
-        <p class="fact">{{They posted the videos.}} [[Some got <b>millions of views and likes</b>,]] {{so more kids did it.}}</p>`,
-      proof: "Tap the words that show the sanction.", proofHint: "A sanction is a reaction from other people. Which words show how people reacted online?",
+        <p class="fact">{{In September 2021, a TikTok trend called "devious licks" took off.}} {{Students filmed themselves stealing or wrecking things from school bathrooms, like <b>soap dispensers</b>, mirrors, and sinks.}}</p>
+        <p class="fact">[[The videos got <b>millions of views and likes</b>.]] {{Each new video made other kids want to top it.}} {{Some schools had to lock their bathrooms.}}</p>
+        <p class="fact">{{Principals suspended students who got caught.}}</p>`,
+      proof: "Prove it: tap the ONE sentence that shows the informal positive sanction.", proofHint: "Informal = everyday people. Positive = a reward. Find that sentence, not the school's reaction.",
       tag: "Your ruling", q: "The likes and views those videos got are what kind of sanction?",
       choices: ["Informal positive: everyday people rewarding the act.", "Formal positive: an official group rewarding the act.", "Informal negative: everyday people punishing the act.", "Formal negative: an official group punishing the act."], answer: 0,
       why: "Informal positive. Likes come from regular people, not an official group, and they reward the behavior.",
       hint: "Do likes come from an official group or regular people? Do they reward or punish?",
       revealTitle: "What happened next",
-      reveal: "Schools suspended students: a <b>formal negative sanction</b>. TikTok took down the videos. So the same act got a reward from peers online and a punishment from school." },
-    { kind: "q", id: "c5", label: "Frances Haugen: labeling theory", std: "Soc.4", kicker: "Case 5 · Washington, D.C. · 2021", title: "The Instagram files",
+      reveal: "The suspensions were a <b>formal negative sanction</b>. TikTok took down the videos. So the same act got a reward from peers online and a punishment from school." },
+    { kind: "q", id: "c5", label: "Frances Haugen: labeling theory", std: "Soc.4", kicker: "Case 7 · Washington, D.C. · 2021", title: "The Instagram files",
       left: `<div class="who"><span class="icon">📂</span><div><b><span class="real">REAL</span>Frances Haugen</b><span>Worked at Facebook, which owns Instagram</span></div></div>
-        <p class="fact">{{Haugen <b>copied thousands of secret company pages</b>}} {{and gave them to reporters and Congress.}} {{That broke her company's rules.}}</p>
-        <p class="fact">{{The pages showed Facebook's own research:}} {{Instagram made some teen girls <b>feel worse about their bodies</b>.}}</p>
-        <p class="fact">[[Senators called her a hero. Facebook called her a rule-breaker.]]</p>`,
-      proof: "Tap the words that show one act getting two different names.", proofHint: "Which words show two groups naming the same act in two ways?",
-      tag: "Your ruling", q: "Same act, hero to some and rule-breaker to others. Which theory explains that?",
+        <p class="fact">{{In 2021, Haugen <b>copied thousands of secret company pages</b> and gave them to reporters and Congress.}} {{That broke her company's rules.}}</p>
+        <p class="fact">{{The pages showed Facebook's own research.}} {{It found Instagram made some teen girls <b>feel worse about their bodies</b>.}} {{Haugen said the public had a right to know.}}</p>
+        <p class="fact">[[Senators from both parties praised her, while Facebook's boss said she was painting a "false picture" of the company.]]</p>`,
+      proof: "Prove it: tap the ONE sentence that shows one act getting two different labels.", proofHint: "Find the sentence where two different groups judge the same act.",
+      tag: "Your ruling", q: "Same act: praised by some, attacked by others. Which theory explains that?",
       choices: ["Labeling theory: deviance depends on who is naming it.", "Differential association: she learned it from coworkers.", "Strain theory: she had no fair way to reach her goal.", "Conformity: she did what her work group expected."], answer: 0,
       why: "Labeling theory (Becker). The act didn't change. What changed was who was doing the labeling.",
-      hint: "One act, two names. Which theory is about the names people give an act?",
+      hint: "One act, two reactions. Which theory is about the labels people put on an act?",
       revealTitle: "What happened next",
-      reveal: "She testified to the U.S. Senate on October 5, 2021. Senators from both parties thanked her. Facebook said she was taking its research out of context. That's the point: <b>deviance is relative</b>. It depends on who is judging." },
-    { kind: "q", id: "c6", label: "Criminal record study: stigma", std: "Soc.4", kicker: "Case 6 · Milwaukee, Wisconsin · 2003", title: "The job hunt",
+      reveal: "She testified to the U.S. Senate on October 5, 2021. That's the point: <b>deviance is relative</b>. It depends on who is judging." },
+    { kind: "q", id: "c6", label: "Criminal record study: stigma", std: "Soc.4", kicker: "Case 8 · Milwaukee, Wisconsin · 2003", title: "The job hunt",
       left: `<div class="who"><span class="icon">📄</span><div><b><span class="real">REAL</span>Devah Pager's study</b><span>Sociologist, 2003</span></div></div>
-        <p class="fact">{{Pager sent pairs of young men to apply for the same jobs}} {{with <b>equal résumés</b>.}}</p>
-        <p class="fact">{{The only difference: one said he had a criminal record.}} [[He got called back <b>about half as often</b>, even though he had already served his time.]]</p>`,
-      proof: "Tap the words that show the rejection that followed the label.", proofHint: "Stigma is rejection. Which words show what happened to the man with the record?",
+        <p class="fact">{{Sociologist Devah Pager sent pairs of young men to apply for the same entry-level jobs.}} {{The two men in each pair had <b>equal résumés</b> and were trained to act the same.}}</p>
+        <p class="fact">{{There was one difference.}} {{One man in each pair said he had a criminal record and had already served his time.}} [[That man got called back <b>about half as often</b>.]]</p>
+        <p class="fact">{{Pager tested both white and Black pairs.}} {{The record hurt both groups.}}</p>`,
+      proof: "Prove it: tap the ONE sentence that shows the rejection that came with the label.", proofHint: "Stigma is rejection. Find the sentence that shows what employers did to the man with the record.",
       tag: "Your ruling", q: "The shame and rejection that follow someone with that label is called what?",
       choices: ["Stigma", "Strain", "A stereotype", "A positive sanction"], answer: 0,
       why: "Stigma: shame or rejection aimed at someone seen as different. The label kept following him after his sentence ended.",
@@ -121,10 +176,12 @@ window.U3GAME = {
     kicker: "Court is out of session", title: "Your docket",
     html: st => `<div class="cards3">
         <div class="mini"><b>🚌 Rosa Parks</b><span>Deviance is relative</span></div>
+        <div class="mini"><b>⚡ The shock machine</b><span>In that lab, saying no was deviant</span></div>
         <div class="mini"><b>🎓 Fake rowers</b><span>Strain: innovation</span></div>
+        <div class="mini"><b>👜 Anna Delvey</b><span>Labeling: living up to the label</span></div>
         <div class="mini"><b>🚗 Car-theft videos</b><span>Differential association</span></div>
         <div class="mini"><b>📱 Devious licks</b><span>Informal positive sanction</span></div>
-        <div class="mini"><b>📂 Frances Haugen</b><span>Labeling theory</span></div>
+        <div class="mini"><b>📂 Frances Haugen</b><span>Labeling: who is judging</span></div>
         <div class="mini"><b>📄 The job hunt</b><span>Stigma</span></div></div>
       <p class="bigidea">Breaking a rule isn't always wrong. <b>Society decides what counts as deviant</b>, and that can change.</p>`
   },
@@ -135,10 +192,10 @@ window.U3GAME = {
     stem: "___ explains this best because ___. The agent that taught it was ___.",
     min: 80, more: "Name the case, the theory, and the agent.",
     mustAll: [{ words: ["strain", "innovat", "differential", "association", "label", "stigma", "merton", "sutherland", "becker", "relative"], msg: "Name a theory: strain, differential association, or labeling." },
-              { words: ["family", "parent", "school", "peer", "friend", "media", "tiktok", "video", "social media", "religion", "church", "work", "job", "coworker"], msg: "Name the agent of socialization that might have taught it (family, school, peers, media, religion, or work)." },
+              { words: ["family", "parent", "school", "peer", "friend", "media", "tiktok", "video", "social media", "netflix", "religion", "church", "work", "job", "coworker"], msg: "Name the agent of socialization that might have taught it (family, school, peers, media, religion, or work)." },
               { words: ["because", "since"], msg: "Say why. Use the word \"because.\"" }]
   }
 };
 </script>
-<script src="../u3-engine/engine.js?v=20261130t1"></script>
+<script src="../u3-engine/engine.js?v=20261203v"></script>
 </body></html>
