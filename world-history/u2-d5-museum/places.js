@@ -17,7 +17,9 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "1/12/The_Berlin_Airlift_1948_-_1949_HU98420.jpg", cap: "A British cargo plane of the Berlin Airlift, 1948–49" },
       { src: W + "thumb/6/6f/Map-Germany-1945.svg/1280px-Map-Germany-1945.svg.png", cap: "Map of Germany's four occupation zones after WWII" },
-      { src: W + "thumb/2/2a/Iron_Curtain_map.svg/1280px-Iron_Curtain_map.svg.png", cap: "Map of Europe split by the Iron Curtain" }
+      { src: W + "thumb/2/2a/Iron_Curtain_map.svg/1280px-Iron_Curtain_map.svg.png", cap: "Map of Europe split by the Iron Curtain" },
+      { src: "https://commons.wikimedia.org/wiki/Special:FilePath/C-54landingattemplehof.jpg", cap: "Berliners watch a U.S. C-54 land at Tempelhof Airport, 1948" },
+      { src: W + "b/b3/Marshall_Plan_poster.JPG", cap: "Marshall Plan poster, 1950" }
     ],
     facts: [
       "After WWII, the winners split Germany into four zones: U.S., British, French, and Soviet. Berlin sat deep inside the Soviet zone, and it was split four ways too.",
@@ -42,7 +44,8 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "thumb/c/c9/Gulag_Location_Map.svg/1280px-Gulag_Location_Map.svg.png", cap: "Map of Gulag labor camp locations across the USSR" },
       { src: W + "thumb/f/f9/Russian_samizdat_and_photo_negatives_of_unofficial_literature_in_the_USSR.jpg/1280px-Russian_samizdat_and_photo_negatives_of_unofficial_literature_in_the_USSR.jpg", cap: "Soviet samizdat: banned writing copied by hand and typewriter" },
-      { src: W + "thumb/4/40/Cold_War_WorldMap_1962.png/1280px-Cold_War_WorldMap_1962.png", cap: "Map of the Cold War world: U.S. side, Soviet side, and others" }
+      { src: W + "thumb/4/40/Cold_War_WorldMap_1962.png/1280px-Cold_War_WorldMap_1962.png", cap: "Map of the Cold War world: U.S. side, Soviet side, and others" },
+      { src: W + "thumb/e/e3/Lubyanka_Building.jpg/960px-Lubyanka_Building.jpg", cap: "The Lubyanka in Moscow, headquarters of the Soviet secret police" }
     ],
     facts: [
       "The Soviet Union had one party, the Communist Party. Voters got one approved list of candidates, so there was no real choice.",
@@ -67,7 +70,9 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "b/bc/Backyard_furnace2.jpg", cap: "Chinese villagers at backyard steel furnaces, 1958" },
       { src: W + "1/1c/Red_Guards_in_Tian%27anmen_Square.jpg", cap: "Red Guards wait to see Mao in Tiananmen Square, Beijing, 1966" },
-      { src: W + "thumb/d/db/LittleRedBook_English.jpg/1280px-LittleRedBook_English.jpg", cap: "English edition of Quotations from Chairman Mao (Little Red Book)" }
+      { src: W + "thumb/d/db/LittleRedBook_English.jpg/1280px-LittleRedBook_English.jpg", cap: "English edition of Quotations from Chairman Mao (Little Red Book)" },
+      { src: W + "d/df/PLA_entering_Xi%27an.jpg", cap: "Communist army enters the city of Xi'an, China, May 1949" },
+      { src: W + "a/a7/Chairman_Mao_Swims_in_the_Yangtze.jpg", cap: "Official photo of Mao swimming in the Yangtze, July 1966" }
     ],
     facts: [
       "In 1949, Mao Zedong's (MOW dzuh-DONG) Communists won China's civil war. The losing side fled to the island of Taiwan.",
@@ -92,7 +97,9 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "thumb/2/28/Lopez_scaling_seawall.jpg/960px-Lopez_scaling_seawall.jpg", cap: "U.S. Marines climb the seawall at Inchon, September 15, 1950" },
       { src: W + "thumb/b/bd/Korea_DMZ.svg/1280px-Korea_DMZ.svg.png", cap: "Map of the Korean DMZ that still splits North and South" },
-      { src: W + "0/0f/Korean_Peninsula_at_Night_20240124_annotated.jpg", cap: "NASA photo of North and South Korea at night from space, 2024" }
+      { src: W + "0/0f/Korean_Peninsula_at_Night_20240124_annotated.jpg", cap: "NASA photo of North and South Korea at night from space, 2024" },
+      { src: W + "thumb/7/7b/Chosin.jpg/960px-Chosin.jpg", cap: "U.S. Marines fight their way out of the Chosin Reservoir, December 1950" },
+      { src: W + "6/6f/President_Truman_and_General_MacArthur_at_Wake_Island.jpg", cap: "Truman and MacArthur meet at Wake Island, October 1950" }
     ],
     facts: [
       "After WWII, Korea was split at the 38th parallel: a Soviet-backed North and a U.S.-backed South.",
@@ -117,7 +124,8 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "d/db/Fidel_Castro%27s_entry_into_Havana%2C_1959.jpg", cap: "Fidel Castro rides into Havana, January 8, 1959" },
       { src: W + "7/7f/Kubkrise1962MRBMSite1.jpg", cap: "U-2 spy plane photo of a Soviet missile site in Cuba, Oct. 14, 1962" },
-      { src: W + "thumb/b/b6/P-2H_Neptune_over_Soviet_ship_Oct_1962.jpg/1280px-P-2H_Neptune_over_Soviet_ship_Oct_1962.jpg", cap: "U.S. Navy plane flies over a Soviet ship during the 1962 quarantine" }
+      { src: W + "thumb/b/b6/P-2H_Neptune_over_Soviet_ship_Oct_1962.jpg/1280px-P-2H_Neptune_over_Soviet_ship_Oct_1962.jpg", cap: "U.S. Navy plane flies over a Soviet ship during the 1962 quarantine" },
+      { src: W + "9/96/Soviet_b-59_submarine.jpg", cap: "U.S. Navy photo of Soviet submarine B-59 near Cuba, October 1962" }
     ],
     facts: [
       "In 1959, Fidel Castro's rebels took over Cuba, just 90 miles from Florida. Castro soon turned to the Soviet Union for help.",
@@ -142,7 +150,9 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "thumb/7/7c/Marche_sel.jpg/1280px-Marche_sel.jpg", cap: "Gandhi leads the Salt March, March 1930" },
       { src: W + "thumb/3/3b/Partition_of_India_1947_en.svg/1280px-Partition_of_India_1947_en.svg.png", cap: "Map of the Partition of India, 1947" },
-      { src: W + "9/94/Partition_of_Punjab%2C_India_1947.jpg", cap: "Overcrowded refugee train during Partition, Punjab, 1947" }
+      { src: W + "9/94/Partition_of_Punjab%2C_India_1947.jpg", cap: "Overcrowded refugee train during Partition, Punjab, 1947" },
+      { src: W + "9/9c/People_throng_North_Block_and_South_Block_on_15_August_1947.jpg", cap: "Crowds in New Delhi on Independence Day, August 15, 1947" },
+      { src: W + "thumb/1/1c/Gandhi_at_Dandi_5_April_1930.jpg/1280px-Gandhi_at_Dandi_5_April_1930.jpg", cap: "Gandhi picks up salt at Dandi, ending the Salt March, April 5, 1930" }
     ],
     facts: [
       "In 1919, British soldiers fired on an unarmed crowd at Amritsar (um-RIT-sur). Hundreds died, and millions of Indians turned against British rule.",
@@ -167,7 +177,8 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "3/3b/Black_Star_Square_and_Independence_Arch%2C_Accra%2C_Ghana.jpg", cap: "Independence Arch and Black Star Square, Accra, Ghana" },
       { src: W + "8/8c/Ghana%27s_Independence_message.png", cap: "Britain's royal message to Ghana on independence, 1957" },
-      { src: W + "thumb/b/b3/Africa_independence_dates.svg/1280px-Africa_independence_dates.svg.png", cap: "Map of African countries colored by year of independence" }
+      { src: W + "thumb/b/b3/Africa_independence_dates.svg/1280px-Africa_independence_dates.svg.png", cap: "Map of African countries colored by year of independence" },
+      { src: W + "thumb/8/8a/School_Students_Marching_on_Independence_Day.jpg/1280px-School_Students_Marching_on_Independence_Day.jpg", cap: "Ghanaian students march on Independence Day, March 6, 2024" }
     ],
     facts: [
       "Ghana was once the British colony called the Gold Coast. Kwame Nkrumah (KWAH-mee en-KROO-muh) led strikes and boycotts against British rule.",
@@ -192,7 +203,8 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "1/18/Patrol_Kenya.jpg", cap: "A British Army patrol during the Mau Mau revolt, Kenya, 1950s" },
       { src: W + "thumb/c/c5/Mau_Mau_safe_conduct_pass.jpg/1280px-Mau_Mau_safe_conduct_pass.jpg", cap: "British leaflet offering Mau Mau fighters safe surrender, 1950s" },
-      { src: W + "thumb/b/b3/Africa_independence_dates.svg/1280px-Africa_independence_dates.svg.png", cap: "Map of African countries colored by year of independence" }
+      { src: W + "thumb/b/b3/Africa_independence_dates.svg/1280px-Africa_independence_dates.svg.png", cap: "Map of African countries colored by year of independence" },
+      { src: W + "thumb/a/a9/Colonization_1945.png/1280px-Colonization_1945.png", cap: "World map of colonial empires in 1945" }
     ],
     facts: [
       "In Kenya, white settlers had taken much of the best farmland. Many Kenyans were pushed onto poor land or worked for low pay.",
@@ -242,7 +254,8 @@ window.MUSEUM_PLACES = {
     photos: [
       { src: W + "7/7b/Patrice_Lumumba%2C_1960.jpg", cap: "Patrice Lumumba, 1960" },
       { src: W + "thumb/4/45/Map_Congo_crisis_1961-en.svg/1280px-Map_Congo_crisis_1961-en.svg.png", cap: "Map of the Congo in 1961, with breakaway Katanga in the south" },
-      { src: W + "c/c2/Mobutu_Nixon_1973_crop.jpg", cap: "President Nixon meets Mobutu in the Oval Office, 1973" }
+      { src: W + "c/c2/Mobutu_Nixon_1973_crop.jpg", cap: "President Nixon meets Mobutu in the Oval Office, 1973" },
+      { src: W + "thumb/3/39/DR_Congo_December_1965.svg/1280px-DR_Congo_December_1965.svg.png", cap: "Map of the Congo in December 1965, just after Mobutu took power" }
     ],
     facts: [
       "Belgium ruled the Congo harshly and trained very few Congolese leaders. The Congo became free on June 30, 1960.",
@@ -261,4 +274,22 @@ window.MUSEUM_PLACES = {
       { std: "SS.9-12.WH.37", t: "Why did the U.S. back Mobutu for 32 years?", o: ["He was strongly anti-communist", "He held free elections every year", "He gave the Congo back to Belgium", "He was Lumumba's closest friend"] }
     ]
   }
+};
+
+// Africa: what's on the Unit 2 test (Ghana Q2/Q12, Kenya Q9, Explain-It choices Ghana/Kenya/Algeria, vocab "decolonization").
+window.MUSEUM_AFRICA = {
+  cards: [
+    { h: "Decolonization", t: "Colonies becoming free countries. After WWII, Europe was broke and worn out, and colonized people demanded freedom. Most of Africa was free by the mid-1960s." },
+    { h: "Ghana, 1957", t: "Kwame Nkrumah (KWAH-mee en-KROO-muh) led strikes and boycotts in the British colony called the Gold Coast. Britain jailed him, but his party won the 1951 vote while he was in jail. In 1957 the colony became the free country of Ghana." },
+    { h: "1960: The Year of Africa", t: "Ghana set off a wave. In 1960 alone, 17 African countries became free. Freedom came fast, in a big wave." },
+    { h: "Kenya: the Mau Mau", t: "White settlers had taken much of Kenya's best land. The Mau Mau rebels fought British rule in the 1950s. Britain held tens of thousands of Kenyans in prison camps. Kenya became free in 1963." },
+    { h: "Algeria: eight years of war", t: "France had ruled Algeria since 1830, and about a million European settlers lived there. The FLN fought a brutal war for independence from 1954. Algeria won in 1962." }
+  ],
+  q: [
+    { std: "SS.9-12.WH.34", t: "What is decolonization?", o: ["Colonies becoming free countries", "Empires taking over new colonies", "Countries joining the Warsaw Pact", "Cities rebuilding after a war"] },
+    { std: "SS.9-12.WH.37", t: "How did Kwame Nkrumah push for Ghana's freedom?", o: ["He led strikes, boycotts, and won elections", "He led an eight-year war against France", "He asked the Soviet army to invade", "He paid Britain to leave the colony"] },
+    { std: "SS.9-12.WH.34", t: "Ghana was free in 1957. Then 17 more countries were free in 1960. What does that pattern show?", o: ["Colonies won freedom fast, in a big wave", "Europe took most colonies back after 1960", "Most of Africa stayed colonies until 1990", "All of Africa was free before World War II"] },
+    { std: "SS.9-12.WH.36", t: "What was one main cause of the Mau Mau revolt in Kenya?", o: ["White settlers took much of the best land", "The Soviet Union had invaded Kenya first", "Kenyans wanted France to rule them instead", "British troops had already left the colony"] },
+    { std: "SS.9-12.WH.36", t: "How did Algeria win its independence?", o: ["An eight-year war against France", "A peaceful vote with no fighting", "A gift from Britain after WWII", "Strikes and boycotts with no war"] }
+  ]
 };

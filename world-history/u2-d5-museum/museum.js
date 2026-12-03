@@ -1,21 +1,27 @@
 // =====================================================================
-//  THE COLD WAR MUSEUM (World History Unit 2 Day 5, Fynn 12-03)
-//  "Students pick a place from what we've learned, research it, and it goes to an online
-//   gallery like a real art gallery walk. They answer 3 questions about each day they didn't pick."
-//  1) Pick one place from Days 1–5   2) Research file + 2 checks   3) Build the exhibit (guided)
-//  4) Hang it: it goes live on the class wall (shared/arena.js, same saver as turn-ins; no names shown)
-//  5) Gallery: visit one exhibit from every other day, 3 questions each, then turn in.
-//  Built-in "curator" exhibits fill every room, so the gallery works even if nobody else is online
-//  (absent students, or if the live wall can't connect).
+//  THE COLD WAR MUSEUM (World History Unit 2 Day 5, Fynn 12-03, v2)
+//  Fynn: "a real museum gallery walk, making real exhibits for the one they choose."
+//  "Whichever one they choose, you give them the resources to research and fill in the exhibit."
+//  1) Africa: what's on the test (5 cards, 5 checks)
+//  2) Choose one place from Days 1–5 and get its source packet (archive photos + facts, 2 checks)
+//  3) Design studio: a blank museum board they design (layout, wall color, real archive photos
+//     in frames, their own title, wall intro and artifact labels)
+//  4) Big gallery wall: every exhibit hangs live. Click one to zoom in, answer 3 multiple-choice
+//     questions (one exhibit from every other day), give stars. Then turn in.
+//  Live wall: the same Google saver the class games use (arena_post / arena_event). Each exhibit is
+//  saved in two parts (two "game" keys) because one slot only holds ~600 characters.
+//  Curator exhibits hang for every place, so the wall works for absent kids or if it can't connect.
+//  Classmates never see names: exhibits show a number only. Fynn sees names in the turn-in.
 // =====================================================================
 (function () {
   "use strict";
-  const ID = "wh-u2-d5-museum";
-  const TITLE = "Day 5 · The Cold War Museum (Project)";
+  const ID = "wh-u2-d5-congo-comic";   // keeps the Day 5 dashboard column (Fynn 12-03)
+  const TITLE = "Day 5 · Africa + The Cold War Museum (Project)";
   const STANDARD = "SS.9-12.WH.34, SS.9-12.WH.35, SS.9-12.WH.36, SS.9-12.WH.37";
   const OLD_API = "about:blank";
-  const KEY = "museum:" + location.pathname;
-  const DAYS = window.MUSEUM_DAYS, PL = window.MUSEUM_PLACES;
+  const KEY = "museum2:" + location.pathname;
+  const GAME_A = "wh-u2-d5-museum", GAME_B = "wh-u2-d5-museum-b";
+  const DAYS = window.MUSEUM_DAYS, PL = window.MUSEUM_PLACES, AF = window.MUSEUM_AFRICA;
   const DAYNUMS = DAYS.map(d => d.day);
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -23,90 +29,135 @@
   const isTestT = () => !!(window.classIsTestT && window.classIsTestT());
   const short = n => (window.classShortName ? window.classShortName(n || "") : String(n || "").trim());
   const dayOf = d => DAYS.find(x => x.day === d);
-  const HEAD_MAX = 70, WHY_MAX = 260;
-  // Headlines hang on the class wall, so they get a plain check (the shared writing check expects sentences).
-  const JUNK = /^(idk|lol|lmao|bruh|nah|asdf|test|bro|shit|fuck|fucking|bitch|damn|ass|hell|sex|gay|dick|stupid|dumb|hate|sucks)$/;
-  const WHY_STARTER = "This place mattered in the Cold War because ";
+  const words = s => String(s || "").trim().split(/\s+/).filter(Boolean).length;
+  const LIM = { t: 60, i: 330, c: 110 };
+  const INTRO_STARTER = "This exhibit is about ";
+  const JUNK = /^(idk|lol|lmao|bruh|nah|asdf|bro|shit|fuck|fucking|bitch|damn|ass|sex|dick|stupid|dumb|sucks|poop)$/;
 
-  // "Why it matters" lines for the curator's exhibits (written for this page).
-  const CURATOR_WHY = {
-    berlin: "Berlin showed the Cold War could be fought without shooting. The airlift kept West Berlin free, and Germany ended up split in two.",
-    ussr: "The Soviet Union kept power through one party, secret police, and censorship. That is the system the U.S. was trying to contain.",
-    china: "When Mao's Communists won, the world's biggest country joined the communist side. Mao's plans then cost tens of millions of lives.",
-    korea: "Korea was the first time the Cold War turned into a real war. Both superpowers fought through other armies, and Korea is still split.",
-    cuba: "Cuba brought the Cold War to America's doorstep. For 13 days, the two superpowers came closer to nuclear war than ever before.",
-    india: "India showed that peaceful protest could help beat an empire. Its freedom inspired colonies all over Asia and Africa.",
-    ghana: "Ghana proved a colony could win freedom through protest and elections. It started a wave that freed most of Africa.",
-    kenya: "Kenya shows that some colonies had to fight for freedom, and that Britain used prison camps to hold on.",
-    algeria: "Algeria shows how hard some empires fought to stay. Eight years of war killed hundreds of thousands before France let go.",
-    congo: "The Congo shows how the Cold War hijacked new nations. Its elected leader was killed, and a U.S.-backed dictator ruled for 32 years."
+  const LAYOUTS = [
+    { id: "hero", name: "Big photo", icon: "▭" },
+    { id: "split", name: "Side by side", icon: "◧" },
+    { id: "trio", name: "Gallery of 3", icon: "▦" }
+  ];
+  const THEMES = [
+    { id: "navy", name: "Navy", bg: "#18364a", fg: "#fff", ac: "#e6bd64" },
+    { id: "oxblood", name: "Oxblood", bg: "#5e1f1c", fg: "#fff", ac: "#f1d991" },
+    { id: "forest", name: "Forest", bg: "#1f3d2e", fg: "#fff", ac: "#e6bd64" },
+    { id: "charcoal", name: "Charcoal", bg: "#2a2a2a", fg: "#fff", ac: "#ef8a7e" },
+    { id: "paper", name: "Gallery white", bg: "#f4efe4", fg: "#1c2a33", ac: "#a33d36" }
+  ];
+  const FONTS = [{ id: "serif", name: "Classic" }, { id: "bold", name: "Bold" }, { id: "type", name: "Typewriter" }];
+
+  // Curator exhibits (one per place), so the wall is never empty.
+  const CUR = {
+    berlin: { l: "hero", c: "navy", f: "serif", t: "A City Kept Alive by Airplanes", ph: [0, 3], i: "When Stalin cut off West Berlin in 1948, the U.S. and Britain flew in food and coal for about 11 months. Berlin showed the Cold War could be fought without shooting, and Germany ended up split in two." },
+    ussr: { l: "split", c: "charcoal", f: "type", t: "Control by Fear", ph: [3, 0], i: "The Soviet Union had one party and no real elections. Secret police, censorship and the Gulag prison camps kept people afraid. This is the system the U.S. was trying to contain." },
+    china: { l: "trio", c: "oxblood", f: "bold", t: "One Leader Remakes a Country", ph: [3, 0, 1], i: "Mao's Communists won China's civil war in 1949. His Great Leap Forward caused a famine that killed tens of millions, and his Red Guards attacked anyone called an enemy." },
+    korea: { l: "split", c: "forest", f: "serif", t: "The War That Never Ended", ph: [0, 2], i: "Korea was split at the 38th parallel. In 1950 the North invaded, the UN and China joined in, and fighting stopped in 1953 with no peace treaty. Korea is still split today." },
+    cuba: { l: "hero", c: "charcoal", f: "bold", t: "13 Days From Nuclear War", ph: [1, 2], i: "In 1962 a U.S. spy plane found Soviet nuclear missiles in Cuba, 90 miles from Florida. Kennedy blockaded the island, and after 13 days Khrushchev took the missiles out." },
+    india: { l: "trio", c: "paper", f: "serif", t: "A Handful of Salt Beat an Empire", ph: [0, 4, 2], i: "Gandhi's Salt March broke an unfair law peacefully. WWII left Britain broke, and India won freedom in 1947, but Partition split it in two and forced millions from their homes." },
+    ghana: { l: "hero", c: "forest", f: "bold", t: "Elected From a Prison Cell", ph: [0, 2], i: "Kwame Nkrumah led strikes and boycotts. His party won the 1951 vote while he was in jail, and in 1957 Ghana became free. It set off a wave across Africa." },
+    kenya: { l: "split", c: "oxblood", f: "type", t: "Land, Revolt, and Hidden Camps", ph: [0, 1], i: "White settlers took much of Kenya's best land. The Mau Mau fought back, and Britain held tens of thousands of Kenyans in camps. Kenya won freedom in 1963." },
+    algeria: { l: "hero", c: "charcoal", f: "serif", t: "Eight Years of War", ph: [0, 1], i: "France said Algeria was part of France. The FLN fought a brutal war from 1954 to 1962, and hundreds of thousands died before Algeria won its freedom." },
+    congo: { l: "split", c: "navy", f: "bold", t: "Free, Then Caught in the Cold War", ph: [0, 2], i: "The Congo became free in 1960. Its leader Lumumba asked the USSR for help, U.S. leaders turned against him, and he was killed. A U.S.-backed dictator ruled for 32 years." }
   };
+  const curator = p => ({ key: "c-" + p, curator: true, ex: Object.assign({ p }, CUR[p], { cp: CUR[p].ph.map(i => PL[p].photos[i].cap) }) });
 
   // ---------------- Saved state (this Chromebook) ----------------
-  const fresh = () => ({ name: "", screen: 0, place: "", research: {}, ex: { ph: -1, h: "", f: [], w: -1, y: "" }, hung: false,
-                          visits: {}, visiting: null, starred: [], wrong: {}, turnedIn: false });
+  const blankEx = () => ({ l: "hero", c: "navy", f: "serif", t: "", i: "", ph: [], cp: [] });
+  const fresh = () => ({ name: "", screen: 0, africa: {}, place: "", research: {}, ex: blankEx(), hung: false,
+                          visits: {}, starred: [], wrong: {}, turnedIn: false });
   let st;
   try { st = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { st = fresh(); }
-  if (!st.ex || typeof st.ex !== "object") st.ex = fresh().ex;
+  if (!st.ex || typeof st.ex !== "object") st.ex = blankEx();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   if (!st.name) try { st.name = short(localStorage.getItem("site-student-name") || ""); } catch (e) {}
+  const slots = () => (st.ex.l === "trio" ? 3 : 2);
 
-  // ---------------- Live wall (shared/arena.js) ----------------
-  let board = [], live = false, joined = false;
-  const starCount = {};   // exhibit key -> stars seen this session
+  // ---------------- Live wall ----------------
+  const saverUrl = () => { try { return typeof GOOGLE_SAVER_URL === "string" ? GOOGLE_SAVER_URL : ""; } catch (e) { return ""; } };
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const keyOf = name => { let h = 7; for (const c of String(name).toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return "x" + h.toString(36); };
   const numOf = key => 10 + (parseInt(key.slice(1), 36) % 90);
-  function exhibitData() {
-    return { p: st.place, ph: st.ex.ph, h: st.ex.h.slice(0, HEAD_MAX), f: st.ex.f.slice(0, 3), w: st.ex.w, y: st.ex.y.slice(0, WHY_MAX) };
+  const W = { on: false, live: false, fails: 0, a: {}, b: {}, since: 0, timer: null, turn: 0 };
+  const starCount = {};
+  const partA = () => isTestT() || !st.hung ? {} : { p: st.place, l: st.ex.l, c: st.ex.c, f: st.ex.f, t: st.ex.t.slice(0, LIM.t), i: st.ex.i.slice(0, LIM.i) };
+  const partB = () => isTestT() || !st.hung ? {} : { ph: st.ex.ph.slice(0, 3), cp: st.ex.cp.slice(0, 3).map(c => String(c || "").slice(0, LIM.c)) };
+  async function call(body) {
+    const r = await fetch(saverUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), redirect: "follow" });
+    return r.json();
   }
-  function joinWall() {
-    if (joined || !window.Arena || !st.hung) return;   // Test T. joins too (to watch the wall) but never posts an exhibit
-    const nm = short(st.name);
-    if (!/^\S+ [A-Z]\.$/.test(nm)) return;
-    joined = true;
-    window.Arena.join({
-      game: ID, name: nm,
-      onBoard: (players, ok) => {
-        live = ok;
-        board = (players || []).filter(p => p.extra && PL[p.extra.p] && p.name !== nm).map(p => ({ key: keyOf(p.name), ex: p.extra }));
-        if (st.screen === 4) render();
-      },
-      onEvent: ev => {
-        if (ev.kind !== "star" || !ev.data || !ev.data.k) return;
-        starCount[ev.data.k] = (starCount[ev.data.k] || 0) + 1;
-        if (ev.data.k === keyOf(nm)) toast("⭐ Someone starred your exhibit!");
-        if (st.screen === 4) render();
-      }
+  async function tick() {
+    clearTimeout(W.timer);
+    const nm = isTestT() ? "Test T." : short(st.name);
+    const useB = W.turn++ % 2 === 1;
+    try {
+      const d = await call({ action: "arena_post", game: useB ? GAME_B : GAME_A, room: today(), name: nm, score: Object.values(st.visits).filter(v => v.done).length, stage: st.hung ? "hung" : "", extra: useB ? partB() : partA(), since: useB ? 0 : W.since });
+      if (!d || !d.ok) throw new Error("wall");
+      W.fails = 0; W.live = true;
+      const map = {};
+      (d.players || []).forEach(p => { if (p.name !== nm) map[keyOf(p.name)] = p.extra || {}; });
+      if (useB) W.b = map; else { W.a = map; W.since = d.now || Date.now(); (d.events || []).forEach(onEvent); }
+      if (st.screen === 4 && !$("zoom")) drawWall();
+    } catch (e) {
+      W.fails++;
+      if (W.fails >= 3) { W.live = false; if (st.screen === 4 && !$("zoom")) drawWall(); }
+      if (W.fails >= 6) return;   // give up quietly; curator exhibits still work
+    }
+    W.timer = setTimeout(tick, 5000 + Math.floor(Math.random() * 1500));
+  }
+  function onEvent(ev) {
+    if (ev.kind !== "star" || !ev.data || !ev.data.k) return;
+    starCount[ev.data.k] = (starCount[ev.data.k] || 0) + 1;
+    if (ev.data.k === keyOf(short(st.name))) toast("⭐ Someone starred your exhibit!");
+  }
+  function startWall() {
+    if (W.on || !saverUrl()) return;
+    if (!isTestT() && (!st.hung || !/^\S+ [A-Z]\.$/.test(short(st.name)))) return;
+    W.on = true; tick();
+  }
+  const pushNow = () => { if (W.on) { W.turn = 0; tick(); setTimeout(() => { W.turn = 1; tick(); }, 1500); } else startWall(); };
+  function sendStar(k) {
+    if (!W.live) return;
+    call({ action: "arena_event", game: GAME_A, room: today(), from: isTestT() ? "Test T." : short(st.name), to: "*", kind: "star", data: { k } }).catch(() => {});
+  }
+  function liveExhibits() {
+    const out = [];
+    Object.keys(W.a).forEach(k => {
+      const a = W.a[k], b = W.b[k] || {};
+      if (!a || !PL[a.p] || !a.t) return;
+      out.push({ key: k, ex: { p: a.p, l: a.l, c: a.c, f: a.f, t: a.t, i: a.i, ph: (b.ph || []).map(n => (n != null && PL[a.p].photos[n] ? n : null)), cp: b.cp || [] } });
     });
-    window.Arena.update({ score: Object.keys(st.visits).length, stage: "exhibit", extra: isTestT() ? {} : exhibitData() });
+    return out;
   }
   function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3200); }
 
-  // ---------------- Exhibits ----------------
-  const curator = p => ({ key: "c-" + p, curator: true, ex: { p, ph: 0, h: PL[p].pitch, f: [0, 2, 3], w: 0, y: CURATOR_WHY[p] } });
-  function exhibitsFor(day) {
-    const mine = keyOf(short(st.name));
-    const kids = board.filter(b => PL[b.ex.p].day === day && b.key !== mine);
-    return kids.concat(dayOf(day).places.map(curator));
-  }
-  function exhibitHTML(ex, opts) {
+  // ---------------- The board (an exhibit) ----------------
+  function boardHTML(ex, opts) {
     opts = opts || {};
     const P = PL[ex.p]; if (!P) return "";
-    const ph = P.photos[ex.ph] || null;
-    const facts = (ex.f || []).filter(i => P.facts[i] != null);
-    return `<div class="exhibit"><div class="in">
-      ${ph ? `<img class="ph" src="${esc(ph.src)}" alt="${esc(ph.cap)}"><p class="cap">${esc(ph.cap)}</p>` : `<p class="empty">[ Pick a photo ]</p>`}
-      <p class="place-line">${esc(P.icon)} ${esc(P.name)} · ${esc(P.years)}</p>
-      ${ex.h ? `<h2>${esc(ex.h)}</h2>` : `<h2 class="empty">[ Your headline ]</h2>`}
-      ${facts.length ? `<ul>${facts.map(i => `<li>${esc(P.facts[i])}</li>`).join("")}</ul>` : `<p class="empty">[ Your 3 key facts ]</p>`}
-      ${ex.y ? `<div class="whyb"><b>Why it matters</b>${esc(ex.y)}</div>` : `<p class="empty">[ Why it matters ]</p>`}
-      ${ex.w >= 0 && P.wait[ex.w] ? `<div class="wtr"><b>Wait, that's real?</b> ${esc(P.wait[ex.w])}</div>` : `<p class="empty">[ Wait, that's real? ]</p>`}
-      <div class="plaque"><span>${opts.label ? esc(opts.label) : "Day " + P.day + " · " + esc(dayOf(P.day).name)}</span><span>${opts.stars ? "⭐ " + opts.stars : ""}</span></div>
-    </div></div>`;
+    const th = THEMES.find(t => t.id === ex.c) || THEMES[0];
+    const lay = (LAYOUTS.find(l => l.id === ex.l) || LAYOUTS[0]).id;
+    const n = lay === "trio" ? 3 : 2;
+    const frames = [];
+    for (let k = 0; k < n; k++) {
+      const pi = (ex.ph || [])[k], ph = pi != null ? P.photos[pi] : null, cap = (ex.cp || [])[k] || "";
+      if (!ph && !opts.edit) continue;
+      frames.push(`<figure class="fr${opts.edit ? " drop" : ""}" data-slot="${k}">
+        ${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.cap)}">` : `<div class="empty-fr">Tap a photo below<br>or drag it here</div>`}
+        <figcaption>${cap ? esc(cap) : opts.edit ? `<i>Your artifact label</i>` : ""}</figcaption></figure>`);
+    }
+    return `<article class="board lay-${lay} font-${esc(ex.f || "serif")}${opts.mini ? " mini" : ""}" style="--bg:${th.bg};--fg:${th.fg};--ac:${th.ac}">
+      <div class="b-top"><span class="b-kick">${esc(P.icon)} ${esc(P.name)} · ${esc(P.years)}</span><span class="b-room">Room ${P.day}</span></div>
+      <h2 class="b-title">${ex.t ? esc(ex.t) : opts.edit ? `<i>Your exhibit title</i>` : ""}</h2>
+      <div class="b-body">
+        <div class="b-frames">${frames.join("")}</div>
+        <p class="b-intro">${ex.i ? esc(ex.i) : opts.edit ? `<i>Your wall intro: what should visitors know?</i>` : ""}</p>
+      </div>
+    </article>`;
   }
 
   // ---------------- Checks (retry until right; first try is what counts) ----------------
-  // Order of choices is shuffled every time the question is drawn, and again after a wrong answer.
   const order = {};
   function checkHTML(cid, q, done, n) {
     if (!order[cid]) order[cid] = shuffle(q.o.map((_, i) => i));
@@ -117,279 +168,336 @@
         `<div class="opts">${order[cid].map(i => `<button type="button" class="opt" data-c="${cid}" data-i="${i}">${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}" hidden></p>`}
     </div>`;
   }
-  function wireChecks(onRight) {
-    document.querySelectorAll(".opt[data-c]").forEach(b => b.onclick = () => {
+  function wireChecks(root, onRight, redraw) {
+    root.querySelectorAll(".opt[data-c]").forEach(b => b.onclick = () => {
       const cid = b.dataset.c, i = +b.dataset.i;
       if (i === 0) {
         try { window.classFirstTry && window.classFirstTry.right(cid); } catch (e) {}
-        onRight(cid); save(); render();
+        onRight(cid); save(); redraw();
       } else {
         st.wrong[cid] = (st.wrong[cid] || 0) + 1; save();
         try { window.classFirstTry && window.classFirstTry.wrong(); } catch (e) {}
         const box = $("ck-" + cid); box.querySelectorAll(".opt").forEach(o => o.disabled = true);
-        const tr = $("tr-" + cid); tr.hidden = false; tr.textContent = "Not quite. Look back at the numbered facts, then try again.";
-        setTimeout(() => { order[cid] = shuffle(order[cid]); render(); }, isTestT() ? 0 : 1600);
+        const tr = $("tr-" + cid); tr.hidden = false; tr.textContent = "Not quite. Look back at the facts, then try again.";
+        setTimeout(() => { order[cid] = shuffle(order[cid]); redraw(); }, isTestT() ? 0 : 1600);
       }
     });
   }
 
-  // ---------------- Progress bar ----------------
-  const STAGES = ["Pick", "Research", "Build", "Gallery", "Turn in"];
-  function route() {
-    const at = st.screen <= 0 ? -1 : st.screen === 5 ? 3 : Math.min(st.screen - 1, 4);
-    const done = [!!st.place && st.screen > 1, researchDone() && st.screen > 2, st.hung, galleryDone(), st.turnedIn];
-    $("route").innerHTML = STAGES.map((s, i) => `<li class="${done[i] ? "done" : ""}"><a href="#app" aria-current="${i === at ? "step" : "false"}"><span class="dot"><span>${i + 1}</span></span><span>${s}<small>${["1 of 10 places", "5 facts · 2 checks", "your exhibit", "4 rooms · 12 questions", "one button"][i]}</small></span></a></li>`).join("");
-  }
+  // ---------------- Progress ----------------
+  const africaDone = () => AF.q.every((_, i) => st.africa["af-" + i]);
   const researchDone = () => !!st.place && [0, 1].every(i => st.research[st.place + "-r" + i]);
   const toVisit = () => DAYNUMS.filter(d => !st.place || PL[st.place].day !== d);
   const galleryDone = () => toVisit().every(d => st.visits[d] && st.visits[d].done);
+  const STAGES = [["Africa", "5 test checks"], ["Choose + research", "your source packet"], ["Design", "build your exhibit"], ["Gallery", "4 exhibits · 12 questions"], ["Turn in", "one button"]];
+  function route() {
+    const at = st.screen - 1;
+    const done = [africaDone(), researchDone(), st.hung, galleryDone(), st.turnedIn];
+    $("route").innerHTML = STAGES.map((s, i) => `<li class="${done[i] ? "done" : ""}"><a href="#app" aria-current="${i === at ? "step" : "false"}"><span class="dot"><span>${i + 1}</span></span><span>${s[0]}<small>${s[1]}</small></span></a></li>`).join("");
+  }
 
   // ---------------- Screens ----------------
   function render() {
     route();
     const app = $("app");
-    const s = st.screen;
-    if (s === 0) return startScreen(app);
-    if (s === 1) return pickScreen(app);
-    if (s === 2) return researchScreen(app);
-    if (s === 3) return buildScreen(app);
-    if (s === 4) return galleryScreen(app);
-    if (s === 5) return visitScreen(app);
+    [startScreen, africaScreen, placeScreen, studioScreen, wallScreen][Math.max(0, Math.min(st.screen, 4))](app);
   }
-  const go = n => { st.screen = n; save(); render(); window.scrollTo({ top: document.querySelector(".route").offsetTop, behavior: "smooth" }); };
+  const go = n => { st.screen = n; save(); render(); window.scrollTo({ top: Math.max(0, document.querySelector(".route").offsetTop - 4), behavior: "smooth" }); };
 
   function startScreen(app) {
-    app.innerHTML = `<section class="card">
-      <div class="entrance">${["berlin", "china", "cuba", "india", "congo"].map((p, i) => `<figure style="--r:${[-3, 2, -1, 3, -2][i]}deg"><img src="${esc(PL[p].photos[p === "congo" ? 0 : p === "cuba" ? 1 : 0].src)}" alt=""><figcaption>Room ${PL[p].day}</figcaption></figure>`).join("")}</div>
-      <h2>You're the curator.</h2>
-      <p>A museum is opening about the Cold War and the end of empires. Every room is one day from our unit. You get to build one exhibit, and the whole class will walk past it.</p>
+    const samples = ["berlin", "india", "cuba", "congo"].map(curator);
+    app.innerHTML = `<section class="card entrance-card">
+      <div class="entrance">${samples.map((e, i) => `<div class="ent" style="--r:${[-2, 1.5, -1, 2][i]}deg">${boardHTML(e.ex, { mini: true })}</div>`).join("")}</div>
+      <h2>The museum opens today. You're the curator.</h2>
+      <p>Choose one place from our unit. You get its source packet: real archive photos and the facts. Then you design its exhibit with your title and your words. It hangs on the class wall, and everyone walks the gallery.</p>
       <div class="three">
-        <div><b>1. Research</b>Pick one place from Days 1–5. Read its 5-fact file. Answer 2 quick checks.</div>
-        <div><b>2. Build</b>Pick a real photo, write a headline, choose 3 facts, and say why it matters.</div>
-        <div><b>3. Gallery walk</b>Visit one exhibit from each other day. Answer 3 questions in each room.</div>
+        <div><b>1. Africa check</b>5 quick questions on what's on the test.</div>
+        <div><b>2. Choose, research, design</b>Pick your place, read its source packet, and build your exhibit board.</div>
+        <div><b>3. Walk the gallery</b>Zoom in on one exhibit from each other room. 3 questions each. Star the best.</div>
       </div>
       <label class="nm" for="studentName">First name + last initial (like Jordan M.)</label>
       <input class="txt" id="studentName" maxlength="40" autocomplete="off" placeholder="Jordan M." value="${esc(st.name)}">
-      <div class="row" style="margin-top:16px"><button type="button" class="btn big gold" id="startBtn">Open the museum ▶</button></div>
+      <div class="row" style="margin-top:16px"><button type="button" class="btn big gold" id="startBtn">Open the museum ▶</button><span class="muted">About 45 minutes</span></div>
       <p class="msg" id="startMsg"></p>
     </section>`;
     $("startBtn").onclick = () => {
       const nm = short($("studentName").value);
       if (!isTestT() && !/^\S+ [A-Z]\.$/.test(nm)) { $("startMsg").textContent = "Type your first name and last initial, like Jordan M."; $("startMsg").className = "msg bad"; $("studentName").focus(); return; }
       st.name = nm || "Test T."; try { localStorage.setItem("site-student-name", st.name); } catch (e) {}
-      go(st.place ? (st.hung ? 4 : 2) : 1);
+      go(!africaDone() ? 1 : !researchDone() ? 2 : !st.hung ? 3 : 4);
     };
   }
 
-  function pickScreen(app) {
-    app.innerHTML = `<section class="card">
-      <h2>Pick your place</h2>
-      <p>Choose the place you want to teach the class about. Pick something you remember, or something you want to know more about.</p>
-      ${DAYS.map(d => `<div class="dayrow"><h3>Day ${d.day} · ${esc(d.name)}</h3><div class="places">
-        ${d.places.map(p => `<button type="button" class="place${st.place === p ? " mine" : ""}" data-p="${p}">
-          <img src="${esc(PL[p].photos[0].src)}" alt=""><span><b>${esc(PL[p].icon)} ${esc(PL[p].name)}</b><span>${esc(PL[p].pitch)}</span></span></button>`).join("")}
-      </div></div>`).join("")}
-    </section>`;
-    app.querySelectorAll(".place").forEach(b => b.onclick = () => {
-      const p = b.dataset.p;
-      if (st.hung && p !== st.place && !confirm("Your exhibit is already hanging. Switch places and build a new one?")) return;
-      if (p !== st.place) { st.place = p; st.ex = fresh().ex; st.hung = false; st.visits = {}; }
-      go(2);
-    });
+  function africaScreen(app) {
+    const draw = () => {
+      app.innerHTML = `<section class="card">
+        <h2>🌍 Africa: what's on the test</h2>
+        <p>Five things you need to know about Africa for the Unit 2 test. Read the cards, then answer the 5 questions.</p>
+        <div class="file">
+          <div class="afcards">${AF.cards.map((c, i) => `<div class="afcard"><span class="afn">${i + 1}</span><b>${esc(c.h)}</b><p>${esc(c.t)}</p></div>`).join("")}
+            <img class="afmap" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Africa_independence_dates.svg/1280px-Africa_independence_dates.svg.png" alt="Map of African countries colored by year of independence">
+            <p class="muted" style="font-size:.8rem">Map: African countries colored by the year they became independent.</p>
+          </div>
+          <div>${AF.q.map((q, i) => checkHTML("af-" + i, q, !!st.africa["af-" + i], i + 1)).join("")}
+            <div class="row"><button type="button" class="btn big gold" id="nextBtn"${africaDone() || isTestT() ? "" : " disabled"}>Choose your exhibit ▶</button></div>
+          </div>
+        </div></section>`;
+      wireChecks(app, cid => { st.africa[cid] = true; }, draw);
+      $("nextBtn").onclick = () => go(2);
+    };
+    draw();
   }
 
-  function researchScreen(app) {
+  function placeScreen(app) {
+    const draw = () => {
+      route();
+      if (!st.place) {
+        app.innerHTML = `<section class="card">
+          <h2>Choose your exhibit</h2>
+          <p>Which place do you want to teach the class about? Whatever you choose, you'll get its source packet to research it.</p>
+          ${DAYS.map(d => `<div class="dayrow"><h3>Room ${d.day} · Day ${d.day}: ${esc(d.name)}</h3><div class="places">
+            ${d.places.map(p => `<button type="button" class="place" data-p="${p}"><img src="${esc(PL[p].photos[0].src)}" alt=""><span><b>${esc(PL[p].icon)} ${esc(PL[p].name)}</b><span>${esc(PL[p].pitch)}</span></span></button>`).join("")}
+          </div></div>`).join("")}
+        </section>`;
+        app.querySelectorAll(".place").forEach(b => b.onclick = () => { st.place = b.dataset.p; st.ex = blankEx(); save(); draw(); window.scrollTo({ top: Math.max(0, document.querySelector(".route").offsetTop - 4) }); });
+        return;
+      }
+      const P = PL[st.place];
+      app.innerHTML = `<section class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">📁 Source packet: ${esc(P.name)}</h2><button type="button" class="btn ghost" id="swapBtn">← Choose a different place</button></div>
+        <p>Your research resources. Look at the archive photos and read the 5 facts. Your exhibit will use these. Then answer 2 checks.</p>
+        <div class="file">
+          <div class="folder"><span class="tab">Room ${P.day} · ${esc(P.years)}</span>
+            <h3 style="margin:6px 0 6px">Archive photos</h3>
+            <div class="strip">${P.photos.map(ph => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.cap)}"><figcaption>${esc(ph.cap)}</figcaption></figure>`).join("")}</div>
+            <h3 style="margin:14px 0 0">The facts</h3>
+            <ol class="facts">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>
+            ${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}
+          </div>
+          <div>${P.q.slice(0, 2).map((q, i) => checkHTML(st.place + "-r" + i, q, !!st.research[st.place + "-r" + i], i + 1)).join("")}
+            <div class="row"><button type="button" class="btn big gold" id="nextBtn"${researchDone() || isTestT() ? "" : " disabled"}>Open the design studio ▶</button></div>
+          </div>
+        </div></section>`;
+      wireChecks(app, cid => { st.research[cid] = true; }, draw);
+      $("swapBtn").onclick = () => {
+        if (st.hung && !confirm("Your exhibit is already hanging. Start a new one on a different place?")) return;
+        st.place = ""; st.hung = false; st.ex = blankEx(); st.visits = {}; save(); draw();
+      };
+      $("nextBtn").onclick = () => go(3);
+    };
+    draw();
+  }
+
+  function studioScreen(app) {
     const P = PL[st.place];
-    const qs = P.q.slice(0, 2);
-    app.innerHTML = `<section class="card">
-      <h2>${esc(P.icon)} Research file: ${esc(P.name)}</h2>
-      <p>Read all 5 facts. You'll put 3 of them in your exhibit. Then answer 2 quick checks to unlock the builder.</p>
-      <div class="file">
-        <div class="folder"><span class="tab">Day ${P.day} · ${esc(P.years)}</span>
-          <img src="${esc(P.photos[0].src)}" alt="${esc(P.photos[0].cap)}" style="width:100%;max-height:230px;object-fit:cover;border-radius:8px">
-          <p class="cap" style="font-size:.8rem;color:var(--muted);font-style:italic;margin:4px 0 0">${esc(P.photos[0].cap)}</p>
-          <ol class="facts">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>
-          ${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}
+    const ex = st.ex;
+    const fixSlots = () => { ex.ph = ex.ph.slice(0, slots()); ex.cp = ex.cp.slice(0, slots()); };
+    fixSlots();
+    app.innerHTML = `<section class="card studio">
+      <h2>🎨 Design studio: ${esc(P.name)}</h2>
+      <p>This is your exhibit. Every choice is yours. Classmates see it on the wall with a number, not your name.</p>
+      <div class="studio-grid">
+        <div class="tools">
+          <div class="tool"><h3>1 · Layout</h3><div class="seg" id="laySeg">${LAYOUTS.map(l => `<button type="button" data-l="${l.id}" class="${ex.l === l.id ? "on" : ""}"><span>${l.icon}</span>${esc(l.name)}</button>`).join("")}</div></div>
+          <div class="tool"><h3>2 · Wall color + lettering</h3>
+            <div class="swatches">${THEMES.map(t => `<button type="button" data-c="${t.id}" class="sw${ex.c === t.id ? " on" : ""}" style="background:${t.bg}" title="${esc(t.name)}" aria-label="${esc(t.name)}"></button>`).join("")}</div>
+            <div class="seg small" id="fontSeg">${FONTS.map(f => `<button type="button" data-f="${f.id}" class="font-${f.id}${ex.f === f.id ? " on" : ""}">${esc(f.name)}</button>`).join("")}</div></div>
+          <div class="tool"><h3>3 · Artifacts (archive photos)</h3><p class="hint">Tap a photo to put it in the next empty frame, or drag it onto a frame. Then write its label.</p>
+            <div class="tray">${P.photos.map((ph, i) => `<button type="button" class="tr-ph${ex.ph.includes(i) ? " used" : ""}" draggable="true" data-ph="${i}" title="${esc(ph.cap)}"><img src="${esc(ph.src)}" alt="${esc(ph.cap)}"></button>`).join("")}</div>
+            <div id="labels">${Array.from({ length: slots() }, (_, n) => {
+              const pi = ex.ph[n];
+              return pi == null ? `<p class="lbl-empty">Frame ${n + 1}: empty</p>` : `<div class="lbl"><div class="lbl-top"><img src="${esc(P.photos[pi].src)}" alt=""><span><b>Frame ${n + 1} label</b><small>What it shows: ${esc(P.photos[pi].cap)}</small></span><button type="button" class="x" data-x="${n}" aria-label="Empty frame ${n + 1}">✕</button></div>
+                <input class="txt cp" data-n="${n}" maxlength="${LIM.c}" value="${esc(ex.cp[n] || "")}" placeholder="In your words: what is this, and why does it matter?"></div>`; }).join("")}</div></div>
+          <div class="tool"><h3>4 · Exhibit title</h3><p class="hint">Make people stop and look. 3–10 words.</p>
+            <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="Like: A City Kept Alive by Airplanes"></div>
+          <div class="tool"><h3>5 · Wall intro</h3><p class="hint">2–3 sentences in your own words: what happened, and why it mattered in the Cold War.</p>
+            <textarea class="txt" id="iBox" maxlength="${LIM.i}" placeholder="${esc(INTRO_STARTER)}…">${esc(ex.i)}</textarea>
+            <div class="row" style="justify-content:space-between"><button type="button" class="starter" id="starterBtn">Use a sentence starter</button></div>
+            <details class="packet" open><summary>📁 Your source packet (the facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}</details></div>
+          <div class="row"><button type="button" class="btn ghost" id="backBtn">← Source packet</button>
+            <button type="button" class="btn big gold" id="hangBtn">${st.hung ? "Update my exhibit ▶" : "Hang it on the wall ▶"}</button></div>
+          <p class="msg" id="buildMsg"></p>
         </div>
-        <div>${qs.map((q, i) => checkHTML(st.place + "-r" + i, q, !!st.research[st.place + "-r" + i], i + 1)).join("")}
-          <div class="row"><button type="button" class="btn ghost" id="backBtn">← Pick a different place</button>
-          <button type="button" class="btn gold" id="nextBtn"${researchDone() || isTestT() ? "" : " disabled"}>Build my exhibit ▶</button></div>
-        </div>
+        <div class="canvas-wrap"><p class="eyebrow">Your exhibit, live</p><div id="canvas">${boardHTML(Object.assign({ p: st.place }, ex), { edit: true })}</div></div>
       </div></section>`;
-    wireChecks(cid => { st.research[cid] = true; });
-    $("backBtn").onclick = () => go(1);
-    $("nextBtn").onclick = () => go(3);
-  }
-
-  function buildScreen(app) {
-    const P = PL[st.place], ex = st.ex;
-    const ok = { ph: ex.ph >= 0, h: ex.h.trim().split(/\s+/).filter(Boolean).length >= 3, f: ex.f.length === 3, y: ex.y.trim().length > WHY_STARTER.length + 10, w: ex.w >= 0 };
-    app.innerHTML = `<section class="card">
-      <h2>Build your exhibit: ${esc(P.name)}</h2>
-      <p>Five steps. Your exhibit updates on the right as you go. Classmates won't see your name.</p>
-      <div class="build"><div>
-        <div class="step${ok.ph ? " ok" : ""}"><h3>1 · Pick the photo</h3><p class="hint">Which real image grabs a visitor's attention?</p>
-          <div class="photos">${P.photos.map((p, i) => `<button type="button" class="photo${ex.ph === i ? " on" : ""}" data-ph="${i}" title="${esc(p.cap)}"><img src="${esc(p.src)}" alt="${esc(p.cap)}"></button>`).join("")}</div></div>
-        <div class="step${ok.h ? " ok" : ""}"><h3>2 · Write a headline</h3><p class="hint">Make people want to stop and look. Like a news headline. (3–12 words)</p>
-          <input class="txt" id="hBox" maxlength="${HEAD_MAX}" value="${esc(ex.h)}" placeholder="Example: A City Kept Alive by Airplanes"></div>
-        <div class="step${ok.f ? " ok" : ""}"><h3>3 · Choose the 3 most important facts</h3><p class="hint">Pick the 3 that best explain your place. <span class="count">${ex.f.length} of 3 picked</span></p>
-          ${P.facts.map((f, i) => `<button type="button" class="pick${ex.f.includes(i) ? " on" : ""}" data-f="${i}"><span class="box"></span><span>${esc(f)}</span></button>`).join("")}</div>
-        <div class="step${ok.y ? " ok" : ""}"><h3>4 · Why does it matter?</h3><p class="hint">In 1–2 sentences of your own: how did this place change the Cold War or the world?</p>
-          <textarea class="txt" id="yBox" maxlength="${WHY_MAX}" placeholder="${esc(WHY_STARTER)}…">${esc(ex.y)}</textarea>
-          ${ex.y ? "" : `<button type="button" class="starter" id="starterBtn">Use the sentence starter</button>`}</div>
-        <div class="step${ok.w ? " ok" : ""}"><h3>5 · Pick the "Wait, that's real?" fact</h3><p class="hint">The surprising fact at the bottom of your exhibit.</p>
-          ${P.wait.map((w, i) => `<button type="button" class="pick${ex.w === i ? " on" : ""}" data-w="${i}"><span class="box"></span><span>${esc(w)}</span></button>`).join("")}</div>
-        <div class="row"><button type="button" class="btn ghost" id="backBtn">← Research file</button>
-          <button type="button" class="btn big gold" id="hangBtn">${st.hung ? "Update my exhibit ▶" : "Hang it in the museum ▶"}</button></div>
-        <p class="msg" id="buildMsg"></p>
-      </div>
-      <div class="preview-wrap"><p class="eyebrow">Your exhibit (live preview)</p><div id="preview">${exhibitHTML(Object.assign({ p: st.place }, ex))}</div></div>
-      </div></section>`;
-    const refresh = () => { $("preview").innerHTML = exhibitHTML(Object.assign({ p: st.place }, st.ex)); save(); };
-    app.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { st.ex.ph = +b.dataset.ph; save(); render(); });
-    app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
-      const i = +b.dataset.f, at = st.ex.f.indexOf(i);
-      if (at >= 0) st.ex.f.splice(at, 1);
-      else if (st.ex.f.length < 3) st.ex.f.push(i);
-      else { $("buildMsg").textContent = "You already picked 3. Tap one to remove it first."; $("buildMsg").className = "msg bad"; return; }
-      st.ex.f.sort((a, b) => a - b); save(); render();
-    });
-    app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { st.ex.w = +b.dataset.w; save(); render(); });
-    $("hBox").oninput = e => { st.ex.h = e.target.value; refresh(); };
-    $("yBox").oninput = e => { st.ex.y = e.target.value; refresh(); };
-    if ($("starterBtn")) $("starterBtn").onclick = () => { st.ex.y = WHY_STARTER; save(); render(); const b = $("yBox"); b.focus(); b.setSelectionRange(b.value.length, b.value.length); };
+    const redrawCanvas = () => { $("canvas").innerHTML = boardHTML(Object.assign({ p: st.place }, ex), { edit: true }); wireDrops(); save(); };
+    const keepScroll = fn => { const y = window.scrollY; fn(); window.scrollTo(0, y); };
+    const place = (pi, slot) => {
+      const at = ex.ph.indexOf(pi);
+      if (at >= 0) { if (slot == null || slot === at) return; const op = ex.ph[slot], oc = ex.cp[slot]; ex.ph[slot] = pi; ex.cp[slot] = ex.cp[at]; ex.ph[at] = op == null ? null : op; ex.cp[at] = oc || ""; }
+      else {
+        if (slot == null) { slot = Array.from({ length: slots() }, (_, n) => n).find(n => ex.ph[n] == null); if (slot == null) { $("buildMsg").textContent = "All frames are full. Tap ✕ on a frame label to swap a photo."; $("buildMsg").className = "msg bad"; return; } }
+        ex.ph[slot] = pi; ex.cp[slot] = "";
+      }
+      for (let n = 0; n < slots(); n++) if (ex.ph[n] === undefined) ex.ph[n] = null;
+      save(); keepScroll(() => studioScreen(app));
+    };
+    function wireDrops() {
+      $("canvas").querySelectorAll(".drop").forEach(f => {
+        f.ondragover = e => { e.preventDefault(); f.classList.add("over"); };
+        f.ondragleave = () => f.classList.remove("over");
+        f.ondrop = e => { e.preventDefault(); const pi = parseInt(e.dataTransfer.getData("text/plain"), 10); if (!isNaN(pi)) place(pi, +f.dataset.slot); };
+      });
+    }
+    wireDrops();
+    app.querySelectorAll(".tr-ph").forEach(b => { b.onclick = () => place(+b.dataset.ph, null); b.ondragstart = e => e.dataTransfer.setData("text/plain", b.dataset.ph); });
+    app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const n = +b.dataset.x; ex.ph[n] = null; ex.cp[n] = ""; save(); keepScroll(() => studioScreen(app)); });
+    app.querySelectorAll("#laySeg [data-l]").forEach(b => b.onclick = () => { ex.l = b.dataset.l; fixSlots(); save(); keepScroll(() => studioScreen(app)); });
+    app.querySelectorAll(".sw[data-c]").forEach(b => b.onclick = () => { ex.c = b.dataset.c; app.querySelectorAll(".sw").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
+    app.querySelectorAll("#fontSeg [data-f]").forEach(b => b.onclick = () => { ex.f = b.dataset.f; app.querySelectorAll("#fontSeg button").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
+    app.querySelectorAll("input.cp").forEach(inp => inp.oninput = () => { ex.cp[+inp.dataset.n] = inp.value; redrawCanvas(); });
+    $("tBox").oninput = e => { ex.t = e.target.value; redrawCanvas(); };
+    $("iBox").oninput = e => { ex.i = e.target.value; redrawCanvas(); };
+    $("starterBtn").onclick = () => { if (!ex.i.trim()) ex.i = INTRO_STARTER; const b = $("iBox"); b.value = ex.i; b.focus(); b.setSelectionRange(b.value.length, b.value.length); redrawCanvas(); };
     $("backBtn").onclick = () => go(2);
     $("hangBtn").onclick = hang;
   }
 
   function hang() {
     const msg = $("buildMsg"), ex = st.ex;
-    const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; if (el) el.focus(); };
+    const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } };
+    const plainOk = s => { const w = String(s).toLowerCase().match(/[a-z']+/g) || []; return !(w.some(x => JUNK.test(x)) || /(.)\1{3,}/.test(s) || new Set(w).size < Math.ceil(w.length / 2)); };
     if (!isTestT()) {
-      if (ex.ph < 0) return bad("Step 1: pick a photo.");
-      const words = ex.h.trim().split(/\s+/).filter(Boolean).length;
-      if (words < 3 || words > 12) return bad("Step 2: your headline needs 3 to 12 words.", $("hBox"));
-      if (ex.f.length !== 3) return bad("Step 3: pick exactly 3 facts.");
-      const hw = ex.h.toLowerCase().match(/[a-z']+/g) || [];
-      if (hw.filter(x => x.length >= 2).length < 3 || new Set(hw).size < Math.ceil(hw.length / 2) || /(.)\1{3,}/.test(ex.h) || hw.some(x => JUNK.test(x)))
-        return bad("Step 2: write a real headline about " + PL[st.place].name + ", like a newspaper would.", $("hBox"));
-      const y = ex.y.trim();
-      if (y.length < WHY_STARTER.length + 15 || y.split(/\s+/).length < 12) return bad("Step 4: write a little more about why it matters (1–2 full sentences).", $("yBox"));
-      if (window.classJunkStop) { const j = window.classJunkStop($("yBox"), { prompt: "Why does this place matter in the Cold War?", starter: WHY_STARTER, source: "from the research file" }); if (j) return bad("Step 4: " + j, $("yBox")); }
-      if (ex.w < 0) return bad("Step 5: pick a \"Wait, that's real?\" fact.");
+      const placed = ex.ph.filter(n => n != null);
+      if (placed.length < 2) return bad("Step 3: put at least 2 photos in your frames.");
+      for (let n = 0; n < ex.ph.length; n++) if (ex.ph[n] != null) {
+        const box = document.querySelector(`input.cp[data-n="${n}"]`), v = (ex.cp[n] || "").trim();
+        if (words(v) < 5) return bad("Step 3: write a label for frame " + (n + 1) + " (5+ words: what it is and why it matters).", box);
+        if (!plainOk(v)) return bad("Step 3: the label for frame " + (n + 1) + " needs to be a real museum label.", box);
+      }
+      const tw = words(ex.t);
+      if (tw < 3 || tw > 10 || !plainOk(ex.t)) return bad("Step 4: write a real title, 3–10 words.", $("tBox"));
+      const iv = ex.i.trim();
+      if (words(iv) < 15) return bad("Step 5: your wall intro needs 2–3 full sentences (15+ words).", $("iBox"));
+      if (!plainOk(iv)) return bad("Step 5: rewrite your intro so it's about " + PL[st.place].name + ".", $("iBox"));
+      if (window.classJunkStop) { const j = window.classJunkStop($("iBox"), { prompt: "Write a wall intro: what happened and why it mattered in the Cold War", starter: INTRO_STARTER, source: "from the source packet" }); if (j) return bad("Step 5: " + j, $("iBox")); }
     } else {
-      if (ex.ph < 0) ex.ph = 0; if (!ex.h) ex.h = "Test T. preview headline"; if (ex.f.length !== 3) ex.f = [0, 1, 2]; if (!ex.y) ex.y = WHY_STARTER + "it is a Test T. preview."; if (ex.w < 0) ex.w = 0;
+      const c = CUR[st.place];
+      if (ex.ph.filter(n => n != null).length < 2) { ex.ph = c.ph.slice(0, slots()); ex.cp = ex.ph.map(i => PL[st.place].photos[i].cap); }
+      if (!ex.t) ex.t = "Test T. preview: " + c.t; if (!ex.i) ex.i = c.i;
     }
-    st.hung = true; save();
-    try { window.classProgress && window.classProgress.poke && window.classProgress.poke(); } catch (e) {}
-    if (joined && window.Arena) window.Arena.update({ extra: isTestT() ? {} : exhibitData() }); else joinWall();
-    st.justHung = true;
+    ex.cp = ex.cp.map(c => String(c || "").trim());
+    st.hung = true; st.justHung = true; save();
+    pushNow();
     go(4);
   }
 
-  function galleryScreen(app) {
-    const mineDay = PL[st.place].day;
-    const left = toVisit().filter(d => !(st.visits[d] && st.visits[d].done));
-    const tops = Object.keys(starCount).map(k => ({ k, n: starCount[k] })).sort((a, b) => b.n - a.n).slice(0, 3)
-      .map(t => { const e = board.find(b => b.key === t.k) || (t.k.startsWith("c-") ? curator(t.k.slice(2)) : null); return e ? { e, n: t.n } : null; }).filter(Boolean);
-    const fresh1 = st.justHung; st.justHung = false; save();
-    app.innerHTML = (fresh1 ? `<section class="card opening"><div class="ribbon">✂️ Now showing</div>
-      <h2>Your exhibit is on the wall!</h2><p>Classmates are walking past it right now. Watch for ⭐ stars. Now go see what everyone else built.</p></section>` : "") + `<section class="card">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">The Gallery</h2>
-        <span class="livechip${live ? "" : " off"}">${live ? "Live: " + board.length + " classmate exhibit" + (board.length === 1 ? "" : "s") + " on the wall" : "Curator exhibits (live wall offline)"}</span></div>
-      <p>Visit <b>one exhibit in each room</b> below (not your own day). Each visit has 3 questions. Give a ⭐ to exhibits you think are great.</p>
-      <div class="rooms">${DAYS.map(d => {
-        const v = st.visits[d.day];
-        const cls = d.day === mineDay ? "mine" : v && v.done ? "done" : "";
-        return `<div class="room ${cls}"><img class="thumb" src="${esc(PL[d.places[0]].photos[0].src)}" alt=""><h3>Room ${d.day} · ${esc(d.name)}</h3>
-          <p class="sub">${d.places.map(p => esc(PL[p].name)).join(", ")}</p>
-          ${d.day === mineDay ? `<span class="state">Your exhibit hangs here ✓</span>` : v && v.done ? `<span class="state">✓ Visited: ${esc(v.label)}</span>` : `<button type="button" class="btn" data-room="${d.day}">Enter Room ${d.day} ▶</button>`}
-        </div>`; }).join("")}</div>
-      ${tops.length ? `<div class="top3"><h3>⭐ Most-starred so far</h3><ol>${tops.map(t => `<li>${esc(PL[t.e.ex.p].name)}: “${esc(t.e.ex.h)}” · ⭐ ${t.n}</li>`).join("")}</ol></div>` : ""}
-      <div id="roomWall"></div>
-      <h3 style="margin-top:18px">Your exhibit</h3>
-      <div style="max-width:440px">${exhibitHTML(Object.assign({ p: st.place }, st.ex), { label: "Your exhibit · only you see this label", stars: starCount[keyOf(short(st.name))] || 0 })}</div>
-      <div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="editBtn">✏️ Edit my exhibit</button></div>
-      <div class="card done-card" id="finish" style="margin-top:20px">
-        ${left.length ? `<p><b>${left.length} room${left.length === 1 ? "" : "s"} to go.</b> Turning in opens after your last room.</p>` : `<div class="big">🏛️</div><h2>You walked the whole museum.</h2>`}
-        <button type="button" class="btn big gold" id="sendBtn"${left.length && !isTestT() ? " disabled" : ""}${st.turnedIn ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "Turn in"}</button>
-        <p class="msg" id="sendMsg" role="status"></p>
-      </div>
-    </section>`;
-    app.querySelectorAll("[data-room]").forEach(b => b.onclick = () => showRoom(+b.dataset.room));
+  // ---------------- The gallery wall ----------------
+  let filter = 0;
+  function wallScreen(app) {
+    const first = st.justHung; st.justHung = false; save();
+    app.innerHTML = `${first ? `<section class="card opening"><div class="ribbon">✂️ Now showing</div><h2>Your exhibit is on the wall.</h2><p>Now walk the gallery. Zoom in on one exhibit from each room you didn't build, and answer 3 questions about it.</p></section>` : ""}
+      <section class="hall">
+        <div class="hall-head">
+          <div><p class="hall-kick">The Cold War Museum · Main Hall</p><h2>The Gallery Wall</h2></div>
+          <span class="livechip" id="liveChip"></span>
+        </div>
+        <div class="passport" id="passport"></div>
+        <div class="filters" id="filters"></div>
+        <div class="wall" id="wall"></div>
+      </section>
+      <section class="card">
+        <h3>Your exhibit</h3>
+        <div class="mine-wrap">${boardHTML(Object.assign({ p: st.place }, st.ex))}</div>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="editBtn">✏️ Edit my exhibit</button><span class="muted" id="myStars"></span></div>
+      </section>
+      <section class="card done-card" id="finish"></section>`;
     $("editBtn").onclick = () => go(3);
+    drawWall();
+    startWall();
+  }
+  function drawWall() {
+    if (!$("wall")) return;
+    const live = liveExhibits();
+    const mine = keyOf(short(st.name));
+    const all = live.filter(e => e.key !== mine).concat(Object.keys(PL).map(curator));
+    $("liveChip").className = "livechip" + (W.live ? "" : " off");
+    $("liveChip").textContent = W.live ? "Live · " + live.length + " classmate exhibit" + (live.length === 1 ? "" : "s") : W.on ? "Connecting to the wall…" : "Curator exhibits";
+    $("passport").innerHTML = `<b>Gallery passport:</b> ${DAYS.map(d => {
+      const mineDay = PL[st.place].day === d.day, v = st.visits[d.day];
+      return `<span class="stamp${mineDay ? " own" : v && v.done ? " got" : ""}">${mineDay ? "✎" : v && v.done ? "✓" : "○"} Room ${d.day}</span>`; }).join("")}`;
+    $("filters").innerHTML = [0].concat(DAYNUMS).map(d => `<button type="button" class="chip${filter === d ? " on" : ""}" data-d="${d}">${d ? "Room " + d + " · " + esc(dayOf(d).name) : "All rooms"}</button>`).join("");
+    $("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = +b.dataset.d; drawWall(); });
+    const shown = all.filter(e => !filter || PL[e.ex.p].day === filter)
+      .sort((a, b) => (a.curator - b.curator) || (PL[a.ex.p].day - PL[b.ex.p].day));
+    $("wall").innerHTML = shown.map(e => {
+      const P = PL[e.ex.p], v = st.visits[P.day], seen = v && v.key === e.key;
+      return `<button type="button" class="hang" data-k="${esc(e.key)}"><span class="spot"></span>${boardHTML(e.ex, { mini: true })}
+        <span class="plaque">${e.curator ? "Curator's pick" : "Exhibit #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
+    $("wall").querySelectorAll(".hang").forEach(b => b.onclick = () => { const e = all.find(x => x.key === b.dataset.k); if (e) zoom(e); });
+    const ms = starCount[mine]; $("myStars").textContent = ms ? "⭐ Your exhibit has " + ms + " star" + (ms === 1 ? "" : "s") : "";
+    drawFinish();
+  }
+  function drawFinish() {
+    const left = toVisit().filter(d => !(st.visits[d] && st.visits[d].done));
+    $("finish").innerHTML = `${left.length ? `<p><b>${left.length} room${left.length === 1 ? "" : "s"} left on your passport:</b> ${left.map(d => "Room " + d).join(", ")}. Turning in opens when your passport is full.</p>` : `<div class="big">🏛️</div><h2>Passport full. You walked the whole museum.</h2>`}
+      <button type="button" class="btn big gold" id="sendBtn"${(left.length && !isTestT()) || st.turnedIn ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "Turn in"}</button>
+      <p class="msg" id="sendMsg" role="status"></p>`;
     $("sendBtn").onclick = send;
-    if (st.room) showRoom(st.room, true);
   }
-
-  function showRoom(day, quiet) {
-    st.room = day; save();
-    const d = dayOf(day), list = exhibitsFor(day);
-    $("roomWall").innerHTML = `<h3 style="margin-top:16px">Room ${day} · ${esc(d.name)}: pick one exhibit to visit</h3>
-      <div class="wall">${list.map(e => { const P = PL[e.ex.p], ph = P.photos[e.ex.ph] || P.photos[0];
-        return `<button type="button" class="frame${e.curator ? " curator" : ""}" data-k="${esc(e.key)}"><div class="in"><img src="${esc(ph.src)}" alt="${esc(ph.cap)}"><b>${esc(e.ex.h)}</b>
-          <small><span>${e.curator ? "Curator's pick" : "Exhibit #" + numOf(e.key)}</span><span>${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}</span></small></div></button>`; }).join("")}</div>`;
-    $("roomWall").querySelectorAll(".frame").forEach(b => b.onclick = () => {
-      const e = list.find(x => x.key === b.dataset.k); if (!e) return;
-      st.visiting = { day, key: e.key, curator: !!e.curator, ex: e.ex, label: (e.curator ? "Curator's pick" : "Exhibit #" + numOf(e.key)) + " · " + PL[e.ex.p].name };
-      go(5);
-    });
-    if (!quiet) $("roomWall").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function visitScreen(app) {
-    const v = st.visiting; if (!v || !PL[v.ex.p]) return go(4);
-    const P = PL[v.ex.p], pre = "g" + v.day + "-" + v.ex.p + "-";
-    const done = i => !!(st.visits[v.day] && st.visits[v.day].right && st.visits[v.day].right[i] && st.visits[v.day].place === v.ex.p);
-    const all = [0, 1, 2].every(done);
-    const starred = st.starred.includes(v.key);
-    app.innerHTML = `<section class="card">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Room ${v.day} · ${esc(dayOf(v.day).name)}</h2><button type="button" class="btn ghost" id="leaveBtn">← Back to the gallery</button></div>
-      <div class="visit" style="margin-top:14px">
-        <div>${exhibitHTML(v.ex, { label: v.label, stars: starCount[v.key] || 0 })}
-          <div class="label-card"><h3>📋 Museum label: ${esc(P.name)}, the full story</h3><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol></div>
-        </div>
-        <div>${P.q.map((q, i) => checkHTML(pre + i, q, done(i), i + 1)).join("")}
-          <div class="row"><button type="button" class="star${starred ? " on" : ""}" id="starBtn">${starred ? "⭐ Starred" : "☆ Give this exhibit a star"}</button></div>
-          ${all ? `<p class="msg good">✓ Room ${v.day} done.</p><div class="row"><button type="button" class="btn gold" id="nextRoom">Back to the gallery ▶</button></div>` : ""}
-        </div>
-      </div></section>`;
-    wireChecks(cid => {
-      const i = +cid.slice(pre.length);
-      const rec = st.visits[v.day] && st.visits[v.day].place === v.ex.p ? st.visits[v.day] : { place: v.ex.p, label: v.label, right: {}, curator: v.curator };
-      rec.right[i] = true; rec.done = [0, 1, 2].every(k => rec.right[k]);
-      st.visits[v.day] = rec;
-      if (rec.done && joined && window.Arena) window.Arena.update({ score: Object.values(st.visits).filter(x => x.done).length });
-    });
-    $("leaveBtn").onclick = () => go(4);
-    if ($("nextRoom")) $("nextRoom").onclick = () => { st.room = null; go(4); };
-    $("starBtn").onclick = () => {
-      if (st.starred.includes(v.key)) return;
-      st.starred.push(v.key); starCount[v.key] = (starCount[v.key] || 0) + 1; save();
-      if (joined && window.Arena && window.Arena.live) window.Arena.send("*", "star", { k: v.key });
-      render();
+  function zoom(e) {
+    const P = PL[e.ex.p], day = P.day;
+    const own = PL[st.place].day === day;
+    const pre = "g" + day + "-" + e.ex.p + "-";
+    const label = (e.curator ? "Curator's pick" : "Exhibit #" + numOf(e.key)) + " · " + P.name;
+    let ov = $("zoom");
+    if (!ov) { ov = document.createElement("div"); ov.id = "zoom"; ov.className = "zoom"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); document.body.appendChild(ov); document.body.classList.add("zoomed"); }
+    const close = () => { ov.remove(); document.body.classList.remove("zoomed"); route(); drawWall(); };
+    const draw = () => {
+      const v = st.visits[day], isThis = v && v.place === e.ex.p;
+      const done = i => !!(isThis && v.right && v.right[i]);
+      const all3 = [0, 1, 2].every(done);
+      const starred = st.starred.includes(e.key);
+      ov.innerHTML = `<div class="zoom-in">
+        <div class="zoom-bar"><b>${esc(label)}</b><button type="button" class="btn ghost" id="closeZoom">✕ Back to the wall</button></div>
+        <div class="zoom-grid">
+          <div>${boardHTML(e.ex)}
+            <div class="row" style="margin-top:10px"><button type="button" class="star${starred ? " on" : ""}" id="starBtn">${starred ? "⭐ Starred" : "☆ Star this exhibit"}</button></div>
+            <details class="label-card" open><summary>📋 Museum label: the facts on ${esc(P.name)}</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol></details>
+          </div>
+          <div>${own ? `<div class="check"><p class="q">This is your own room (Room ${day}). Pick an exhibit from a room on your passport to answer questions.</p></div>`
+            : v && v.done && !isThis ? `<div class="check done"><p class="ok">✓ You already finished Room ${day} with ${esc(v.label)}. You can still look and give stars.</p></div>`
+            : `<p class="muted">Answer from the exhibit and the museum label.</p>${P.q.map((q, i) => checkHTML(pre + i, q, done(i), i + 1)).join("")}
+               ${all3 ? `<p class="msg good">✓ Room ${day} stamped on your passport!</p><div class="row"><button type="button" class="btn gold" id="nextBtn">Back to the wall ▶</button></div>` : ""}`}
+          </div>
+        </div></div>`;
+      $("closeZoom").onclick = close;
+      if ($("nextBtn")) $("nextBtn").onclick = close;
+      $("starBtn").onclick = () => { if (st.starred.includes(e.key)) return; st.starred.push(e.key); starCount[e.key] = (starCount[e.key] || 0) + 1; save(); sendStar(e.key); draw(); };
+      wireChecks(ov, cid => {
+        const i = +cid.slice(pre.length);
+        const cur = st.visits[day];
+        const rec = cur && cur.place === e.ex.p ? cur : { place: e.ex.p, key: e.key, label, right: {} };
+        rec.right[i] = true; rec.done = [0, 1, 2].every(k => rec.right[k]);
+        st.visits[day] = rec;
+      }, () => { save(); draw(); });
     };
+    ov.onclick = ev => { if (ev.target === ov) close(); };
+    document.onkeydown = ev => { if (ev.key === "Escape" && $("zoom")) close(); };
+    draw();
+    ov.scrollTop = 0;
   }
 
   // ---------------- Turn in ----------------
   async function send() {
     const msg = $("sendMsg");
-    if (!galleryDone() && !isTestT()) { msg.textContent = "Visit one exhibit in each room first."; msg.className = "msg bad"; return; }
+    if (!galleryDone() && !isTestT()) { msg.textContent = "Fill your passport first: one exhibit from each room."; msg.className = "msg bad"; return; }
     if (typeof window.classTurnIn !== "function") { msg.textContent = "Turn-in isn't working right now. Keep this page open and tell your teacher."; msg.className = "msg bad"; return; }
     const P = PL[st.place];
     const checks = [];
+    AF.q.forEach((q, i) => checks.push({ id: "af-" + i, q, where: "Africa check" }));
     [0, 1].forEach(i => checks.push({ id: st.place + "-r" + i, q: P.q[i], where: "Research · " + P.name }));
-    toVisit().forEach(d => { const v = st.visits[d]; if (v) PL[v.place].q.forEach((q, i) => checks.push({ id: "g" + d + "-" + v.place + "-" + i, q, where: "Room " + d + " · " + PL[v.place].name })); });
+    toVisit().forEach(d => { const v = st.visits[d]; if (v) PL[v.place].q.forEach((q, i) => checks.push({ id: "g" + d + "-" + v.place + "-" + i, q, where: "Gallery Room " + d + " · " + PL[v.place].name })); });
     const first = checks.filter(c => !st.wrong[c.id]).length;
     const answers = { "Standard": STANDARD, "First-try correct": first + " of " + checks.length };
     const byStd = {};
     checks.forEach(c => { const k = c.q.std; byStd[k] = byStd[k] || [0, 0]; byStd[k][1]++; if (!st.wrong[c.id]) byStd[k][0]++; });
     answers["First-try by standard"] = Object.keys(byStd).sort().map(k => k + ": " + byStd[k][0] + " of " + byStd[k][1]).join(" · ");
-    answers["My exhibit · place"] = "Day " + P.day + " · " + P.name;
-    answers["My exhibit · headline"] = st.ex.h.trim();
-    answers["My exhibit · facts picked"] = st.ex.f.map(i => "#" + (i + 1)).join(", ");
-    answers["Writing: Why it matters"] = st.ex.y.trim();
-    answers["My exhibit · wait, that's real"] = P.wait[st.ex.w] || "";
+    answers["Exhibit · place"] = "Day " + P.day + " · " + P.name;
+    answers["Exhibit · title"] = st.ex.t.trim();
+    answers["Writing: Exhibit wall intro"] = st.ex.i.trim();
+    st.ex.ph.forEach((pi, n) => { if (pi != null) answers["Writing: Artifact label " + (n + 1)] = (st.ex.cp[n] || "").trim() + "  [photo: " + P.photos[pi].cap + "]"; });
+    answers["Exhibit · design"] = ((LAYOUTS.find(l => l.id === st.ex.l) || {}).name || "") + ", " + ((THEMES.find(t => t.id === st.ex.c) || {}).name || "") + " wall";
     checks.forEach(c => { const w = st.wrong[c.id]; answers[c.q.std + " · " + c.where + " · " + c.q.t] = c.q.o[0] + (w ? " (after " + w + " wrong " + (w === 1 ? "try" : "tries") + ")" : " (first try)"); });
     answers["Gallery visits"] = toVisit().map(d => st.visits[d] ? "Room " + d + ": " + st.visits[d].label : "Room " + d + ": not visited").join(" · ");
     answers["Stars given"] = String(st.starred.length);
@@ -398,10 +506,9 @@
       const res = await window.classTurnIn(OLD_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentName: short(st.name), assignmentId: ID, assignmentTitle: TITLE, answers }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Your work did not save. Try again.");
-      if (!(data && data.part)) st.turnedIn = true;
-      save();
-      msg.textContent = data && data.part ? "✓ Saved." : "✓ Turned in. Your teacher can see your work."; msg.className = "msg good";
-      $("sendBtn").textContent = "✓ Turned in";
+      st.turnedIn = true; save();
+      msg.textContent = "✓ Turned in. Your teacher can see your work. Your exhibit stays on the wall."; msg.className = "msg good";
+      $("sendBtn").textContent = "✓ Turned in"; route();
     } catch (err) { msg.textContent = err.message || "Could not turn in. Try again."; msg.className = "msg bad"; $("sendBtn").disabled = false; }
   }
 
@@ -412,34 +519,28 @@
     try { window.classFirstTry && window.classFirstTry.reset(); } catch (e) {}
     save(); render();
   };
-  if (st.screen > 0 && st.name) {
-    const w = $("welcome"); w.style.display = "block";
-    w.textContent = "👋 Welcome back, " + st.name + ". Your work was saved.";
-  }
-  if (st.screen > 1 && !st.place) st.screen = 1;
-  if (st.screen > 3 && !st.hung) st.screen = 3;
+  if (st.screen > 0 && st.name) { const w = $("welcome"); w.style.display = "block"; w.textContent = "👋 Welcome back, " + st.name + ". Your work was saved."; }
+  if (st.screen >= 3 && !st.place) st.screen = 2;
+  if (st.screen >= 4 && !st.hung) st.screen = 3;
   render();
-  joinWall();
+  if (st.hung) startWall();
 
   // ---------------- Test T. skip bar (shared/turnin.js) ----------------
-  const SCREENS = [["Start", 0], ["Pick a place", 1], ["Research", 2], ["Build", 3], ["Gallery", 4]]
-    .concat(DAYNUMS.map(d => ["Room " + d + " visit", 5, d]));
+  const SCREENS = [["Start", 0], ["Africa check", 1], ["Choose + research", 2], ["Design studio", 3], ["Gallery wall", 4]];
   try {
     (window.classTestHooks = window.classTestHooks || []).push({
       count: () => SCREENS.length,
-      index: () => { if (st.screen === 5 && st.visiting) return 4 + DAYNUMS.indexOf(st.visiting.day) + 1; return Math.min(st.screen, 4); },
+      index: () => Math.min(st.screen, 4),
       label: i => SCREENS[i][0],
       go: i => {
-        const [, scr, day] = SCREENS[i];
+        const scr = SCREENS[i][1];
         if (!st.name) st.name = "Test T.";
-        if (scr >= 2 && !st.place) st.place = day && day !== 1 ? "berlin" : "congo";
-        if (scr >= 4 && !st.hung) { const e = curator(st.place); st.ex = { ph: 0, h: e.ex.h, f: e.ex.f.slice(), w: 0, y: e.ex.y }; st.hung = true; joinWall(); }
-        if (scr === 5) { const c = curator(dayOf(day).places[0]); st.visiting = { day, key: c.key, curator: true, ex: c.ex, label: "Curator's pick · " + PL[c.ex.p].name }; }
+        if (scr >= 3 && !st.place) st.place = "congo";
+        if (scr >= 4 && !st.hung) { const c = CUR[st.place]; st.ex = { l: c.l, c: c.c, f: c.f, t: "Test T. preview: " + c.t, i: c.i, ph: c.ph.slice(), cp: c.ph.map(n => PL[st.place].photos[n].cap) }; st.hung = true; }
+        if ($("zoom")) { $("zoom").remove(); document.body.classList.remove("zoomed"); }
         st.screen = scr; save(); render();
       },
-      solve: () => {
-        const b = document.querySelector('.opt[data-i="0"]:not([disabled])'); if (b) b.click();
-      }
+      solve: () => { const b = document.querySelector('.opt[data-i="0"]:not([disabled])'); if (b) b.click(); }
     });
     if (window.classTestSkip) window.classTestSkip.refresh();
   } catch (e) {}
