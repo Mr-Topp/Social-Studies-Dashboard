@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Support Setup</title>
+<meta name="robots" content="noindex">
+<script src="../shared/turnin.js?v=20261203rs"></script>
+<script src="../shared/reading-support.js?v=20261203rs"></script>
+<style>
+:root{--ink:#1d2430;--muted:#5d6670;--line:#d9d5cc;--bg:#f7f5f0;--card:#fff;--navy:#1f3b63;--green:#1f7a4a;--red:#a33d36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:1.6rem;margin:0 0 4px}p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.card h2{font-size:1.1rem;margin:0 0 8px}
+label{display:block;font-weight:700;margin:0 0 4px}
+input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;width:100%;max-width:300px}
+button{font:inherit;font-weight:800;padding:10px 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;cursor:pointer;margin-top:10px}
+button.off{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red);padding:6px 12px;margin:0 0 0 10px}
+.status{margin-top:10px;font-weight:700}.ok{color:var(--green)}.bad{color:var(--red)}
+ul{margin:6px 0 0;padding-left:20px}li{margin:6px 0}
+ol{padding-left:20px;margin:6px 0 0}ol li{margin:4px 0}
+.hidden{display:none}
+</style>
+</head><body><main>
+<h1>📖 Reading Support</h1>
+<p class="sub">Turns on the easier-to-read version of every assignment for one student, on this Chromebook only.</p>
+
+<div class="card">
+  <h2>How to use it</h2>
+  <ol>
+    <li>Do this <b>on the student's own Chromebook</b>, with them signed in on the student site.</li>
+    <li>Type your teacher code and tap <b>Turn on</b>.</li>
+    <li>Done. Every assignment that has an easy version opens it automatically for them.</li>
+  </ol>
+</div>
+
+<div class="card" id="codeCard">
+  <label for="code">Teacher code</label>
+  <input id="code" type="password" autocomplete="off" placeholder="Teacher code">
+  <button id="unlock">Unlock</button>
+  <div class="status" id="codeStatus"></div>
+</div>
+
+<div class="card hidden" id="setCard">
+  <label for="who">Student (first name + last initial)</label>
+  <input id="who" autocomplete="off" placeholder="First name + last initial">
+  <button id="on">Turn on</button>
+  <div class="status" id="setStatus"></div>
+  <h2 style="margin-top:18px">On for this Chromebook</h2>
+  <ul id="list"></ul>
+</div>
+</main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const RS = window.classReadingSupport;
+  const safe = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function draw() {
+    const l = RS.names();
+    $("list").innerHTML = l.length ? l.map((n, i) => `<li>${safe(n)} <button class="off" data-i="${i}">Turn off</button></li>`).join("") : "<li>Nobody yet.</li>";
+    $("list").querySelectorAll("button.off").forEach(b => b.onclick = () => { RS.turnOff(l[+b.dataset.i]); $("setStatus").innerHTML = `<span class="ok">Turned off for ${safe(l[+b.dataset.i])}.</span>`; draw(); });
+  }
+  $("unlock").onclick = async () => {
+    const code = $("code").value.trim();
+    if (!code) { $("codeStatus").innerHTML = '<span class="bad">Type the teacher code.</span>'; return; }
+    $("codeStatus").textContent = "Checking…";
+    try {
+      const r = await fetch(GOOGLE_SAVER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "working_list", code }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || "That code didn't work.");
+    } catch (e) { $("codeStatus").innerHTML = `<span class="bad">${safe(e.message)}</span>`; return; }
+    $("codeCard").classList.add("hidden");
+    $("setCard").classList.remove("hidden");
+    $("who").value = RS.signedIn();
+    draw();
+  };
+  $("code").addEventListener("keydown", e => { if (e.key === "Enter") $("unlock").click(); });
+  $("on").onclick = () => {
+    const n = RS.turnOn($("who").value);
+    $("setStatus").innerHTML = n ? `<span class="ok">✓ Reading support is on for ${safe(n)} on this Chromebook.</span>` : '<span class="bad">Type a name first.</span>';
+    draw();
+  };
+})();
+</script>
+</body></html>
