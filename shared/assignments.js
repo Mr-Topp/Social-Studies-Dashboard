@@ -967,14 +967,18 @@ window.CLASS_UNIT_REVIEW = {
   "world-history": { 1: ["wh-u1-d12-showdown", "wh-u1-d13-showdown"] }   // Unit Showdown, both halves
 };
 window.classFocusId = function (unit) { return "focus-u" + (+unit); };
+// Fynn 12-03: "Review ONLY" version — the page shows just the review (no current-unit missing work, no test lines).
+// Saved the same way, as an M mark on the pretend activity "focusonly-u<unit>".
+window.classFocusOnlyId = function (unit) { return "focusonly-u" + (+unit); };
 // hasMark(id): the student has an M on that pretend id. isDone(id): turned in / hand-graded.
-// Returns null, or { unit, review: [ids], on: still working on the review, done: review finished }.
+// Returns null, or { unit, review: [ids], on: still working on the review, done: review finished, only: review-only mode }.
 window.classFocus = function (course, hasMark, isDone) {
   const R = (window.CLASS_UNIT_REVIEW || {})[course] || {};
   for (const u of Object.keys(R)) {
-    if (!hasMark(window.classFocusId(u))) continue;
+    const only = hasMark(window.classFocusOnlyId(u));
+    if (!only && !hasMark(window.classFocusId(u))) continue;
     const done = R[u].every(isDone);
-    return { unit: +u, review: R[u].slice(), on: !done, done };
+    return { unit: +u, review: R[u].slice(), on: !done, done, only };
   }
   return null;
 };

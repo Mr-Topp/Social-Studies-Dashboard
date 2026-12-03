@@ -160,7 +160,7 @@ footer a{color:var(--muted)}
 </style>
 <script src="shared/theme.js?v=20261111dark1"></script>
 <script>window.HUB_PAGE = true;   // student home page: feedback card pops up here, name boxes are not auto-filled</script>
-<script src="shared/assignments.js?v=20261202focus"></script>
+<script src="shared/assignments.js?v=20261203focusonly"></script>
 <script src="shared/recaps.js?v=20261115soc89"></script>
 <script src="shared/targets.js?v=20261129aud4"></script>
 <script src="teacher-submissions/presentations.js?v=20261129sl2"></script>
@@ -727,7 +727,7 @@ function homeBody(course, work) {
 // first. While it's on, only that review + this unit's missing work show. Once the review is done, that unit's other M's are forgiven.
 const FOCUS = civ || !window.classFocus ? null : window.classFocus(course, id => markedM.has(id), id => !!mine[id] && !mine[id].exempt && !mine[id].cleared);
 const focusOn = !!(FOCUS && FOCUS.on && !isTestT);
-const inFocus = a => FOCUS.review.includes(a.id) || (a.part !== 1 && unitKey(a) === nowKey);
+const inFocus = a => FOCUS.review.includes(a.id) || (!FOCUS.only && a.part !== 1 && unitKey(a) === nowKey);   // "Review ONLY" (12-03): just the review
 const forgiveU = {};
 const forgiven = a => {
   if (civ || a.part === 1 || !a.unit || !window.classUnitForgive) return false;
@@ -936,6 +936,7 @@ else { pill = `<span class="pill p-wait">Coming up</span>`; btn = "Look ahead"; 
   }).join("");
 
   // Review focus (Fynn, 12-02): just the plan, the review and this unit's missing work. Everything else comes back once the review is done.
+  if (focusOn && FOCUS.only) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review. The rest of your page comes back when the review is done.</p></section>` + status;
   if (focusOn) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review first, then your missing ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} work. The rest of your page comes back when the review is done.</p></section>` + status + testLine + retakeLine;
   return goalCard + (testCard ? testCard + status : status + testLine) + retakeLine + `<details class="allwork"${allOpen[course] ? " open" : ""}><summary>📋 All my ${esc(COURSES[course])} work</summary><div class="allinner">${units}</div></details>`;
 }
