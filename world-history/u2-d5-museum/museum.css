@@ -255,3 +255,11 @@ body.zoomed{overflow:hidden}
 .zoom-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.zoom-grid{grid-template-columns:1fr}}
 .label-card summary{cursor:pointer;font-weight:800;color:var(--navy)}
+/* Panel fixes 12-03 */
+.ribbon-pc{position:absolute;top:2px;right:-4px;z-index:2;background:#c0392b;color:#fff;font:800 .72rem/1 system-ui;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:3px;box-shadow:0 3px 8px #0006;transform:rotate(4deg)}
+.lbl .lblStarter{margin-top:4px}
+.zoom-in{padding-bottom:90px}
+.zoom .opts,.studio .tools{padding-right:4px}
+main.gr-main{padding-bottom:110px}
+.stamp.got{animation:stampin .45s ease-out}
+@keyframes stampin{0%{transform:scale(1.8) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}

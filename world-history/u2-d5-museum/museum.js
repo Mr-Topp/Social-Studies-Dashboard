@@ -31,7 +31,12 @@
   const dayOf = d => DAYS.find(x => x.day === d);
   const words = s => String(s || "").trim().split(/\s+/).filter(Boolean).length;
   const LIM = { t: 60, i: 330, c: 110 };
-  const INTRO_STARTER = "This exhibit is about ";
+  const INTRO_STARTER = "In ____, ____. This mattered in the Cold War because ____.";
+  const LABEL_STARTER = "This shows ____. It matters because ____.";
+  const STOP = new Set("about after again also because before being between both could during every first from have into just made many more most much only other over said same some such than that their them then there these they this those through very were what when where which while will with would your years year".split(" "));
+  const factWords = p => { const P = PL[p]; const set = new Set(); (P.facts.join(" ") + " " + P.name + " " + P.photos.map(x => x.cap).join(" ")).toLowerCase().match(/[a-z]{4,}/g).forEach(w => { if (!STOP.has(w)) set.add(w.slice(0, 5)); }); return set; };
+  const topicHits = (p, text) => { const fw = factWords(p); const seen = new Set(); (String(text).toLowerCase().match(/[a-z]{4,}/g) || []).forEach(w => { if (fw.has(w.slice(0, 5))) seen.add(w.slice(0, 5)); }); return seen.size; };
+  const COPIED = /(in your words|what is this, and why|like: a city|your exhibit title|your wall intro|your artifact label)/i;
   const JUNK = /^(idk|lol|lmao|bruh|nah|asdf|bro|shit|fuck|fucking|bitch|damn|ass|sex|dick|stupid|dumb|sucks|poop)$/;
 
   const LAYOUTS = [
@@ -158,14 +163,16 @@
   }
 
   // ---------------- Checks (retry until right; first try is what counts) ----------------
-  const order = {};
+  const order = {}, lockUntil = {}, timers = [];
+  function clearLocks() { timers.forEach(clearTimeout); timers.length = 0; Object.keys(lockUntil).forEach(k => delete lockUntil[k]); }
   function checkHTML(cid, q, done, n) {
+    const locked = (lockUntil[cid] || 0) > Date.now();
     if (!order[cid]) order[cid] = shuffle(q.o.map((_, i) => i));
     return `<div class="check${done ? " done" : ""}" id="ck-${cid}">
       <span class="tag">Question ${n} · ${esc(q.std.replace("SS.9-12.", ""))}</span>
       <p class="q">${esc(q.t)}</p>
       ${done ? `<p class="ok">✓ ${esc(q.o[0])}</p>` :
-        `<div class="opts">${order[cid].map(i => `<button type="button" class="opt" data-c="${cid}" data-i="${i}">${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}" hidden></p>`}
+        `<div class="opts">${order[cid].map(i => `<button type="button" class="opt" data-c="${cid}" data-i="${i}"${locked ? " disabled" : ""}>${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}"${locked ? "" : " hidden"}>${locked ? "Not quite. Look back at the facts. You can try again in a second." : ""}</p>`}
     </div>`;
   }
   function wireChecks(root, onRight, redraw) {
@@ -177,9 +184,12 @@
       } else {
         st.wrong[cid] = (st.wrong[cid] || 0) + 1; save();
         try { window.classFirstTry && window.classFirstTry.wrong(); } catch (e) {}
+        const wait = isTestT() ? 0 : 2000;
+        lockUntil[cid] = Date.now() + wait; order[cid] = shuffle(order[cid]);
         const box = $("ck-" + cid); box.querySelectorAll(".opt").forEach(o => o.disabled = true);
-        const tr = $("tr-" + cid); tr.hidden = false; tr.textContent = "Not quite. Look back at the facts, then try again.";
-        setTimeout(() => { order[cid] = shuffle(order[cid]); redraw(); }, isTestT() ? 0 : 1600);
+        const tr = $("tr-" + cid); tr.hidden = false; tr.textContent = "Not quite. Look back at the facts. You can try again in a second.";
+        const scr = st.screen;
+        timers.push(setTimeout(() => { delete lockUntil[cid]; if (st.screen === scr && $("ck-" + cid)) redraw(); }, wait + 30));
       }
     });
   }
@@ -202,14 +212,15 @@
     const app = $("app");
     [startScreen, africaScreen, placeScreen, studioScreen, wallScreen][Math.max(0, Math.min(st.screen, 4))](app);
   }
-  const go = n => { st.screen = n; save(); render(); window.scrollTo({ top: Math.max(0, document.querySelector(".route").offsetTop - 4), behavior: "smooth" }); };
+  const topOfApp = () => { const h = document.querySelector(".gr-head"); return h ? h.offsetTop + h.offsetHeight : 0; };
+  const go = n => { clearLocks(); st.screen = n; save(); render(); window.scrollTo({ top: topOfApp(), behavior: "auto" }); };
 
   function startScreen(app) {
     const samples = ["berlin", "india", "cuba", "congo"].map(curator);
     app.innerHTML = `<section class="card entrance-card">
       <div class="entrance">${samples.map((e, i) => `<div class="ent" style="--r:${[-2, 1.5, -1, 2][i]}deg">${boardHTML(e.ex, { mini: true })}</div>`).join("")}</div>
-      <h2>The museum opens today. You're the curator.</h2>
-      <p>Choose one place from our unit. You get its source packet: real archive photos and the facts. Then you design its exhibit with your title and your words. It hangs on the class wall, and everyone walks the gallery.</p>
+      <h2>The museum opens today. You're the curator (the person who builds the exhibits).</h2>
+      <p>Choose a place from our unit. You get real photos and facts about it. Design its exhibit. It hangs on the class wall for everyone to see.</p>
       <div class="three">
         <div><b>1. Africa check</b>5 quick questions on what's on the test.</div>
         <div><b>2. Choose, research, design</b>Pick your place, read its source packet, and build your exhibit board.</div>
@@ -259,16 +270,16 @@
             ${d.places.map(p => `<button type="button" class="place" data-p="${p}"><img src="${esc(PL[p].photos[0].src)}" alt=""><span><b>${esc(PL[p].icon)} ${esc(PL[p].name)}</b><span>${esc(PL[p].pitch)}</span></span></button>`).join("")}
           </div></div>`).join("")}
         </section>`;
-        app.querySelectorAll(".place").forEach(b => b.onclick = () => { st.place = b.dataset.p; st.ex = blankEx(); save(); draw(); window.scrollTo({ top: Math.max(0, document.querySelector(".route").offsetTop - 4) }); });
+        app.querySelectorAll(".place").forEach(b => b.onclick = () => { st.place = b.dataset.p; st.ex = blankEx(); save(); draw(); window.scrollTo({ top: topOfApp() }); });
         return;
       }
       const P = PL[st.place];
       app.innerHTML = `<section class="card">
         <div class="row" style="justify-content:space-between"><h2 style="margin:0">📁 Source packet: ${esc(P.name)}</h2><button type="button" class="btn ghost" id="swapBtn">← Choose a different place</button></div>
-        <p>Your research resources. Look at the archive photos and read the 5 facts. Your exhibit will use these. Then answer 2 checks.</p>
+        <p>Read these 5 facts. You'll need them for your exhibit.</p>
         <div class="file">
           <div class="folder"><span class="tab">Room ${P.day} · ${esc(P.years)}</span>
-            <h3 style="margin:6px 0 6px">Archive photos</h3>
+            <h3 style="margin:6px 0 6px">Photos + maps</h3>
             <div class="strip">${P.photos.map(ph => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.cap)}"><figcaption>${esc(ph.cap)}</figcaption></figure>`).join("")}</div>
             <h3 style="margin:14px 0 0">The facts</h3>
             <ol class="facts">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>
@@ -307,13 +318,13 @@
             <div id="labels">${Array.from({ length: slots() }, (_, n) => {
               const pi = ex.ph[n];
               return pi == null ? `<p class="lbl-empty">Frame ${n + 1}: empty</p>` : `<div class="lbl"><div class="lbl-top"><img src="${esc(P.photos[pi].src)}" alt=""><span><b>Frame ${n + 1} label</b><small>What it shows: ${esc(P.photos[pi].cap)}</small></span><button type="button" class="x" data-x="${n}" aria-label="Empty frame ${n + 1}">✕</button></div>
-                <input class="txt cp" data-n="${n}" maxlength="${LIM.c}" value="${esc(ex.cp[n] || "")}" placeholder="In your words: what is this, and why does it matter?"></div>`; }).join("")}</div></div>
+                <input class="txt cp" data-n="${n}" maxlength="${LIM.c}" value="${esc(ex.cp[n] || "")}" placeholder="In your words: what is this, and why does it matter?"><button type="button" class="starter lblStarter" data-n="${n}">Use a starter</button></div>`; }).join("")}</div></div>
           <div class="tool"><h3>4 · Exhibit title</h3><p class="hint">Make people stop and look. 3–10 words.</p>
             <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="Like: A City Kept Alive by Airplanes"></div>
           <div class="tool"><h3>5 · Wall intro</h3><p class="hint">2–3 sentences in your own words: what happened, and why it mattered in the Cold War.</p>
-            <textarea class="txt" id="iBox" maxlength="${LIM.i}" placeholder="${esc(INTRO_STARTER)}…">${esc(ex.i)}</textarea>
+            <textarea class="txt" id="iBox" maxlength="${LIM.i}" placeholder="2–3 sentences. Stuck? Tap 'Use a sentence starter.'">${esc(ex.i)}</textarea>
             <div class="row" style="justify-content:space-between"><button type="button" class="starter" id="starterBtn">Use a sentence starter</button></div>
-            <details class="packet" open><summary>📁 Your source packet (the facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}</details></div>
+            <details class="packet"><summary>📁 Need facts? Open your source packet</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}</details></div>
           <div class="row"><button type="button" class="btn ghost" id="backBtn">← Source packet</button>
             <button type="button" class="btn big gold" id="hangBtn">${st.hung ? "Update my exhibit ▶" : "Hang it on the wall ▶"}</button></div>
           <p class="msg" id="buildMsg"></p>
@@ -348,7 +359,8 @@
     app.querySelectorAll("input.cp").forEach(inp => inp.oninput = () => { ex.cp[+inp.dataset.n] = inp.value; redrawCanvas(); });
     $("tBox").oninput = e => { ex.t = e.target.value; redrawCanvas(); };
     $("iBox").oninput = e => { ex.i = e.target.value; redrawCanvas(); };
-    $("starterBtn").onclick = () => { if (!ex.i.trim()) ex.i = INTRO_STARTER; const b = $("iBox"); b.value = ex.i; b.focus(); b.setSelectionRange(b.value.length, b.value.length); redrawCanvas(); };
+    app.querySelectorAll(".lblStarter").forEach(b => b.onclick = () => { const n = +b.dataset.n, box = document.querySelector(`input.cp[data-n="${n}"]`); if (!box.value.trim()) { box.value = LABEL_STARTER; ex.cp[n] = LABEL_STARTER; redrawCanvas(); } box.focus(); const k = box.value.indexOf("____"); if (k >= 0) box.setSelectionRange(k, k + 4); });
+    $("starterBtn").onclick = () => { if (!ex.i.trim()) ex.i = INTRO_STARTER; const b = $("iBox"); b.value = ex.i; b.focus(); const k = b.value.indexOf("____"); if (k >= 0) b.setSelectionRange(k, k + 4); redrawCanvas(); };
     $("backBtn").onclick = () => go(2);
     $("hangBtn").onclick = hang;
   }
@@ -363,13 +375,16 @@
       for (let n = 0; n < ex.ph.length; n++) if (ex.ph[n] != null) {
         const box = document.querySelector(`input.cp[data-n="${n}"]`), v = (ex.cp[n] || "").trim();
         if (words(v) < 5) return bad("Step 3: write a label for frame " + (n + 1) + " (5+ words: what it is and why it matters).", box);
-        if (!plainOk(v)) return bad("Step 3: the label for frame " + (n + 1) + " needs to be a real museum label.", box);
+        if (/_{2,}/.test(v)) return bad("Step 3: fill in the blanks (____) in the label for frame " + (n + 1) + ".", box);
+        if (!plainOk(v) || COPIED.test(v) || topicHits(st.place, v) < 1) return bad("Step 3: for frame " + (n + 1) + ", say what the photo shows and why it matters. Use a fact from your packet.", box);
       }
       const tw = words(ex.t);
-      if (tw < 3 || tw > 10 || !plainOk(ex.t)) return bad("Step 4: write a real title, 3–10 words.", $("tBox"));
+      if (tw < 3 || tw > 10 || !plainOk(ex.t) || COPIED.test(ex.t)) return bad("Step 4: write your own title, 3–10 words, about " + PL[st.place].name + ".", $("tBox"));
       const iv = ex.i.trim();
       if (words(iv) < 15) return bad("Step 5: your wall intro needs 2–3 full sentences (15+ words).", $("iBox"));
-      if (!plainOk(iv)) return bad("Step 5: rewrite your intro so it's about " + PL[st.place].name + ".", $("iBox"));
+      if (/_{2,}/.test(iv)) return bad("Step 5: fill in the blanks (____) with your own words.", $("iBox"));
+      if (!plainOk(iv) || COPIED.test(iv)) return bad("Step 5: try using different words in your intro.", $("iBox"));
+      if (topicHits(st.place, iv) < 3) return bad("Step 5: use facts from your packet. Say what happened in " + PL[st.place].name + " and why it mattered.", $("iBox"));
       if (window.classJunkStop) { const j = window.classJunkStop($("iBox"), { prompt: "Write a wall intro: what happened and why it mattered in the Cold War", starter: INTRO_STARTER, source: "from the source packet" }); if (j) return bad("Step 5: " + j, $("iBox")); }
     } else {
       const c = CUR[st.place];
@@ -420,10 +435,11 @@
     $("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = +b.dataset.d; drawWall(); });
     const shown = all.filter(e => !filter || PL[e.ex.p].day === filter)
       .sort((a, b) => (a.curator - b.curator) || (PL[a.ex.p].day - PL[b.ex.p].day));
+    const top3 = Object.keys(starCount).filter(k => starCount[k] > 0).sort((a, b) => starCount[b] - starCount[a]).slice(0, 3);
     $("wall").innerHTML = shown.map(e => {
       const P = PL[e.ex.p], v = st.visits[P.day], seen = v && v.key === e.key;
       return `<button type="button" class="hang" data-k="${esc(e.key)}"><span class="spot"></span>${boardHTML(e.ex, { mini: true })}
-        <span class="plaque">${e.curator ? "Curator's pick" : "Exhibit #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
+        ${top3.includes(e.key) ? `<span class="ribbon-pc">🏅 People's Choice</span>` : ""}<span class="plaque">${e.curator ? "Curator's pick" : "Exhibit #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
     $("wall").querySelectorAll(".hang").forEach(b => b.onclick = () => { const e = all.find(x => x.key === b.dataset.k); if (e) zoom(e); });
     const ms = starCount[mine]; $("myStars").textContent = ms ? "⭐ Your exhibit has " + ms + " star" + (ms === 1 ? "" : "s") : "";
     drawFinish();
@@ -453,7 +469,7 @@
         <div class="zoom-grid">
           <div>${boardHTML(e.ex)}
             <div class="row" style="margin-top:10px"><button type="button" class="star${starred ? " on" : ""}" id="starBtn">${starred ? "⭐ Starred" : "☆ Star this exhibit"}</button></div>
-            <details class="label-card" open><summary>📋 Museum label: the facts on ${esc(P.name)}</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol></details>
+            <details class="label-card"><summary>📋 Stuck? Open the museum label: the facts on ${esc(P.name)}</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol></details>
           </div>
           <div>${own ? `<div class="check"><p class="q">This is your own room (Room ${day}). Pick an exhibit from a room on your passport to answer questions.</p></div>`
             : v && v.done && !isThis ? `<div class="check done"><p class="ok">✓ You already finished Room ${day} with ${esc(v.label)}. You can still look and give stars.</p></div>`

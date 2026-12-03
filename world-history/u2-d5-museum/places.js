@@ -61,7 +61,7 @@ window.MUSEUM_PLACES = {
     q: [
       { std: "SS.9-12.WH.35", t: "What made Soviet elections not a real choice?", o: ["Voters got one approved list from one party", "Only soldiers in the army were allowed to vote", "Votes were counted by judges in other countries", "Elections were held only once every fifty years"] },
       { std: "SS.9-12.WH.35", t: "What was the Gulag?", o: ["A system of prison labor camps across the USSR", "The Soviet army's main training base in Moscow", "A newspaper that printed Stalin's speeches daily", "A school where secret police officers were trained"] },
-      { std: "SS.9-12.WH.35", t: "How did the Soviet government control what people knew?", o: ["It controlled newspapers, radio, books, and schools", "It let each town choose and print its own news", "It allowed only news from Western countries", "It banned all reading for anyone under thirty"] }
+      { std: "SS.9-12.WH.35", t: "How did the Soviet government control what people knew?", o: ["It controlled newspapers, radio, books, and schools", "It let each town choose and print its own news", "It allowed only news from Western countries", "It let any newspaper print whatever it wanted"] }
     ]
   },
   china: {
@@ -77,8 +77,8 @@ window.MUSEUM_PLACES = {
     facts: [
       "In 1949, Mao Zedong's (MOW dzuh-DONG) Communists won China's civil war. The losing side fled to the island of Taiwan.",
       "Mao took land from landlords and gave it to poor farmers. Many landlords were beaten or killed at public meetings.",
-      "In 1958, the Great Leap Forward pushed villages to make steel in backyard furnaces and farm in huge groups. Harvests collapsed.",
-      "The famine that followed killed tens of millions of people. It was one of the deadliest famines in history.",
+      "In 1958, the Great Leap Forward pushed villages to make steel in backyard furnaces and farm in huge groups. Crops failed.",
+      "The famine (when people starve because there isn't enough food) killed tens of millions of people. It was one of the deadliest in history.",
       "In 1966, Mao started the Cultural Revolution. Teenage Red Guards attacked teachers, parents, and anyone called an “enemy.”"
     ],
     wait: [
@@ -87,7 +87,7 @@ window.MUSEUM_PLACES = {
     ],
     q: [
       { std: "SS.9-12.WH.35", t: "What happened in China in 1949?", o: ["Mao's Communists won China's civil war", "Japan took over all of China once again", "China became a colony ruled by Britain", "China held its very first free election"] },
-      { std: "SS.9-12.WH.38", t: "What did the Great Leap Forward lead to?", o: ["A famine that killed tens of millions of people", "The biggest harvest China had ever grown", "A short war between China and the United States", "China joining the Western alliance in 1958"] },
+      { std: "SS.9-12.WH.35", t: "What did the Great Leap Forward lead to?", o: ["A famine that killed tens of millions of people", "The biggest harvest China had ever grown", "A short war between China and the United States", "China joining the Western alliance in 1958"] },
       { std: "SS.9-12.WH.35", t: "Who were the Red Guards?", o: ["Teens who attacked people Mao called enemies", "Soldiers whose only job was guarding Mao's home", "Doctors sent to villages to stop the famine", "Spies the Soviet Union sent to watch Mao"] }
     ]
   },
@@ -140,7 +140,7 @@ window.MUSEUM_PLACES = {
     ],
     q: [
       { std: "SS.9-12.WH.37", t: "Why did Cuba matter so much to both superpowers?", o: ["It was a Soviet ally just 90 miles from Florida", "It had the biggest oil supply in the world", "It was where the United Nations met each year", "It was a British colony until the year 1962"] },
-      { std: "SS.9-12.WH.37", t: "What did Kennedy do when he learned about the missiles?", o: ["He set up a navy quarantine around Cuba", "He bombed Moscow that same night", "He gave Cuba back to Spain to rule", "He ignored the spy photos for a year"] },
+      { std: "SS.9-12.WH.37", t: "What did Kennedy do when he learned about the missiles?", o: ["He set up a navy quarantine around Cuba", "He ordered air strikes on Moscow right away", "He asked the UN to take over Cuba", "He ignored the spy photos for a year"] },
       { std: "SS.9-12.WH.37", t: "How did the Cuban Missile Crisis end?", o: ["Missiles left Cuba, and the U.S. promised not to invade", "Cuba voted to join the United States as a state", "The Soviets won a short war against the U.S. Navy", "Castro was removed from power by his own army"] }
     ]
   },
@@ -167,7 +167,7 @@ window.MUSEUM_PLACES = {
     ],
     q: [
       { std: "SS.9-12.WH.36", t: "What is civil disobedience?", o: ["Breaking an unfair law peacefully", "Fighting a war for independence", "Moving away to another country", "Voting a leader out of office"] },
-      { std: "SS.9-12.WH.36", t: "How did WWII help India win its freedom?", o: ["It left Britain broke, and Indian soldiers wanted freedom", "It made India a Soviet ally that fought against Britain", "It put Gandhi in charge of the whole British army", "It let India build the world's first atomic bomb"] },
+      { std: "SS.9-12.WH.36", t: "How did WWII help India win its freedom?", o: ["It left Britain broke, and Indian soldiers wanted freedom", "It made India join the Soviet side against Britain", "It made Gandhi switch to armed fighting", "It gave India's army control of the British Navy"] },
       { std: "SS.9-12.WH.34", t: "What happened when India became free in 1947?", o: ["It was split into India and Pakistan", "It joined the British Empire once again", "It became part of the Soviet Union", "It joined with China into one nation"] }
     ]
   },
@@ -181,7 +181,7 @@ window.MUSEUM_PLACES = {
       { src: W + "thumb/8/8a/School_Students_Marching_on_Independence_Day.jpg/1280px-School_Students_Marching_on_Independence_Day.jpg", cap: "Ghanaian students march on Independence Day, March 6, 2024" }
     ],
     facts: [
-      "Ghana was once the British colony called the Gold Coast. Kwame Nkrumah (KWAH-mee en-KROO-muh) led strikes and boycotts against British rule.",
+      "Ghana was once the British colony called the Gold Coast. Kwame Nkrumah (KWAH-mee en-KROO-muh) led strikes (refusing to work) and boycotts (refusing to buy British goods) against British rule.",
       "Britain jailed Nkrumah. But in 1951, while he was still in prison, his party won 34 of 38 elected seats. Britain let him out to lead the government.",
       "On March 6, 1957, the colony became the free country of Ghana, one of the first African colonies to win independence.",
       "Ghana showed that a colony could win freedom mostly through protest and elections instead of war.",
@@ -192,7 +192,7 @@ window.MUSEUM_PLACES = {
       "Ghana named itself after an old West African empire that was hundreds of miles away from it."
     ],
     q: [
-      { std: "SS.9-12.WH.36", t: "How did Ghana mostly win its freedom?", o: ["Through strikes, boycotts, and elections", "Through an eight-year war with France", "Through a Soviet invasion of the colony", "Through buying its freedom from Britain"] },
+      { std: "SS.9-12.WH.36", t: "What was Ghana called when Britain ruled it?", o: ["The Gold Coast", "The Ivory Coast", "The Congo", "Rhodesia"] },
       { std: "SS.9-12.WH.36", t: "What happened while Nkrumah was in prison?", o: ["His party won 34 of 38 elected seats", "Britain made him a British lord", "Ghana went to war with Nigeria", "His party was banned forever"] },
       { std: "SS.9-12.WH.34", t: "What happened in Africa after Ghana won its freedom?", o: ["A wave: 17 African countries became free in 1960", "Europe took back most African colonies by force", "Ghana joined the Soviet Union as a new member", "No other colony became free until the 1990s"] }
     ]
@@ -208,7 +208,7 @@ window.MUSEUM_PLACES = {
     ],
     facts: [
       "In Kenya, white settlers had taken much of the best farmland. Many Kenyans were pushed onto poor land or worked for low pay.",
-      "A rebel movement called the Mau Mau (MOW MOW) fought British rule. In 1952, Britain declared an emergency.",
+      "A rebel movement called the Mau Mau (MOW MOW) fought British rule. In 1952, Britain sent in troops and took emergency powers.",
       "Britain held tens of thousands of Kenyans in detention camps (prison camps, often with no trial), where many were abused.",
       "Kenya won independence in 1963. Jomo Kenyatta, a man the British had jailed, became its leader.",
       "In 2013, Britain paid £19.9 million to 5,228 Kenyans who survived the camps."
@@ -218,7 +218,7 @@ window.MUSEUM_PLACES = {
       "The man Britain jailed as a rebel leader, Jomo Kenyatta, became Kenya's first leader."
     ],
     q: [
-      { std: "SS.9-12.WH.36", t: "What was one main cause of the Mau Mau revolt?", o: ["White settlers took much of the best land", "The Soviet Union had invaded Kenya first", "Kenyans wanted France to rule them instead", "British troops had already left the colony"] },
+      { std: "SS.9-12.WH.37", t: "Who became Kenya's leader when it won freedom in 1963?", o: ["Jomo Kenyatta, a man Britain had jailed", "A British general who ran the camps", "Kwame Nkrumah, the leader of Ghana", "A settler who owned the most land"] },
       { std: "SS.9-12.WH.37", t: "How did Britain respond to the Mau Mau revolt?", o: ["It held tens of thousands in detention camps", "It gave Kenya its freedom the very next week", "It asked the Soviet Union to help calm Kenya", "It made every Kenyan a voter in Britain"] },
       { std: "SS.9-12.WH.36", t: "What did Britain do in 2013?", o: ["Paid £19.9 million to camp survivors", "Took Kenya back as a British colony", "Put the old Mau Mau leaders on trial", "Built a brand-new army base in Kenya"] }
     ]
@@ -234,7 +234,7 @@ window.MUSEUM_PLACES = {
     facts: [
       "France had ruled Algeria since 1830. About a million European settlers lived there, and France called Algeria part of France itself.",
       "In 1954, the FLN (National Liberation Front) started a war for independence.",
-      "The war was brutal. Both sides killed civilians, and the French army used torture.",
+      "The war was brutal. Both sides killed regular people, not just soldiers, and the French army used torture.",
       "Algeria won independence in July 1962, after about eight years of war.",
       "Estimates of Algerian deaths range from about 300,000 to 1.5 million. Almost all of the European settlers left."
     ],
@@ -243,9 +243,9 @@ window.MUSEUM_PLACES = {
       "Many Algerians who had fought for France, called harkis (HAR-keez), were left behind, and many were killed after the war."
     ],
     q: [
-      { std: "SS.9-12.WH.36", t: "Why did France fight so hard to keep Algeria?", o: ["It had ruled since 1830, and a million settlers lived there", "Algeria had the only ocean port in all of Africa", "The Soviet Union had asked France to keep it", "Algerians had voted to stay part of France"] },
-      { std: "SS.9-12.WH.36", t: "How did Algeria win its freedom?", o: ["An eight-year war that ended in 1962", "A peaceful vote that was held in 1954", "A treaty the UN signed back in 1830", "A gift from Britain right after WWII"] },
-      { std: "SS.9-12.WH.36", t: "What made the Algerian War so brutal?", o: ["Both sides killed civilians, and France used torture", "Atomic bombs were dropped on Algeria's cities", "It was fought for over a hundred years straight", "Every soldier in it was paid by the Soviet Union"] }
+      { std: "SS.9-12.WH.36", t: "Why did France fight so hard to keep Algeria?", o: ["It had ruled since 1830 and had a million settlers", "Algeria had the most oil of any African colony", "The Soviet Union had asked France to keep it", "Algerians had voted to stay part of France"] },
+      { std: "SS.9-12.WH.37", t: "Which group started Algeria's war for independence in 1954?", o: ["The FLN (National Liberation Front)", "The Mau Mau rebels from Kenya", "Mao's Red Guards from China", "The French army in Algeria"] },
+      { std: "SS.9-12.WH.36", t: "What made the Algerian War so brutal?", o: ["Both sides killed regular people; France used torture", "Soviet troops fought on the FLN's side", "It was fought mostly by soldiers from Britain", "It was fought only between armies, far from towns"] }
     ]
   },
   congo: {
@@ -287,7 +287,7 @@ window.MUSEUM_AFRICA = {
   ],
   q: [
     { std: "SS.9-12.WH.34", t: "What is decolonization?", o: ["Colonies becoming free countries", "Empires taking over new colonies", "Countries joining the Warsaw Pact", "Cities rebuilding after a war"] },
-    { std: "SS.9-12.WH.37", t: "How did Kwame Nkrumah push for Ghana's freedom?", o: ["He led strikes, boycotts, and won elections", "He led an eight-year war against France", "He asked the Soviet army to invade", "He paid Britain to leave the colony"] },
+    { std: "SS.9-12.WH.37", t: "How did Kwame Nkrumah push for Ghana's freedom?", o: ["He led strikes and boycotts and won elections", "He led an eight-year war against France", "He asked the Soviet army to invade", "He paid Britain to leave the colony"] },
     { std: "SS.9-12.WH.34", t: "Ghana was free in 1957. Then 17 more countries were free in 1960. What does that pattern show?", o: ["Colonies won freedom fast, in a big wave", "Europe took most colonies back after 1960", "Most of Africa stayed colonies until 1990", "All of Africa was free before World War II"] },
     { std: "SS.9-12.WH.36", t: "What was one main cause of the Mau Mau revolt in Kenya?", o: ["White settlers took much of the best land", "The Soviet Union had invaded Kenya first", "Kenyans wanted France to rule them instead", "British troops had already left the colony"] },
     { std: "SS.9-12.WH.36", t: "How did Algeria win its independence?", o: ["An eight-year war against France", "A peaceful vote with no fighting", "A gift from Britain after WWII", "Strikes and boycotts with no war"] }
