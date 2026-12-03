@@ -293,3 +293,17 @@ window.MUSEUM_AFRICA = {
     { std: "SS.9-12.WH.36", t: "How did Algeria win its independence?", o: ["An eight-year war against France", "A peaceful vote with no fighting", "A gift from Britain after WWII", "Strikes and boycotts with no war"] }
   ]
 };
+
+// Websites for research (checked 12-03: these pages load). "Easy read" = Simple English Wikipedia.
+window.MUSEUM_LINKS = {
+  berlin: [["Berlin Blockade (easy read)", "https://simple.wikipedia.org/wiki/Berlin_Blockade"], ["Berlin Blockade (more detail)", "https://en.wikipedia.org/wiki/Berlin_Blockade"]],
+  ussr: [["The Gulag (easy read)", "https://simple.wikipedia.org/wiki/Gulag"], ["Stalin's Great Purge (more detail)", "https://en.wikipedia.org/wiki/Great_Purge"]],
+  china: [["Great Leap Forward (easy read)", "https://simple.wikipedia.org/wiki/Great_Leap_Forward"], ["Cultural Revolution (easy read)", "https://simple.wikipedia.org/wiki/Cultural_Revolution"]],
+  korea: [["Korean War (easy read)", "https://simple.wikipedia.org/wiki/Korean_War"], ["Battle of Inchon (more detail)", "https://en.wikipedia.org/wiki/Battle_of_Inchon"]],
+  cuba: [["Cuban Missile Crisis (easy read)", "https://simple.wikipedia.org/wiki/Cuban_Missile_Crisis"], ["Cuban Missile Crisis (more detail)", "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"]],
+  india: [["Salt March (easy read)", "https://simple.wikipedia.org/wiki/Salt_March"], ["Partition of India (easy read)", "https://simple.wikipedia.org/wiki/Partition_of_India"]],
+  ghana: [["Kwame Nkrumah (easy read)", "https://simple.wikipedia.org/wiki/Kwame_Nkrumah"], ["Kwame Nkrumah (more detail)", "https://en.wikipedia.org/wiki/Kwame_Nkrumah"]],
+  kenya: [["Mau Mau rebellion (more detail)", "https://en.wikipedia.org/wiki/Mau_Mau_rebellion"]],
+  algeria: [["Algerian War (easy read)", "https://simple.wikipedia.org/wiki/Algerian_War"], ["Algerian War (more detail)", "https://en.wikipedia.org/wiki/Algerian_War"]],
+  congo: [["Patrice Lumumba (easy read)", "https://simple.wikipedia.org/wiki/Patrice_Lumumba"], ["Congo Crisis (more detail)", "https://en.wikipedia.org/wiki/Congo_Crisis"]]
+};

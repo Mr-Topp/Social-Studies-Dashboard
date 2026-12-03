@@ -66,6 +66,8 @@
     algeria: { l: "hero", c: "charcoal", f: "serif", t: "Eight Years of War", ph: [0, 1], i: "France said Algeria was part of France. The FLN fought a brutal war from 1954 to 1962, and hundreds of thousands died before Algeria won its freedom." },
     congo: { l: "split", c: "navy", f: "bold", t: "Free, Then Caught in the Cold War", ph: [0, 2], i: "The Congo became free in 1960. Its leader Lumumba asked the USSR for help, U.S. leaders turned against him, and he was killed. A U.S.-backed dictator ruled for 32 years." }
   };
+  const LINKS = window.MUSEUM_LINKS || {};
+  const linksHTML = p => (LINKS[p] || []).length ? `<div class="sites"><b>🔎 Dig deeper (opens a new tab):</b> ${(LINKS[p] || []).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}<small>Find one more fact for your exhibit that's not in the packet.</small></div>` : "";
   const curator = p => ({ key: "c-" + p, curator: true, ex: Object.assign({ p }, CUR[p], { cp: CUR[p].ph.map(i => PL[p].photos[i].cap) }) });
 
   // ---------------- Saved state (this Chromebook) ----------------
@@ -284,6 +286,7 @@
             <h3 style="margin:14px 0 0">The facts</h3>
             <ol class="facts">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>
             ${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}
+            ${linksHTML(st.place)}
           </div>
           <div>${P.q.slice(0, 2).map((q, i) => checkHTML(st.place + "-r" + i, q, !!st.research[st.place + "-r" + i], i + 1)).join("")}
             <div class="row"><button type="button" class="btn big gold" id="nextBtn"${researchDone() || isTestT() ? "" : " disabled"}>Open the design studio ▶</button></div>
@@ -324,7 +327,7 @@
           <div class="tool"><h3>5 · Wall intro</h3><p class="hint">2–3 sentences in your own words: what happened, and why it mattered in the Cold War.</p>
             <textarea class="txt" id="iBox" maxlength="${LIM.i}" placeholder="2–3 sentences. Stuck? Tap 'Use a sentence starter.'">${esc(ex.i)}</textarea>
             <div class="row" style="justify-content:space-between"><button type="button" class="starter" id="starterBtn">Use a sentence starter</button></div>
-            <details class="packet"><summary>📁 Need facts? Open your source packet</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}</details></div>
+            ${linksHTML(st.place)}<details class="packet"><summary>📁 Need facts? Open your source packet</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${P.wait.map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}</details></div>
           <div class="row"><button type="button" class="btn ghost" id="backBtn">← Source packet</button>
             <button type="button" class="btn big gold" id="hangBtn">${st.hung ? "Update my exhibit ▶" : "Hang it on the wall ▶"}</button></div>
           <p class="msg" id="buildMsg"></p>
@@ -401,12 +404,13 @@
   let filter = 0;
   function wallScreen(app) {
     const first = st.justHung; st.justHung = false; save();
-    app.innerHTML = `${first ? `<section class="card opening"><div class="ribbon">✂️ Now showing</div><h2>Your exhibit is on the wall.</h2><p>Now walk the gallery. Zoom in on one exhibit from each room you didn't build, and answer 3 questions about it.</p></section>` : ""}
+    app.innerHTML = `${first ? `<section class="card opening"><div class="ribbon">✂️ Now showing</div><h2>Your exhibit is on the wall.</h2><p>Now walk the gallery. Zoom in on one exhibit from each room you didn't build, and answer 3 questions about it. Don't wait for classmates: every room already has a finished Curator's exhibit.</p></section>` : ""}
       <section class="hall">
         <div class="hall-head">
           <div><p class="hall-kick">The Cold War Museum · Main Hall</p><h2>The Gallery Wall</h2></div>
           <span class="livechip" id="liveChip"></span>
         </div>
+        <p class="hall-tip">Every room has a finished <b>Curator's pick</b> ready now. Visit those, or a classmate's exhibit when it goes up.</p>
         <div class="passport" id="passport"></div>
         <div class="filters" id="filters"></div>
         <div class="wall" id="wall"></div>
@@ -439,7 +443,7 @@
     $("wall").innerHTML = shown.map(e => {
       const P = PL[e.ex.p], v = st.visits[P.day], seen = v && v.key === e.key;
       return `<button type="button" class="hang" data-k="${esc(e.key)}"><span class="spot"></span>${boardHTML(e.ex, { mini: true })}
-        ${top3.includes(e.key) ? `<span class="ribbon-pc">🏅 People's Choice</span>` : ""}<span class="plaque">${e.curator ? "Curator's pick" : "Exhibit #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
+        ${top3.includes(e.key) ? `<span class="ribbon-pc">🏅 People's Choice</span>` : ""}<span class="plaque">${e.curator ? "Curator's pick · ready now" : "Exhibit #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
     $("wall").querySelectorAll(".hang").forEach(b => b.onclick = () => { const e = all.find(x => x.key === b.dataset.k); if (e) zoom(e); });
     const ms = starCount[mine]; $("myStars").textContent = ms ? "⭐ Your exhibit has " + ms + " star" + (ms === 1 ? "" : "s") : "";
     drawFinish();

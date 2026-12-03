@@ -263,3 +263,11 @@ body.zoomed{overflow:hidden}
 main.gr-main{padding-bottom:110px}
 .stamp.got{animation:stampin .45s ease-out}
 @keyframes stampin{0%{transform:scale(1.8) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+
+.sites{margin:12px 0 0;background:#eef3f7;border:1px solid #c9d6de;border-radius:10px;padding:10px 12px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.sites a{display:inline-block;background:#fff;border:1px solid #9fb3c0;border-radius:999px;padding:4px 11px;font-weight:750;color:var(--navy);text-decoration:none}
+.sites a:hover{background:var(--navy);color:#fff}
+.sites small{flex-basis:100%;color:var(--muted)}
+.studio .sites{margin:0 0 10px}
+.hall-tip{margin:10px 0 0;color:#e9e2d3;font-size:.95rem}
+.hall-tip b{color:#e6bd64}
