@@ -173,3 +173,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media (max-height:820px){
   .choices:has(.choice.right) .choice:not(.right){display:none}
 }
+
+/* Vocab tab (Fynn 12-03): opt-in with U3GAME.vocab. A tab on the right edge opens today's words; the page stays usable. */
+.vtab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;writing-mode:vertical-rl;background:var(--a);color:#fff;font-weight:950;font-size:1rem;letter-spacing:.04em;border:0;border-radius:14px 0 0 14px;padding:14px 9px;box-shadow:-3px 4px 0 var(--a3)}
+.vtab:hover,.vtab.on{background:var(--a3)}
+.vdrawer{position:fixed;right:0;top:0;bottom:0;z-index:100000;width:min(380px,92vw);background:#fff;border-left:4px solid var(--a);box-shadow:-10px 0 30px #1d243333;display:flex;flex-direction:column}
+.vdrawer[hidden]{display:none}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:var(--a2);border-bottom:3px solid var(--line);font-size:1.15rem;color:var(--a3)}
+.vclose{font-weight:900;font-size:.9rem;background:#fff;border:2px solid var(--line);border-radius:10px;padding:5px 10px}
+.vlist{margin:0;padding:8px 14px 20px;overflow-y:auto}
+.vitem{padding:8px 0;border-bottom:2px solid #eef1f6}
+.vitem dt{font-weight:950;color:var(--a3);font-size:1.05rem}
+.vitem dd{margin:2px 0 0;font-weight:600;line-height:1.35}
+.vex{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+@media (max-width:760px){.vtab{top:auto;bottom:70px;transform:none;padding:10px 7px;font-size:.9rem}}
+@media print{.vtab,.vdrawer{display:none}}

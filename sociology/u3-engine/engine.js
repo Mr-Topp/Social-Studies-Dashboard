@@ -77,6 +77,20 @@
       <div class="foot">Progress saves on this device. Your teacher sees your work after you turn it in. <button type="button" id="restartBtn">Start over</button></div></main>`);
   const app = $("app");
 
+  // ---------- vocab tab (Fynn 12-03): a pull-out tab on the side with today's words. Opt-in: set G.vocab = [{t, d, ex}] ----------
+  if (Array.isArray(G.vocab) && G.vocab.length) {
+    document.body.insertAdjacentHTML("beforeend", `<button type="button" class="vtab" id="vTab" aria-controls="vDrawer" aria-expanded="false">📘 Vocab</button>
+      <aside class="vdrawer" id="vDrawer" aria-label="Today's vocab words" hidden>
+        <div class="vhead"><b>📘 Today's vocab</b><button type="button" class="vclose" id="vClose" aria-label="Close vocab">✕ Close</button></div>
+        <dl class="vlist">${G.vocab.map(v => `<div class="vitem"><dt>${esc(v.t)}</dt><dd>${esc(v.d)}${v.ex ? `<span class="vex">Example: ${esc(v.ex)}</span>` : ""}</dd></div>`).join("")}</dl>
+      </aside>`);
+    const tab = $("vTab"), dr = $("vDrawer");
+    const setV = open => { dr.hidden = !open; tab.setAttribute("aria-expanded", String(open)); tab.classList.toggle("on", open); if (open) $("vClose").focus({ preventScroll: true }); };
+    tab.onclick = () => setV(dr.hidden);
+    $("vClose").onclick = () => { setV(false); tab.focus({ preventScroll: true }); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !dr.hidden) { setV(false); tab.focus({ preventScroll: true }); } });
+  }
+
   function hud() {
     const show = st.step >= 0;
     $("hud").hidden = !show;
