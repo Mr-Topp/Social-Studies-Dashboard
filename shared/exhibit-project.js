@@ -40,7 +40,7 @@
   const LIM = { t: 60, f: 180, c: 90 };
   const LABEL_STARTER = "This shows ____. It matters because ____.";
   const STOP = new Set("about after again also because before being between both could during every first from have into just made many more most much only other over said same some such than that their them then there these they this those through very were what when where which while will with would your years year".split(" "));
-  const factText = p => { const P = PL[p]; return P.facts.join(" ") + " " + P.name + " " + (P.wait || []).join(" ") + " " + P.photos.map(x => x.cap).join(" ") + " " + (P.extraWords || ""); };
+  const factText = p => { const P = PL[p]; return P.facts.join(" ") + " " + P.name + " " + (P.wait || []).join(" ") + " " + P.photos.map(x => x.cap).join(" ") + " " + Object.values(P.help || {}).join(" ") + " " + (P.extraWords || ""); };
   const factWords = p => { const set = new Set(); (factText(p).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (!STOP.has(w)) set.add(w.slice(0, 5)); }); return set; };
   const topicHits = (p, text) => { const fw = factWords(p); const seen = new Set(); (String(text).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (fw.has(w.slice(0, 5))) seen.add(w.slice(0, 5)); }); return seen.size; };
   const COPIED = /(in your words|what is this, and why|like: |your (exhibit|poster) title|your artifact label)/i;
@@ -307,10 +307,11 @@
                 <input class="txt cp" data-n="${n}" maxlength="${LIM.c}" value="${esc(ex.cp[n] || "")}" placeholder="In your words: what is this, and why does it matter?"><button type="button" class="starter lblStarter" data-n="${n}">Use a starter</button></div>`; }).join("")}</div></div>
           <div class="tool"><h3>3 · Title</h3><p class="hint">${esc(T.titleHint)}</p>
             <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc(T.titlePh)}"></div>
+          <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
           ${FIELDS.map((f, i) => `<div class="tool"><h3>${i + 4} · ${esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>
+            ${P.help && P.help[f.k] ? `<p class="usethis">💡 <b>Use this:</b> ${esc(P.help[f.k])}</p>` : ""}
             <textarea class="txt fx" data-k="${f.k}" maxlength="${LIM.f}" placeholder="${esc(f.ph)}">${esc(ex.fx[f.k] || "")}</textarea>
             <div class="row" style="justify-content:space-between"><button type="button" class="starter fxStarter" data-k="${f.k}">Use a sentence starter</button><small class="cnt" id="cnt-${f.k}"></small></div></div>`).join("")}
-          <details class="packet"><summary>📁 Need facts? Open your case file</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
           <div class="row"><button type="button" class="btn ghost" id="backBtn">← Case file</button>
             <button type="button" class="btn big gold" id="hangBtn">${st.hung ? "Update my " + esc(T.thing) + " ▶" : esc(T.hangBtn) + " ▶"}</button></div>
           <p class="msg" id="buildMsg"></p>

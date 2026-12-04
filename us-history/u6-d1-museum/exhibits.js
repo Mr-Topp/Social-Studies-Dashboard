@@ -50,7 +50,60 @@
       { std: "SS.9-12.US.51", kind: "See both sides", t: "After Varnum, critics said voters, not judges, should decide. What would the other side argue?", o: ["Judges should protect rights even when a ruling is unpopular", "Voters should elect brand-new judges every year", "The governor should decide all marriage laws", "Only Congress is allowed to rule on marriage"], why: "That's the debate behind the 2010 retention vote." } ],
       backup: { std: "SS.9-12.US.51", kind: "Connect it", t: "What did the U.S. Supreme Court decide in Obergefell v. Hodges (2015)?", o: ["Every state must allow same-sex marriage", "Each state could decide for itself forever", "Only Iowa had to allow same-sex marriage", "Judges could no longer face retention votes"] } }
   };
-  Object.keys(Q).forEach(k => { PL[k].q = Q[k].q; PL[k].backup = Q[k].backup; });
+  // What each writing box needs, shown under the box as "💡 Use this" (Fynn 12-04: give them the information to fill it out).
+  const HELP = {
+ "warnings": {
+  "what": "1993: a truck bomb under the World Trade Center (6 died, over 1,000 hurt). 1998: al-Qaeda bombed U.S. embassies in Kenya and Tanzania (224 died). Why: bin Laden was angry that U.S. troops were based in Saudi Arabia.",
+  "judge": "Grade the U.S. response: Clinton fired missiles at al-Qaeda camps in Afghanistan. But the Taliban kept protecting bin Laden, and al-Qaeda attacked again in 2001.",
+  "other": "The other side: some would say a full war in 1998 would have cost many American lives, so missile strikes were the smarter, smaller choice."
+ },
+ "sept11": {
+  "what": "Sept. 11, 2001: 19 al-Qaeda terrorists took over 4 planes. They hit the Twin Towers and the Pentagon; Flight 93 crashed in Pennsylvania. Nearly 3,000 people were killed.",
+  "judge": "Grade how people responded: Flight 93 passengers fought back, and 343 firefighters died saving others. But some Americans attacked Muslims and Sikhs in hate crimes.",
+  "other": "The other side: Bush said, “The face of terror is not the true faith of Islam,” pushing back on people who blamed a whole religion for the terrorists."
+ },
+ "wars": {
+  "what": "Oct. 2001: the U.S. invaded Afghanistan because the Taliban protected al-Qaeda's leaders. 2003: the U.S. invaded Iraq; leaders said Saddam Hussein had weapons of mass destruction.",
+  "judge": "Grade the wars: the Taliban and Saddam were removed. But no large supplies of weapons were found, and the Taliban took over Afghanistan again in 2021 after almost 20 years.",
+  "other": "The other side: supporters said removing the Taliban and Saddam made the U.S. safer. Critics said the Iraq War was based on a wrong claim and cost too much."
+ },
+ "patriot": {
+  "what": "Sept. 20, 2001: Bush told Congress every nation must pick a side. October 2001: the Patriot Act made it easier to collect phone and internet records. The TSA and Homeland Security were created.",
+  "judge": "Grade the response: Homeland Security helped the FBI and CIA share warnings. But the Patriot Act also collected Americans' phone and internet records.",
+  "other": "The other side: supporters said the Patriot Act helped stop attacks. Critics said it went too far into Americans' privacy and the 4th Amendment."
+ },
+ "katrina": {
+  "what": "August 2005: Hurricane Katrina hit the Gulf Coast. New Orleans' levees (flood walls) broke, about 80% of the city flooded, and about 1,800 people died.",
+  "judge": "Grade the response: thousands waited days on rooftops and at the Superdome, many had no car to leave, and FEMA's leader resigned after being blamed.",
+  "other": "The other side: some said city and state leaders should have moved people out before the storm, so FEMA wasn't the only one to blame."
+ },
+ "flood": {
+  "what": "June 2008: after weeks of heavy rain, the Cedar River rose to 31 feet (old record: 20). Water covered over 10 square miles of Cedar Rapids, including downtown and over 5,000 homes.",
+  "judge": "Grade the response: the city, the state, and FEMA spent years rebuilding. Cedar Rapids is still building flood walls and gates for the next big flood.",
+  "other": "The other side: some say rebuilding took too long. Others say no one could have planned for a flood 11 feet over the record."
+ },
+ "recession": {
+  "what": "Banks gave risky home loans. When home prices fell in 2007–2008, people couldn't pay, big banks lost huge amounts, Lehman Brothers went broke, and millions lost jobs and homes.",
+  "judge": "Grade the response: the 2008 bailout (TARP, $700 billion) rescued banks, Obama's 2009 stimulus spent money to create jobs, and Dodd-Frank (2010) set new rules for banks.",
+  "other": "The other side: supporters said it stopped a second Great Depression. Critics said it rewarded risky banks and added to the debt; angry voters started the Tea Party."
+ },
+ "covid": {
+  "what": "2020: COVID-19 became a pandemic. Schools and many businesses closed, and more than 1 million Americans died over the next few years.",
+  "judge": "Grade the response: the federal government sent relief checks and helped speed up vaccines. States made different rules, because the 10th Amendment leaves many powers to them.",
+  "other": "The other side: some said masks and closings saved lives. Others said closings hurt jobs, school, and freedom."
+ },
+ "ada": {
+  "what": "People with disabilities were shut out of buildings, buses, and jobs. Activists held a 26-day sit-in in 1977 and the Capitol Crawl in March 1990. The ADA became law in July 1990.",
+  "judge": "Grade the activists or Congress: Iowa's Senator Tom Harkin led the ADA, President George H.W. Bush signed it, and it banned discrimination at work and in public places.",
+  "other": "The other side: some business owners worried about the cost of ramps, lifts, and other changes. Supporters said equal access is a civil right."
+ },
+ "marriage": {
+  "what": "2009: the Iowa Supreme Court ruled 7–0 in Varnum v. Brien that same-sex couples could marry; Iowa was the third state. 2015: Obergefell v. Hodges made every state allow it.",
+  "judge": "Grade the Iowa court or the voters: in 2010, Iowa voters removed three of the justices in a retention election.",
+  "other": "The other side: critics said voters, not judges, should decide. Supporters said courts must protect rights even when a ruling is unpopular."
+ }
+};
+  Object.keys(Q).forEach(k => { PL[k].q = Q[k].q; PL[k].backup = Q[k].backup; PL[k].help = HELP[k]; });
 
   const CUR = {
     warnings: { l: "split", c: "charcoal", f: "type", t: "The Attacks Before the Attack", ph: [0, 1], fx: {
