@@ -13,7 +13,7 @@
 (function () {
   "use strict";
   const ID = "ush-u6-d1-museum";
-  const TITLE = "Day 1 · Modern America Museum (Project · counts as the Unit 6 test)";
+  const TITLE = "Day 1 · Modern America Museum (Project · Unit 6 Summative)";
   const STANDARD = "SS.9-12.US.51, SS.9-12.US.52, SS.9-12.US.53, SS.9-12.US.54, SS.9-12.US.55, SS.9-12.US.56";
   const OLD_API = "about:blank";
   const KEY = "ushmuseum1:" + location.pathname;
