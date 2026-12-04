@@ -41,6 +41,8 @@ function doPost(e) {
     if (body.action === "import") return json(importRows(body));
     if (body.action === "working")      return json(working(body));
     if (body.action === "working_list") return json(workingList(body));
+    if (body.action === "gallery_add")  return json(galleryAdd(body));
+    if (body.action === "gallery_list") return json(galleryList(body));
     if (body.action === "arena_post")  return json(arenaPost(body));
     if (body.action === "arena_event") return json(arenaEvent(body));
     return json({ ok: false, error: "Unknown request." });
@@ -267,3 +269,39 @@ function clean(v, max) { return String(v == null ? "" : v).replace(/[\u0000-\u00
 function safeCell(v) { v = String(v); return /^[=+\-@]/.test(v) ? "'" + v : v; }
 function unCell(v) { return String(v == null ? "" : v); }
 function json(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
+
+
+// ---------------- CLASS GALLERY (Fynn 12-04) ----------------
+// The Unit 6 project pages (shared/exhibit-project.js) save each turned-in poster/exhibit here so every class can see
+// them all week on the "Class gallery" tab. NO names: "Key" is a scrambled number made on the student's Chromebook.
+// One row per student per project (a redo replaces it). Rows older than 30 days are tidied away.
+var GALLERY_SHEET = "Gallery";
+function gallerySheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(GALLERY_SHEET);
+  if (!sh) { sh = ss.insertSheet(GALLERY_SHEET); sh.appendRow(["Key", "Project", "Updated", "Poster"]); sh.setFrozenRows(1); }
+  return sh;
+}
+function galleryAdd(b) {
+  var project = String(b.project || ""), k = String(b.k || ""), poster = String(b.poster || "");
+  if (!/^[a-z0-9-]{3,60}$/.test(project) || !/^x[a-z0-9]{1,12}$/.test(k)) return { ok: false, error: "Gallery needs a project and key." };
+  if (poster.length > 4000) return { ok: false, error: "Too big." };
+  try { JSON.parse(poster); } catch (e) { return { ok: false, error: "Bad poster." }; }
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = gallerySheet(), rows = sh.getDataRange().getValues(), now = new Date(), old = now.getTime() - 30 * 864e5;
+    for (var r = rows.length - 1; r >= 1; r--) {
+      if ((rows[r][0] === k && rows[r][1] === project) || (rows[r][2] instanceof Date && rows[r][2].getTime() < old)) sh.deleteRow(r + 1);
+    }
+    sh.appendRow([k, project, now, poster]);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+function galleryList(b) {
+  var project = String(b.project || "");
+  if (!/^[a-z0-9-]{3,60}$/.test(project)) return { ok: false, error: "Gallery needs a project." };
+  var rows = gallerySheet().getDataRange().getValues(), items = [];
+  for (var r = rows.length - 1; r >= 1 && items.length < 300; r--) {
+    if (rows[r][1] === project) items.push({ k: rows[r][0], t: rows[r][2] instanceof Date ? rows[r][2].getTime() : 0, poster: rows[r][3] });
+  }
+  return { ok: true, items: items };
+}

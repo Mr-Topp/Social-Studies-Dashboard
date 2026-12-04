@@ -40,6 +40,135 @@
       iowaimm:   { name: "Iowa's 2024 immigration law", year: "2024", unit: "Unit 6 · Checks", fits: ["supremacy"], sum: "Iowa made it a state crime for some deported people to come back. Federal courts blocked the law, saying immigration is a national power." },
       drink:     { name: "The drinking age of 21", year: "1984", unit: "Unit 6 · Checks", fits: ["supremacy"], sum: "Drinking ages are a state power, but Congress said it would cut highway money for states under 21. Every state, Iowa included, went to 21." }
     },
+    // KNOW IT cards (Fynn 12-04: "more what they need to know standards wise for everything"). From the Gov decks + the Iowa standards.
+    know: [
+ {
+  "std": "SS.9-12.Gov.4",
+  "title": "The Constitution's big ideas",
+  "ican": "explain how the Constitution splits up power and limits it.",
+  "points": [
+   "Separation of powers: Congress makes laws, the President carries them out, and courts decide what they mean.",
+   "Checks and balances: each branch can block the others, like a veto, an override, judicial review, impeachment, or Senate confirmation.",
+   "Federalism: power is split between the nation and the states. The Supremacy Clause says valid federal law wins a clash.",
+   "Rule of law and limited government: nobody, not even the President, is above the law. The Constitution can also be amended."
+  ],
+  "q": {
+   "t": "Which one is an example of checks and balances?",
+   "o": [
+    "The Senate rejects the President's pick for the Supreme Court",
+    "Iowa sets its own age for a driver's license",
+    "Voters in Marion elect a new mayor",
+    "A city council passes a new curfew"
+   ],
+   "why": "One branch (the Senate) blocked another (the President)."
+  }
+ },
+ {
+  "std": "SS.9-12.Gov.6",
+  "title": "Congress (the legislative branch)",
+  "ican": "explain how Congress makes laws and controls the money.",
+  "points": [
+   "A bill has to pass the House AND the Senate in the same words. Then the President signs it or vetoes it.",
+   "Committees study bills first. Most bills die there. In the Senate, 60 votes can be needed to end a filibuster.",
+   "Power of the purse: no money can be spent unless Congress passes a law (an appropriation). No deal = a shutdown.",
+   "Congress checks the President: override a veto (two-thirds), impeach, confirm or reject picks, or refuse to pay for a plan."
+  ],
+  "q": {
+   "t": "The President wants money for a new program. Who has to approve it?",
+   "o": [
+    "Congress, by passing a spending law",
+    "The Supreme Court, by hearing a case",
+    "The Cabinet, by taking a vote",
+    "The states, by a two-thirds vote"
+   ],
+   "why": "That's the power of the purse."
+  }
+ },
+ {
+  "std": "SS.9-12.Gov.7",
+  "title": "The President (the executive branch)",
+  "ican": "explain the President's powers and what limits them.",
+  "points": [
+   "The President carries out laws, leads the military (commander in chief), and deals with other countries.",
+   "Formal powers are in the Constitution: veto, pardon, and picking judges and the Cabinet (the Senate must approve).",
+   "An executive order tells federal agencies how to carry out laws. It can't make a new law or break one.",
+   "Courts and Congress can stop a President: the steel mill case (1952), the Nixon tapes (1974), impeachment."
+  ],
+  "q": {
+   "t": "Which can a President do ALONE, with no vote from Congress?",
+   "o": [
+    "Sign an executive order telling agencies what to do",
+    "Declare war on another country",
+    "Spend money Congress never approved",
+    "Approve a treaty with another country"
+   ],
+   "why": "Executive orders don't need a vote. War, money, and treaties need Congress."
+  }
+ },
+ {
+  "std": "SS.9-12.Gov.8",
+  "title": "The courts (the judicial branch)",
+  "ican": "explain judicial review and how courts check the other branches.",
+  "points": [
+   "Judicial review: courts can rule that a law or action breaks the Constitution, so it can't be enforced. It started with Marbury v. Madison (1803).",
+   "Federal judges are picked by the President, confirmed by the Senate, and can serve for life.",
+   "The Supreme Court has the final say on what the U.S. Constitution means. Iowa's Supreme Court does for Iowa's.",
+   "Courts only rule when someone brings a case, like the Nixon tapes, Lopez, or Tinker."
+  ],
+  "q": {
+   "t": "A court rules that a law is unconstitutional. What happens to the law?",
+   "o": [
+    "It can't be enforced anymore",
+    "It goes back to the President to sign again",
+    "It stays, but people can choose to ignore it",
+    "It goes to the voters in the next election"
+   ],
+   "why": "That's what judicial review does."
+  }
+ },
+ {
+  "std": "SS.9-12.Gov.9",
+  "title": "Federalism: nation vs. states",
+  "ican": "explain how power is split between the national government and Iowa.",
+  "points": [
+   "Delegated powers belong to the nation: printing money, declaring war, making treaties.",
+   "Reserved powers belong to the states: schools, driver's licenses, running elections.",
+   "Concurrent powers are shared by both, like collecting taxes.",
+   "When laws clash, valid federal law wins (the Supremacy Clause). Federal courts blocked Iowa's 2024 immigration law."
+  ],
+  "q": {
+   "t": "Iowa and the national government BOTH do this. Which power is concurrent?",
+   "o": [
+    "Collecting taxes",
+    "Printing money",
+    "Running Iowa's schools",
+    "Making treaties"
+   ],
+   "why": "Concurrent = shared. Both collect taxes."
+  }
+ },
+ {
+  "std": "SS.9-12.Gov.18",
+  "title": "Iowa's government",
+  "ican": "explain how Iowa's three branches work and check each other.",
+  "points": [
+   "Iowa's General Assembly makes state laws: a 100-member House (2-year terms) and a 50-member Senate (4-year terms).",
+   "The governor can sign or veto bills, and has an item veto on spending bills. Lawmakers can override with two-thirds.",
+   "Iowa judges are picked by merit selection (a commission sends the governor 3 names) and face yes-or-no retention votes.",
+   "Rob Sand (D) becomes governor in January 2027, and Republicans keep the General Assembly: divided government."
+  ],
+  "q": {
+   "t": "How does an Iowa Supreme Court justice keep the job?",
+   "o": [
+    "Voters vote yes in a retention election",
+    "They win a race against another lawyer",
+    "The President re-appoints them every 4 years",
+    "The General Assembly votes on them each January"
+   ],
+   "why": "Retention votes are yes or no, with no opponent."
+  }
+ }
+],
     days: [
       { day: 1, name: "Congress checks the President", places: ["override", "purse", "impeach", "confirm"] },
       { day: 2, name: "Courts check the others", places: ["nixon", "review"] },
@@ -68,17 +197,18 @@
       samples: ["nixon", "purse", "retention", "impeach"],
       startH2: "Break the Balance. Your job: take ONE check away and show what goes wrong.",
       startP: "All semester you learned how each branch can block the others. Today you break one of those checks on purpose and make a poster that proves why the framers built it. Then you walk the wall and judge everyone else's broken check. <b>This project is your Unit 6 test.</b>",
-      three: [["1. Pick + research", "Pick a check. Read its case file. Answer 2 \"what would happen\" questions.", "8 min"],
-              ["2. Make the poster", "A title, a photo, and 3 short boxes: what breaks, a real case YOU pick that proves it, the other side.", "15 min"],
-              ["3. Walk the wall + explain", "8 more posters, 2 questions each. Then one 3–4 sentence answer.", "25 min"]],
-      startBtn: "Pick my check", time: "About 50 minutes · finish by Wed 1/6",
+      three: [["1. Know it", "6 cards: what each standard says you need to know. One quick check each.", "10 min"],
+              ["2. Pick + research", "Pick a check. Read its case file. Answer 2 \"what would happen\" questions.", "8 min"],
+              ["3. Make the poster", "Photos, layout, and 3 short boxes: what breaks, a real case YOU pick, the other side.", "17 min"],
+              ["4. Walk the wall + explain", "8 more posters, 2 questions each. Then one 3–4 sentence answer.", "25 min"]],
+      startBtn: "Pick my check", time: "About 60 minutes · finish by Wed 1/6",
       chooseH2: "Pick the check you'll break",
       chooseP: "Each one is a real power one branch has over another. You'll get its case file with a real case from class.",
       studioP: "Your poster has to <b>argue</b>, not just inform: what happens without this check, the real case that proves it, and what the other side would say. Classmates see a number, not your name, and they answer questions from it.",
       titleHint: "Make people stop. 3–10 words, like a headline.",
       titlePh: "Like: No One Can Stop the President",
       hangBtn: "Hang my poster",
-      wallOpen: "Now walk the wall. Each poster you didn't make has 2 questions about a new situation. Don't wait for classmates: every check already has a Curator's pick.",
+      wallOpen: "Now walk the wall. When you finish, check the Class gallery tab to see everyone's turned-in posters. Each poster you didn't make has 2 questions about a new situation. Don't wait for classmates: every check already has a Curator's pick.",
       hallKick: "Break the Balance · The Wall", hallTitle: "What happens when a check breaks?",
       doneIcon: "⚖️", countsAs: "Unit 6 summative (project is the test)"
     },

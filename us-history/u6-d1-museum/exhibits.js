@@ -149,6 +149,135 @@
   };
 
   window.EXHIBIT = {
+    // KNOW IT cards (Fynn 12-04). From the Unit 6 slides + the Iowa standards (US.51–US.56).
+    know: [
+ {
+  "std": "SS.9-12.US.51",
+  "title": "Social movements",
+  "ican": "explain how movements (and pushback against them) changed laws.",
+  "points": [
+   "A social movement is lots of people working together to change laws or society.",
+   "Disability activists used a 26-day sit-in (1977) and the Capitol Crawl (1990) to push Congress to pass the ADA.",
+   "Same-sex marriage: Iowa's Supreme Court ruled first (Varnum, 2009), then the whole country (Obergefell, 2015).",
+   "A reactionary movement pushes back against a change, like Iowa voters removing three justices in 2010."
+  ],
+  "q": {
+   "t": "Which is an example of a reactionary movement (pushing back against a change)?",
+   "o": [
+    "Iowa voters removing three justices after the Varnum ruling",
+    "Activists crawling up the Capitol steps for the ADA",
+    "Congress passing the Americans with Disabilities Act",
+    "The Supreme Court deciding Obergefell v. Hodges"
+   ],
+   "why": "Reactionary = pushing back against a change."
+  }
+ },
+ {
+  "std": "SS.9-12.US.52",
+  "title": "Foreign policy after the Cold War",
+  "ican": "explain how terrorism changed U.S. foreign policy.",
+  "points": [
+   "1993: terrorists bombed the World Trade Center. 1998: al-Qaeda bombed U.S. embassies in Kenya and Tanzania.",
+   "After 9/11, the U.S. began the War on Terror and invaded Afghanistan (2001), where the Taliban hid al-Qaeda.",
+   "2003: the U.S. invaded Iraq over weapons of mass destruction. No large supplies were found.",
+   "U.S. troops left Afghanistan in 2021, and the Taliban took over again."
+  ],
+  "q": {
+   "t": "Put them in order. Which happened FIRST?",
+   "o": [
+    "The World Trade Center truck bomb",
+    "The September 11 attacks",
+    "The invasion of Afghanistan",
+    "The invasion of Iraq"
+   ],
+   "why": "1993 came before 2001, 2001 (Afghanistan), and 2003."
+  }
+ },
+ {
+  "std": "SS.9-12.US.53",
+  "title": "Government responses to crises at home",
+  "ican": "judge how the government responded to big crises.",
+  "points": [
+   "9/11 (2001): the government created the TSA and the Department of Homeland Security.",
+   "Hurricane Katrina (2005): FEMA was blamed for a slow response while thousands waited for help.",
+   "2008 Cedar Rapids flood: the city, the state, and FEMA spent years rebuilding.",
+   "COVID-19 (2020): relief checks and faster vaccines; states made different rules (10th Amendment)."
+  ],
+  "q": {
+   "t": "Which federal agency helps after disasters like Katrina and the 2008 flood?",
+   "o": [
+    "FEMA",
+    "The TSA",
+    "The CIA",
+    "The Supreme Court"
+   ],
+   "why": "FEMA = the Federal Emergency Management Agency."
+  }
+ },
+ {
+  "std": "SS.9-12.US.54",
+  "title": "The economy and globalization",
+  "ican": "explain what caused the Great Recession and how the government responded.",
+  "points": [
+   "Banks gave risky home loans. When home prices fell, people couldn't pay and big banks lost huge amounts.",
+   "Millions lost jobs and homes: the worst downturn since the Great Depression.",
+   "Government responses: the 2008 bailout (TARP), the 2009 stimulus, and Dodd-Frank (2010) rules for banks.",
+   "Supporters said it stopped a second Depression. Critics said it rewarded risky banks and added to the debt."
+  ],
+  "q": {
+   "t": "What was Dodd-Frank (2010) for?",
+   "o": [
+    "Setting new rules so banks wouldn't take such big risks",
+    "Sending COVID relief checks to families",
+    "Creating the Department of Homeland Security",
+    "Rebuilding Cedar Rapids after the flood"
+   ],
+   "why": "It went after the cause: risky banking."
+  }
+ },
+ {
+  "std": "SS.9-12.US.55",
+  "title": "Reading the sources",
+  "ican": "analyze what primary sources from 2001 show about how Americans saw the world.",
+  "points": [
+   "Bush's address to Congress (Sept. 20, 2001): “Either you are with us, or you are with the terrorists.”",
+   "In plain words: every country had to pick a side, and helping terrorists made you an enemy of the U.S.",
+   "The Patriot Act (Oct. 2001) made it easier to collect phone and internet records.",
+   "Supporters: it helped stop attacks. Critics: it went too far into privacy and the 4th Amendment."
+  ],
+  "q": {
+   "t": "What did Bush's “with us or with the terrorists” line mean for other countries?",
+   "o": [
+    "Every country had to pick a side",
+    "Every country had to send troops",
+    "Every country had to hold elections",
+    "Every country had to stop trading oil"
+   ],
+   "why": "Helping terrorists = being treated as an enemy."
+  }
+ },
+ {
+  "std": "SS.9-12.US.56",
+  "title": "Civic virtue",
+  "ican": "explain how Americans and Iowans showed civic virtue.",
+  "points": [
+   "Civic virtue means putting the common good ahead of yourself.",
+   "Flight 93 passengers fought the hijackers, and the plane never reached Washington, D.C.",
+   "343 New York firefighters died rushing into the Twin Towers to save others.",
+   "Iowa's Senator Tom Harkin led the ADA in Congress to protect people with disabilities."
+  ],
+  "q": {
+   "t": "Which is the best example of civic virtue?",
+   "o": [
+    "Firefighters rushing into the towers to save others",
+    "A senator running for a second term",
+    "A company making money from flood repairs",
+    "A country picking a side in a war"
+   ],
+   "why": "They put others ahead of themselves."
+  }
+ }
+],
     id: "ush-u6-d1-museum",
     title: "Day 1 · Modern America Museum (Project · Unit 6 Summative)",
     standard: "SS.9-12.US.51, SS.9-12.US.52, SS.9-12.US.53, SS.9-12.US.54, SS.9-12.US.55, SS.9-12.US.56",
@@ -181,17 +310,18 @@
       samples: ["sept11", "flood", "ada", "katrina"],
       startH2: "The museum opens today. You're the curator, and curators take a stand.",
       startP: "Today's slides covered America from 1993 to today. You build one exhibit that explains what happened, <b>grades how it was handled</b>, and answers the other side. Then you walk the museum and figure out what every other exhibit means. <b>This project is your Unit 6 test.</b>",
-      three: [["1. Choose + research", "Pick an event. Read 5 facts. Answer 2 \"why\" questions.", "8 min"],
-              ["2. Build your exhibit", "A title, a photo, and 3 short boxes: what happened, your grade, the other side.", "15 min"],
-              ["3. Walk the museum + explain", "9 more exhibits, 2 questions each. Then a 3–4 sentence answer.", "25 min"]],
-      startBtn: "Open the museum", time: "About 50 minutes · finish by Wed 1/6",
+      three: [["1. Know it", "6 cards: what each standard says you need to know. One quick check each.", "10 min"],
+              ["2. Choose + research", "Pick an event. Read 5 facts. Answer 2 \"why\" questions.", "8 min"],
+              ["3. Build your exhibit", "Photos, layout, and 3 short boxes: what happened, your grade, the other side.", "17 min"],
+              ["4. Walk the museum + explain", "9 more exhibits, 2 questions each. Then a 3–4 sentence answer.", "25 min"]],
+      startBtn: "Open the museum", time: "About 60 minutes · finish by Wed 1/6",
       chooseH2: "Choose your exhibit",
       chooseP: "Which event do you want to teach the class about? You'll get its source packet to research it.",
       studioP: "Your exhibit has to <b>take a stand</b>: what happened and why, your grade for how it was handled, and what the other side would say. Classmates see a number, not your name, and they answer questions from it.",
       titleHint: "Make people stop and look. 3–10 words.",
       titlePh: "Like: A Morning That Started a War",
       hangBtn: "Hang it on the wall",
-      wallOpen: "Now walk the museum. Every exhibit you didn't build has 2 questions about what it means. Don't wait for classmates: every event already has a Curator's pick.",
+      wallOpen: "Now walk the museum. When you finish, check the Class gallery tab to see everyone's turned-in exhibits. Every exhibit you didn't build has 2 questions about what it means. Don't wait for classmates: every event already has a Curator's pick.",
       hallKick: "Modern America Museum · Main Hall", hallTitle: "The Gallery Wall",
       doneIcon: "🏛️", countsAs: "Unit 6 summative (project is the test)"
     },
