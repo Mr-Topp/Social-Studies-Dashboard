@@ -3,6 +3,49 @@
 <title>Ms. Marvel: No Normal, Retold (Reading) | Sociology Unit 3 Day 4</title>
 <meta name="description" content="The story of Ms. Marvel: No Normal, retold as a short illustrated book. Use Cooley and Mead to explain how other people shape Kamala Khan's sense of self.">
 <link rel="stylesheet" href="../u3-engine/engine.css?v=20261130e2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap">
+<style>
+/* Comic look for chapters that have a `comic` block (pilot: Chapter 1, Fynn 12-04). */
+.bookpage.comic{--inkc:#1d2433;--capy:#fff1a8}
+.bookpage.comic figure{position:relative;margin:0 0 12px;transform:rotate(-.6deg)}
+.bookpage.comic figure .shot{position:relative;border:3px solid var(--inkc);border-radius:4px;overflow:hidden;box-shadow:5px 5px 0 var(--inkc)}
+.bookpage.comic figure .shot img{border-radius:0;filter:contrast(1.18) saturate(1.3)}
+.bookpage.comic figure .shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(29,36,51,.32) 1.1px,transparent 1.5px) 0 0/6px 6px;mix-blend-mode:multiply}
+.bookpage.comic .where{position:absolute;top:8px;left:8px;z-index:2;background:var(--capy);border:2.5px solid var(--inkc);padding:2px 9px;font:400 1.05rem/1.2 Bangers,Impact,"Arial Black",sans-serif;letter-spacing:.06em;color:var(--inkc);box-shadow:2px 2px 0 var(--inkc)}
+.bookpage.comic figcaption{margin-top:9px}
+.bookpage.comic h3{font:400 2.1rem/1 Bangers,Impact,"Arial Black",sans-serif;letter-spacing:.05em;color:var(--inkc);margin:2px 0 12px;text-shadow:2px 2px 0 #ffc93c}
+.bookpage.comic p,.bookpage.comic .bub,.bookpage.comic .thk{font:700 1.1rem/1.5 "Comic Neue","Trebuchet MS",system-ui,sans-serif;color:var(--inkc)}
+.bookpage.comic .cap{background:var(--capy);border:2.5px solid var(--inkc);box-shadow:3px 3px 0 var(--inkc);padding:8px 12px;margin:0 0 14px}
+.bookpage.comic .narr{margin:0 0 12px}
+.bookpage.comic .bub{position:relative;background:#fff;border:2.5px solid var(--inkc);border-radius:20px;padding:6px 14px 8px;margin:4px 0 20px;max-width:86%}
+.bookpage.comic .bub::before,.bookpage.comic .bub::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.bookpage.comic .bub::before{bottom:-16px;left:24px;border-width:16px 4px 0 14px;border-color:var(--inkc) transparent transparent transparent}
+.bookpage.comic .bub::after{bottom:-10px;left:28px;border-width:11px 3px 0 9px;border-color:#fff transparent transparent transparent}
+.bookpage.comic .bub.r{margin-left:auto}
+.bookpage.comic .bub.r::before{left:auto;right:24px;border-width:16px 14px 0 4px}
+.bookpage.comic .bub.r::after{left:auto;right:28px;border-width:11px 9px 0 3px}
+.bookpage.comic .who{display:block;font:400 .95rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.07em;color:var(--a3);margin-bottom:1px}
+.bookpage.comic .thk{position:relative;background:#fff;border:2.5px dashed var(--inkc);border-radius:28px;padding:8px 16px;margin:4px 0 34px 14px;max-width:88%}
+.bookpage.comic .thk::before,.bookpage.comic .thk::after{content:"";position:absolute;background:#fff;border:2.5px solid var(--inkc);border-radius:50%}
+.bookpage.comic .thk::before{width:14px;height:14px;left:10px;bottom:-18px}
+.bookpage.comic .thk::after{width:8px;height:8px;left:0;bottom:-29px}
+.bookpage.comic .thk .who{color:var(--muted)}
+.bookpage.comic .sfx{display:block;width:max-content;margin:2px 0 6px auto;font:400 2rem/1 Bangers,Impact,sans-serif;letter-spacing:.06em;color:var(--a);transform:rotate(-7deg);text-shadow:2px 2px 0 #ffc93c,-1px -1px 0 var(--inkc),1px -1px 0 var(--inkc),-1px 1px 0 var(--inkc),1px 1px 0 var(--inkc)}
+.bookpage.comic .alert{border:3px solid var(--a);background:#fff;border-radius:6px;padding:8px 12px 10px;margin:8px 0 10px;box-shadow:4px 4px 0 var(--a3)}
+.bookpage.comic .alert b{display:block;font:400 1.35rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.06em;color:var(--a)}
+.bookpage.comic .alert .lead{display:block;font:600 1rem/1.45 system-ui,"Segoe UI",sans-serif;color:var(--inkc);margin:2px 0 6px}
+.bookpage.comic .alert em{font-style:normal;font-weight:800}
+.bookpage.comic .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}
+.bookpage.comic .lg div{border:2px solid var(--inkc);border-radius:6px;padding:4px 4px 6px;text-align:center;background:#fffdf3}
+.bookpage.comic .lg svg{display:block;width:100%;max-width:120px;height:auto;margin:0 auto}
+.bookpage.comic .lg span{display:block;font:700 .85rem/1.25 system-ui,"Segoe UI",sans-serif;color:var(--inkc)}
+.bookpage.comic .lg span i{display:block;font:400 1rem/1 Bangers,Impact,sans-serif;font-style:normal;letter-spacing:.05em;color:var(--a)}
+.bookpage.comic .alert .tail{display:block;font:600 1rem/1.45 system-ui,"Segoe UI",sans-serif;color:var(--inkc)}
+.bookpage.comic .nextup{font:400 1.25rem/1.2 Bangers,Impact,sans-serif;letter-spacing:.05em;color:var(--a3);text-align:right;margin:12px 0 0}
+@media (max-width:420px){.bookpage.comic .lg span{font-size:.78rem}}
+@media (prefers-reduced-motion:reduce){.bookpage.comic figure,.bookpage.comic .sfx{transform:none}}
+</style>
 <style>body{--a:#b8233a;--a2:#ffe3e7;--a3:#6e1322}</style>
 <script src="../../shared/assignments.js?v=20261105fb1"></script>
 <script src="../../shared/turnin.js?v=20261105fb1"></script>
@@ -29,9 +72,21 @@
 const IMG = (file, title, by, lic, local) => ({ src: "img/" + local, page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file), title, by, lic });
 const CH = [
   { n: 1, t: "The Circle Q", img: IMG("Journal_Square_Jersey_City_November_2021_003.jpg", "Journal Square, Jersey City, 2021", "King of Hearts", "CC BY-SA 4.0", "p1.jpg"),
-    p: [["Kamala Khan is sixteen. She lives in Jersey City, New Jersey, right across the river from New York.", "Her family is Pakistani American and Muslim, and her parents have strict rules."],
-        ["One night she hangs out at the Circle Q, a corner store, with her best friend Nakia and her friend Bruno, who works there.", "Then Zoe and Josh walk in, two of the most popular kids at school.", "Zoe tells Nakia that her headscarf is pretty.", "Then Zoe asks if anyone pressured her into wearing it.", "Zoe smiles the whole time, like she is being nice.", "But the question really says Nakia is different, and maybe not by choice.", "Nakia answers that, actually, her dad wants her to stop wearing it."],
-        ["Kamala watches all of this and gets quiet.", "She thinks about how kids like Zoe must see her family and her rules.", "She feels like the weird one, like she will never be normal.", "She wishes her life were less complicated."]] },
+    p: [["Kamala Khan is sixteen and lives in Jersey City, New Jersey, right across the river from New York.", "Her family is Pakistani American and Muslim, and her parents have strict rules.", "In her free time, she writes stories online about the Avengers, the superheroes she loves most."],
+        ["On Friday night, Kamala hangs out at the Circle Q, the corner store where her friend Bruno works.", "Her best friend Nakia is there too.", "Then the door swings open, and in walk Zoe and Josh, two of the most popular kids at school.", "Nakia, I love your headscarf. It's so pretty!", "But did anyone pressure you into wearing it?", "Zoe smiles the whole time, like she is being nice.", "But everyone in the store hears what the question really means: you're different.", "Actually, my dad wants me to stop wearing it."],
+        ["Zoe laughs and heads out the door.", "Is that how kids like Zoe see me? Me and my family and all our rules?", "They think we're weird.", "Kamala's face burns, and she feels like she will never be normal."]],
+    // 12-04 (Fynn: "better imagery, more emphasis on what was taught, better told as a story"): comic look,
+    // speech and thought bubbles, a sound effect, and a Sociology Alert that teaches Cooley's 3 steps from the Day 4 slides.
+    // The alert only shows on the step-3 question, so it can't give away the first question's answer.
+    comic: { where: "Jersey City, New Jersey", looks: ["cap", "scene", "scene"],
+      say: { "1,3": ["Zoe", "l"], "1,4": ["Zoe", "l"], "1,7": ["Nakia", "r"] },
+      think: { "2,1": "Kamala", "2,2": "Kamala" },
+      sfx: { "1,2": "Ding!" },
+      alert: { after: 2, title: "Sociology Alert: the looking-glass self",
+        lead: "In 1902, Charles Horton Cooley said other people work like a mirror. A looking-glass is a mirror. It has 3 steps:",
+        steps: [["Step 1", "You imagine how you look to others."], ["Step 2", "You imagine how they judge you."], ["Step 3", "You feel something about yourself."]],
+        tail: "Notice: Zoe never says Kamala is weird. Kamala pictures it herself." },
+      next: "Next: There's a party tonight. Kamala is about to ask her dad." } },
   { n: 2, t: "No Party", img: IMG("DSC_7767_Quiet_residential_street_at_night_softly_lit_by_row_of_lampposts_leading_toward_a_distant_illuminated_house.jpg", "A quiet street at night, 2024", "PattayaPatrol", "CC BY-SA 4.0", "p2.jpg"),
     p: [["There is a party that night down by the river, and Kamala wants to go.", "At dinner, she asks her parents.", "Her dad says no.", "Kamala argues back, and she gets sent to her room."],
         ["Upstairs, she is furious.", "She knows exactly what her parents expect from her.", "She knows the rules she grew up with.", "But another part of her wants to go right now, no matter what."],
@@ -56,12 +111,40 @@ const CH = [
 // One book page. proof = "p,s" (paragraph, sentence) of the sentence that proves the answer.
 // 11-30 (review fix): 4 of 7 "prove it" taps marked a sentence that fits as wrong. also = other sentences that prove it
 // too. They count when tapped ([+ +] in the engine); the proof line sent to the teacher still quotes `proof`.
-function page(n, proof, also) {
-  const c = CH[n - 1], i = c.img;
+// 12-04: opts.alert shows the chapter's Sociology Alert (only where the question needs it).
+const LG_ART = ['<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="70" y="8" width="40" height="64" rx="20" fill="#e4eeff" stroke="#1d2433" stroke-width="3"/><circle cx="90" cy="32" r="8" fill="none" stroke="#1d2433" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M78 60q12-16 24 0" fill="none" stroke="#1d2433" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="32" cy="30" r="10" fill="#ffc93c" stroke="#1d2433" stroke-width="3"/><path d="M14 72q18-30 36 0" fill="#ffc93c" stroke="#1d2433" stroke-width="3"/></svg>','<svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="30" cy="30" r="10" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M12 72q18-30 36 0" fill="#fff" stroke="#1d2433" stroke-width="3"/><circle cx="85" cy="30" r="10" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M67 72q18-30 36 0" fill="#fff" stroke="#1d2433" stroke-width="3"/><text x="44" y="22" font-size="20" font-weight="900" fill="#b8233a" font-family="system-ui">?</text><text x="99" y="20" font-size="20" font-weight="900" fill="#b8233a" font-family="system-ui">!</text><path d="M24 28h4M33 28h4M79 28h4M88 28h4" stroke="#1d2433" stroke-width="2.5"/></svg>','<svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="30" r="11" fill="#ffc93c" stroke="#1d2433" stroke-width="3"/><path d="M42 74q18-32 36 0" fill="#ffc93c" stroke="#1d2433" stroke-width="3"/><path d="M54 36q6-4 12 0" fill="none" stroke="#1d2433" stroke-width="2.5"/><path d="M88 14q8 6 0 14q8 6 0 14" fill="none" stroke="#b8233a" stroke-width="3" stroke-linecap="round"/><path d="M32 14q-8 6 0 14q-8 6 0 14" fill="none" stroke="#b8233a" stroke-width="3" stroke-linecap="round"/></svg>'];
+function page(n, proof, also, opts) {
+  const c = CH[n - 1], i = c.img, k = c.comic, o = opts || {};
   const mark = (s, key) => [].concat(proof).includes(key) ? "[[" + s + "]]" : [].concat(also || []).includes(key) ? "[+" + s + "+]" : "{{" + s + "}}";
-  const body = c.p.map((para, pi) => "<p>" + para.map((s, si) => mark(s, pi + "," + si)).join(" ") + "</p>").join("");
-  return `<div class="bookpage"><figure><img src="${i.src}" alt="${i.title}" loading="lazy"><figcaption>Photo: ${i.title}. By ${i.by}, <a href="${i.page}" target="_blank" rel="noopener">${i.lic}, Wikimedia Commons</a>. (A real place or picture, not from the comic.)</figcaption></figure>
-    <p class="chap">Chapter ${c.n} of 6</p><h3>${c.t}</h3>${body}<p class="pg">— ${c.n} —</p></div>`;
+  let body;
+  if (!k) {
+    body = c.p.map((para, pi) => "<p>" + para.map((s, si) => mark(s, pi + "," + si)).join(" ") + "</p>").join("");
+  } else {
+    body = c.p.map((para, pi) => {
+      if (k.looks[pi] === "cap") return '<p class="cap">' + para.map((s, si) => mark(s, pi + "," + si)).join(" ") + "</p>";
+      let out = "", narr = [];
+      const flush = () => { if (narr.length) { out += '<p class="narr">' + narr.join(" ") + "</p>"; narr = []; } };
+      para.forEach((s, si) => {
+        const key = pi + "," + si;
+        if (k.sfx && k.sfx[key]) { flush(); out += '<span class="sfx" aria-hidden="true">' + k.sfx[key] + "</span>"; }
+        if (k.say && k.say[key]) { flush(); out += '<div class="bub ' + k.say[key][1] + '"><span class="who">' + k.say[key][0] + "</span>" + mark(s, key) + "</div>"; }
+        else if (k.think && k.think[key]) { flush(); out += '<div class="thk"><span class="who">' + k.think[key] + " thinks</span>" + mark(s, key) + "</div>"; }
+        else narr.push(mark(s, key));
+      });
+      flush();
+      const al = k.alert;
+      if (o.alert && al && al.after === pi) {
+        out += '<div class="alert"><b>' + al.title + '</b><span class="lead">' + al.lead + '</span><div class="lg">' +
+          al.steps.map((st, si) => "<div>" + (LG_ART[si] || "") + "<span><i>" + st[0] + "</i>" + st[1] + "</span></div>").join("") +
+          '</div><span class="tail">' + al.tail + "</span></div>";
+      }
+      return out;
+    }).join("");
+  }
+  const where = k && k.where ? '<span class="where">' + k.where + "</span>" : "";
+  const img = '<img src="' + i.src + '" alt="' + i.title + '" loading="lazy">';
+  return `<div class="bookpage${k ? " comic" : ""}"><figure>${k ? `<div class="shot">${where}${img}</div>` : img}<figcaption>Photo: ${i.title}. By ${i.by}, <a href="${i.page}" target="_blank" rel="noopener">${i.lic}, Wikimedia Commons</a>. (A real place or picture, not from the comic.)</figcaption></figure>
+    <p class="chap">Chapter ${c.n} of 6</p><h3>${c.t}</h3>${body}${k && k.next ? `<p class="nextup">${k.next}</p>` : ""}<p class="pg">— ${c.n} —</p></div>`;
 }
 window.U3GAME = {
   key: "soc-u3-d4-ms-marvel-v2",
@@ -83,16 +166,16 @@ window.U3GAME = {
   stepWord: "Step",
   steps: [
     { kind: "q", id: "r1L", label: "Ch. 1: looking-glass self", std: "Soc.10", kicker: "Chapter 1 · Use the idea", title: "The Circle Q", left: page(1, "2,1"),
-      tag: "Use the idea", q: "After Zoe's question, Kamala gets quiet. Which idea from class matches what she does next?",
+      tag: "Use the idea", q: "After Zoe's question, Kamala's mind starts racing. Which idea from class matches what she does next?",
       choices: ["Looking-glass self: she pictures how Zoe's crowd sees her", "The \"I\": she acts right away on what she wants to do now", "Play stage: she tries on one role, then switches to another", "Generalized other: she follows what society expects of her"], answer: 0,
-      proof: "Tap the sentence that shows Kamala picturing how others see her.", proofHint: "Look for what Kamala thinks about right after Zoe's question.",
+      proof: "Tap the sentence that shows Kamala picturing how others see her.", proofHint: "Look at Kamala's thought bubbles after Zoe leaves.",
       why: "That's the looking-glass self. Kamala imagines how kids like Zoe see her family and her rules. Other people work like a mirror.",
       hint: "Is she acting on an urge, or picturing how other people see her?" },
-    { kind: "q", id: "r2", label: "Ch. 1: looking-glass step", std: "Soc.10", kicker: "Chapter 1 · Use the idea", title: "The mirror in other people", left: page(1, "2,2"), samePage: true,
-      tag: "Use the idea", q: "Cooley's looking-glass self: 1) imagine how you look to others, 2) imagine how they judge you, 3) feel something about yourself. Kamala ends up feeling like the weird one who will never be normal. Which step is that?",
+    { kind: "q", id: "r2", label: "Ch. 1: looking-glass step", std: "Soc.10", kicker: "Chapter 1 · Use the idea", title: "The mirror in other people", left: page(1, "2,3", null, { alert: true }), samePage: true,
+      tag: "Use the idea", q: "Read the Sociology Alert. Kamala's face burns, and she feels like she will never be normal. Which of Cooley's steps is that?",
       choices: ["Step 3: she feels something about herself.", "Step 1: she imagines how she looks to others.", "Step 2: she imagines how others judge her.", "Steps 1 and 2: she pictures how the kids see her."], answer: 0,
-      proof: "Tap the sentence that shows step 3: how Kamala feels about herself.", proofHint: "Step 3 is a feeling. Find the sentence that says how she feels.",
-      why: "Step 3. She imagined how kids like Zoe judge her (step 2), and now she feels bad about herself (step 3).",
+      proof: "Tap the sentence that shows step 3: how Kamala feels about herself.", proofHint: "Step 3 is a feeling. Her thought bubbles are steps 1 and 2.",
+      why: "Step 3. She pictured how Zoe's crowd sees her (step 1), imagined them judging her as weird (step 2), and now she feels it (step 3).",
       hint: "A feeling about yourself comes last, after you imagine the judgment." },
     { kind: "q", id: "r3", label: "Ch. 2: Mead's I", std: "Soc.10", kicker: "Chapter 2", title: "No Party", left: page(2, "1,3", ["2,0", "2,1"]),
       tag: "Use the idea", q: "Mead said the \"I\" is the part of you that acts on what you want right now. The \"Me\" is the part that follows rules you learned from others. When Kamala climbs out the window, which one is in charge?",
