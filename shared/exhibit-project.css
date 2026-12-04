@@ -1,0 +1,25 @@
+/* Extra styles for shared/exhibit-project.js. Load AFTER us-history/u6-d1-museum/museum.css. */
+.b-secs{display:grid;gap:9px}
+.b-sec{margin:0}
+.lay-split .b-secs .b-sec{margin-top:0}
+.b-sec .b-h{display:block;font:800 .72rem/1.2 system-ui,Segoe UI,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.lay-hero .b-body{display:block}
+.lay-hero .b-frames{margin-bottom:12px}
+.lay-hero .fr img{height:210px}
+.board.mini .b-sec.s1,.board.mini .b-sec.s2{display:none}
+.board.mini .b-sec .b-h{font-size:.5rem}
+.check .ok small{display:block;font-weight:600;color:#2c5a3f;margin-top:4px}
+.cnt{font:700 .8rem system-ui;color:var(--muted)}.cnt.ok{color:var(--green)}
+.locknote{margin:12px 0 0;font-size:.9rem}
+img.img-miss{visibility:hidden}
+.tool textarea.fx{min-height:78px}
+.check .tag.bk{background:var(--amberbg);color:var(--amber)}
+.level-card{margin:18px 0 0;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:16px 18px;text-align:left}
+.lv-kick{font:800 .75rem/1 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.lv-big{display:flex;gap:14px;align-items:center}
+.lv-num{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;font:800 2rem/1 var(--serif)}
+.lv-big b{display:block;font:800 1.3rem/1.2 var(--serif);color:var(--navy)}.lv-big small{color:var(--muted)}
+.lv-rows{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.lv-rows li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:#f5f0e5;border-radius:10px;padding:7px 10px}
+.lv-rows small{color:var(--muted)}
+.lv-note{margin:12px 0 0;font-size:.95rem}

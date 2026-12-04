@@ -1,0 +1,621 @@
+// =====================================================================
+//  EXHIBIT PROJECT ENGINE (Fynn 12-04): one engine for the "project is the test" days.
+//  Used by:  us-history/u6-d1-museum/        (Modern America Museum, USH Unit 6)
+//            civics/gov-u6-d1-break-the-balance/ (Break the Balance posters, Gov Unit 6)
+//  Grew out of the old museum.js (kept in the museum folder, unlinked). Fynn said the museum was "too easy and simple",
+//  so this version is harder by REASONING, not by more reading (Fynn chose "Reasoning, not more work"):
+//   - Research and gallery questions are new scenarios / cause-and-effect, not look-ups.
+//   - The exhibit has to ARGUE: 3 short writing boxes (set per page in window.EXHIBIT.fields), each checked
+//     for real words + facts from the packet. One photo + its label, a title.
+//   - Gallery: no "open the facts" card up front. The facts unlock only after a wrong try (first try is what counts).
+//  Flow: start -> choose + research (packet, 2 checks) -> design studio -> gallery wall (every other topic, 2 checks
+//  each) -> Explain It (Pick ONE, starter, "Go for a 4") -> one turn-in.
+//  EFFORT (Fynn 12-04: "those who try hard it won't take long, those giving no effort it takes them longer"):
+//   - each wrong guess on the same question locks longer (3 s, 6 s, 10 s), and
+//   - missing a question adds that topic's BACKUP question, which must be answered right too. Careful readers never see it.
+//   Only the 2 main questions per topic count toward the score; backups are effort time only.
+//  LEVEL AT THE END (Fynn 12-04, one-time exception to "no scores on the student site", for these project pages only):
+//   after turn-in the student sees a level per standard + overall from Fynn's mastery math (first-try: 90%+ = 3, 70-89% = 2,
+//   under 70% = 1), with a note that Fynn checks the writing and can raise it to a 4.
+//  Live wall: the Google saver's arena_post (extra <= 600 chars each), so each exhibit is split over 3 game keys.
+//  Classmates never see names (exhibit numbers only). Test T. skip bar hooks at the bottom.
+// =====================================================================
+(function () {
+  "use strict";
+  const X = window.EXHIBIT;
+  const ID = X.id, TITLE = X.title, STANDARD = X.standard;
+  const KEY = X.key + ":" + location.pathname;
+  const GAMES = X.games;                                   // 3 live-wall keys
+  const DAYS = X.days, PL = X.places, FIELDS = X.fields, CUR = X.curator, T = X.text, EXPLAIN = X.explain;
+  const ORDER = DAYS.reduce((a, d) => a.concat(d.places), []);
+  const DAYNUMS = DAYS.map(d => d.day);
+  const OLD_API = "about:blank";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const isTestT = () => !!(window.classIsTestT && window.classIsTestT());
+  const short = n => (window.classShortName ? window.classShortName(n || "") : String(n || "").trim());
+  const dayOf = d => DAYS.find(x => x.day === d);
+  const words = s => String(s || "").trim().split(/\s+/).filter(Boolean).length;
+  const LIM = { t: 60, f: 180, c: 90 };
+  const LABEL_STARTER = "This shows ____. It matters because ____.";
+  const STOP = new Set("about after again also because before being between both could during every first from have into just made many more most much only other over said same some such than that their them then there these they this those through very were what when where which while will with would your years year".split(" "));
+  const factText = p => { const P = PL[p]; return P.facts.join(" ") + " " + P.name + " " + (P.wait || []).join(" ") + " " + P.photos.map(x => x.cap).join(" ") + " " + (P.extraWords || ""); };
+  const factWords = p => { const set = new Set(); (factText(p).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (!STOP.has(w)) set.add(w.slice(0, 5)); }); return set; };
+  const topicHits = (p, text) => { const fw = factWords(p); const seen = new Set(); (String(text).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (fw.has(w.slice(0, 5))) seen.add(w.slice(0, 5)); }); return seen.size; };
+  const COPIED = /(in your words|what is this, and why|like: |your (exhibit|poster) title|your artifact label)/i;
+  const JUNK = /^(idk|lol|lmao|bruh|nah|asdf|bro|shit|fuck|fucking|bitch|damn|ass|sex|dick|stupid|dumb|sucks|poop)$/;
+
+  const LAYOUTS = [{ id: "hero", name: "Big photo", icon: "▭" }, { id: "split", name: "Side by side", icon: "◧" }];
+  const THEMES = [
+    { id: "navy", name: "Navy", bg: "#18364a", fg: "#fff", ac: "#e6bd64" },
+    { id: "oxblood", name: "Oxblood", bg: "#5e1f1c", fg: "#fff", ac: "#f1d991" },
+    { id: "forest", name: "Forest", bg: "#1f3d2e", fg: "#fff", ac: "#e6bd64" },
+    { id: "charcoal", name: "Charcoal", bg: "#2a2a2a", fg: "#fff", ac: "#ef8a7e" },
+    { id: "paper", name: "Poster white", bg: "#f4efe4", fg: "#1c2a33", ac: "#a33d36" }
+  ];
+  const FONTS = [{ id: "serif", name: "Classic" }, { id: "bold", name: "Bold" }, { id: "type", name: "Typewriter" }];
+
+  const LINKS = X.links || {};
+  const linksHTML = p => (LINKS[p] || []).length ? `<div class="sites"><b>🔎 Dig deeper (opens a new tab):</b> ${(LINKS[p] || []).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}<small>Find one more fact that's not in the packet.</small></div>` : "";
+  const curator = p => ({ key: "c-" + p, curator: true, ex: Object.assign({ p }, CUR[p], { fx: Object.assign({}, CUR[p].fx), cp: CUR[p].ph.map(i => PL[p].photos[i].cap) }) });
+  const imgTag = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.classList.add('img-miss')">`;
+
+  // ---------------- Saved state (this Chromebook) ----------------
+  const blankEx = () => ({ l: "hero", c: "navy", f: "serif", t: "", fx: {}, ph: [], cp: [] });
+  const fresh = () => ({ name: "", screen: 0, place: "", research: {}, ex: blankEx(), hung: false,
+                          visits: {}, starred: [], wrong: {}, explain: { pick: "", text: "" }, turnedIn: false });
+  let st;
+  try { st = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { st = fresh(); }
+  if (!st.ex || typeof st.ex !== "object") st.ex = blankEx();
+  if (!st.ex.fx) st.ex.fx = {};
+  if (st.ex.l === "trio") st.ex.l = "split";
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  if (!st.name) try { st.name = short(localStorage.getItem("site-student-name") || ""); } catch (e) {}
+  const slots = () => (st.ex.l === "split" ? 2 : 1);
+
+  // ---------------- Live wall (3 keys so each part fits the saver's 600-character limit) ----------------
+  const saverUrl = () => { try { return typeof GOOGLE_SAVER_URL === "string" ? GOOGLE_SAVER_URL : ""; } catch (e) { return ""; } };
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const keyOf = name => { let h = 7; for (const c of String(name).toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return "x" + h.toString(36); };
+  const numOf = key => 10 + (parseInt(key.slice(1), 36) % 90);
+  const W = { on: false, live: false, fails: 0, parts: [{}, {}, {}], since: 0, timer: null, turn: 0 };
+  const starCount = {};
+  const fk = FIELDS.map(f => f.k);
+  const cut = (s, n) => String(s || "").slice(0, n);
+  const part = n => {
+    if (isTestT() || !st.hung) return {};
+    const ex = st.ex;
+    if (n === 0) return { p: st.place, l: ex.l, c: ex.c, f: ex.f, t: cut(ex.t, LIM.t), a: cut(ex.fx[fk[0]], LIM.f) };
+    if (n === 1) return { ph: ex.ph.slice(0, 2), cp: ex.cp.slice(0, 2).map(c => cut(c, LIM.c)), b: cut(ex.fx[fk[1]], LIM.f) };
+    return { d: cut(ex.fx[fk[2]], LIM.f) };
+  };
+  async function call(body) {
+    const r = await fetch(saverUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), redirect: "follow" });
+    return r.json();
+  }
+  async function tick() {
+    clearTimeout(W.timer);
+    const nm = isTestT() ? "Test T." : short(st.name);
+    const n = W.turn++ % 3;
+    try {
+      const d = await call({ action: "arena_post", game: GAMES[n], room: today(), name: nm, score: Object.values(st.visits).filter(v => v.done).length, stage: st.hung ? "hung" : "", extra: part(n), since: n === 0 ? W.since : 0 });
+      if (!d || !d.ok) throw new Error("wall");
+      W.fails = 0; W.live = true;
+      const map = {};
+      (d.players || []).forEach(p => { if (p.name !== nm) map[keyOf(p.name)] = p.extra || {}; });
+      W.parts[n] = map;
+      if (n === 0) { W.since = d.now || Date.now(); (d.events || []).forEach(onEvent); }
+      if (st.screen === 4 && !$("zoom")) drawWall();
+    } catch (e) {
+      W.fails++;
+      if (W.fails >= 3) { W.live = false; if (st.screen === 4 && !$("zoom")) drawWall(); }
+      if (W.fails >= 6) return;   // give up quietly; curator exhibits still work
+    }
+    W.timer = setTimeout(tick, 4000 + Math.floor(Math.random() * 1500));
+  }
+  function onEvent(ev) {
+    if (ev.kind !== "star" || !ev.data || !ev.data.k) return;
+    starCount[ev.data.k] = (starCount[ev.data.k] || 0) + 1;
+    if (ev.data.k === keyOf(short(st.name))) toast("⭐ Someone starred your " + T.thing + "!");
+  }
+  function startWall() {
+    if (W.on || !saverUrl()) return;
+    if (!isTestT() && (!st.hung || !/^\S+ [A-Z]\.$/.test(short(st.name)))) return;
+    W.on = true; tick();
+  }
+  const pushNow = () => { if (W.on) { W.turn = 0; tick(); setTimeout(() => { W.turn = 1; tick(); }, 1400); setTimeout(() => { W.turn = 2; tick(); }, 2800); } else startWall(); };
+  function sendStar(k) {
+    if (!W.live) return;
+    call({ action: "arena_event", game: GAMES[0], room: today(), from: isTestT() ? "Test T." : short(st.name), to: "*", kind: "star", data: { k } }).catch(() => {});
+  }
+  function liveExhibits() {
+    const out = [];
+    Object.keys(W.parts[0]).forEach(k => {
+      const a = W.parts[0][k], b = W.parts[1][k] || {}, c = W.parts[2][k] || {};
+      if (!a || !PL[a.p] || !a.t) return;
+      const fx = {}; fx[fk[0]] = a.a || ""; fx[fk[1]] = b.b || ""; fx[fk[2]] = c.d || "";
+      out.push({ key: k, ex: { p: a.p, l: a.l, c: a.c, f: a.f, t: a.t, fx, ph: (b.ph || []).map(n => (n != null && PL[a.p].photos[n] ? n : null)), cp: b.cp || [] } });
+    });
+    return out;
+  }
+  function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3200); }
+
+  // ---------------- The board (an exhibit / poster) ----------------
+  function boardHTML(ex, opts) {
+    opts = opts || {};
+    const P = PL[ex.p]; if (!P) return "";
+    const th = THEMES.find(t => t.id === ex.c) || THEMES[0];
+    const lay = (LAYOUTS.find(l => l.id === ex.l) || LAYOUTS[0]).id;
+    const n = lay === "split" ? 2 : 1;
+    const fx = ex.fx || {};
+    const frames = [];
+    for (let k = 0; k < n; k++) {
+      const pi = (ex.ph || [])[k], ph = pi != null ? P.photos[pi] : null, cap = (ex.cp || [])[k] || "";
+      if (!ph && !opts.edit) continue;
+      frames.push(`<figure class="fr${opts.edit ? " drop" : ""}" data-slot="${k}">
+        ${ph ? imgTag(ph.src, ph.cap) : `<div class="empty-fr">Tap a photo<br>or drag it here</div>`}
+        <figcaption>${cap ? esc(cap) : opts.edit ? `<i>Your photo label</i>` : ""}</figcaption></figure>`);
+    }
+    const secs = FIELDS.map((f, i) => {
+      const v = fx[f.k];
+      if (!v && !opts.edit) return "";
+      return `<div class="b-intro b-sec s${i}"><b class="b-h">${esc(f.head)}</b> ${v ? esc(v) : `<i>${esc(f.ph)}</i>`}</div>`;
+    }).join("");
+    return `<article class="board lay-${lay} font-${esc(ex.f || "serif")}${opts.mini ? " mini" : ""}" style="--bg:${th.bg};--fg:${th.fg};--ac:${th.ac}">
+      <div class="b-top"><span class="b-kick">${esc(P.icon)} ${esc(P.name)} · ${esc(P.years)}</span><span class="b-room">${esc(T.room)} ${P.day}</span></div>
+      <h2 class="b-title">${ex.t ? esc(ex.t) : opts.edit ? `<i>Your ${esc(T.thing)} title</i>` : ""}</h2>
+      <div class="b-body"><div class="b-frames">${frames.join("")}</div><div class="b-secs">${secs}</div></div>
+    </article>`;
+  }
+
+  // ---------------- Checks (retry until right; first try is what counts) ----------------
+  const order = {}, lockUntil = {}, timers = [];
+  function clearLocks() { timers.forEach(clearTimeout); timers.length = 0; Object.keys(lockUntil).forEach(k => delete lockUntil[k]); }
+  function checkHTML(cid, q, done, n) {
+    const locked = (lockUntil[cid] || 0) > Date.now();
+    if (!order[cid]) order[cid] = shuffle(q.o.map((_, i) => i));
+    return `<div class="check${done ? " done" : ""}" id="ck-${cid}">
+      <span class="tag${q.backup ? " bk" : ""}">${q.backup ? "Backup question · you missed one, so prove it here" : "Question " + n + " · " + esc(q.kind || "Think it through")} · ${esc(q.std.replace(/SS\.9-12\./g, ""))}</span>
+      <p class="q">${esc(q.t)}</p>
+      ${done ? `<p class="ok">✓ ${esc(q.o[0])}${q.why ? `<small>${esc(q.why)}</small>` : ""}</p>` :
+        `<div class="opts">${order[cid].map(i => `<button type="button" class="opt" data-c="${cid}" data-i="${i}"${locked ? " disabled" : ""}>${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}"${locked ? "" : " hidden"}>${locked ? "Not quite. Think about what that check (or event) actually does. Try again in a second." : ""}</p>`}
+    </div>`;
+  }
+  function wireChecks(root, onRight, redraw) {
+    root.querySelectorAll(".opt[data-c]").forEach(b => b.onclick = () => {
+      const cid = b.dataset.c, i = +b.dataset.i;
+      if (i === 0) {
+        try { window.classFirstTry && window.classFirstTry.right(cid); } catch (e) {}
+        onRight(cid); save(); redraw();
+      } else {
+        st.wrong[cid] = (st.wrong[cid] || 0) + 1; save();
+        try { window.classFirstTry && window.classFirstTry.wrong(); } catch (e) {}
+        const wait = waitFor(st.wrong[cid]);
+        lockUntil[cid] = Date.now() + wait; order[cid] = shuffle(order[cid]);
+        const box = $("ck-" + cid); box.querySelectorAll(".opt").forEach(o => o.disabled = true);
+        const tr = $("tr-" + cid); tr.hidden = false; tr.textContent = "Not quite. Read it again and think about what would really happen. Try again in " + Math.round(wait / 1000) + " seconds." + (st.wrong[cid] > 1 ? " (Guessing makes the wait longer.)" : "");
+        const scr = st.screen;
+        timers.push(setTimeout(() => { delete lockUntil[cid]; if (st.screen === scr && $("ck-" + cid)) redraw(); }, wait + 30));
+      }
+    });
+  }
+
+  // ---------------- Effort: backup question after a miss ----------------
+  const needBackup = (P, pre) => !!P.backup && (!!st.wrong[pre + 0] || !!st.wrong[pre + 1]);
+  const qList = (P, pre) => needBackup(P, pre) ? P.q.concat([Object.assign({ backup: true }, P.backup)]) : P.q.slice();
+  const waitFor = n => isTestT() ? 0 : [3000, 6000, 10000][Math.min(Math.max(n, 1), 3) - 1];
+
+  // ---------------- Progress ----------------
+  const researchDone = () => { if (!st.place) return false; const pre = st.place + "-r"; return qList(PL[st.place], pre).every((_, i) => st.research[pre + i]); };
+  const toVisit = () => ORDER.filter(p => p !== st.place);
+  const galleryDone = () => toVisit().every(p => st.visits[p] && st.visits[p].done);
+  const STAGES = [["Choose + research", "your case file"], ["Design", "build your " + T.thing], ["Gallery", (ORDER.length - 1) + " " + T.things + " · " + ((ORDER.length - 1) * 2) + " questions"], ["Explain + turn in", "one short answer"]];
+  function route() {
+    const at = st.screen - 2;
+    const done = [researchDone(), st.hung, galleryDone(), st.turnedIn];
+    $("route").innerHTML = STAGES.map((s, i) => `<li class="${done[i] ? "done" : ""}"><a href="#app" aria-current="${i === at ? "step" : "false"}"><span class="dot"><span>${i + 1}</span></span><span>${s[0]}<small>${s[1]}</small></span></a></li>`).join("");
+  }
+
+  // ---------------- Screens ----------------
+  function render() {
+    route();
+    [startScreen, placeScreen, placeScreen, studioScreen, wallScreen][Math.max(0, Math.min(st.screen, 4))]($("app"));
+  }
+  const topOfApp = () => { const h = document.querySelector(".gr-head"); return h ? h.offsetTop + h.offsetHeight : 0; };
+  const go = n => { clearLocks(); st.screen = n; save(); render(); window.scrollTo({ top: topOfApp(), behavior: "auto" }); };
+
+  function startScreen(app) {
+    const samples = T.samples.map(curator);
+    app.innerHTML = `<section class="card entrance-card">
+      <div class="entrance">${samples.map((e, i) => `<div class="ent" style="--r:${[-2, 1.5, -1, 2][i]}deg">${boardHTML(e.ex, { mini: true })}</div>`).join("")}</div>
+      <h2>${esc(T.startH2)}</h2>
+      <p>${T.startP}</p>
+      <div class="three">${T.three.map(t => `<div><b>${esc(t[0])}</b>${esc(t[1])} <i>(${esc(t[2])})</i></div>`).join("")}</div>
+      <label class="nm" for="studentName">First name + last initial (like Jordan M.)</label>
+      <input class="txt" id="studentName" maxlength="40" autocomplete="off" placeholder="Jordan M." value="${esc(st.name)}">
+      <div class="row" style="margin-top:16px"><button type="button" class="btn big gold" id="startBtn">${esc(T.startBtn)} ▶</button><span class="muted">${esc(T.time)}</span></div>
+      <p class="msg" id="startMsg"></p>
+    </section>`;
+    $("startBtn").onclick = () => {
+      const nm = short($("studentName").value);
+      if (!isTestT() && !/^\S+ [A-Z]\.$/.test(nm)) { $("startMsg").textContent = "Type your first name and last initial, like Jordan M."; $("startMsg").className = "msg bad"; $("studentName").focus(); return; }
+      st.name = nm || "Test T."; try { localStorage.setItem("site-student-name", st.name); } catch (e) {}
+      go(!researchDone() ? 2 : !st.hung ? 3 : 4);
+    };
+  }
+
+  function placeScreen(app) {
+    const draw = () => {
+      route();
+      if (!st.place) {
+        app.innerHTML = `<section class="card">
+          <h2>${esc(T.chooseH2)}</h2>
+          <p>${esc(T.chooseP)}</p>
+          ${DAYS.map(d => `<div class="dayrow"><h3>${esc(T.room)} ${d.day} · ${esc(d.name)}</h3><div class="places">
+            ${d.places.map(p => `<button type="button" class="place" data-p="${p}">${imgTag(PL[p].photos[0].src, "")}<span><b>${esc(PL[p].icon)} ${esc(PL[p].name)}</b><span>${esc(PL[p].pitch)}</span></span></button>`).join("")}
+          </div></div>`).join("")}
+        </section>`;
+        app.querySelectorAll(".place").forEach(b => b.onclick = () => { st.place = b.dataset.p; st.ex = blankEx(); save(); draw(); window.scrollTo({ top: topOfApp() }); });
+        return;
+      }
+      const P = PL[st.place];
+      app.innerHTML = `<section class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">📁 Case file: ${esc(P.name)}</h2><button type="button" class="btn ghost" id="swapBtn">← Choose a different one</button></div>
+        <p>Read the 5 facts. Then answer the ${P.q.length} questions. They ask what would <b>happen</b>, not what the facts say, so think it through.</p>
+        <div class="file">
+          <div class="folder"><span class="tab">${esc(T.room)} ${P.day} · ${esc(P.years)}</span>
+            <h3 style="margin:6px 0 6px">Photos</h3>
+            <div class="strip">${P.photos.map(ph => `<figure>${imgTag(ph.src, ph.cap)}<figcaption>${esc(ph.cap)}</figcaption></figure>`).join("")}</div>
+            <h3 style="margin:14px 0 0">The facts</h3>
+            <ol class="facts">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>
+            ${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}
+            ${linksHTML(st.place)}
+          </div>
+          <div>${qList(P, st.place + "-r").map((q, i) => checkHTML(st.place + "-r" + i, q, !!st.research[st.place + "-r" + i], i + 1)).join("")}
+            <div class="row"><button type="button" class="btn big gold" id="nextBtn"${researchDone() || isTestT() ? "" : " disabled"}>Open the design studio ▶</button></div>
+          </div>
+        </div></section>`;
+      wireChecks(app, cid => { st.research[cid] = true; }, draw);
+      $("swapBtn").onclick = () => {
+        if (st.hung && !confirm("Your " + T.thing + " is already up. Start a new one on a different topic?")) return;
+        st.place = ""; st.hung = false; st.ex = blankEx(); st.visits = {}; save(); draw();
+      };
+      $("nextBtn").onclick = () => go(3);
+    };
+    draw();
+  }
+
+  function studioScreen(app) {
+    const P = PL[st.place];
+    const ex = st.ex;
+    const fixSlots = () => { ex.ph = ex.ph.slice(0, slots()); ex.cp = ex.cp.slice(0, slots()); };
+    fixSlots();
+    app.innerHTML = `<section class="card studio">
+      <h2>🎨 Design studio: ${esc(P.name)}</h2>
+      <p>${T.studioP}</p>
+      <div class="studio-grid">
+        <div class="tools">
+          <div class="tool"><h3>1 · Layout + colors</h3><div class="seg" id="laySeg">${LAYOUTS.map(l => `<button type="button" data-l="${l.id}" class="${ex.l === l.id ? "on" : ""}"><span>${l.icon}</span>${esc(l.name)}</button>`).join("")}</div>
+            <div class="swatches">${THEMES.map(t => `<button type="button" data-c="${t.id}" class="sw${ex.c === t.id ? " on" : ""}" style="background:${t.bg}" title="${esc(t.name)}" aria-label="${esc(t.name)}"></button>`).join("")}</div>
+            <div class="seg small" id="fontSeg">${FONTS.map(f => `<button type="button" data-f="${f.id}" class="font-${f.id}${ex.f === f.id ? " on" : ""}">${esc(f.name)}</button>`).join("")}</div></div>
+          <div class="tool"><h3>2 · Photo + label</h3><p class="hint">Tap a photo to put it in the frame, then label it in your own words.</p>
+            <div class="tray">${P.photos.map((ph, i) => `<button type="button" class="tr-ph${ex.ph.includes(i) ? " used" : ""}" draggable="true" data-ph="${i}" title="${esc(ph.cap)}">${imgTag(ph.src, ph.cap)}</button>`).join("")}</div>
+            <div id="labels">${Array.from({ length: slots() }, (_, n) => {
+              const pi = ex.ph[n];
+              return pi == null ? `<p class="lbl-empty">Frame ${n + 1}: empty</p>` : `<div class="lbl"><div class="lbl-top">${imgTag(P.photos[pi].src, "")}<span><b>Frame ${n + 1} label</b><small>What it shows: ${esc(P.photos[pi].cap)}</small></span><button type="button" class="x" data-x="${n}" aria-label="Empty frame ${n + 1}">✕</button></div>
+                <input class="txt cp" data-n="${n}" maxlength="${LIM.c}" value="${esc(ex.cp[n] || "")}" placeholder="In your words: what is this, and why does it matter?"><button type="button" class="starter lblStarter" data-n="${n}">Use a starter</button></div>`; }).join("")}</div></div>
+          <div class="tool"><h3>3 · Title</h3><p class="hint">${esc(T.titleHint)}</p>
+            <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc(T.titlePh)}"></div>
+          ${FIELDS.map((f, i) => `<div class="tool"><h3>${i + 4} · ${esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>
+            <textarea class="txt fx" data-k="${f.k}" maxlength="${LIM.f}" placeholder="${esc(f.ph)}">${esc(ex.fx[f.k] || "")}</textarea>
+            <div class="row" style="justify-content:space-between"><button type="button" class="starter fxStarter" data-k="${f.k}">Use a sentence starter</button><small class="cnt" id="cnt-${f.k}"></small></div></div>`).join("")}
+          <details class="packet"><summary>📁 Need facts? Open your case file</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
+          <div class="row"><button type="button" class="btn ghost" id="backBtn">← Case file</button>
+            <button type="button" class="btn big gold" id="hangBtn">${st.hung ? "Update my " + esc(T.thing) + " ▶" : esc(T.hangBtn) + " ▶"}</button></div>
+          <p class="msg" id="buildMsg"></p>
+        </div>
+        <div class="canvas-wrap"><p class="eyebrow">Your ${esc(T.thing)}, live</p><div id="canvas">${boardHTML(Object.assign({ p: st.place }, ex), { edit: true })}</div></div>
+      </div></section>`;
+    const counts = () => FIELDS.forEach(f => { const c = $("cnt-" + f.k); if (c) { const w = words(ex.fx[f.k]); c.textContent = w + " words" + (w < f.min ? " · need " + f.min + "+" : " ✓"); c.className = "cnt" + (w >= f.min ? " ok" : ""); } });
+    const redrawCanvas = () => { $("canvas").innerHTML = boardHTML(Object.assign({ p: st.place }, ex), { edit: true }); wireDrops(); counts(); save(); };
+    const keepScroll = fn => { const y = window.scrollY; fn(); window.scrollTo(0, y); };
+    const place = (pi, slot) => {
+      const at = ex.ph.indexOf(pi);
+      if (at >= 0) { if (slot == null || slot === at) return; const op = ex.ph[slot], oc = ex.cp[slot]; ex.ph[slot] = pi; ex.cp[slot] = ex.cp[at]; ex.ph[at] = op == null ? null : op; ex.cp[at] = oc || ""; }
+      else {
+        if (slot == null) { slot = Array.from({ length: slots() }, (_, n) => n).find(n => ex.ph[n] == null); if (slot == null) { $("buildMsg").textContent = "The frame is full. Tap ✕ on the label to swap the photo."; $("buildMsg").className = "msg bad"; return; } }
+        ex.ph[slot] = pi; ex.cp[slot] = "";
+      }
+      for (let n = 0; n < slots(); n++) if (ex.ph[n] === undefined) ex.ph[n] = null;
+      save(); keepScroll(() => studioScreen(app));
+    };
+    function wireDrops() {
+      $("canvas").querySelectorAll(".drop").forEach(f => {
+        f.ondragover = e => { e.preventDefault(); f.classList.add("over"); };
+        f.ondragleave = () => f.classList.remove("over");
+        f.ondrop = e => { e.preventDefault(); const pi = parseInt(e.dataTransfer.getData("text/plain"), 10); if (!isNaN(pi)) place(pi, +f.dataset.slot); };
+      });
+    }
+    wireDrops(); counts();
+    app.querySelectorAll(".tr-ph").forEach(b => { b.onclick = () => place(+b.dataset.ph, null); b.ondragstart = e => e.dataTransfer.setData("text/plain", b.dataset.ph); });
+    app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const n = +b.dataset.x; ex.ph[n] = null; ex.cp[n] = ""; save(); keepScroll(() => studioScreen(app)); });
+    app.querySelectorAll("#laySeg [data-l]").forEach(b => b.onclick = () => { ex.l = b.dataset.l; fixSlots(); save(); keepScroll(() => studioScreen(app)); });
+    app.querySelectorAll(".sw[data-c]").forEach(b => b.onclick = () => { ex.c = b.dataset.c; app.querySelectorAll(".sw").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
+    app.querySelectorAll("#fontSeg [data-f]").forEach(b => b.onclick = () => { ex.f = b.dataset.f; app.querySelectorAll("#fontSeg button").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
+    app.querySelectorAll("input.cp").forEach(inp => inp.oninput = () => { ex.cp[+inp.dataset.n] = inp.value; redrawCanvas(); });
+    app.querySelectorAll("textarea.fx").forEach(tb => tb.oninput = () => { ex.fx[tb.dataset.k] = tb.value; redrawCanvas(); });
+    $("tBox").oninput = e => { ex.t = e.target.value; redrawCanvas(); };
+    const blank = box => { box.focus(); const k = box.value.indexOf("____"); if (k >= 0) box.setSelectionRange(k, k + 4); };
+    app.querySelectorAll(".lblStarter").forEach(b => b.onclick = () => { const n = +b.dataset.n, box = document.querySelector(`input.cp[data-n="${n}"]`); if (!box.value.trim()) { box.value = LABEL_STARTER; ex.cp[n] = LABEL_STARTER; redrawCanvas(); } blank(box); });
+    app.querySelectorAll(".fxStarter").forEach(b => b.onclick = () => { const f = FIELDS.find(x => x.k === b.dataset.k), box = document.querySelector(`textarea.fx[data-k="${f.k}"]`); if (!box.value.trim()) { box.value = f.starter; ex.fx[f.k] = f.starter; redrawCanvas(); } blank(box); });
+    $("backBtn").onclick = () => go(2);
+    $("hangBtn").onclick = hang;
+  }
+
+  function hang() {
+    const msg = $("buildMsg"), ex = st.ex;
+    const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } };
+    const plainOk = s => { const w = String(s).toLowerCase().match(/[a-z']+/g) || []; return !(w.some(x => JUNK.test(x)) || /(.)\1{3,}/.test(s) || new Set(w).size < Math.ceil(w.length / 2)); };
+    if (!isTestT()) {
+      const placed = ex.ph.filter(n => n != null);
+      if (placed.length < 1) return bad("Step 2: put a photo in the frame.");
+      for (let n = 0; n < ex.ph.length; n++) if (ex.ph[n] != null) {
+        const box = document.querySelector(`input.cp[data-n="${n}"]`), v = (ex.cp[n] || "").trim();
+        if (words(v) < 5) return bad("Step 2: write a label for frame " + (n + 1) + " (5+ words: what it is and why it matters).", box);
+        if (/_{2,}/.test(v)) return bad("Step 2: fill in the blanks (____) in the label.", box);
+        if (!plainOk(v) || COPIED.test(v) || topicHits(st.place, v) < 1) return bad("Step 2: say what the photo shows and why it matters. Use a fact from your case file.", box);
+      }
+      const tw = words(ex.t);
+      if (tw < 3 || tw > 10 || !plainOk(ex.t) || COPIED.test(ex.t)) return bad("Step 3: write your own title, 3–10 words.", $("tBox"));
+      const seen = new Set();
+      for (let i = 0; i < FIELDS.length; i++) {
+        const f = FIELDS[i], el = document.querySelector(`textarea.fx[data-k="${f.k}"]`), v = String(ex.fx[f.k] || "").trim(), step = "Step " + (i + 4) + " (" + f.head + "): ";
+        if (words(v) < f.min) return bad(step + "write at least " + f.min + " words.", el);
+        if (/_{2,}/.test(v)) return bad(step + "fill in the blanks (____) with your own words.", el);
+        if (!plainOk(v) || COPIED.test(v)) return bad(step + "try using different words.", el);
+        if (topicHits(st.place, v) < f.hits) return bad(step + f.need, el);
+        if (f.must && !f.must.test(v)) return bad(step + f.mustMsg, el);
+        const key = v.toLowerCase().replace(/[^a-z]/g, "").slice(0, 40);
+        if (seen.has(key)) return bad(step + "don't repeat another box. Each box says something new.", el);
+        seen.add(key);
+        if (window.classJunkStop) { const j = window.classJunkStop(el, { prompt: f.head + ": " + f.hint, starter: f.starter, source: "from the case file" }); if (j) return bad(step + j, el); }
+      }
+    } else {
+      const c = CUR[st.place];
+      if (ex.ph.filter(n => n != null).length < 1) { ex.ph = c.ph.slice(0, slots()); ex.cp = ex.ph.map(i => PL[st.place].photos[i].cap); }
+      if (!ex.t) ex.t = "Test T. preview: " + c.t;
+      FIELDS.forEach(f => { if (!ex.fx[f.k]) ex.fx[f.k] = c.fx[f.k]; });
+    }
+    ex.cp = ex.cp.map(c => String(c || "").trim());
+    st.hung = true; st.justHung = true; save();
+    pushNow();
+    go(4);
+  }
+
+  // ---------------- The gallery wall ----------------
+  let filter = 0;
+  function wallScreen(app) {
+    const first = st.justHung; st.justHung = false; save();
+    app.innerHTML = `${first ? `<section class="card opening"><div class="ribbon">📌 Now showing</div><h2>Your ${esc(T.thing)} is on the wall.</h2><p>${esc(T.wallOpen)}</p></section>` : ""}
+      <section class="hall">
+        <div class="hall-head">
+          <div><p class="hall-kick">${esc(T.hallKick)}</p><h2>${esc(T.hallTitle)}</h2></div>
+          <span class="livechip" id="liveChip"></span>
+        </div>
+        <p class="hall-tip">Every topic has a finished <b>Curator's pick</b> ready now. Visit that one or a classmate's on the same topic. Either one stamps your passport. <b>The questions are new situations.</b> Read the ${esc(T.thing)} closely; the case-file facts only open after a wrong try.</p>
+        <div class="passport" id="passport"></div>
+        <div class="filters" id="filters"></div>
+        <div class="wall" id="wall"></div>
+      </section>
+      <section class="card">
+        <h3>Your ${esc(T.thing)}</h3>
+        <div class="mine-wrap">${boardHTML(Object.assign({ p: st.place }, st.ex))}</div>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="editBtn">✏️ Edit my ${esc(T.thing)}</button><span class="muted" id="myStars"></span></div>
+      </section>
+      <section class="card done-card" id="finish"></section>`;
+    $("editBtn").onclick = () => go(3);
+    drawWall();
+    startWall();
+  }
+  function drawWall() {
+    if (!$("wall")) return;
+    const live = liveExhibits();
+    const mine = keyOf(short(st.name));
+    const all = live.filter(e => e.key !== mine).concat(Object.keys(PL).map(curator));
+    $("liveChip").className = "livechip" + (W.live ? "" : " off");
+    $("liveChip").textContent = W.live ? "Live · " + live.length + " classmate " + (live.length === 1 ? T.thing : T.things) : W.on ? "Connecting to the wall…" : "Curator " + T.things;
+    $("passport").innerHTML = `<b>Gallery passport:</b> ${ORDER.map(p => {
+      const own = p === st.place, v = st.visits[p];
+      return `<span class="stamp${own ? " own" : v && v.done ? " got" : ""}">${own ? "✎" : v && v.done ? "✓" : "○"} ${esc(PL[p].icon)} ${esc(PL[p].name)}</span>`; }).join("")}`;
+    $("filters").innerHTML = [0].concat(DAYNUMS).map(d => `<button type="button" class="chip${filter === d ? " on" : ""}" data-d="${d}">${d ? esc(T.room) + " " + d + " · " + esc(dayOf(d).name) : "All"}</button>`).join("");
+    $("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = +b.dataset.d; drawWall(); });
+    const shown = all.filter(e => !filter || PL[e.ex.p].day === filter)
+      .sort((a, b) => (a.curator - b.curator) || (PL[a.ex.p].day - PL[b.ex.p].day));
+    const top3 = Object.keys(starCount).filter(k => starCount[k] > 0).sort((a, b) => starCount[b] - starCount[a]).slice(0, 3);
+    $("wall").innerHTML = shown.map(e => {
+      const P = PL[e.ex.p], v = st.visits[e.ex.p], seen = v && v.key === e.key;
+      return `<button type="button" class="hang" data-k="${esc(e.key)}"><span class="spot"></span>${boardHTML(e.ex, { mini: true })}
+        ${top3.includes(e.key) ? `<span class="ribbon-pc">🏅 People's Choice</span>` : ""}<span class="plaque">${e.curator ? "Curator's pick · ready now" : esc(T.Thing) + " #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
+    $("wall").querySelectorAll(".hang").forEach(b => b.onclick = () => { const e = all.find(x => x.key === b.dataset.k); if (e) zoom(e); });
+    const ms = starCount[mine]; $("myStars").textContent = ms ? "⭐ Yours has " + ms + " star" + (ms === 1 ? "" : "s") : "";
+    drawFinish();
+  }
+  const explainOk = () => {
+    const x = st.explain || {}, v = String(x.text || "").trim();
+    if (!x.pick) return "Pick ONE question to answer.";
+    if (words(v) < 25) return "Write at least 3 sentences (25+ words).";
+    if (/_{2,}/.test(v)) return "Fill in the blanks (____) with your own words.";
+    return "";
+  };
+  function drawFinish() {
+    const left = toVisit().filter(p => !(st.visits[p] && st.visits[p].done));
+    const x = st.explain || (st.explain = { pick: "", text: "" });
+    const E = EXPLAIN.find(e => e.id === x.pick);
+    const open = !left.length || isTestT();
+    $("finish").innerHTML = `${left.length ? `<p><b>${left.length} left on your passport:</b> ${left.map(p => esc(PL[p].name)).join(", ")}. The last step opens when your passport is full.</p>` : `<div class="big">${esc(T.doneIcon)}</div><h2>Passport full. You walked the whole wall.</h2>`}
+      ${open ? `<div class="explain">
+        <h3>Last step · Explain It</h3>
+        <p>Pick ONE question. Answer it in 3–4 sentences in your own words. Use at least one real case or fact from the wall.</p>
+        <div class="xpick-one">${EXPLAIN.map(e => `<label class="xpick${x.pick === e.id ? " on" : ""}"><input type="radio" name="exPick" value="${e.id}"${x.pick === e.id ? " checked" : ""}${st.turnedIn ? " disabled" : ""}> <span>${esc(e.q)}</span></label>`).join("")}</div>
+        ${E ? `<p class="hint"><b>${esc(E.four)}</b></p>
+        <textarea class="txt" id="exBox" rows="6" maxlength="1200" placeholder="3–4 sentences. Stuck? Tap 'Use a sentence starter.'"${st.turnedIn ? " disabled" : ""}>${esc(x.text)}</textarea>
+        <div class="row"><button type="button" class="starter" id="exStarter"${st.turnedIn ? " disabled" : ""}>Use a sentence starter</button></div>` : ""}
+      </div>` : ""}
+      <button type="button" class="btn big gold" id="sendBtn"${(!open || st.turnedIn) ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "Turn in"}</button>
+      <p class="msg" id="sendMsg" role="status"></p>`;
+    $("finish").querySelectorAll('input[name="exPick"]').forEach(r => r.onchange = () => { x.pick = r.value; save(); drawFinish(); });
+    if ($("exBox")) $("exBox").oninput = e => { x.text = e.target.value; save(); };
+    if ($("exStarter")) $("exStarter").onclick = () => { const b = $("exBox"); if (!b.value.trim()) { b.value = E.starter; x.text = E.starter; save(); } b.focus(); const k = b.value.indexOf("____"); if (k >= 0) b.setSelectionRange(k, k + 4); };
+    $("sendBtn").onclick = send;
+    if (st.turnedIn) showLevel();
+  }
+  const nextUp = () => toVisit().find(p => !(st.visits[p] && st.visits[p].done));
+  function zoom(e) {
+    const P = PL[e.ex.p], pk = e.ex.p;
+    const own = st.place === pk;
+    const pre = "g-" + pk + "-";
+    const label = (e.curator ? "Curator's pick" : T.Thing + " #" + numOf(e.key)) + " · " + P.name;
+    let ov = $("zoom");
+    if (!ov) { ov = document.createElement("div"); ov.id = "zoom"; ov.className = "zoom"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); document.body.appendChild(ov); document.body.classList.add("zoomed"); }
+    const close = () => { ov.remove(); document.body.classList.remove("zoomed"); route(); drawWall(); };
+    const draw = () => {
+      const v = st.visits[pk];
+      const done = i => !!(v && v.right && v.right[i]);
+      const QS = qList(P, pre);
+      const allDone = QS.every((_, i) => done(i));
+      const starred = st.starred.includes(e.key);
+      const missed = [0, 1, 2].some(i => st.wrong[pre + i]) || isTestT();
+      ov.innerHTML = `<div class="zoom-in">
+        <div class="zoom-bar"><b>${esc(label)}</b><button type="button" class="btn ghost" id="closeZoom">✕ Back to the wall</button></div>
+        <div class="zoom-grid">
+          <div>${boardHTML(e.ex)}
+            <div class="row" style="margin-top:10px"><button type="button" class="star${starred ? " on" : ""}" id="starBtn">${starred ? "⭐ Starred" : "☆ Star this " + esc(T.thing)}</button></div>
+            ${missed ? `<details class="label-card" open><summary>📋 Case file unlocked: the facts on ${esc(P.name)}</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol></details>` : `<p class="muted locknote">🔒 The case file opens if you miss a question.</p>`}
+          </div>
+          <div>${own ? `<div class="check"><p class="q">This is your own topic. You already answered its questions. Pick a different one to stamp your passport.</p></div>`
+            : v && v.done && v.key !== e.key ? `<div class="check done"><p class="ok">✓ You already stamped ${esc(P.name)} with ${esc(v.label)}. You can still look and give stars.</p></div>`
+            : `<p class="muted">Use what this ${esc(T.thing)} teaches. These are new situations, so think about what would happen.</p>${QS.map((q, i) => checkHTML(pre + i, q, done(i), i + 1)).join("")}
+               ${allDone ? `<p class="msg good">✓ ${esc(P.name)} stamped on your passport!</p><div class="row">${nextUp() ? `<button type="button" class="btn gold" id="goNext">Next: ${esc(PL[nextUp()].name)} ▶</button>` : ""}<button type="button" class="btn ${nextUp() ? "ghost" : "gold"}" id="nextBtn">Back to the wall</button></div>` : ""}`}
+          </div>
+        </div></div>`;
+      $("closeZoom").onclick = close;
+      if ($("nextBtn")) $("nextBtn").onclick = close;
+      if ($("goNext")) $("goNext").onclick = () => { const np = nextUp(); const live = liveExhibits().filter(x => x.ex.p === np && x.key !== keyOf(short(st.name))); zoom(live.length ? live[Math.floor(Math.random() * live.length)] : curator(np)); };
+      $("starBtn").onclick = () => { if (st.starred.includes(e.key)) return; st.starred.push(e.key); starCount[e.key] = (starCount[e.key] || 0) + 1; save(); sendStar(e.key); draw(); };
+      wireChecks(ov, cid => {
+        const i = +cid.slice(pre.length);
+        const rec = st.visits[pk] || { place: pk, key: e.key, label, right: {} };
+        rec.right[i] = true; rec.done = qList(P, pre).every((_, k) => rec.right[k]);
+        st.visits[pk] = rec;
+      }, () => { save(); draw(); });
+    };
+    ov.onclick = ev => { if (ev.target === ov) close(); };
+    document.onkeydown = ev => { if (ev.key === "Escape" && $("zoom")) close(); };
+    draw();
+    ov.scrollTop = 0;
+  }
+
+  // ---------------- Turn in ----------------
+  async function send() {
+    const msg = $("sendMsg");
+    if (!galleryDone() && !isTestT()) { msg.textContent = "Fill your passport first: every topic you didn't build."; msg.className = "msg bad"; return; }
+    if (!isTestT()) {
+      const bad = explainOk();
+      if (bad) { msg.textContent = "Explain It: " + bad; msg.className = "msg bad"; if ($("exBox")) $("exBox").focus(); return; }
+      if (window.classJunkStop && $("exBox")) { const E = EXPLAIN.find(e => e.id === st.explain.pick); const j = window.classJunkStop($("exBox"), { prompt: E.q, starter: E.starter, source: "from the wall" }); if (j) { msg.textContent = "Explain It: " + j; msg.className = "msg bad"; return; } }
+    }
+    if (typeof window.classTurnIn !== "function") { msg.textContent = "Turn-in isn't working right now. Keep this page open and tell your teacher."; msg.className = "msg bad"; return; }
+    const P = PL[st.place];
+    const checks = [];
+    P.q.forEach((q, i) => checks.push({ id: st.place + "-r" + i, q, where: "Research · " + P.name }));
+    toVisit().forEach(p => { if (st.visits[p]) PL[p].q.forEach((q, i) => checks.push({ id: "g-" + p + "-" + i, q, where: "Gallery · " + PL[p].name })); });
+    const first = checks.filter(c => !st.wrong[c.id]).length;
+    const answers = { "Standard": STANDARD, "Counts as": T.countsAs, "First-try correct": first + " of " + checks.length };
+    const byStd = {};
+    checks.forEach(c => { const k = c.q.std; byStd[k] = byStd[k] || [0, 0]; byStd[k][1]++; if (!st.wrong[c.id]) byStd[k][0]++; });
+    answers["First-try by standard"] = Object.keys(byStd).sort().map(k => k + ": " + byStd[k][0] + " of " + byStd[k][1]).join(" · ");
+    answers[T.Thing + " · topic"] = T.room + " " + P.day + " · " + P.name;
+    const nameOfCheck = id => { const k = id.replace(/^g-/, "").replace(/-r?\d+$/, ""); return PL[k] ? PL[k].name : ""; };
+    const miss = checks.filter(c => st.wrong[c.id]).map(c => nameOfCheck(c.id)).filter(Boolean);
+    answers["Topics to review"] = miss.length ? Array.from(new Set(miss)).join(", ") : "None";
+    answers[T.Thing + " · title"] = st.ex.t.trim();
+    FIELDS.forEach(f => { answers["Writing: " + f.head + " (" + f.std + ")"] = String(st.ex.fx[f.k] || "").trim(); });
+    st.ex.ph.forEach((pi, n) => { if (pi != null) answers["Writing: Photo label " + (n + 1)] = (st.ex.cp[n] || "").trim() + "  [photo: " + P.photos[pi].cap + "]"; });
+    { const E = EXPLAIN.find(e => e.id === (st.explain || {}).pick); if (E) { answers["Explain It · question (" + E.std + ")"] = E.q; answers["Writing: Explain It"] = String(st.explain.text || "").trim(); } }
+    checks.forEach(c => { const w = st.wrong[c.id]; answers[c.q.std + " · " + c.where + " · " + c.q.t] = c.q.o[0] + (w ? " (after " + w + " wrong " + (w === 1 ? "try" : "tries") + ")" : " (first try)"); });
+    const backups = [st.place + "-r"].concat(toVisit().map(p => "g-" + p + "-")).filter(pre => st.wrong[pre + 0] || st.wrong[pre + 1]);
+    answers["Backup questions (effort, not scored)"] = backups.length + " topic" + (backups.length === 1 ? "" : "s") + (backups.length ? ": " + backups.map(pre => nameOfCheck(pre + "0")).join(", ") : "");
+    const lv = levels(byStd, first, checks.length);
+    answers["Level shown to student"] = "Overall " + lv.overall + " · " + lv.rows.map(r => r.std.replace("SS.9-12.", "") + " " + r.level).join(" · ");
+    answers["Gallery visits"] = toVisit().map(p => st.visits[p] ? st.visits[p].label : PL[p].name + ": not visited").join(" · ");
+    answers["Stars given"] = String(st.starred.length);
+    $("sendBtn").disabled = true; msg.textContent = "Sending your work…"; msg.className = "msg";
+    try {
+      const res = await window.classTurnIn(OLD_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentName: short(st.name), assignmentId: ID, assignmentTitle: TITLE, answers }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Your work did not save. Try again.");
+      st.turnedIn = true; st.level = lv; save();
+      msg.textContent = "✓ Turned in. Your teacher can see your work. Yours stays on the wall."; msg.className = "msg good";
+      $("sendBtn").textContent = "✓ Turned in"; route(); showLevel();
+    } catch (err) { msg.textContent = err.message || "Could not turn in. Try again."; msg.className = "msg bad"; $("sendBtn").disabled = false; }
+  }
+
+  // ---------------- Level at the end (one-time exception, Fynn 12-04) ----------------
+  const lvOf = pct => pct >= 90 ? 3 : pct >= 70 ? 2 : 1;
+  function levels(byStd, first, total) {
+    const rows = Object.keys(byStd).sort().map(k => { const [r, n] = byStd[k], pct = n ? Math.round(100 * r / n) : 0; return { std: k, right: r, of: n, pct, level: lvOf(pct) }; });
+    const pct = total ? Math.round(100 * first / total) : 0;
+    return { overall: lvOf(pct), pct, first, total, rows };
+  }
+  const LV_WORDS = { 1: "Beginning", 2: "Approaching", 3: "Proficient" };
+  function showLevel() {
+    const lv = st.level; if (!lv || !$("finish")) return;
+    const old = $("levelCard"); if (old) old.remove();
+    const box = document.createElement("div"); box.id = "levelCard"; box.className = "level-card";
+    box.innerHTML = `<p class="lv-kick">Your level this time</p>
+      <div class="lv-big"><span class="lv-num">${lv.overall}</span><span><b>${LV_WORDS[lv.overall]}</b><small>${lv.first} of ${lv.total} questions right on the first try (${lv.pct}%)</small></span></div>
+      <ul class="lv-rows">${lv.rows.map(r => `<li><span>${esc(r.std.replace("SS.9-12.", ""))}</span><b>Level ${r.level}</b><small>${r.right} of ${r.of}</small></li>`).join("")}</ul>
+      <p class="lv-note">Your teacher reads your ${esc(T.thing)} and your Explain It answer. Strong writing that explains <b>why</b> can raise you to a <b>4</b>. Want a higher level? You can redo this anytime; your best try counts.</p>`;
+    $("finish").appendChild(box);
+  }
+
+  // ---------------- Start over / welcome back ----------------
+  $("restartBtn").onclick = () => {
+    if (!confirm("Start over? This clears your work on this Chromebook.")) return;
+    const name = st.name; st = fresh(); st.name = name;
+    try { window.classFirstTry && window.classFirstTry.reset(); } catch (e) {}
+    save(); render();
+  };
+  if (st.screen > 0 && st.name) {
+    const w = $("welcome"); w.style.display = "block";
+    const step = st.turnedIn ? "You already turned this in." : !researchDone() ? "You're on step 1 of 4: the case file." : !st.hung ? "You're on step 2 of 4: the design studio." : !galleryDone() ? "You're on step 3 of 4: the gallery. " + toVisit().filter(p => !(st.visits[p] && st.visits[p].done)).length + " left." : "You're on step 4 of 4: Explain It.";
+    w.textContent = "👋 Welcome back, " + st.name + (/\.$/.test(st.name) ? "" : ".") + " Your work was saved. " + step;
+  }
+  if (st.screen === 1) st.screen = 2;
+  if (st.screen >= 3 && !st.place) st.screen = 2;
+  if (st.screen >= 4 && !st.hung) st.screen = 3;
+  render();
+  if (st.hung) startWall();
+
+  // ---------------- Test T. skip bar (shared/turnin.js) ----------------
+  const SCREENS = [["Start", 0], ["Choose + research", 2], ["Design studio", 3], ["Gallery wall", 4]];
+  try {
+    (window.classTestHooks = window.classTestHooks || []).push({
+      count: () => SCREENS.length,
+      index: () => Math.max(0, SCREENS.findIndex(x => x[1] === st.screen)),
+      label: i => SCREENS[i][0],
+      go: i => {
+        const scr = SCREENS[i][1];
+        if (!st.name) st.name = "Test T.";
+        if (scr >= 3 && !st.place) st.place = ORDER[0];
+        if (scr >= 4 && !st.hung) { const c = CUR[st.place]; st.ex = { l: c.l, c: c.c, f: c.f, t: "Test T. preview: " + c.t, fx: Object.assign({}, c.fx), ph: c.ph.slice(), cp: c.ph.map(n => PL[st.place].photos[n].cap) }; st.hung = true; }
+        if (scr >= 4 && !(st.explain && st.explain.pick)) st.explain = { pick: EXPLAIN[0].id, text: "Test T. preview answer." };
+        if ($("zoom")) { $("zoom").remove(); document.body.classList.remove("zoomed"); }
+        st.screen = scr; save(); render();
+      },
+      solve: () => { const b = document.querySelector('.opt[data-i="0"]:not([disabled])'); if (b) b.click(); }
+    });
+    if (window.classTestSkip) window.classTestSkip.refresh();
+  } catch (e) {}
+})();

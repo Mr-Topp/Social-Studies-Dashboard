@@ -16,8 +16,9 @@ If you think the calendar doesn't fit, tell Fynn and ask with multiple-choice op
   - **Every class is done Mon 1/4 (Fynn, 12-04: "only teach what needs taught via the standards").**
   - U.S. History Unit 6 = 1 day (Mon 1/4): quick teach (only the must-include slides; the rest hidden, not deleted) + the
     Modern America Museum project (`us-history/u6-d1-museum/`), which IS the unit test. Kids who need more time finish by Wed 1/6.
-  - Government Unit 6 = 1 day (Mon 1/4): checks & balances cut (Gov.4/Gov.9 taught in Unit 1; review slide added to the Unit 5 deck
-    after "Congress Can Check the President"). Iowa government (Gov.18–20, "Who Do I Call?") + a short test.
+  - Government Unit 6 = 1 day (Mon 1/4). **Changed by Fynn 12-04 ("Jan 4, replace the test"):** quick teach + "Who Do I Call?" as the
+    warm-up + the Break the Balance poster project (`civics/gov-u6-d1-break-the-balance/`), which IS the unit test (like USH's museum).
+    The Form A/B tests stay as backups only. Kids who need more time finish by Wed 1/6.
   - Sociology Unit 4 = 5 days, nothing cut: Day 2 = Titanic + Hunger Games (`sociology/u4-d2-layers/`), Day 3 = Katrina + Four
     Stories (`sociology/u4-d3-institutions-conflict/`), Day 4 Run, Day 5 test (Mon 1/4).
   - World History Unit 3 = 5 days, nothing cut: Day 1 trade comics; Day 2 = Rules + Pushing Back (`world-history/u3-d2-rules-pushback/`);
@@ -65,6 +66,11 @@ Students see their grades in **PowerSchool**, not here. Fynn chose "no grades, n
   see that to-do list. Feedback cards are still reached only with the private receipt kept on the student's Chromebook.
 - Never write a student's name, language status, background, or accommodations into any file here. This site is public.
 - Grades, paper grades and EX stay on the teacher dashboard, behind the teacher code.
+
+**One-time exception (Fynn, 2026-12-04: "i know it breaks the rule but just this time it works"):** the two Unit 6 project pages
+(`us-history/u6-d1-museum/`, `civics/gov-u6-d1-break-the-balance/`, both on `shared/exhibit-project.js`) show the student their level
+(per standard + overall, from first-try accuracy: 90%+ = 3, 70–89% = 2, under 70% = 1) after they turn in. No other page does.
+Those pages also scale effort: each wrong guess locks longer (3/6/10 s) and a miss adds that topic's backup question.
 
 ## Work in progress shows on the teacher dashboard (Fynn decided 2026-12-01)
 
