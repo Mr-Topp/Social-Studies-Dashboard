@@ -322,6 +322,8 @@ Object.assign(window.CLASS_ASSIGNMENTS, {
   "civics-f5-video-tLJKVVtiR3g": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "Why Did the Cold War Begin?", path: "https://www.youtube.com/watch?v=tLJKVVtiR3g" },
   "civics-f5-video-_IB0i6bJIjw": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "Martin Luther King, Jr.'s \"I Have A Dream\" Speech", path: "https://www.youtube.com/watch?v=_IB0i6bJIjw" },
   "civics-f5-video-xl_lctDXHuQ": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "What Happened in the Persian Gulf War?", path: "https://www.youtube.com/watch?v=xl_lctDXHuQ" },
+  "civics-f5-video-GmedslmeiUc": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "9/11 Timeline: The Attacks on the World Trade Center", path: "https://www.youtube.com/watch?v=GmedslmeiUc" },  // added for Q115 (Fynn, 2026-12-04)
+  "civics-f5-video-pQ4Qlg5UhgU": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "America Responds to 9/11 Attacks with the War on Terror (Iowa PBS)", path: "https://www.youtube.com/watch?v=pQ4Qlg5UhgU" },  // added for Q116 (Fynn, 2026-12-04)
   // Friday 6: Symbols & Holidays — removed 12-04 (Fynn deleted Friday 6; the exam is Friday 6 now)
   // "civics-f6-video-tDbHn-zjlmE": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "The Statue of Liberty Breaks New Ground", path: "https://www.youtube.com/watch?v=tDbHn-zjlmE" },
   // "civics-f6-video-4mkqV9OcMDE": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "History of the Holidays: Independence Day", path: "https://www.youtube.com/watch?v=4mkqV9OcMDE" },
