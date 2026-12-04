@@ -13,11 +13,15 @@ If you think the calendar doesn't fit, tell Fynn and ask with multiple-choice op
   - Government Unit 3 (Judicial) = 3 days: Day 1 What is the judicial branch; Day 2 Judicial review; Day 3 review Blooket + test (Thu 12/3). **All Blookets go on summative days** (Fynn, 11-03)
   - Sociology Unit 3 = 7 days: Day 5 = Groups change how we act + Us vs. them; Day 6 review; Day 7 test (Thu 12/10)
   - World History Unit 2 = 9 days: Day 1 = Cold War + Containment; Day 2 = Control + Mao's China; Day 7 = Cambodia + Apartheid; Day 9 test (Thu 12/10)
-  - U.S. History Unit 6 = 3 days (Fynn, 11-21: "Days 2 + 3 together", replaces the 11-03 short lesson on test day):
-    Day 1 What Should a Superpower Do (9/11); Day 2 = Crisis + Still Fighting for Rights + Technology and Trade; Day 3 Review + test (Wed 1/6)
-  - World History Unit 3 = 7 days (Fynn, 11-21: "Days 1 + 2 together", replaces the 11-03 short lesson on test day):
-    Day 1 = How Far Did Your Stuff Travel + Who Wins, Who Loses; Day 2 Global Rules; Day 3 Pushing Back; Day 4 Pop Culture;
-    Day 5 Terrorism; Day 6 Fighting Terror; Day 7 test only (Wed 1/6)
+  - **Every class is done Mon 1/4 (Fynn, 12-04: "only teach what needs taught via the standards").**
+  - U.S. History Unit 6 = 1 day (Mon 1/4): quick teach (only the must-include slides; the rest hidden, not deleted) + the
+    Modern America Museum project (`us-history/u6-d1-museum/`), which IS the unit test. Kids who need more time finish by Wed 1/6.
+  - Government Unit 6 = 1 day (Mon 1/4): checks & balances cut (Gov.4/Gov.9 taught in Unit 1; review slide added to the Unit 5 deck
+    after "Congress Can Check the President"). Iowa government (Gov.18–20, "Who Do I Call?") + a short test.
+  - Sociology Unit 4 = 5 days, nothing cut: Day 2 = Titanic + Hunger Games (`sociology/u4-d2-layers/`), Day 3 = Katrina + Four
+    Stories (`sociology/u4-d3-institutions-conflict/`), Day 4 Run, Day 5 test (Mon 1/4).
+  - World History Unit 3 = 5 days, nothing cut: Day 1 trade comics; Day 2 = Rules + Pushing Back (`world-history/u3-d2-rules-pushback/`);
+    Day 3 Playlist Passport; Day 4 = 9/11 + Safety or Freedom (`world-history/u3-d4-terror-freedom/`); Day 5 test (Mon 1/4).
 - The six slide decks for those units are labeled to match ("DAY 1, PART 2", "Day 1 Exit Ticket (Part 2)", etc.).
 - Where this lives: `CLASS_CALENDAR`, `CLASS_TODAY`, `CLASS_NO_SCHOOL` and activity `day:` numbers in `shared/assignments.js`;
   deck day `plan`s in `teacher-submissions/presentations.js`; day goals in `shared/targets.js`.

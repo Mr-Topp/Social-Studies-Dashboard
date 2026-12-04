@@ -1,5 +1,5 @@
 // =====================================================================
-//  PLAYLIST PASSPORT  (World History · Unit 3 · Day 4 · Pop Culture)
+//  PLAYLIST PASSPORT  (World History · Unit 3 · Day 3 · Pop Culture)
 //  Standard: SS.9-12.WH.40 (how regions adopted and adapted pop culture since the 1990s)
 //  Students build their own playlist: pick 3 of 15 things they're into (music, shows, games, sports, food)
 //  + type their own favorite thing (traced at the end).
@@ -21,7 +21,7 @@
   "use strict";
   const KEY = "wh-u3-d4-playlist-passport-v1";
   const ASSIGNMENT_ID = "wh-u3-d4-playlist-passport";
-  const TITLE = "World History · Unit 3 · Day 4 · Playlist Passport";
+  const TITLE = "World History · Unit 3 · Day 3 · Playlist Passport";
   const STANDARD = "SS.9-12.WH.40";
   const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
   const LOCK = 5;
@@ -540,7 +540,7 @@
         <span class="tstamp">ADOPTED? ADAPTED?</span>
       </div>
       <div class="tcopy">
-        <p class="tk">World History · Unit 3 · Day 4</p>
+        <p class="tk">World History · Unit 3 · Day 3</p>
         <h1>Playlist Passport</h1>
         <p class="hook">Where did the stuff you love really come from?</p>
         <ul class="how"><li><span>🎧</span>Pick 3 things you're into: music, shows, games, sports, food</li><li><span>🎚️</span>Mix each one</li><li><span>🤖</span>Beat the bot</li></ul>

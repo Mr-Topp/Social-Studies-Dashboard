@@ -10,6 +10,9 @@
 // 2026-11-23 (Fynn): Sociology 2|5 goals now cover the whole-unit review that Day 5's slides and game do.
 // 2026-11-21 (Fynn): U.S. History U6 Days 2 + 3 combined and World History U3 Days 1 + 2 combined (merged days keep both days'
 // targets). U.S. History 6|3 and World History 3|7 are test days again. This replaces the 11-03 "short lesson + test" setup.
+// 2026-12-04 (Fynn: done by Mon Jan 4, teach what the standards need): Sociology 4|2, 4|3 and World History 3|2, 3|4 are
+// combined days (both days' ideas blended into three targets); Sociology 4|5 and World History 3|5 are test days. U.S. History 6|1
+// = quick teach + Modern America Museum (the unit test). Government 6|1 = Iowa government + short test (checks & balances cut).
 window.CLASS_TARGETS = {
  "us-history": {
   "p1|1|1": {
@@ -448,23 +451,11 @@ window.CLASS_TARGETS = {
   },
   "6|1": {
    "t": [
-    "I can explain where the 9/11 attacks came from and what happened on September 11, 2001.",
-    "I can analyze how the United States responded to 9/11, including the wars in Afghanistan and Iraq.",
-    "I can explain how the U.S. tried to balance safety and freedom after 9/11, like with the Patriot Act."
+    "I can explain the attacks before and on 9/11, and how the U.S. responded with the wars in Afghanistan and Iraq and the Patriot Act.",
+    "I can explain how the government responded to a crisis at home, like the Great Recession, and how Americans fought for rights, like the ADA.",
+    "I can teach one big event from 1990 to today in a museum exhibit, and learn the rest on the gallery walk."
    ],
    "g3": "I can analyze U.S. foreign policy after the Cold War."
-  },
-  "6|2": {
-   "t": [
-    "I can explain what caused the Great Recession of 2008, how it hurt families, and how the government responded.",
-    "I can explain how the Disability Rights Movement won the ADA using tactics from earlier civil rights protests.",
-    "I can analyze how trade and new technology changed American jobs, who gained and who lost, and how Americans responded."
-   ],
-   "g3": "I can analyze how the government has responded to domestic challenges."
-  },
-  "6|3": {
-   "test": 1,
-   "g3": "I can analyze how the government has responded to domestic challenges."
   }
  },
  "world-history": {
@@ -806,21 +797,13 @@ window.CLASS_TARGETS = {
   },
   "3|2": {
    "t": [
-    "I can explain what global institutions like the United Nations do and why countries join them.",
-    "I can analyze how global institutions influence trade and political relationships between countries.",
-    "I can explain why some countries support global rules while others worry about giving up control."
+    "I can explain what global institutions like the UN do, and how they shape trade and politics between countries.",
+    "I can explain why some countries support global rules while others worry about giving up control.",
+    "I can analyze how people and countries push back against globalization, like buying local, and how that affects jobs and prices."
    ],
    "g3": "I can analyze how global institutions influence relationships."
   },
   "3|3": {
-   "t": [
-    "I can identify different ways people and countries have responded to globalization.",
-    "I can analyze why some people choose to buy local or push back against big global companies.",
-    "I can explain how responses to globalization, like buying local, can affect jobs and prices."
-   ],
-   "g3": "I can analyze responses to globalization."
-  },
-  "3|4": {
    "t": [
     "I can explain how popular culture like music, movies, and food spreads around the world today.",
     "I can analyze how different regions adopt global pop culture and mix it with their own traditions.",
@@ -828,23 +811,15 @@ window.CLASS_TARGETS = {
    ],
    "g3": "I can analyze how regions adapt to global culture."
   },
+  "3|4": {
+   "t": [
+    "I can explain what terrorism is and how terrorist groups form, gain members, and spread fear.",
+    "I can explain how terrorism affects everyday people and how countries and global groups fight it.",
+    "I can analyze the trade-off between keeping people safe and protecting their freedom and privacy."
+   ],
+   "g3": "I can analyze terrorism and efforts to address it."
+  },
   "3|5": {
-   "t": [
-    "I can explain what terrorism is and why some groups use violence and fear to reach their goals.",
-    "I can analyze how terrorist organizations form, gain members, and spread their message.",
-    "I can explain how terrorism affects everyday people and countries around the world."
-   ],
-   "g3": "I can analyze terrorism and efforts to address it."
-  },
-  "3|6": {
-   "t": [
-    "I can identify ways countries and global groups have worked to fight terrorism.",
-    "I can analyze the trade-off between keeping people safe and protecting their freedom and privacy.",
-    "I can explain how countries work together through global institutions to respond to terrorism."
-   ],
-   "g3": "I can analyze terrorism and efforts to address it."
-  },
-  "3|7": {
    "test": 1,
    "g3": "I can analyze terrorism and efforts to address it."
   },
@@ -1086,37 +1061,21 @@ window.CLASS_TARGETS = {
   },
   "4|2": {
    "t": [
-    "I can analyze how social class impacts education, income, and opportunities.",
-    "I can explain the concept of life chances.",
-    "I can analyze how inequality affects individuals and groups differently."
+    "I can analyze how social class shapes education, income, and life chances.",
+    "I can compare inequality in the United States and around the world, and explain its causes and effects.",
+    "I can explain how wealth, resources, and power are spread unequally across groups and societies."
    ],
    "g3": "I can analyze how social stratification influences opportunities and life chances."
   },
   "4|3": {
    "t": [
-    "I can compare inequality in the United States and around the world.",
-    "I can analyze causes and effects of global stratification.",
-    "I can explain how wealth, resources, and power are distributed differently across societies."
-   ],
-   "g3": "I can analyze how social stratification influences opportunities and life chances."
-  },
-  "4|4": {
-   "t": [
-    "I can analyze how institutions influence inequality.",
-    "I can explain how institutions can reinforce or challenge inequality.",
-    "I can identify how power is distributed through social institutions."
+    "I can analyze how institutions can reinforce or challenge inequality, and how they spread power.",
+    "I can analyze how inequality can lead to social problems and conflict between individuals and groups.",
+    "I can explain how social issues affect different groups in society differently."
    ],
    "g3": "I can analyze how institutions influence inequality."
   },
-  "4|5": {
-   "t": [
-    "I can identify examples of social problems connected to inequality.",
-    "I can analyze how inequality can lead to conflict between individuals and groups.",
-    "I can explain how social issues impact different groups in society."
-   ],
-   "g3": "I can analyze how inequality affects individuals and groups."
-  },
-  "4|6": {
+  "4|4": {
    "t": [
     "I can identify ways individuals and groups respond to inequality.",
     "I can analyze how social movements challenge inequality.",
@@ -1124,7 +1083,7 @@ window.CLASS_TARGETS = {
    ],
    "g3": "I can analyze how people and groups respond to inequality."
   },
-  "4|7": {
+  "4|5": {
    "test": 1,
    "g3": "I can analyze how social stratification influences opportunities and life chances."
   }
@@ -1309,24 +1268,12 @@ window.CLASS_TARGETS = {
   },
   "6|1": {
    "t": [
-    "I can analyze how each branch checks the powers of the others.",
-    "I can explain why checks and balances are important in democracy.",
-    "I can use real-world examples of checks and balances in action."
-   ],
-   "g3": "I can analyze how key principles of the Constitution (checks and balances, federalism, separation of powers, etc.) work together to balance power."
-  },
-  "6|2": {
-   "t": [
     "I can identify the structure of Iowa’s state government.",
     "I can identify different types of local governments in Iowa.",
     "I can explain the responsibilities of local governments and school boards.",
     "I can explain how the Meskwaki Nation governs itself as a sovereign tribal nation in Iowa."
    ],
    "g3": "I can analyze how power is divided between national, state, and local governments."
-  },
-  "6|3": {
-   "test": 1,
-   "g3": "I can analyze how key principles of the Constitution (checks and balances, federalism, separation of powers, etc.) work together to balance power."
   }
  }
 };

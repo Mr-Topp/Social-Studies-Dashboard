@@ -39,14 +39,11 @@
     { course: "us-history", unit: 5, title: "Rise of Conservatism", url: g("1KM3NcuWpURBxiLCQdmacCDVQiZIy5f0XiWsf_Y3yGfY"), pub: "2PACX-1vT-sqC4gNkqbBnctUMTUFQHwBPzrQ6whxHpTFEZCzbLZVch92-_xzTEFFWavCtwaw5Oas4_sVR0mn2W", summativeSlide: "u5d1s01summ",
       days: [{ day: 1, title: "Rise of Conservatism: Why Did Many Voters Change?", std: "US.46, 47, 49", slide: "u5d1s01" }, { day: 2, title: "Rise of Conservatism: What Did the New Right Want?", std: "US.46–49", slide: "u5d2s01" }, { day: 3, title: "Rise of Conservatism: Who Won and Lost in the New Economy?", std: "US.47–50", slide: "u5d3s01" }] },
     { course: "us-history", unit: 6, title: "Modern America", url: g("1EaHd7ZHPbGRVHsgO_DhR_iF5ZW8Wvvvjy5BLjS1qCGE"), pub: "2PACX-1vSlvsSmo7zC6y9t_Byl97k4XFJT2igQdEK7-uwl7F0MH7PRApsw4YhEN1kE5UPWLuNPzyDJNjnMgvit", summativeSlide: "u6d1s01summ",
-      // 2026-11-03: last summative by Wed Jan 6 (the unit is 3 days).
-      // 2026-11-21 (Fynn): Days 2 + 3 together, instead of a short lesson on test day. Day 2 = crisis + rights + jobs and trade
-      // (deck labels: DAY 2, then DAY 2 PART 2 and DAY 2 PART 3). Day 3 = review + test. Two jobs-and-trade slides hidden on 11-03 are
-      // still hidden (Iowa exports, the Made in America activity); the Test-Day Warm-Up is shown again (Fynn, 11-22).
+      // 2026-12-04 (Fynn): Unit 6 is ONE day (Mon 1/4): a quick teach of what the standards require (US.51–56), then the
+      // Modern America Museum project, which is the unit test. Kids who need more time finish by Wed 1/6. Every other slide is
+      // hidden (skipped) in the deck, not deleted.
       plan: [
-        { day: 1, title: "Modern America: What Should a Superpower Do?", std: "US.52, 53, 55, 56", slides: [{ day: 1 }] },
-        { day: 2, title: "Modern America: How Should Government Handle a Crisis, and How Did Technology and Trade Change Jobs?", std: "US.51, 53–56", slides: [{ day: 2 }, { day: 2, slide: "u6d4s01", label: "still fighting for rights" }, { day: 3, label: "jobs and trade" }] },
-        { day: 3, title: "Review + Summative", std: "US.51–56", slides: [{ day: 4 }] }
+        { day: 1, title: "Modern America: Quick Teach + Modern America Museum (counts as the unit test)", std: "US.51–56", slides: [{ day: 1 }] }
       ],
       days: [{ day: 1, title: "Modern America: What Should a Superpower Do?", std: "US.52, 53, 55, 56", slide: "u6d1s01" }, { day: 2, title: "Modern America: How Should Government Handle a Crisis?", std: "US.51, 53, 55", slide: "u6d2s01" }, { day: 3, title: "Modern America: How Did Technology and Trade Change Jobs?", std: "US.54–56", slide: "u6d3s01" }, { day: 4, title: "Review + Summative", std: "US.51–56", slide: "u6d4s07" }] },
 
@@ -79,13 +76,12 @@
       // 2026-11-21 (Fynn): Days 1 + 2 together (both globalization), instead of a short lesson on test day. Every lesson after that
       // moves up one day (deck labels match: DAY 1, DAY 1 PART 2, DAY 2 ... DAY 6). Day 7 = test only. The two Day 6 slides hidden on 11-03
       // (primary source, exit ticket) are shown again (Fynn, 11-22).
+      // 2026-12-04 (Fynn): unit ends Mon 1/4, nothing cut. Rules + Pushing Back are one day, Terrorism + Fighting Terror are one day.
       plan: [
         { day: 1, title: "Globalization: How Far Did Your Stuff Travel, and Who Wins and Loses?", std: "WH.39, 42", slides: [{ day: 1 }, { day: 2, label: "winners and losers" }] },
-        { day: 2, title: "Global Rules: Who Should Make Them?", std: "WH.41", slides: [{ day: 3 }] },
-        { day: 3, title: "Pushing Back: Would You Pay More for Local?", std: "WH.42", slides: [{ day: 4 }] },
-        { day: 4, title: "Pop Culture: Where Did Your Playlist Come From?", std: "WH.40", slides: [{ day: 5 }] },
-        { day: 5, title: "Terrorism: Why Do Some Groups Use Fear?", std: "WH.43", slides: [{ day: 6 }] },
-        { day: 6, title: "Fighting Terror: Safety or Freedom?", std: "WH.43, 41", slides: [{ day: 7 }] }
+        { day: 2, title: "Global Rules: Who Should Make Them, and Who Pushes Back?", std: "WH.41, 42", slides: [{ day: 3 }, { day: 4, label: "pushing back" }] },
+        { day: 3, title: "Pop Culture: Where Did Your Playlist Come From?", std: "WH.40", slides: [{ day: 5 }] },
+        { day: 4, title: "Terrorism: Why Do Some Groups Use Fear, and Is Safety Worth Freedom?", std: "WH.43, 41", slides: [{ day: 6 }, { day: 7, label: "safety or freedom" }] }
       ],
       days: [{ day: 1, title: "Globalization: How Far Did Your Stuff Travel?", std: "WH.39", slide: "w3d01s01" }, { day: 2, title: "Globalization: Who Wins, Who Loses?", std: "WH.39, 42", slide: "w3d02s01" }, { day: 3, title: "Global Rules: Who Should Make Them?", std: "WH.41", slide: "w3d03s01" }, { day: 4, title: "Pushing Back: Would You Pay More for Local?", std: "WH.42", slide: "w3d04s01" }, { day: 5, title: "Pop Culture: Where Did Your Playlist Come From?", std: "WH.40", slide: "w3d05s01" }, { day: 6, title: "Terrorism: Why Do Some Groups Use Fear?", std: "WH.43", slide: "w3d06s01" }, { day: 7, title: "Fighting Terror: Safety or Freedom?", std: "WH.43, 41", slide: "w3d07s01" }] },
 
@@ -106,6 +102,13 @@
       ],
       days: [{ day: 1, title: "Sociology: Who Taught You How to Be You?", std: "SOC.9", slide: "s31s01" }, { day: 2, title: "Sociology: Who Shapes You the Most Right Now?", std: "SOC.9", slide: "s32s01" }, { day: 3, title: "Sociology: Can Breaking a Rule Be Right?", std: "SOC.4, 9", slide: "s33s01" }, { day: 4, title: "Sociology: Who Decides Who You Are?", std: "SOC.10", slide: "s34s01" }, { day: 5, title: "Sociology: Why Do Groups Change How We Act?", std: "SOC.11", slide: "s35s01" }, { day: 6, title: "Sociology: Why Do We Root for Us Over Them?", std: "SOC.10, 11", slide: "s36s02" }   /* 11-29: was s36s01, the Part 2 bell-ringer slide that is skipped now that Day 5 runs both parts; s36s02 is the first slide that shows */] },
     { course: "sociology", unit: 4, title: "Stratification & Inequality", url: g("1L6owAmyMqNK2gqqkbYARwXUbpR1ABUJWHpqwqrQxoCs"), pub: "2PACX-1vQbVxkdW3EO661uEnf296aoJovA58vquOF3b_wFeVttMYaTVOJktzn87sXf2SamW45n5vsYqqntaW43", summativeSlide: "s41s01summ",
+      // 2026-12-04 (Fynn): unit ends Mon 1/4, nothing cut. Deck Days 2 + 3 (both Soc.12) are one day; Days 4 + 5 are one day.
+      plan: [
+        { day: 1, title: "Sociology: Does Everyone Start Out Equal?", std: "SOC.12", slides: [{ day: 1 }] },
+        { day: 2, title: "Sociology: Who Can Afford a Bad Day, and Why Are Some Countries Rich?", std: "SOC.12, 13", slides: [{ day: 2 }, { day: 3, label: "rich and poor countries" }] },
+        { day: 3, title: "Sociology: Do Institutions Treat Us Equally, and Why Does Inequality Cause Conflict?", std: "SOC.14, 13", slides: [{ day: 4 }, { day: 5, label: "inequality and conflict" }] },
+        { day: 4, title: "Sociology: How Do People Fight Inequality?", std: "SOC.15", slides: [{ day: 6 }] }
+      ],
       days: [{ day: 1, title: "Sociology: Does Everyone Start Out Equal?", std: "SOC.12", slide: "s41s02" }, { day: 2, title: "Sociology: Who Can Afford a Bad Day?", std: "SOC.12, 13", slide: "s42s01" }, { day: 3, title: "Sociology: Why Are Some Countries Rich?", std: "SOC.12", slide: "s43s01" }, { day: 4, title: "Sociology: Do Institutions Treat Us Equally?", std: "SOC.14", slide: "s44s02" }, { day: 5, title: "Sociology: Why Does Inequality Cause Conflict?", std: "SOC.13", slide: "s45s01" }, { day: 6, title: "Sociology: How Do People Fight Inequality?", std: "SOC.15", slide: "s46s02" }] },
 
     // ---- government ----
@@ -162,6 +165,11 @@
       ],
       days: [{ day: 1, title: "Executive Branch: Who Gets to Be President?", std: "Gov.7, 10", slide: "g5d1s02" }, { day: 2, title: "Presidential Power: How Far Can It Go?", std: "Gov.7", slide: "g5d2s02" }, { day: 3, title: "Executive Branch: Who Does the Daily Work?", std: "Gov.7, 18, 10", slide: "g5d3s01" }] },
     { course: "government", unit: 6, title: "Checks & Balances and Iowa Government", url: g("1P_UeMjD4NVhdZuQsBjj6fKNjICzTn2MP_4kxXcwHruQ"), pub: "2PACX-1vRov6PNcykOZ584GQlz3P1RNeJ3NSJEslmnfBslcA3UNdw2fKlkvNqzQiBV2OAPTAVgu70e5d6Dl92-", summativeSlide: "g6d1s01summ",
+      // 2026-12-04 (Fynn: teach what the standards need): checks & balances cut (Gov.4/9 are in Unit 1; review slide in the Unit 5 deck).
+      // Unit 6 = one day, Mon 1/4: Iowa government (Gov.18–20) + a short test. The checks & balances slides are hidden, not deleted.
+      plan: [
+        { day: 1, title: "Iowa Government: Who Runs Things Near You? + Short Test", std: "Gov.18, 19, 20", slides: [{ day: 2 }] }
+      ],
       days: [{ day: 1, title: "Checks & Balances: Who Keeps Power in Check?", std: "Gov.4, 9", slide: "g6d1s01" }, { day: 2, title: "Iowa Government: Who Runs Things Near You?", std: "Gov.18, 19, 20", slide: "g6d2s01" }] },
     // Removed 11-29 (Fynn: no old stuff): the "Older version" link to the earlier 7-day Gov U1 deck 1Ec44PBzUBZ8M1vsZldP_BVnRZqpDZBLLEXu50aD9q-A (file kept in Drive).
 
