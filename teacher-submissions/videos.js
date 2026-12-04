@@ -322,12 +322,12 @@ Object.assign(window.CLASS_ASSIGNMENTS, {
   "civics-f5-video-tLJKVVtiR3g": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "Why Did the Cold War Begin?", path: "https://www.youtube.com/watch?v=tLJKVVtiR3g" },
   "civics-f5-video-_IB0i6bJIjw": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "Martin Luther King, Jr.'s \"I Have A Dream\" Speech", path: "https://www.youtube.com/watch?v=_IB0i6bJIjw" },
   "civics-f5-video-xl_lctDXHuQ": { course: "civics", unit: 5, turnIn: false, video: true, std: [], title: "What Happened in the Persian Gulf War?", path: "https://www.youtube.com/watch?v=xl_lctDXHuQ" },
-  // Friday 6: Symbols & Holidays
-  "civics-f6-video-tDbHn-zjlmE": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "The Statue of Liberty Breaks New Ground", path: "https://www.youtube.com/watch?v=tDbHn-zjlmE" },
-  "civics-f6-video-4mkqV9OcMDE": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "History of the Holidays: Independence Day", path: "https://www.youtube.com/watch?v=4mkqV9OcMDE" },
-  "civics-f6-video-WNnu2cj3-pU": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "All About Martin Luther King Jr. Day", path: "https://www.youtube.com/watch?v=WNnu2cj3-pU" },
-  "civics-f6-video-CRXrfs0f1Fo": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "History of the Holidays: Memorial Day", path: "https://www.youtube.com/watch?v=CRXrfs0f1Fo" },
-  "civics-f6-video-ymCa1eB_qLA": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "History of the Holidays: Veterans Day", path: "https://www.youtube.com/watch?v=ymCa1eB_qLA" },
+  // Friday 6: Symbols & Holidays — removed 12-04 (Fynn deleted Friday 6; the exam is Friday 6 now)
+  // "civics-f6-video-tDbHn-zjlmE": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "The Statue of Liberty Breaks New Ground", path: "https://www.youtube.com/watch?v=tDbHn-zjlmE" },
+  // "civics-f6-video-4mkqV9OcMDE": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "History of the Holidays: Independence Day", path: "https://www.youtube.com/watch?v=4mkqV9OcMDE" },
+  // "civics-f6-video-WNnu2cj3-pU": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "All About Martin Luther King Jr. Day", path: "https://www.youtube.com/watch?v=WNnu2cj3-pU" },
+  // "civics-f6-video-CRXrfs0f1Fo": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "History of the Holidays: Memorial Day", path: "https://www.youtube.com/watch?v=CRXrfs0f1Fo" },
+  // "civics-f6-video-ymCa1eB_qLA": { course: "civics", unit: 6, turnIn: false, video: true, std: [], title: "History of the Holidays: Veterans Day", path: "https://www.youtube.com/watch?v=ymCa1eB_qLA" },
 
   // ---- Filled empty lesson days (Fynn, 2026-11-04): his own videos reused where they fit, new ones from channels he uses ----
   "wh-u2-d1-video-gxVsVA72wRU": { course: "world-history", unit: 2, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · How Did the Cold War Happen?", path: "https://www.youtube.com/watch?v=gxVsVA72wRU" },

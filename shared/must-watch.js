@@ -19,7 +19,6 @@ window.CLASS_MUST_WATCH = {
     "3|0": [["P9VdyPbbzlI","The fight for the right to vote in the United States"],["c_g1BMVFcuw","How to turn protest into powerful change"]],
     "4|0": [["pTliCI6uwmo","Why did the Colonies Declare Independence?"],["pHVksFyfBks","Who Are the Founding Fathers?"]],
     "5|0": [["GF6P-zqxXXQ","Secession and the Civil War"],["3-gsVVa9bJ0","Civil War Amendments"]],
-    "6|0": [["tDbHn-zjlmE","The Statue of Liberty Breaks New Ground"],["4mkqV9OcMDE","History of the Holidays: Independence Day"]],
   },
   "government": {
     "1|1": [["3QGy2SbXTNE","People on the Street: What is the Purpose of Government"]],
