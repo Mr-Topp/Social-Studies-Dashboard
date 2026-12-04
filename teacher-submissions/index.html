@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Teacher Dashboard · All Classes</title>
-<script src="../shared/assignments.js?v=20261203focusonly"></script>
+<script src="../shared/assignments.js?v=20261204museum"></script>
    <script src="part1-schoology.js?v=20261129aud5"></script>
 <script src="videos.js?v=20261129aud4"></script>
 <script src="video-channels.js?v=20261124wh2"></script>
@@ -347,6 +347,10 @@ const GOOGLE = (typeof GOOGLE_SAVER_URL === "string" && GOOGLE_SAVER_URL) ? GOOG
 // Its address lives in shared/turnin.js (TEACHER_TOOLS_URL), filled in after the one-time setup.
 const TOOLS_URL = (typeof TEACHER_TOOLS_URL === "string" && TEACHER_TOOLS_URL) ? TEACHER_TOOLS_URL : "";
 async function tools(action, data) {
+  // Civics Fridays have no lesson days (day 0), but Teacher Tools won't save a link without a day ("Missing the unit or day"),
+  // so stars, added videos and removed videos never saved for Civics (Fynn 12-04: "it won't let me" star Civics videos).
+  // Civics rows go to the Sheet as day 1, and applyLinks() reads every Civics row back as day 0.
+  if (action === "set_link" && data && data.course === "civics" && !data.remove && !(+data.day)) data = Object.assign({}, data, { day: 1 });
   const res = await fetch(TOOLS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action, code: $("teacherCode").value.trim() }, data)) });
   const d = await res.json().catch(() => ({}));
   if (!d.ok) throw new Error(d.error || "That didn't save. Try again.");
@@ -1135,6 +1139,7 @@ function applyLinks() {
   Object.keys(REG).filter(id => REG[id].fromTodo).forEach(id => delete REG[id]);
   REVIEWED = {}; HIDDEN = {};
   Object.values(LINKS).forEach(l => {
+    if (l && l.course === "civics") l.day = 0;   // Civics rows are saved as day 1 (see tools()); a Civics Friday is day 0 here
     if (l.removed || !l.url || !COURSES[l.course]) return;
     if (isStarMark(l)) return;   // must-watch stars (students' missed-day videos), not a video of their own
     if (isHideMark(l)) { HIDDEN[vidKey(l.course, l.part, l.unit, l.day, l.url)] = l; return; }
