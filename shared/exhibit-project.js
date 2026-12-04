@@ -26,6 +26,7 @@
   const ID = X.id, TITLE = X.title, STANDARD = X.standard;
   const KEY = X.key + ":" + location.pathname;
   const GAMES = X.games;                                   // 3 live-wall keys
+  const CASES = X.cases || {};
   const DAYS = X.days, PL = X.places, FIELDS = X.fields, CUR = X.curator, T = X.text, EXPLAIN = X.explain;
   const ORDER = DAYS.reduce((a, d) => a.concat(d.places), []);
   const DAYNUMS = DAYS.map(d => d.day);
@@ -42,6 +43,8 @@
   const STOP = new Set("about after again also because before being between both could during every first from have into just made many more most much only other over said same some such than that their them then there these they this those through very were what when where which while will with would your years year".split(" "));
   const factText = p => { const P = PL[p]; return P.facts.join(" ") + " " + P.name + " " + (P.wait || []).join(" ") + " " + P.photos.map(x => x.cap).join(" ") + " " + Object.values(P.help || {}).join(" ") + " " + (P.extraWords || ""); };
   const factWords = p => { const set = new Set(); (factText(p).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (!STOP.has(w)) set.add(w.slice(0, 5)); }); return set; };
+  const caseWords = id => { const set = new Set(); const C = CASES[id]; if (C) ((C.name + " " + C.year + " " + C.sum).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (!STOP.has(w)) set.add(w.slice(0, 5)); }); return set; };
+  const caseHits = (id, text) => { const cw = caseWords(id); const seen = new Set(); (String(text).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (cw.has(w.slice(0, 5))) seen.add(w.slice(0, 5)); }); return seen.size; };
   const topicHits = (p, text) => { const fw = factWords(p); const seen = new Set(); (String(text).toLowerCase().match(/[a-z0-9]{4,}/g) || []).forEach(w => { if (fw.has(w.slice(0, 5))) seen.add(w.slice(0, 5)); }); return seen.size; };
   const COPIED = /(in your words|what is this, and why|like: |your (exhibit|poster) title|your artifact label)/i;
   const JUNK = /^(idk|lol|lmao|bruh|nah|asdf|bro|shit|fuck|fucking|bitch|damn|ass|sex|dick|stupid|dumb|sucks|poop)$/;
@@ -62,7 +65,7 @@
   const imgTag = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.classList.add('img-miss')">`;
 
   // ---------------- Saved state (this Chromebook) ----------------
-  const blankEx = () => ({ l: "hero", c: "navy", f: "serif", t: "", fx: {}, ph: [], cp: [] });
+  const blankEx = () => ({ l: "hero", c: "navy", f: "serif", t: "", cs: "", fx: {}, ph: [], cp: [] });
   const fresh = () => ({ name: "", screen: 0, place: "", research: {}, ex: blankEx(), hung: false,
                           visits: {}, starred: [], wrong: {}, explain: { pick: "", text: "" }, turnedIn: false });
   let st;
@@ -86,7 +89,7 @@
   const part = n => {
     if (isTestT() || !st.hung) return {};
     const ex = st.ex;
-    if (n === 0) return { p: st.place, l: ex.l, c: ex.c, f: ex.f, t: cut(ex.t, LIM.t), a: cut(ex.fx[fk[0]], LIM.f) };
+    if (n === 0) return { p: st.place, l: ex.l, c: ex.c, f: ex.f, t: cut(ex.t, LIM.t), a: cut(ex.fx[fk[0]], LIM.f), cs: ex.cs || "" };
     if (n === 1) return { ph: ex.ph.slice(0, 2), cp: ex.cp.slice(0, 2).map(c => cut(c, LIM.c)), b: cut(ex.fx[fk[1]], LIM.f) };
     return { d: cut(ex.fx[fk[2]], LIM.f) };
   };
@@ -135,7 +138,7 @@
       const a = W.parts[0][k], b = W.parts[1][k] || {}, c = W.parts[2][k] || {};
       if (!a || !PL[a.p] || !a.t) return;
       const fx = {}; fx[fk[0]] = a.a || ""; fx[fk[1]] = b.b || ""; fx[fk[2]] = c.d || "";
-      out.push({ key: k, ex: { p: a.p, l: a.l, c: a.c, f: a.f, t: a.t, fx, ph: (b.ph || []).map(n => (n != null && PL[a.p].photos[n] ? n : null)), cp: b.cp || [] } });
+      out.push({ key: k, ex: { p: a.p, l: a.l, c: a.c, f: a.f, t: a.t, cs: CASES[a.cs] ? a.cs : "", fx, ph: (b.ph || []).map(n => (n != null && PL[a.p].photos[n] ? n : null)), cp: b.cp || [] } });
     });
     return out;
   }
@@ -160,7 +163,8 @@
     const secs = FIELDS.map((f, i) => {
       const v = fx[f.k];
       if (!v && !opts.edit) return "";
-      return `<div class="b-intro b-sec s${i}"><b class="b-h">${esc(f.head)}</b> ${v ? esc(v) : `<i>${esc(f.ph)}</i>`}</div>`;
+      const cn = f.pickCase && CASES[ex.cs] ? " · " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")" : "";
+      return `<div class="b-intro b-sec s${i}"><b class="b-h">${esc(f.head + cn)}</b> ${v ? esc(v) : `<i>${esc(f.ph)}</i>`}</div>`;
     }).join("");
     return `<article class="board lay-${lay} font-${esc(ex.f || "serif")}${opts.mini ? " mini" : ""}" style="--bg:${th.bg};--fg:${th.fg};--ac:${th.ac}">
       <div class="b-top"><span class="b-kick">${esc(P.icon)} ${esc(P.name)} · ${esc(P.years)}</span><span class="b-room">${esc(T.room)} ${P.day}</span></div>
@@ -286,6 +290,13 @@
     draw();
   }
 
+  function casePicker() {
+    const ex = st.ex, units = [];
+    Object.keys(CASES).forEach(id => { const u = CASES[id].unit; if (!units.includes(u)) units.push(u); });
+    return `<div class="casepick"><label for="caseSel"><b>Pick your real case from class</b> (it has to show <i>${esc(PL[st.place].name)}</i>):</label>
+      <select id="caseSel" class="txt"><option value="">Choose a case…</option>${units.map(u => `<optgroup label="${esc(u)}">${Object.keys(CASES).filter(id => CASES[id].unit === u).map(id => `<option value="${id}"${ex.cs === id ? " selected" : ""}>${esc(CASES[id].name)} (${esc(CASES[id].year)})</option>`).join("")}</optgroup>`).join("")}</select>
+      <p class="msg" id="caseMsg" role="status"></p></div>`;
+  }
   function studioScreen(app) {
     const P = PL[st.place];
     const ex = st.ex;
@@ -309,7 +320,8 @@
             <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc(T.titlePh)}"></div>
           <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
           ${FIELDS.map((f, i) => `<div class="tool"><h3>${i + 4} · ${esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>
-            ${P.help && P.help[f.k] ? `<p class="usethis">💡 <b>Use this:</b> ${esc(P.help[f.k])}</p>` : ""}
+            ${f.pickCase ? casePicker() : ""}
+            ${f.pickCase && CASES[ex.cs] ? `<p class="usethis">💡 <b>Your case: ${esc(CASES[ex.cs].name)} (${esc(CASES[ex.cs].year)}).</b> ${esc(CASES[ex.cs].sum)}</p>` : P.help && P.help[f.k] ? `<p class="usethis">💡 <b>Use this:</b> ${esc(P.help[f.k])}</p>` : ""}
             <textarea class="txt fx" data-k="${f.k}" maxlength="${LIM.f}" placeholder="${esc(f.ph)}">${esc(ex.fx[f.k] || "")}</textarea>
             <div class="row" style="justify-content:space-between"><button type="button" class="starter fxStarter" data-k="${f.k}">Use a sentence starter</button><small class="cnt" id="cnt-${f.k}"></small></div></div>`).join("")}
           <div class="row"><button type="button" class="btn ghost" id="backBtn">← Case file</button>
@@ -350,6 +362,14 @@
     const blank = box => { box.focus(); const k = box.value.indexOf("____"); if (k >= 0) box.setSelectionRange(k, k + 4); };
     app.querySelectorAll(".lblStarter").forEach(b => b.onclick = () => { const n = +b.dataset.n, box = document.querySelector(`input.cp[data-n="${n}"]`); if (!box.value.trim()) { box.value = LABEL_STARTER; ex.cp[n] = LABEL_STARTER; redrawCanvas(); } blank(box); });
     app.querySelectorAll(".fxStarter").forEach(b => b.onclick = () => { const f = FIELDS.find(x => x.k === b.dataset.k), box = document.querySelector(`textarea.fx[data-k="${f.k}"]`); if (!box.value.trim()) { box.value = f.starter; ex.fx[f.k] = f.starter; redrawCanvas(); } blank(box); });
+    if ($("caseSel")) $("caseSel").onchange = e => {
+      const id = e.target.value, m = $("caseMsg");
+      if (!id) return;
+      if (CASES[id].fits.includes(st.place) || isTestT()) { ex.cs = id; save(); keepScroll(() => studioScreen(app)); return; }
+      st.caseMiss = (st.caseMiss || 0) + 1; (st.caseMissList = st.caseMissList || []).push(CASES[id].name); save();
+      e.target.value = ex.cs || "";
+      m.className = "msg bad"; m.textContent = "Not a fit. " + CASES[id].name + " doesn't show " + PL[st.place].name + ". Think: which branch checked which in that case? Pick another one.";
+    };
     $("backBtn").onclick = () => go(2);
     $("hangBtn").onclick = hang;
   }
@@ -375,7 +395,8 @@
         if (words(v) < f.min) return bad(step + "write at least " + f.min + " words.", el);
         if (/_{2,}/.test(v)) return bad(step + "fill in the blanks (____) with your own words.", el);
         if (!plainOk(v) || COPIED.test(v)) return bad(step + "try using different words.", el);
-        if (topicHits(st.place, v) < f.hits) return bad(step + f.need, el);
+        if (f.pickCase && !CASES[ex.cs]) return bad(step + "pick a real case from class that fits your check.", $("caseSel"));
+        if (f.pickCase ? caseHits(ex.cs, v) < f.hits : topicHits(st.place, v) < f.hits) return bad(step + f.need, el);
         if (f.must && !f.must.test(v)) return bad(step + f.mustMsg, el);
         const key = v.toLowerCase().replace(/[^a-z]/g, "").slice(0, 40);
         if (seen.has(key)) return bad(step + "don't repeat another box. Each box says something new.", el);
@@ -387,6 +408,7 @@
       if (ex.ph.filter(n => n != null).length < 1) { ex.ph = c.ph.slice(0, slots()); ex.cp = ex.ph.map(i => PL[st.place].photos[i].cap); }
       if (!ex.t) ex.t = "Test T. preview: " + c.t;
       FIELDS.forEach(f => { if (!ex.fx[f.k]) ex.fx[f.k] = c.fx[f.k]; });
+      if (!ex.cs && c.cs) ex.cs = c.cs;
     }
     ex.cp = ex.cp.map(c => String(c || "").trim());
     st.hung = true; st.justHung = true; save();
@@ -541,6 +563,7 @@
     const miss = checks.filter(c => st.wrong[c.id]).map(c => nameOfCheck(c.id)).filter(Boolean);
     answers["Topics to review"] = miss.length ? Array.from(new Set(miss)).join(", ") : "None";
     answers[T.Thing + " · title"] = st.ex.t.trim();
+    if (CASES[st.ex.cs]) { answers["Case picked"] = CASES[st.ex.cs].name + " (" + CASES[st.ex.cs].year + ")"; answers["Case picks that didn't fit"] = st.caseMiss ? st.caseMiss + ": " + st.caseMissList.join(", ") : "None"; }
     FIELDS.forEach(f => { answers["Writing: " + f.head + " (" + f.std + ")"] = String(st.ex.fx[f.k] || "").trim(); });
     st.ex.ph.forEach((pi, n) => { if (pi != null) answers["Writing: Photo label " + (n + 1)] = (st.ex.cp[n] || "").trim() + "  [photo: " + P.photos[pi].cap + "]"; });
     { const E = EXPLAIN.find(e => e.id === (st.explain || {}).pick); if (E) { answers["Explain It · question (" + E.std + ")"] = E.q; answers["Writing: Explain It"] = String(st.explain.text || "").trim(); } }
@@ -610,7 +633,7 @@
         const scr = SCREENS[i][1];
         if (!st.name) st.name = "Test T.";
         if (scr >= 3 && !st.place) st.place = ORDER[0];
-        if (scr >= 4 && !st.hung) { const c = CUR[st.place]; st.ex = { l: c.l, c: c.c, f: c.f, t: "Test T. preview: " + c.t, fx: Object.assign({}, c.fx), ph: c.ph.slice(), cp: c.ph.map(n => PL[st.place].photos[n].cap) }; st.hung = true; }
+        if (scr >= 4 && !st.hung) { const c = CUR[st.place]; st.ex = { l: c.l, c: c.c, f: c.f, cs: c.cs || "", t: "Test T. preview: " + c.t, fx: Object.assign({}, c.fx), ph: c.ph.slice(), cp: c.ph.map(n => PL[st.place].photos[n].cap) }; st.hung = true; }
         if (scr >= 4 && !(st.explain && st.explain.pick)) st.explain = { pick: EXPLAIN[0].id, text: "Test T. preview answer." };
         if ($("zoom")) { $("zoom").remove(); document.body.classList.remove("zoomed"); }
         st.screen = scr; save(); render();

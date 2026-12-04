@@ -15,6 +15,31 @@
     standard: "SS.9-12.Gov.4, SS.9-12.Gov.6, SS.9-12.Gov.7, SS.9-12.Gov.8, SS.9-12.Gov.9, SS.9-12.Gov.18",
     key: "govbalance1",
     games: ["gov-u6-balance-a", "gov-u6-balance-b", "gov-u6-balance-c"],
+    // Case bank (Fynn 12-04: "give them the option to pick their own case we learned about that fits").
+    // Every case is from Fynn's Government decks. fits = the checks this case really shows. Picking one that doesn't fit = "Not a fit, try again".
+    cases: {
+      vetoes:    { name: "112 overrides out of about 2,600 vetoes", year: "all of U.S. history", unit: "Unit 4 · Congress", fits: ["override"], sum: "Presidents have vetoed about 2,600 bills. Congress overrode only 112 of them with a two-thirds vote in both houses." },
+      shut25:    { name: "The 2025 shutdown", year: "2025", unit: "Unit 4 · Congress", fits: ["purse"], sum: "From Oct. 1 to Nov. 12, 2025, the whole government shut down for 43 days, the longest ever, because Congress and the President couldn't agree on spending." },
+      shut26:    { name: "The Homeland Security shutdown", year: "2026", unit: "Unit 4 · Congress", fits: ["purse"], sum: "In 2026, Congress didn't pass Homeland Security's spending, and that department alone shut down for a record 76 days." },
+      johnson:   { name: "Andrew Johnson's impeachment", year: "1868", unit: "Unit 6 · Checks", fits: ["impeach"], sum: "The House impeached President Andrew Johnson. In the Senate trial, 35 voted to remove him, one short of the 36 needed, so he stayed." },
+      clintrump: { name: "The Clinton and Trump impeachments", year: "1998 · 2019 · 2021", unit: "Unit 5 · President", fits: ["impeach"], sum: "The House impeached Bill Clinton (1998) and Donald Trump (2019 and 2021). The Senate acquitted them each time, because removal needs two-thirds." },
+      bork:      { name: "Robert Bork's nomination", year: "1987", unit: "Unit 6 · Checks", fits: ["confirm"], sum: "President Reagan picked Robert Bork for the Supreme Court. The Senate voted 58–42 to reject him. Reagan then picked Anthony Kennedy, confirmed 97–0." },
+      nixon:     { name: "United States v. Nixon", year: "1974", unit: "Unit 5 · President", fits: ["nixon"], sum: "Nixon refused to hand over his Watergate tapes. The Supreme Court ruled 8–0 that he must. One tape showed the cover-up, and he resigned 16 days later." },
+      steel:     { name: "The Steel Seizure Case", year: "1952", unit: "Unit 5 · President", fits: ["nixon"], sum: "During the Korean War, President Truman took over the steel mills. The Court ruled 6–3 against him: the President carries out laws, he doesn't make them." },
+      immunity:  { name: "Trump v. United States", year: "2024", unit: "Unit 5 · President", fits: ["nixon"], sum: "The Court ruled 6–3 that a President has immunity for official acts but none for unofficial acts. Roberts wrote, “The President is not above the law.” Sotomayor dissented." },
+      ghostguns: { name: "Bondi v. VanderStok (ghost guns)", year: "2025", unit: "Unit 6 · Checks", fits: ["nixon"], sum: "The ATF, an executive agency, made a rule for ghost-gun kits. Sellers sued. The Court checked whether the rule fit Congress's law and ruled 7–2 that it could stand." },
+      marbury:   { name: "Marbury v. Madison", year: "1803", unit: "Unit 3 · Courts", fits: ["review"], sum: "Chief Justice John Marshall ruled that a law of Congress broke the Constitution and struck it down: the first time the Court threw out a law of Congress." },
+      lopez:     { name: "United States v. Lopez", year: "1995", unit: "Unit 4 · Congress", fits: ["review"], sum: "Congress made a gun in a school zone a federal crime using its trade power. The Court ruled 5–4 that a gun at school isn't trade and struck the law down." },
+      raich:     { name: "Gonzales v. Raich", year: "2005", unit: "Unit 4 · Congress", fits: ["review"], sum: "Two sick women grew marijuana that California allowed. The Court ruled 6–3 that Congress's trade power could still reach homegrown plants, so the federal ban stood." },
+      tiktok:    { name: "TikTok v. Garland", year: "2025", unit: "Unit 6 · Checks", fits: ["review"], sum: "Congress passed a sell-or-ban law for TikTok. TikTok said it broke free speech. The Court reviewed the law and upheld it 9–0, to protect Americans' data." },
+      brown:     { name: "Brown v. Board of Education", year: "1954", unit: "Unit 3 · Courts", fits: ["review"], sum: "The Court ruled 9–0 that separate schools are “inherently unequal,” striking down segregation in public schools and overturning Plessy v. Ferguson." },
+      tinker:    { name: "Tinker v. Des Moines", year: "1969", unit: "Unit 3 · Courts", fits: ["review"], sum: "Des Moines students were suspended for black armbands against the Vietnam War. The Court ruled 7–2 that the school broke their First Amendment rights." },
+      varnum:    { name: "Varnum v. Brien and the 2010 retention vote", year: "2009 · 2010", unit: "Unit 3 · Courts", fits: ["retention"], sum: "The Iowa Supreme Court ruled 7–0 in 2009 that a marriage law broke the Iowa Constitution. In 2010, about 54–55% of voters said no, and three justices lost their seats." },
+      iowaveto:  { name: "Iowa adds the item veto", year: "1968", unit: "Unit 5 · President", fits: ["itemveto"], sum: "Iowans changed their constitution so the governor can cross out any item of a spending bill and sign the rest. Lawmakers can override with two-thirds." },
+      lineitem:  { name: "The line-item veto struck down", year: "1998", unit: "Unit 4 · Congress", fits: ["itemveto", "review"], sum: "Congress gave the President a line-item veto, but in 1998 the Supreme Court struck it down. So the President has none, while Iowa's governor does." },
+      iowaimm:   { name: "Iowa's 2024 immigration law", year: "2024", unit: "Unit 6 · Checks", fits: ["supremacy"], sum: "Iowa made it a state crime for some deported people to come back. Federal courts blocked the law, saying immigration is a national power." },
+      drink:     { name: "The drinking age of 21", year: "1984", unit: "Unit 6 · Checks", fits: ["supremacy"], sum: "Drinking ages are a state power, but Congress said it would cut highway money for states under 21. Every state, Iowa included, went to 21." }
+    },
     days: [
       { day: 1, name: "Congress checks the President", places: ["override", "purse", "impeach", "confirm"] },
       { day: 2, name: "Courts check the others", places: ["nixon", "review"] },
@@ -26,11 +51,11 @@
         starter: "Without ____, the ____ could ____. That is dangerous because ____.",
         ph: "Without the veto override, the President could…",
         need: "name the check you broke and the branch that would get more power (use words from your case file)." },
-      { k: "proof", head: "Real-case proof", std: "SS.9-12.Gov.4", min: 14, hits: 3,
-        hint: "Use the real case from your case file (a name, a year, a vote). Show what this check did, or would have stopped.",
+      { k: "proof", head: "Real-case proof", std: "SS.9-12.Gov.4", min: 14, hits: 2, pickCase: true,
+        hint: "Pick a real case from class that shows YOUR check. Then explain what the check did in that case, or what would have happened without it.",
         starter: "In ____, ____. Because this check existed, ____. Without it, ____.",
         ph: "In 1974, the Supreme Court…",
-        need: "use the real case: a name, a year, or a vote count from your case file.",
+        need: "use facts from the case you picked (a name, a year, or a vote).",
         must: /\d|[A-Z][a-z]+/, mustMsg: "name the real case (a person, a year, or a vote)." },
       { k: "other", head: "The other side says", std: "SS.9-12.Gov.4", min: 12, hits: 1,
         hint: "Why might someone WANT this check gone or weaker? Then answer them in one more sentence.",
@@ -43,8 +68,8 @@
       samples: ["nixon", "purse", "retention", "impeach"],
       startH2: "Break the Balance. Your job: take ONE check away and show what goes wrong.",
       startP: "All semester you learned how each branch can block the others. Today you break one of those checks on purpose and make a poster that proves why the framers built it. Then you walk the wall and judge everyone else's broken check. <b>This project is your Unit 6 test.</b>",
-      three: [["1. Pick + research", "Pick a check. Read the real case. Answer 2 \"what would happen\" questions.", "8 min"],
-              ["2. Make the poster", "A title, a photo, and 3 short boxes: what breaks, the real-case proof, the other side.", "15 min"],
+      three: [["1. Pick + research", "Pick a check. Read its case file. Answer 2 \"what would happen\" questions.", "8 min"],
+              ["2. Make the poster", "A title, a photo, and 3 short boxes: what breaks, a real case YOU pick that proves it, the other side.", "15 min"],
               ["3. Walk the wall + explain", "8 more posters, 2 questions each. Then one 3–4 sentence answer.", "25 min"]],
       startBtn: "Pick my check", time: "About 50 minutes · finish by Wed 1/6",
       chooseH2: "Pick the check you'll break",
@@ -69,39 +94,39 @@
         four: "Go for a 4: explain one way this check could go too far, too." }
     ],
     curator: {
-      override: { l: "split", c: "navy", f: "bold", t: "The President Gets the Last Word", ph: [0, 1], fx: {
+      override: { l: "split", c: "navy", f: "bold", t: "The President Gets the Last Word", ph: [0, 1], cs: "vetoes", fx: {
         brk: "Without the override, a veto would be final. A President could kill any bill, even one almost all of Congress wanted, and become a one-person lawmaker.",
         proof: "Of about 2,600 vetoes, only 112 were overridden. Overrides are rare, but they let two-thirds of Congress beat one President.",
         other: "Some say overrides are pointless since they almost never happen. But even the threat of one makes Presidents bargain." } },
-      purse: { l: "hero", c: "forest", f: "serif", t: "A President With a Blank Check", ph: [0], fx: {
+      purse: { l: "hero", c: "forest", f: "serif", t: "A President With a Blank Check", ph: [0], cs: "shut25", fx: {
         brk: "Without the power of the purse, a President could spend tax money on anything with no vote. Congress would lose its strongest weapon.",
         proof: "In the 43-day shutdown of 2025, Congress and the President fought over money. Only Congress can approve spending, so it had a real say.",
         other: "Some say shutdowns hurt workers, so Congress should lose this power. But a blank check would hurt the country more." } },
-      impeach: { l: "split", c: "oxblood", f: "type", t: "No One Can Fire a President", ph: [0, 1], fx: {
+      impeach: { l: "split", c: "oxblood", f: "type", t: "No One Can Fire a President", ph: [0, 1], cs: "johnson", fx: {
         brk: "Without impeachment, a President who broke the law could stay in office until the next election, no matter what.",
         proof: "In 1868, Andrew Johnson stayed in office by one Senate vote. The House can charge, but removal needs two-thirds of the Senate.",
         other: "Some say impeachment is just politics since no President was ever removed. But the trial still makes the facts public." } },
-      confirm: { l: "split", c: "charcoal", f: "serif", t: "Judges Picked by One Person", ph: [0, 1], fx: {
+      confirm: { l: "split", c: "charcoal", f: "serif", t: "Judges Picked by One Person", ph: [0, 1], cs: "bork", fx: {
         brk: "Without Senate confirmation, a President could put anyone on the Supreme Court for life, with no one able to say no.",
         proof: "In 1987, the Senate voted 58–42 to reject Robert Bork, Reagan's pick. Then the Senate confirmed Anthony Kennedy 97–0.",
         other: "Some say confirmation fights are too political and slow. But judges serve for life, so a check before they start matters." } },
-      nixon: { l: "split", c: "navy", f: "type", t: "The Tapes That Stayed Hidden", ph: [0, 1], fx: {
+      nixon: { l: "split", c: "navy", f: "type", t: "The Tapes That Stayed Hidden", ph: [0, 1], cs: "nixon", fx: {
         brk: "If courts couldn't give orders to a President, a President could hide evidence of a crime and nobody could make him hand it over.",
         proof: "In 1974, the Supreme Court ruled 8–0 that Nixon had to give up the Watergate tapes. One tape showed the cover-up. He resigned.",
         other: "Some say the President needs secrets to do the job. The Court agreed some privacy is real, but not in a criminal case." } },
-      review: { l: "split", c: "paper", f: "serif", t: "Laws Nobody Can Stop", ph: [0, 1], fx: {
+      review: { l: "split", c: "paper", f: "serif", t: "Laws Nobody Can Stop", ph: [0, 1], cs: "lopez", fx: {
         brk: "Without judicial review, Congress could pass laws that break the Constitution and no court could throw them out.",
         proof: "In Lopez (1995), the Court ruled 5–4 that a gun at school isn't trade, so Congress's law went too far. Marbury (1803) started this power.",
         other: "Some say unelected judges shouldn't overrule elected lawmakers. But someone has to make sure laws follow the Constitution." } },
-      retention: { l: "split", c: "forest", f: "bold", t: "Judges Voters Can't Touch", ph: [0, 1], fx: {
+      retention: { l: "split", c: "forest", f: "bold", t: "Judges Voters Can't Touch", ph: [0, 1], cs: "varnum", fx: {
         brk: "Without retention votes, Iowa voters would have no direct way to remove an Iowa Supreme Court justice they think went too far.",
         proof: "After Varnum v. Brien (2009), about 54% of Iowa voters said no in 2010, and three justices lost their seats.",
         other: "Some say judges shouldn't lose jobs over one ruling, or they'll rule by what's popular. But voters say judges must answer to someone." } },
-      itemveto: { l: "hero", c: "oxblood", f: "bold", t: "All or Nothing at the Statehouse", ph: [0], fx: {
+      itemveto: { l: "hero", c: "oxblood", f: "bold", t: "All or Nothing at the Statehouse", ph: [0], cs: "iowaveto", fx: {
         brk: "Without the item veto, Iowa's governor would have to sign a whole spending bill or veto all of it, even to stop one bad item.",
         proof: "Iowans added the item veto in 1968. The President doesn't have one: the Supreme Court struck down the line-item veto in 1998.",
         other: "Lawmakers worry the item veto gives the governor too much power over their budget. But they can still override with two-thirds." } },
-      supremacy: { l: "split", c: "charcoal", f: "serif", t: "Fifty Countries, Not One", ph: [0, 1], fx: {
+      supremacy: { l: "split", c: "charcoal", f: "serif", t: "Fifty Countries, Not One", ph: [0, 1], cs: "iowaimm", fx: {
         brk: "Without the Supremacy Clause, when Iowa and federal laws clash, no law would win. Every state could make its own rules on national issues.",
         proof: "In 2024, Iowa made its own immigration crime. Federal courts blocked it because immigration is a national power.",
         other: "Some say states know their own people best. They still run schools, licenses, and elections. But national issues need one rule." } }
@@ -123,7 +148,7 @@
         ],
         wait: ["Two-thirds of the House is 290 of 435 members. Two-thirds of the Senate is 67 of 100."],
         extraWords: "veto override president congress two-thirds bill law",
-        help: {"brk": "The check: two-thirds of the House AND the Senate can pass a bill the President vetoed. If it were gone, the President's veto would be final, so one person could block any law.", "proof": "Real case: of about 2,600 vetoes in U.S. history, Congress overrode 112. Article I, Section 7 makes the President send back his objections in writing.", "other": "The other side: the President is elected by the whole country, so some say a veto should be hard to beat. Others say overrides are so rare they barely matter."},
+        help: {"brk": "The check: two-thirds of the House AND the Senate can pass a bill the President vetoed. If it were gone, the President's veto would be final, so one person could block any law.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: the President is elected by the whole country, so some say a veto should be hard to beat. Others say overrides are so rare they barely matter."},
         backup: { std: "SS.9-12.Gov.4", kind: "Do the math", t: "A President vetoes a bill. To override, 60 senators and 300 House members vote yes. What happens?", o: ["The veto stands, because the Senate needed 67", "The bill becomes law, because both houses had a majority", "The bill goes back to the President for a second try", "The Supreme Court decides because the vote was split"] },
         q: [
           { std: "SS.9-12.Gov.4", kind: "What if?", t: "Pretend the override is gone. 80 senators and 400 House members pass a bill. The President vetoes it. What happens?", o: ["The bill is dead, even though most of Congress wanted it", "The bill becomes law because most of Congress voted yes", "The Supreme Court decides if the bill becomes law", "The bill goes to the 50 states for a vote"], why: "With no override, one person's veto beats 480 lawmakers." },
@@ -146,7 +171,7 @@
         ],
         wait: ["In 2026, the Department of Homeland Security alone shut down for a record 76 days."],
         extraWords: "spend spending money purse appropriation shutdown congress president treasury",
-        help: {"brk": "The check: only Congress can approve spending (appropriations). If it were gone, the President could spend tax money on anything with no vote.", "proof": "Real case: from Oct. 1 to Nov. 12, 2025, the government shut down for 43 days because Congress and the President couldn't agree on spending. Madison called the purse the people's strongest “weapon.”", "other": "The other side: shutdowns close offices and leave federal workers unpaid, so some say money fights hurt regular Americans more than politicians."},
+        help: {"brk": "The check: only Congress can approve spending (appropriations). If it were gone, the President could spend tax money on anything with no vote.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: shutdowns close offices and leave federal workers unpaid, so some say money fights hurt regular Americans more than politicians."},
         backup: { std: "SS.9-12.Gov.6", kind: "What happens next?", t: "The deadline passes and Congress and the President still haven't agreed on a spending law. What happens?", o: ["Parts of the government run out of money and close", "The President keeps spending money without a vote", "The Supreme Court writes the budget for them", "The 50 states pay the federal government's bills"] },
         q: [
           { std: "SS.9-12.Gov.6", kind: "What if?", t: "A President wants a new military base. Congress refuses to pay for it. Under the Constitution, what can the President do?", o: ["Nothing, until Congress passes a law to spend the money", "Sign an executive order that pays for the base", "Take the money straight out of the Treasury", "Ask the Supreme Court to order the payment"], why: "No money leaves the Treasury without a law from Congress." },
@@ -169,7 +194,7 @@
         ],
         wait: ["In 1868, 35 senators voted to remove Andrew Johnson. Removal needed 36. He stayed by one vote."],
         extraWords: "impeach impeachment senate trial remove removal house president",
-        help: {"brk": "The check: the House can impeach (charge) an official, and the Senate can remove them with two-thirds. If it were gone, a President or judge who broke the law could stay in office.", "proof": "Real case: Andrew Johnson (1868), Bill Clinton (1998), and Donald Trump (2019, 2021) were impeached. None was removed. Johnson stayed by one Senate vote.", "other": "The other side: some say impeachment gets used for politics, since the party that runs the House decides whether to charge. Others say the trial still puts the facts in public."},
+        help: {"brk": "The check: the House can impeach (charge) an official, and the Senate can remove them with two-thirds. If it were gone, a President or judge who broke the law could stay in office.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: some say impeachment gets used for politics, since the party that runs the House decides whether to charge. Others say the trial still puts the facts in public."},
         backup: { std: "SS.9-12.Gov.4", kind: "Do the math", t: "After an impeachment, the Senate votes 60–40 to remove the President. What happens?", o: ["The President stays, because removal needs 67 votes", "The President is removed, because most senators said yes", "The House has to vote one more time first", "The Vice President breaks the tie and decides"] },
         q: [
           { std: "SS.9-12.Gov.4", kind: "What happens next?", t: "The House votes 230–200 to impeach a President. What happens next?", o: ["The Senate holds a trial to decide on removal", "The President is removed from office that day", "The Supreme Court holds the trial instead", "Voters decide in a special election"], why: "The House charges. The Senate decides." },
@@ -192,7 +217,7 @@
         ],
         wait: ["After Bork lost, Reagan picked Anthony Kennedy. The Senate confirmed him 97–0."],
         extraWords: "senate confirm confirmation judge judges supreme court president pick life",
-        help: {"brk": "The check: the Senate must approve the President's picks for judges and the Cabinet. If it were gone, a President could pick anyone, and federal judges serve for life.", "proof": "Real case: in 1987 the Senate voted 58–42 to reject Robert Bork, Reagan's Supreme Court pick. Then it confirmed Anthony Kennedy 97–0.", "other": "The other side: some say confirmation fights have gotten too political and slow. Others say a lifetime job deserves a tough check first."},
+        help: {"brk": "The check: the Senate must approve the President's picks for judges and the Cabinet. If it were gone, a President could pick anyone, and federal judges serve for life.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: some say confirmation fights have gotten too political and slow. Others say a lifetime job deserves a tough check first."},
         backup: { std: "SS.9-12.Gov.7", kind: "What happens next?", t: "The Senate votes 45–55 on a President's Supreme Court pick. What happens?", o: ["The pick is rejected, and the President must choose someone else", "The pick joins the Court, because the President chose them", "The House of Representatives votes next to break it", "The pick serves one year on the Court as a test"] },
         q: [
           { std: "SS.9-12.Gov.7", kind: "What if?", t: "With no Senate confirmation, what could a President do when a Supreme Court seat opens?", o: ["Put anyone there for life, and no one could say no", "Nothing, because voters elect Supreme Court justices", "Only pick someone the House of Representatives approves", "Pick a justice who serves until the next election"], why: "The Senate vote is the only check before a lifetime job starts." },
@@ -216,7 +241,7 @@
         ],
         wait: ["The Chief Justice who wrote the ruling against Nixon, Warren Burger, was picked by Nixon himself."],
         extraWords: "court courts supreme nixon tapes watergate truman steel president judicial review ruled",
-        help: {"brk": "The check: courts can rule that a President's action breaks the Constitution and order him to follow the law. If it were gone, a President could ignore the law and hide evidence.", "proof": "Real cases: U.S. v. Nixon (1974), 8–0: Nixon had to hand over the Watergate tapes, and he resigned 16 days later. Steel Seizure (1952), 6–3: Truman couldn't take over the steel mills.", "other": "The other side: Nixon said a President needs private talks to do the job (executive privilege). The Court agreed privilege is real, just not more important than evidence in a criminal trial."},
+        help: {"brk": "The check: courts can rule that a President's action breaks the Constitution and order him to follow the law. If it were gone, a President could ignore the law and hide evidence.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: Nixon said a President needs private talks to do the job (executive privilege). The Court agreed privilege is real, just not more important than evidence in a criminal trial."},
         backup: { std: "SS.9-12.Gov.8", kind: "Apply it", t: "A President refuses a court order to hand over evidence for a criminal trial. Using U.S. v. Nixon, who wins?", o: ["The court, because evidence in a criminal case beats a general need for secrecy", "The President, because courts can never give a President orders", "The President, because executive privilege always wins", "Neither one, because only Congress can settle it"] },
         q: [
           { std: "SS.9-12.Gov.8", kind: "What if?", t: "Pretend courts could never give orders to a President. What most likely happens in 1974?", o: ["Nixon keeps the tapes, and the cover-up stays hidden", "Congress has to hand over the tapes instead", "The FBI forces Nixon to give up the tapes", "Nothing changes, because Nixon resigns anyway"], why: "The tapes were the proof. Without the Court's order, Nixon could keep them." },
@@ -240,7 +265,7 @@
         ],
         wait: ["Lopez was a high school senior in San Antonio, Texas, when he brought a hidden handgun to school in 1992."],
         extraWords: "court courts supreme judicial review strike struck law laws congress constitution marbury lopez",
-        help: {"brk": "The check: courts can strike down laws that break the Constitution (judicial review). If it were gone, Congress could pass any law and no court could stop it.", "proof": "Real cases: Marbury v. Madison (1803) was the first time the Court struck down a law of Congress. U.S. v. Lopez (1995), 5–4: the Court threw out the Gun-Free School Zones Act.", "other": "The other side: judges aren't elected, so some say they shouldn't overrule elected lawmakers. In Lopez, Justice Breyer said gun violence hurts the economy, so Congress should be able to act."},
+        help: {"brk": "The check: courts can strike down laws that break the Constitution (judicial review). If it were gone, Congress could pass any law and no court could stop it.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: judges aren't elected, so some say they shouldn't overrule elected lawmakers. In Lopez, Justice Breyer said gun violence hurts the economy, so Congress should be able to act."},
         backup: { std: "SS.9-12.Gov.8", kind: "Apply it", t: "Lawmakers pass a law banning newspapers from criticizing the governor. Someone sues. What can a court do?", o: ["Rule it unconstitutional, so it can't be enforced", "Nothing, because only lawmakers can change a law", "Rewrite the law so that it is fair to newspapers", "Arrest the lawmakers who voted for the law"] },
         q: [
           { std: "SS.9-12.Gov.8", kind: "What if?", t: "Congress passes a law the Constitution doesn't allow. Without judicial review, who could stop it?", o: ["No court could; the law stays unless Congress changes it", "The Supreme Court would strike it down anyway", "Each state would vote on whether to keep it", "The Vice President would cancel it in the Senate"], why: "Judicial review is the only way a court can throw out a law." },
@@ -263,7 +288,7 @@
         ],
         wait: ["Voters almost always vote yes to keep Iowa judges. 2010 was the first time Iowa voters removed Supreme Court justices."],
         extraWords: "iowa voters vote judge judges justices retention supreme court remove varnum",
-        help: {"brk": "The check: Iowa voters vote yes or no on keeping each judge. If it were gone, voters would have no direct way to remove an Iowa judge.", "proof": "Real case: in 2009 the Iowa Supreme Court ruled 7–0 in Varnum v. Brien. In 2010, about 54–55% of voters said no, and three of those justices lost their seats.", "other": "The other side: the yes side in 2010 said judges shouldn't lose their jobs over one ruling. The no side said judges must be accountable (answerable) to voters."},
+        help: {"brk": "The check: Iowa voters vote yes or no on keeping each judge. If it were gone, voters would have no direct way to remove an Iowa judge.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: the yes side in 2010 said judges shouldn't lose their jobs over one ruling. The no side said judges must be accountable (answerable) to voters."},
         backup: { std: "SS.9-12.Gov.18", kind: "What happens next?", t: "An Iowa Supreme Court justice is on the retention ballot, and 52% of voters mark no. What happens?", o: ["The justice loses the seat, and a new justice is picked by merit selection", "The justice stays, because no one ran against them", "The justice and the top challenger go to a runoff", "Iowa lawmakers vote on whether the justice stays"] },
         q: [
           { std: "SS.9-12.Gov.18", kind: "What if?", t: "If Iowa had no retention votes, how could voters check an Iowa Supreme Court justice?", o: ["They'd have no direct way to remove the justice", "They'd elect a new justice in a two-person race", "They'd ask the President to remove the justice", "They'd vote out the governor who picked the justice"], why: "The retention vote is voters' own direct check on Iowa judges." },
@@ -286,7 +311,7 @@
         ],
         wait: ["The 1968 Iowa Constitution says the governor “may disapprove any item of an appropriation bill.”"],
         extraWords: "iowa governor item veto spending bill lawmakers override two-thirds budget",
-        help: {"brk": "The check: Iowa's governor can cross out one item in a spending bill and sign the rest, and lawmakers can override with two-thirds. If it were gone, the governor would have to take the whole bill or veto all of it.", "proof": "Real case: Iowans added the item veto to the Iowa Constitution in 1968. The U.S. Supreme Court struck down the President's line-item veto in 1998, so the President has none.", "other": "The other side: lawmakers worry the item veto lets the governor rewrite their budget one item at a time. Supporters say it stops wasteful spending without killing a whole bill."},
+        help: {"brk": "The check: Iowa's governor can cross out one item in a spending bill and sign the rest, and lawmakers can override with two-thirds. If it were gone, the governor would have to take the whole bill or veto all of it.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: lawmakers worry the item veto lets the governor rewrite their budget one item at a time. Supporters say it stops wasteful spending without killing a whole bill."},
         backup: { std: "SS.9-12.Gov.18", kind: "What happens next?", t: "Iowa's governor item-vetoes a road project. Lawmakers want it back. What can they do?", o: ["Override it with two-thirds of each chamber", "Ask the President to cancel the item veto", "Pass it again with a simple majority the next day", "Nothing, because item vetoes can't be overridden"] },
         q: [
           { std: "SS.9-12.Gov.18", kind: "Apply it", t: "Iowa lawmakers pass a budget with 20 items. The governor likes 19. What can Iowa's governor do that the President can't?", o: ["Cross out the one item and sign the other 19", "Rewrite that item and sign the new version", "Send that one item to the Iowa Supreme Court", "Move that item's money to a different program"], why: "The item veto cuts a part. It can't rewrite or move money." },
@@ -309,7 +334,7 @@
         ],
         wait: ["No federal law says “the drinking age is 21.” The money did it."],
         extraWords: "federal state states iowa national supremacy clause law clash federalism immigration highway",
-        help: {"brk": "The check: the Supremacy Clause says valid federal law wins when state and national laws clash. If it were gone, every state could follow its own rules on national issues.", "proof": "Real cases: in 2024 Iowa made its own immigration crime, and federal courts blocked it because immigration is a national power. In 1984, Congress used highway money to get every state to a drinking age of 21.", "other": "The other side: Iowa leaders said the state was helping enforce the law. Some say states know their own people best and shouldn't be pushed around with federal money."},
+        help: {"brk": "The check: the Supremacy Clause says valid federal law wins when state and national laws clash. If it were gone, every state could follow its own rules on national issues.", "proof": "Pick a case from the menu above. Its facts show up here.", "other": "The other side: Iowa leaders said the state was helping enforce the law. Some say states know their own people best and shouldn't be pushed around with federal money."},
         backup: { std: "SS.9-12.Gov.9", kind: "Sort it", t: "Which of these is a reserved power that belongs to Iowa, not the national government?", o: ["Running elections and issuing driver's licenses", "Printing money for the whole country", "Declaring war on another country", "Making treaties with other nations"] },
         q: [
           { std: "SS.9-12.Gov.9", kind: "What if?", t: "Without the Supremacy Clause, what could happen when Iowa and federal immigration laws clash?", o: ["Each state could enforce its own rules, and no one law would win", "Federal law would still win every single time", "The President would pick which law wins each time", "Iowa would have to leave the United States"], why: "The Supremacy Clause is what says which law wins." },
