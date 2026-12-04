@@ -42,8 +42,8 @@ window.CLASS_MUST_WATCH = {
     "5|1": [["BWR2p9j9hWo","What Is the Executive Branch of the U.S. Government?"],["Z9v9PEng7Xo","America 101: What is the Electoral College?"]],
     "5|2": [["oyOf3g-PJ94","How do executive orders work?"]],
     "5|3": [["8oier528TrE","America 101: What is the Cabinet?"],["PNojm8f6Seo","What is FEMA? The federal agency that responds to national disasters"]],
-    "6|1": [["HuFR5XBYLfU","How is power divided in the United States government?"],["S4ymux9l-Qo","Facts of Congress: Checks and Balances"]],
-    "6|2": [["lw7eDkAL0lo","Iowa Constitution & Government: The Iowa Legislature"]],
+    // Fynn 12-04: Unit 6 is one day (Iowa government); the checks & balances day was cut.
+    "6|1": [["lw7eDkAL0lo","Iowa Constitution & Government: The Iowa Legislature"]],
   },
   "sociology": {
     "1|1": [["DthAMxn8zp0","Psychology vs. Sociology: What's the Difference Between the Majors?"]],
@@ -63,11 +63,10 @@ window.CLASS_MUST_WATCH = {
     "3|4": [["UUukBV82P9A","Social Interaction & Performance"]],
     "3|5": [["_wFZ5Dbj8DA","Social Groups"]],
     "4|1": [["D9N7QaIOkG8","Why is it so hard to escape poverty?"],["2KlmvmuxzYE","Students Learn A Powerful Lesson About Privilege"]],
-    "4|2": [["c8PEv5SV4sU","Social Class & Poverty in the US"],["kQVk9RYARIc","Charlie's Birthday Chocolate Bar (movie scene)"],["1YXmZvEdv6k","Charlie Finds the Last Golden Ticket (movie scene)"]],   // the two story-slide scenes, so the day still has a pick with the first one removed (Fynn, 11-22)
-    "4|3": [["6rts_PWIVTU","Global Stratification & Poverty"]],
-    "4|4": [["HoKkasEyDOI","The school-to-prison pipeline, explained"]],
-    "4|5": [["13XU4fMlN3w","What people miss about the gender wage gap"]],
-    "4|6": [["TwVuQ_Llh4k","Do protests actually work?"],["zySKwvQCpXE","Why Do Young People Get Involved in Social Movements?"]],
+    // Fynn 12-04: Unit 4 is 5 days (old Days 2+3 are Day 2, old 4+5 are Day 3, old 6 is Day 4).
+    "4|2": [["c8PEv5SV4sU","Social Class & Poverty in the US"],["6rts_PWIVTU","Global Stratification & Poverty"],["kQVk9RYARIc","Charlie's Birthday Chocolate Bar (movie scene)"],["1YXmZvEdv6k","Charlie Finds the Last Golden Ticket (movie scene)"]],   // the two story-slide scenes, so the day still has a pick with the first one removed (Fynn, 11-22)
+    "4|3": [["HoKkasEyDOI","The school-to-prison pipeline, explained"],["13XU4fMlN3w","What people miss about the gender wage gap"]],
+    "4|4": [["TwVuQ_Llh4k","Do protests actually work?"],["zySKwvQCpXE","Why Do Young People Get Involved in Social Movements?"]],
   },
   "us-history": {
     "1|1": [["7TfgJnXlaxo","Sound Smart: The Great Migration"],["y4BDnlUQ3CA","What happened when the United States banned alcohol"]],
@@ -89,8 +88,8 @@ window.CLASS_MUST_WATCH = {
     "4|3": [["LbetS9Lk-I8","Betty Friedan, The Feminine Mystique"],["tFh4OloaJMo","The Life of Malcolm X"]],
     "5|1": [["MX_HYL6-0Co","History vs. Richard Nixon"],["E-WgNf6mn2k","What Was the Iran Hostage Crisis?"]],
     "5|2": [["KzmrxK3BOSA","Ronald Reagan"],["EeyGdy_SdhQ","Here's Why Reaganomics is so Controversial"]],
-    "6|1": [["xl_lctDXHuQ","What Happened in the Persian Gulf War?"],["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"]],
-    "6|2": [["yM0uonkloXY","Here's What Caused the Great Recession"],["EqcogBeAsuw","A Brief History Of Facebook"]],
+    // Fynn 12-04: Unit 6 is one day (quick teach + museum). Gulf War and the technology day were cut.
+    "6|1": [["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"],["yM0uonkloXY","Here's What Caused the Great Recession"]],
     "p1|5|1": [["C2bjjwv4134","The Dark History of the Overthrow of Hawaii"],["5oZ104tr8gM","How the Media Started the Spanish-American War"]],
     "p1|5|2": [["GBkQJPCoviE","Resistance to American Imperialism in the Philippines"],["uE_UuHRtXCY","Demolition, Disease, and Death: Building the Panama Canal"]],
     "p1|5|3": [["aRtW171kzto","The Secrets of the Zimmermann Telegram"],["YIiPRfjIzdE","How WWI Changed America: African Americans in WWI"]],
@@ -117,11 +116,10 @@ window.CLASS_MUST_WATCH = {
     "2|7": [["8_TYFfkc_1U","Ugly History: The Khmer Rouge murders"],["ke4kVFycpYY","How did South African Apartheid happen, and how did it finally end?"]],
     "2|8": [["8thC4hOn_C8","The Berlin Wall: A Short History of its Rise and Fall"],["oxEn63IJPqM","The Berlin Wall came down by mistake"]],
     "3|1": [["DESE8x3p8Z0","Understanding Globalisation with a Smartphone"]],
-    "3|2": [["FnQESSTouNU","The United Nations Is Created"],["ywJS7swbqeE","EU: All you need to know in under 2 minutes"]],
-    "3|3": [["BSdEiOYvKpE","What are tariffs, and how do they work?"]],
-    "3|4": [["nEkm96eHpoQ","How K-pop became a global phenomenon"]],
-    "3|5": [["kPfzwLbzVYs","9/11: The Day the World Stood Still"]],
-    "3|6": [["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"]],
+    // Fynn 12-04: Unit 3 is 5 days (old Days 2+3 are Day 2, old 4 is Day 3, old 5+6 are Day 4).
+    "3|2": [["FnQESSTouNU","The United Nations Is Created"],["ywJS7swbqeE","EU: All you need to know in under 2 minutes"],["BSdEiOYvKpE","What are tariffs, and how do they work?"]],
+    "3|3": [["nEkm96eHpoQ","How K-pop became a global phenomenon"]],
+    "3|4": [["kPfzwLbzVYs","9/11: The Day the World Stood Still"],["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"]],
   },
 };
 
@@ -145,12 +143,36 @@ window.MUST_WATCH = (function () {
     // Fynn 11-30: four that YouTube age-restricts (students cannot open them) and three that are very long or paid. Their slide links are gone too.
     s_iwrt7D5OA: 1, GBkQJPCoviE: 1, _G4ZY66BG38: 1, EoyUSYymLxo: 1, "e2JxB0d-UlQ": 1, kPfzwLbzVYs: 1, r7RrB8WOam4: 1 };
   var isCut = function (url) { return !!CUT[ytId(url)]; };
+  // Fynn 12-04 ("move to new days"): every class is done Mon 1/4, so Soc U4, WH U3, USH U6 and Gov U6 have fewer days.
+  // Videos, stars and hides he saved on the dashboard BEFORE that change are still stored in the Sheet under the old day
+  // numbers. This moves each of those saved rows (by row id, so anything added later is left alone) to its new day.
+  // 0 = that row's topic was cut (USH technology day: Facebook; Gov checks & balances day: TikTok). The Sheet is not changed.
+  // Five WH hides are left where they are on purpose: they never matched a video, and moving them would hide ones you see now.
+  var MOVED = {
+    // U.S. History Unit 6 (all onto Day 1)
+    "3ad035316579": 1, "24f7dd989abf": 1, "8437949f2051": 1, "1ae78a162532": 1, "9f8dc76b0877": 1, "782e87fb4630": 1,
+    "2cc9b12e4f73": 0, "853e4833d28c": 0, "f74922a10b34": 0, "0e5a414d60b5": 0,
+    // Government Unit 6 (old Day 2 Iowa government is Day 1)
+    "7e6c8d4baaef": 1, "f16512b62976": 1, "346d7c40fb10": 1, "4fc8dd363e30": 1, "90b7e1c93149": 1, "7d826c4e7657": 0,
+    // Sociology Unit 4
+    "df0fa54f4371": 2, "dfeb00747aca": 3, "55be826e2af3": 3, "3e12314d20d2": 3, "4ead2591b81f": 4,
+    // World History Unit 3
+    "116c1620354d": 3, "94390f2ad7fc": 3, "ea49e2af30cb": 4, "aba4488505f3": 4, "a14c0979b864": 4, "0aed30ed6fe0": 5,
+    "3a59dcfef369": 4, "041340d77d18": 4, "e681655d0220": 4
+  };
+  var fixRow = function (l) {
+    if (!l || l.moved1204 || !Object.prototype.hasOwnProperty.call(MOVED, l.id)) return;
+    l.moved1204 = true;
+    if (MOVED[l.id]) l.day = MOVED[l.id]; else l.removed = true;   // in this page only; nothing is written back
+  };
+  var fix = function (rows) { (rows || []).forEach(fixRow); return rows; };
   var isOn = function (l) { return !!l && String(l.title || "").indexOf(ON) === 0; };
   var isOff = function (l) { return !!l && l.title === OFF; };
   var isMark = function (l) { return isOn(l) || isOff(l); };
   // The rows (from Teacher Tools) that belong to one lesson day. key = "unit|day", "p1|unit|day", or Civics "friday|0".
   var dayRows = function (course, key, rows) {
     var k = String(key).split("|"), p1 = k[0] === "p1", unit = +k[p1 ? 1 : 0], day = +k[p1 ? 2 : 1];
+    fix(rows);
     return (rows || []).filter(function (l) {
       return l && !l.removed && l.course === course && /^https:\/\//i.test(l.url || "") && (+l.part === 1) === p1 && +l.unit === unit && (course === "civics" || +l.day === day);
     });
@@ -173,5 +195,5 @@ window.MUST_WATCH = (function () {
     mine.filter(function (l) { return !/teacher key/i.test(l.title || "") && /youtube\.com|youtu\.be|vimeo\.com/i.test(l.url); }).forEach(function (l) { add(l.url, l.title); });
     return out;
   }
-  return { MAX: MAX, HIDE: HIDE, ON: ON, OFF: OFF, ytId: ytId, same: same, isOn: isOn, isOff: isOff, isMark: isMark, isCut: isCut, dayRows: dayRows, picks: picks };
+  return { MAX: MAX, HIDE: HIDE, ON: ON, OFF: OFF, ytId: ytId, same: same, isOn: isOn, isOff: isOff, isMark: isMark, isCut: isCut, fix: fix, dayRows: dayRows, picks: picks };
 })();
