@@ -21,8 +21,12 @@ If you think the calendar doesn't fit, tell Fynn and ask with multiple-choice op
     The Form A/B tests stay as backups only. Kids who need more time finish by Wed 1/6.
   - Sociology Unit 4 = 5 days, nothing cut: Day 2 = Titanic + Hunger Games (`sociology/u4-d2-layers/`), Day 3 = Katrina + Four
     Stories (`sociology/u4-d3-institutions-conflict/`), Day 4 Run, Day 5 test (Mon 1/4).
+    **Changed by Fynn 12-07 ("Replace the test"):** Day 5 is the Gap Report project (`sociology/u4-d5-gap-report/`), which IS the unit test.
+    Form A/B stay as backups only; the review Blooket is unlinked. Kids who need more time finish by Wed 1/6.
   - World History Unit 3 = 5 days, nothing cut: Day 1 trade comics; Day 2 = Rules + Pushing Back (`world-history/u3-d2-rules-pushback/`);
     Day 3 Playlist Passport; Day 4 = 9/11 + Safety or Freedom (`world-history/u3-d4-terror-freedom/`); Day 5 test (Mon 1/4).
+    **Changed by Fynn 12-07 ("Replace the test"):** Day 5 is the Connected World Expo project (`world-history/u3-d5-world-expo/`), which IS the
+    unit test. Form A/B stay as backups only; the review Blooket is unlinked. Kids who need more time finish by Wed 1/6.
 - The six slide decks for those units are labeled to match ("DAY 1, PART 2", "Day 1 Exit Ticket (Part 2)", etc.).
 - Where this lives: `CLASS_CALENDAR`, `CLASS_TODAY`, `CLASS_NO_SCHOOL` and activity `day:` numbers in `shared/assignments.js`;
   deck day `plan`s in `teacher-submissions/presentations.js`; day goals in `shared/targets.js`.
@@ -67,8 +71,9 @@ Students see their grades in **PowerSchool**, not here. Fynn chose "no grades, n
 - Never write a student's name, language status, background, or accommodations into any file here. This site is public.
 - Grades, paper grades and EX stay on the teacher dashboard, behind the teacher code.
 
-**One-time exception (Fynn, 2026-12-04: "i know it breaks the rule but just this time it works"):** the two Unit 6 project pages
-(`us-history/u6-d1-museum/`, `civics/gov-u6-d1-break-the-balance/`, both on `shared/exhibit-project.js`) show the student their level
+**One-time exception (Fynn, 2026-12-04: "i know it breaks the rule but just this time it works"):** the project-is-the-test pages on
+`shared/exhibit-project.js` (`us-history/u6-d1-museum/`, `civics/gov-u6-d1-break-the-balance/`, and, added 12-07 as "the same kind of project",
+`world-history/u3-d5-world-expo/`, `sociology/u4-d5-gap-report/`) show the student their level
 (per standard + overall, from first-try accuracy: 90%+ = 3, 70–89% = 2, under 70% = 1) after they turn in. No other page does.
 Those pages also scale effort: each wrong guess locks longer (3/6/10 s) and a miss adds that topic's backup question.
 
