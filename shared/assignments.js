@@ -126,7 +126,7 @@ window.CLASS_DONE_FOR_ALL = {
 //   U.S. History U6 = 1 day (quick teach + Modern America Museum project = the summative; kids who need more time finish by Wed 1/6).
 //   Government U6 = 1 day: checks & balances cut (Gov.4/Gov.9 are taught in Unit 1; a review slide is in the Unit 5 deck);
 //   Iowa government (Gov.18–20) + a short test on 1/4. Sociology U4 and World History U3 = 5 days, nothing cut: two pairs of
-//   days each are now one site (Soc 2 = Titanic + Hunger Games, 3 = Katrina + Four Stories; WH 2 = Rules + Pushing Back,
+//   days each are now one site (Soc 2 = Titanic + Hunger Games, 3 = Katrina only since 12-07; WH 2 = Rules + Pushing Back,
 //   4 = 9/11 + Safety or Freedom). Test day 1/4.
 window.CLASS_CALENDAR = {
   "us-history":    { 1: { days: 6,  summative: "2026-11-05" }, 2: { days: 8,  summative: "2026-11-19" }, 3: { days: 5, summative: "2026-12-03" },
@@ -603,7 +603,7 @@ window.CLASS_ASSIGNMENTS = {
   "soc-u4-d1-titanic": { course: "sociology", unit: 4, day: 2, title: "Day 2 · Titanic: A Ship Built in Layers + The Hunger Games: The Capitol and the Districts (Reading)", path: "sociology/u4-d2-layers/", std: ["SS.9-12.Soc.12"] },  // Fynn 12-04: one site with the Hunger Games (old Day 3); Titanic page is Part 1
   "soc-u4-d2-charlie": { alt: true, course: "sociology", unit: 4, day: 2, title: "Day 2 · Alternate: Charlie and the Chocolate Factory: No Cushion (Reading)", path: "sociology/u4-d2-charlie/", std: ["SS.9-12.Soc.12", "SS.9-12.Soc.13"] },
   // Fynn 12-04: combined into soc-u4-d1-titanic (sociology/u4-d2-layers/); page kept, unlinked: "soc-u4-d3-hunger-games": { course: "sociology", unit: 4, day: 3, title: "Day 3 · The Hunger Games: The Capitol and the Districts (Reading)", path: "sociology/u4-d3-hunger-games/", std: ["SS.9-12.Soc.12"] },
-  "soc-u4-d4-i-survived-katrina": { course: "sociology", unit: 4, day: 3, title: "Day 3 · I Survived: Hurricane Katrina, 2005 + Four Stories, Four Conflicts (Reading)", path: "sociology/u4-d3-institutions-conflict/", std: ["SS.9-12.Soc.14", "SS.9-12.Soc.13"] },  // Fynn 11-28/11-29: MAIN Day 4 reading from his own scan (pages in his Linn-Mar-only Drive folder); Remember the Titans moved to alternate
+  "soc-u4-d4-i-survived-katrina": { course: "sociology", unit: 4, day: 3, title: "Day 3 · I Survived: Hurricane Katrina, 2005 (Reading)", path: "sociology/u4-d4-i-survived-katrina/", std: ["SS.9-12.Soc.14"] },  // Fynn 12-07: "just katrina" — Day 3 is Katrina only again; the Katrina + Four Stories page (sociology/u4-d3-institutions-conflict/) is kept, unlinked  // Fynn 11-28/11-29: MAIN Day 4 reading from his own scan (pages in his Linn-Mar-only Drive folder); Remember the Titans moved to alternate
   "soc-u4-d4-titans": { alt: true, course: "sociology", unit: 4, day: 3, title: "Day 3 · Alternate: Remember the Titans: One School, One Team (Reading)", path: "sociology/u4-d4-titans/", std: ["SS.9-12.Soc.14"] },
   // Fynn 12-04: combined into soc-u4-d4-i-survived-katrina (sociology/u4-d3-institutions-conflict/); page kept, unlinked: "soc-u4-d5-four-stories": { course: "sociology", unit: 4, day: 5, title: "Day 5 · Four Stories, Four Conflicts (Reading)", path: "sociology/u4-d5-four-stories/", std: ["SS.9-12.Soc.13"] },
   "soc-u4-d6-run-reading": { course: "sociology", unit: 4, day: 4, title: "Day 4 · Run: After the Law Passed (Comic Reading)", path: "sociology/u4-d6-run-reading/", std: ["SS.9-12.Soc.15"] },  // Run: Book One pages (Fynn 11-16: tie to Unit 4 sociology words, scans online). Fynn 11-16: put back after the Soc U4 online-activity cut.
