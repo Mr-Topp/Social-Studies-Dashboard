@@ -254,7 +254,10 @@
   // ---------------- Progress ----------------
   const researchDone = () => { if (!st.place) return false; const pre = st.place + "-r"; return qList(PL[st.place], pre).every((_, i) => st.research[pre + i]); };
   const knowDone = () => KNOW.every((_, i) => st.know["k" + i]);
-  const toVisit = () => ORDER.filter(p => p !== st.place);
+  // Fynn 12-07 ("Keep 9 + halfway stop"): walk order puts posters that cover new standards first, so the first half covers every standard.
+  const VISIT = (() => { const left = ORDER.slice(), out = [], got = new Set(); const stds = p => new Set((PL[p].q || []).map(q => q.std));
+    while (left.length) { let best = 0, bn = -1; left.forEach((p, i) => { const n = [...stds(p)].filter(x => !got.has(x)).length; if (n > bn) { bn = n; best = i; } }); const p = left.splice(best, 1)[0]; out.push(p); stds(p).forEach(x => got.add(x)); } return out; })();
+  const toVisit = () => VISIT.filter(p => p !== st.place);
   const galleryDone = () => toVisit().every(p => st.visits[p] && st.visits[p].done);
   const STAGES = [["Know it", KNOW.length + " standards"], ["Choose + research", "your case file"], ["Design", "build your " + T.thing], ["Gallery", (ORDER.length - 1) + " " + T.things + " · " + ((ORDER.length - 1) * 2) + " questions"], ["Explain + turn in", "one short answer"]];
   function route() {
@@ -642,7 +645,7 @@
           <div>${own ? `<div class="check"><p class="q">This is your own topic. You already answered its questions. Pick a different one to stamp your passport.</p></div>`
             : v && v.done && v.key !== e.key ? `<div class="check done"><p class="ok">✓ You already stamped ${esc(P.name)} with ${esc(v.label)}. You can still look and give stars.</p></div>`
             : `<p class="muted">Use what this ${esc(T.thing)} teaches. These are new situations, so think about what would happen.</p>${QS.map((q, i) => checkHTML(pre + i, q, done(i), i + 1)).join("")}
-               ${allDone ? `<p class="msg good">✓ ${esc(P.name)} stamped on your passport!</p><div class="row">${nextUp() ? `<button type="button" class="btn gold" id="goNext">Next: ${esc(PL[nextUp()].name)} ▶</button>` : ""}<button type="button" class="btn ${nextUp() ? "ghost" : "gold"}" id="nextBtn">Back to the wall</button></div>` : ""}`}
+               ${allDone ? `<p class="msg good">✓ ${esc(P.name)} stamped on your passport!</p>${(() => { const all = toVisit(), n = all.filter(p => st.visits[p] && st.visits[p].done).length; return n === Math.ceil(all.length / 2) ? `<p class="halfway">🎉 <b>Halfway there.</b> Your work is saved on this Chromebook. Stretch, then keep going. ${all.length - n} to go.</p>` : ""; })()}<div class="row">${nextUp() ? `<button type="button" class="btn gold" id="goNext">Next: ${esc(PL[nextUp()].name)} ▶</button>` : ""}<button type="button" class="btn ${nextUp() ? "ghost" : "gold"}" id="nextBtn">Back to the wall</button></div>` : ""}`}
           </div>
         </div></div>`;
       $("closeZoom").onclick = close;
