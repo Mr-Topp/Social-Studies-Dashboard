@@ -385,7 +385,7 @@
             <p class="hint" style="margin:8px 0 4px">Sticker (optional):</p><div class="stickers">${STICKERS.map(k => `<button type="button" class="stk${(ex.sk || "") === k ? " on" : ""}" data-sk="${k}" aria-label="${k ? "Sticker " + k : "No sticker"}">${k || "✕"}</button>`).join("")}</div></div>
           <div class="tool"><h3>2 · Photos + labels</h3><p class="hint">Tap a photo to put it in a frame (your layout has ${slots()}). Then label it in your own words: what it shows and why it matters to YOUR topic.</p>
             <p class="tray-h">Your topic</p><div class="tray">${POOL.filter(x => x.k === st.place).map(x => `<button type="button" class="tr-ph${ex.ph.includes(x.ref) ? " used" : ""}" draggable="true" data-ph="${x.ref}" title="${esc(x.cap)}">${imgTag(x.src, x.cap)}</button>`).join("")}</div>
-            <details class="more-ph"><summary>More photos from the whole project (${morePhotos().length})</summary><div class="tray">${morePhotos().map(x => `<button type="button" class="tr-ph${ex.ph.includes(x.ref) ? " used" : ""}" draggable="true" data-ph="${x.ref}" title="${esc(x.cap)}">${imgTag(x.src, x.cap)}</button>`).join("")}</div></details>
+            <details class="more-ph"><summary>Other topics' photos (${morePhotos().length}) · only use one if it fits YOUR topic</summary><div class="tray">${morePhotos().map(x => `<button type="button" class="tr-ph${ex.ph.includes(x.ref) ? " used" : ""}" draggable="true" data-ph="${x.ref}" title="${esc(x.cap)}">${imgTag(x.src, x.cap)}</button>`).join("")}</div></details>
             <div id="labels">${Array.from({ length: slots() }, (_, n) => {
               const ph = photoOf(st.place, ex.ph[n]);
               return !ph ? `<p class="lbl-empty">Frame ${n + 1}: empty</p>` : `<div class="lbl"><div class="lbl-top">${imgTag(ph.src, "")}<span><b>Frame ${n + 1} label</b><small>What it shows: ${esc(ph.cap)}</small></span><button type="button" class="x" data-x="${n}" aria-label="Empty frame ${n + 1}">✕</button></div>
@@ -688,7 +688,7 @@
     answers["Topics to review"] = miss.length ? Array.from(new Set(miss)).join(", ") : "None";
     answers[T.Thing + " · title"] = st.ex.t.trim();
     if (CASES[st.ex.cs]) { answers["Case picked"] = CASES[st.ex.cs].name + " (" + CASES[st.ex.cs].year + ")"; answers["Case picks that didn't fit"] = st.caseMiss ? st.caseMiss + ": " + st.caseMissList.join(", ") : "None"; }
-    FIELDS.forEach(f => { answers["Writing: " + f.head + " (" + f.std + ")"] = String(st.ex.fx[f.k] || "").trim(); });
+    FIELDS.forEach(f => { const sd = /your/i.test(f.std) && PL[st.place] ? [...new Set((PL[st.place].q || []).map(q => q.std))].join(", ") : f.std; answers["Writing: " + f.head + " (" + sd + ")"] = String(st.ex.fx[f.k] || "").trim(); });
     st.ex.ph.forEach((r, n) => { const ph = photoOf(st.place, r); if (ph) answers["Writing: Photo label " + (n + 1)] = (st.ex.cp[n] || "").trim() + "  [photo: " + ph.cap + "]"; });
     { const E = EXPLAIN.find(e => e.id === (st.explain || {}).pick); if (E) { answers["Explain It · question (" + E.std + ")"] = E.q; answers["Writing: Explain It"] = String(st.explain.text || "").trim(); } }
     checks.forEach(c => { const w = st.wrong[c.id]; answers[c.q.std + " · " + c.where + " · " + c.q.t] = c.q.o[0] + (w ? " (after " + w + " wrong " + (w === 1 ? "try" : "tries") + ")" : " (first try)"); });

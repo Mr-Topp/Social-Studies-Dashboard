@@ -60,7 +60,7 @@
               ["2. Choose + research", "Pick a gap. Read its notes. Answer 2 \"why\" questions.", "8 min"],
               ["3. Build your report", "Photos, layout, and 3 short boxes: the gap, the proof, the fix.", "19 min"],
               ["4. Read the wall + explain", "9 more reports, 2 questions each. Then a 3–4 sentence answer.", "25 min"]],
-      startBtn: "Start my report", time: "About 60 minutes · finish by Wed 1/6",
+      startBtn: "Start my report", time: "About 60–75 minutes · finish by Wed 1/6",
       chooseH2: "Choose your gap",
       chooseP: "Which gap do you want to report on? You'll get its research file.",
       studioP: "A good Gap Report <b>proves</b> something: who's on each side of the gap, a number that shows it's real, what causes it, and a fix with an honest limit. Classmates see a number, not your name, and they answer questions from it.",
@@ -295,7 +295,7 @@
         q: [
           { std: "SS.9-12.Soc.13", kind: "Read the data", t: "Women's typical full-time pay is about 82 cents per man's dollar. What does that number show?", o: ["Women's typical pay is lower than men's", "Every woman earns less than every man", "Women work fewer hours than men each week", "Discrimination is the only cause of the gap"], why: "It's a typical (median) number, not every person." },
           { std: "SS.9-12.Soc.13", kind: "Define it", t: "Why is Hidden Figures an example of intersectionality?", o: ["They faced walls for being Black and for being women", "They faced walls only because they were women at NASA", "They faced walls only because they were Black workers", "They were treated the same as every NASA engineer"], why: "Race and gender worked together." } ],
-        backup: { std: "SS.9-12.Soc.13", kind: "Cause", t: "Which is one cause researchers give for the gender pay gap?", o: ["Time off for caregiving", "Pay set lower by law", "Women's shorter work weeks", "Fewer women in any jobs"] },
+        backup: { std: "SS.9-12.Soc.13", kind: "Cause", t: "Which is one cause researchers give for the gender pay gap?", o: ["Time off for caregiving", "Pay set lower by law", "Women being barred from most jobs", "Fewer women in any jobs"] },
         help: {
           gap: { know: ["Gender pay gap = typical pay for women vs. men", "Intersectionality (Crenshaw, 1989): race + gender + class together", "Hidden Figures: two walls at once at NASA", "It's a typical number, not every person"], ask: ["Who's on each side of your gap?", "Does more than one part of who someone is matter here?"] },
           proof: { know: ["2025: women $1,089/week vs. men $1,326 ≈ 82 cents", "2024 pregnancy deaths: 44.8 (Black women) vs. 14.2 (White women) per 100,000", "Mary Jackson needed city permission to take classes at an all-white school", "Causes: job types, caregiving, expectations, discrimination"], ask: ["Which number proves your gap?", "Which cause matters most, and why?"] },
