@@ -53,56 +53,448 @@
   // What each writing box needs, shown under the box as "💡 Use this" (Fynn 12-04: give them the information to fill it out).
   const HELP = {
  "warnings": {
-  "what": "1993: a truck bomb under the World Trade Center (6 died, over 1,000 hurt). 1998: al-Qaeda bombed U.S. embassies in Kenya and Tanzania (224 died). Why: bin Laden was angry that U.S. troops were based in Saudi Arabia.",
-  "judge": "Grade the U.S. response: Clinton fired missiles at al-Qaeda camps in Afghanistan. But the Taliban kept protecting bin Laden, and al-Qaeda attacked again in 2001.",
-  "other": "The other side: some would say a full war in 1998 would have cost many American lives, so missile strikes were the smarter, smaller choice."
+  "what": {
+   "know": [
+    "Feb. 1993: truck bomb under the World Trade Center; 6 killed, over 1,000 hurt",
+    "Aug. 1998: al-Qaeda bombed U.S. embassies in Kenya and Tanzania; 224 killed",
+    "Leader: Osama bin Laden. Anger: U.S. troops based in Saudi Arabia",
+    "The Taliban, who ruled Afghanistan, let al-Qaeda hide and train there"
+   ],
+   "ask": [
+    "What was al-Qaeda angry about, and how did that lead to attacks?",
+    "Why does it matter that both attacks came BEFORE 9/11?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "1998: Clinton fired cruise missiles at al-Qaeda camps in Afghanistan",
+    "No invasion; limited strikes",
+    "The Taliban kept protecting bin Laden",
+    "Al-Qaeda attacked again on Sept. 11, 2001"
+   ],
+   "ask": [
+    "Did the response stop al-Qaeda? What's your evidence?",
+    "What grade fits a response that was careful but didn't work? Why?"
+   ]
+  },
+  "other": {
+   "know": [
+    "A bigger war in 1998 could have cost many American lives",
+    "Americans weren't focused on al-Qaeda yet",
+    "Missile strikes avoided a long war",
+    "Critics later asked whether the warning signs were taken seriously enough"
+   ],
+   "ask": [
+    "What would someone who gives Clinton a high grade say?",
+    "How would you answer them using what happened in 2001?"
+   ]
+  }
  },
  "sept11": {
-  "what": "Sept. 11, 2001: 19 al-Qaeda terrorists took over 4 planes. They hit the Twin Towers and the Pentagon; Flight 93 crashed in Pennsylvania. Nearly 3,000 people were killed.",
-  "judge": "Grade how people responded: Flight 93 passengers fought back, and 343 firefighters died saving others. But some Americans attacked Muslims and Sikhs in hate crimes.",
-  "other": "The other side: Bush said, “The face of terror is not the true faith of Islam,” pushing back on people who blamed a whole religion for the terrorists."
+  "what": {
+   "know": [
+    "Sept. 11, 2001: 19 al-Qaeda terrorists hijacked 4 planes",
+    "2 hit the Twin Towers, 1 hit the Pentagon, Flight 93 crashed in Pennsylvania",
+    "Nearly 3,000 killed, including 343 firefighters",
+    "Flight 93 passengers fought back; it never reached Washington, D.C."
+   ],
+   "ask": [
+    "What caused the attacks, going back to the 1990s?",
+    "How did the day change how Americans felt about safety?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "Civic virtue = putting the common good ahead of yourself",
+    "Firefighters ran INTO the towers; passengers rushed the hijackers",
+    "Some Americans committed hate crimes against Muslims and Sikhs",
+    "Bush: “The face of terror is not the true faith of Islam”"
+   ],
+   "ask": [
+    "Which response deserves an A? Which deserves a failing grade? Why?",
+    "How can the same day show the best and worst of people?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Some blamed a whole religion for 19 terrorists",
+    "Bush and others pushed back against that blame",
+    "Fear after an attack can lead to unfair treatment of innocent people",
+    "Compare: Japanese Americans after Pearl Harbor (EO 9066)"
+   ],
+   "ask": [
+    "Why do people sometimes blame a whole group after an attack?",
+    "What would you say to someone who did?"
+   ]
+  }
  },
  "wars": {
-  "what": "Oct. 2001: the U.S. invaded Afghanistan because the Taliban protected al-Qaeda's leaders. 2003: the U.S. invaded Iraq; leaders said Saddam Hussein had weapons of mass destruction.",
-  "judge": "Grade the wars: the Taliban and Saddam were removed. But no large supplies of weapons were found, and the Taliban took over Afghanistan again in 2021 after almost 20 years.",
-  "other": "The other side: supporters said removing the Taliban and Saddam made the U.S. safer. Critics said the Iraq War was based on a wrong claim and cost too much."
+  "what": {
+   "know": [
+    "Oct. 2001: U.S. invaded Afghanistan; the Taliban had protected al-Qaeda",
+    "March 2003: U.S. invaded Iraq; leaders said Saddam Hussein had weapons of mass destruction",
+    "Large supplies of those weapons were never found",
+    "2021: U.S. troops left Afghanistan; the Taliban took over again"
+   ],
+   "ask": [
+    "Were the two wars started for the same reason? Explain the difference.",
+    "What changed between 2001 and 2021 in Afghanistan, and what didn't?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "The Taliban and Saddam were both removed from power",
+    "The wars lasted years; thousands of U.S. troops and many more Afghans and Iraqis died",
+    "The main reason for Iraq turned out to be wrong",
+    "The Taliban came back after almost 20 years"
+   ],
+   "ask": [
+    "Grade each war separately. Do they get the same grade? Why?",
+    "What's the strongest fact for your grade?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Supporters: removing the Taliban and Saddam made the U.S. safer",
+    "Critics: the Iraq War was based on a wrong claim and cost too much",
+    "Some say leaving Afghanistan was right; others say the exit went badly",
+    "Bin Laden was found and killed by U.S. forces in 2011"
+   ],
+   "ask": [
+    "What would someone who disagrees with your grade point to?",
+    "Which side do the 2021 events support more?"
+   ]
+  }
  },
  "patriot": {
-  "what": "Sept. 20, 2001: Bush told Congress every nation must pick a side. October 2001: the Patriot Act made it easier to collect phone and internet records. The TSA and Homeland Security were created.",
-  "judge": "Grade the response: Homeland Security helped the FBI and CIA share warnings. But the Patriot Act also collected Americans' phone and internet records.",
-  "other": "The other side: supporters said the Patriot Act helped stop attacks. Critics said it went too far into Americans' privacy and the 4th Amendment."
+  "what": {
+   "know": [
+    "Sept. 20, 2001: Bush told Congress every nation must choose: “with us, or with the terrorists”",
+    "Oct. 2001: the Patriot Act made it easier to collect phone and internet records",
+    "New: the Department of Homeland Security and the TSA (airport screening)",
+    "Goal: agencies like the FBI and CIA share warnings"
+   ],
+   "ask": [
+    "What problem were these changes trying to fix?",
+    "What does “with us or with the terrorists” mean for other countries?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "Homeland Security helped agencies share warnings",
+    "Air travel got tighter screening",
+    "The government collected more of Americans' records",
+    "4th Amendment = protection from unreasonable searches"
+   ],
+   "ask": [
+    "Did the changes make Americans safer, and what did they cost?",
+    "What grade fits a law that trades some privacy for safety? Why?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Supporters: the Patriot Act helped stop attacks",
+    "Critics: it went too far into privacy and the 4th Amendment",
+    "The debate = safety vs. freedom",
+    "The same debate shows up today with cameras, phones, and data"
+   ],
+   "ask": [
+    "How much privacy would you trade for more safety? Where's your line?",
+    "How would you answer someone on the other side?"
+   ]
+  }
  },
  "katrina": {
-  "what": "August 2005: Hurricane Katrina hit the Gulf Coast. New Orleans' levees (flood walls) broke, about 80% of the city flooded, and about 1,800 people died.",
-  "judge": "Grade the response: thousands waited days on rooftops and at the Superdome, many had no car to leave, and FEMA's leader resigned after being blamed.",
-  "other": "The other side: some said city and state leaders should have moved people out before the storm, so FEMA wasn't the only one to blame."
+  "what": {
+   "know": [
+    "Aug. 29, 2005: Hurricane Katrina hit the Gulf Coast",
+    "New Orleans' levees (flood walls) broke; about 80% of the city flooded",
+    "About 1,800 people died",
+    "Many poor families had no car to leave before the storm"
+   ],
+   "ask": [
+    "Was it the storm or the broken levees that did the most damage? Explain.",
+    "Why were poor families hit hardest?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "Thousands waited days on rooftops and at the Superdome",
+    "FEMA = the Federal Emergency Management Agency",
+    "FEMA's leader resigned after being blamed",
+    "Help eventually came from the National Guard, Coast Guard, and volunteers"
+   ],
+   "ask": [
+    "What grade does FEMA get? What's your strongest evidence?",
+    "Was the problem one agency, or the whole system?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Some blamed city and state leaders for not moving people out before the storm",
+    "Others blamed the federal government for being slow",
+    "The levees were built by the Army Corps of Engineers (federal)",
+    "Many said race and poverty shaped who got help first"
+   ],
+   "ask": [
+    "Who do YOU think deserves the most blame, and why?",
+    "What would someone who blames local leaders say?"
+   ]
+  }
  },
  "flood": {
-  "what": "June 2008: after weeks of heavy rain, the Cedar River rose to 31 feet (old record: 20). Water covered over 10 square miles of Cedar Rapids, including downtown and over 5,000 homes.",
-  "judge": "Grade the response: the city, the state, and FEMA spent years rebuilding. Cedar Rapids is still building flood walls and gates for the next big flood.",
-  "other": "The other side: some say rebuilding took too long. Others say no one could have planned for a flood 11 feet over the record."
+  "what": {
+   "know": [
+    "June 2008: weeks of heavy rain upstream",
+    "The Cedar River hit 31 feet; the old record was 20",
+    "Water covered over 10 square miles, about 14% of Cedar Rapids",
+    "Over 5,000 homes flooded, plus downtown"
+   ],
+   "ask": [
+    "Why does an 11-foot jump over the record matter so much?",
+    "Which parts of Cedar Rapids were hit, and why does that matter to people here?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "The city, the state, and FEMA all helped rebuild",
+    "Rebuilding took years",
+    "Cedar Rapids is still building flood walls and gates",
+    "FEMA helped again after the 2020 derecho"
+   ],
+   "ask": [
+    "What grade fits a response that worked but took years?",
+    "Compare it to Katrina: better, worse, or different? Why?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Some say rebuilding was too slow",
+    "Others say no one could plan for a flood that far over the record",
+    "Flood walls cost a lot of money and take years",
+    "Some families moved away for good"
+   ],
+   "ask": [
+    "Was slow rebuilding the government's fault? Explain.",
+    "What would you say to a family that moved away?"
+   ]
+  }
  },
  "recession": {
-  "what": "Banks gave risky home loans. When home prices fell in 2007–2008, people couldn't pay, big banks lost huge amounts, Lehman Brothers went broke, and millions lost jobs and homes.",
-  "judge": "Grade the response: the 2008 bailout (TARP, $700 billion) rescued banks, Obama's 2009 stimulus spent money to create jobs, and Dodd-Frank (2010) set new rules for banks.",
-  "other": "The other side: supporters said it stopped a second Great Depression. Critics said it rewarded risky banks and added to the debt; angry voters started the Tea Party."
+  "what": {
+   "know": [
+    "Banks gave risky home loans to people who might not repay",
+    "2007–2008: home prices fell; people couldn't pay",
+    "Big banks lost huge amounts; Lehman Brothers went broke (Sept. 2008)",
+    "Millions lost jobs and homes: the Great Recession"
+   ],
+   "ask": [
+    "Explain the chain from a risky loan to someone losing their job.",
+    "Why did a problem in banks spread to everyone?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "2008: bailout (TARP, $700 billion) rescued big banks",
+    "2009: Obama's stimulus spent money to create jobs",
+    "2010: Dodd-Frank set new rules for banks",
+    "The economy recovered slowly over several years"
+   ],
+   "ask": [
+    "Which response worked best? What's your evidence?",
+    "Was it fair to rescue the banks that caused the problem?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Supporters: the bailout stopped a second Great Depression",
+    "Critics: it rewarded risky banks and added to the debt",
+    "Angry voters started the Tea Party movement",
+    "Some homeowners felt the banks got more help than they did"
+   ],
+   "ask": [
+    "Why would someone be angry about the bailout even if it worked?",
+    "How would you answer them?"
+   ]
+  }
  },
  "covid": {
-  "what": "2020: COVID-19 became a pandemic. Schools and many businesses closed, and more than 1 million Americans died over the next few years.",
-  "judge": "Grade the response: the federal government sent relief checks and helped speed up vaccines. States made different rules, because the 10th Amendment leaves many powers to them.",
-  "other": "The other side: some said masks and closings saved lives. Others said closings hurt jobs, school, and freedom."
+  "what": {
+   "know": [
+    "2020: COVID-19 became a pandemic",
+    "Schools and many businesses closed",
+    "More than 1 million Americans died over the next few years",
+    "States made different rules (10th Amendment powers)"
+   ],
+   "ask": [
+    "Why did states end up with different rules?",
+    "How did COVID change school and work?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "Federal: relief checks to families, help to businesses",
+    "Federal: helped speed up vaccines (2020)",
+    "States: different rules on masks, closings, reopening",
+    "Iowa never issued a full stay-at-home order"
+   ],
+   "ask": [
+    "Which response deserves the best grade? The worst?",
+    "Is it a strength or a weakness that states made different rules?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Some said closings and masks saved lives",
+    "Others said closings hurt jobs, school, and freedom",
+    "Kids fell behind in school during closings",
+    "The debate = public health vs. jobs, school, and freedom"
+   ],
+   "ask": [
+    "What would someone who disagrees with your grade say?",
+    "Is there a fair way to balance safety and freedom in a pandemic?"
+   ]
+  }
  },
  "ada": {
-  "what": "People with disabilities were shut out of buildings, buses, and jobs. Activists held a 26-day sit-in in 1977 and the Capitol Crawl in March 1990. The ADA became law in July 1990.",
-  "judge": "Grade the activists or Congress: Iowa's Senator Tom Harkin led the ADA, President George H.W. Bush signed it, and it banned discrimination at work and in public places.",
-  "other": "The other side: some business owners worried about the cost of ramps, lifts, and other changes. Supporters said equal access is a civil right."
+  "what": {
+   "know": [
+    "People with disabilities were shut out of buildings, buses, and jobs",
+    "1977: a 26-day sit-in in a federal building in San Francisco",
+    "March 1990: the Capitol Crawl, activists crawling up the Capitol steps",
+    "July 26, 1990: President George H.W. Bush signed the ADA"
+   ],
+   "ask": [
+    "Why did activists choose protests people could SEE?",
+    "What problem was the ADA trying to fix?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "Iowa's Senator Tom Harkin led the ADA in Congress",
+    "The ADA bans discrimination at work and in public places",
+    "Ramps, elevators, and accessible buses became required",
+    "Civic virtue = working for the common good"
+   ],
+   "ask": [
+    "Who deserves the most credit: activists, Harkin, or the President? Grade one.",
+    "What changed in everyday life because of the ADA?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Some businesses worried about the cost of changes",
+    "Supporters said equal access is a civil right",
+    "Changes still aren't finished everywhere",
+    "Compare: other civil rights laws (1964 Civil Rights Act)"
+   ],
+   "ask": [
+    "Is cost a fair reason to delay equal access? Explain.",
+    "How is this movement like other civil rights movements?"
+   ]
+  }
  },
  "marriage": {
-  "what": "2009: the Iowa Supreme Court ruled 7–0 in Varnum v. Brien that same-sex couples could marry; Iowa was the third state. 2015: Obergefell v. Hodges made every state allow it.",
-  "judge": "Grade the Iowa court or the voters: in 2010, Iowa voters removed three of the justices in a retention election.",
-  "other": "The other side: critics said voters, not judges, should decide. Supporters said courts must protect rights even when a ruling is unpopular."
+  "what": {
+   "know": [
+    "2009: Iowa Supreme Court, Varnum v. Brien, 7–0: same-sex couples can marry",
+    "Iowa was the third state",
+    "2010: Iowa voters removed three of those justices in a retention vote",
+    "2015: Obergefell v. Hodges made every state allow same-sex marriage"
+   ],
+   "ask": [
+    "Why did Iowa matter in the national story?",
+    "How did Iowa voters respond, and why?"
+   ]
+  },
+  "judge": {
+   "know": [
+    "Courts protect rights under a constitution",
+    "Iowa judges face yes/no retention votes",
+    "Reactionary movement = pushing back against a change",
+    "The U.S. Supreme Court settled it nationwide 6 years later"
+   ],
+   "ask": [
+    "Grade the Iowa court OR the voters. What's your evidence?",
+    "Should judges decide this, or voters? Why?"
+   ]
+  },
+  "other": {
+   "know": [
+    "Critics: voters, not judges, should decide big questions",
+    "Supporters: courts must protect rights even when unpopular",
+    "Both sides care about who gets to decide",
+    "The question of judges vs. voters comes up in many cases"
+   ],
+   "ask": [
+    "What would someone who disagrees with your grade say?",
+    "How would you answer them?"
+   ]
+  }
  }
 };
+  // More photos (Fynn 12-07: more picture options). Real Wikimedia Commons files.
+  const MORE_PHOTOS = {
+ "sept11": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/FEMA_-_3969_-_Photograph_by_Andrea_Booher_taken_on_09-19-2001_in_New_York.jpg?width=1280",
+   "cap": "Rescue workers at Ground Zero, Sept. 19, 2001 (FEMA photo by Andrea Booher)"
+  },
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bush_Ground_Zero.jpg?width=1280",
+   "cap": "President Bush speaks to rescue workers at Ground Zero, Sept. 2001"
+  }
+ ],
+ "katrina": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Superdome_shelter.jpg?width=1280",
+   "cap": "People sheltering in the Louisiana Superdome during Hurricane Katrina, 2005"
+  },
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hurricane_Katrina_survivors_in_Houston_Astrodome.jpg?width=1280",
+   "cap": "Katrina survivors sheltering in the Houston Astrodome, 2005"
+  }
+ ],
+ "wars": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/U.S._Army_soldiers_in_Baghdad%2C_Iraq%2C_in_April_2003.jpg?width=1280",
+   "cap": "U.S. Army soldiers in Baghdad, Iraq, April 2003"
+  },
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/SaddamStatue.jpg?width=1280",
+   "cap": "A statue of Saddam Hussein pulled down in Baghdad, April 9, 2003"
+  }
+ ],
+ "recession": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lehman_Brothers-NYC-20080915.jpg?width=1280",
+   "cap": "Lehman Brothers headquarters in New York the day it went broke, Sept. 15, 2008"
+  }
+ ],
+ "covid": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pfizer-BioNTech_COVID-19_vaccine_%282020%29_A.jpg?width=1280",
+   "cap": "A vial of the Pfizer-BioNTech COVID-19 vaccine, 2020"
+  }
+ ],
+ "marriage": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/SCOTUS_Marriage_Equality_2015_%28Obergefell_v._Hodges%29_-_26_June_2015.jpg?width=1280",
+   "cap": "Crowds outside the Supreme Court the day of Obergefell v. Hodges, June 26, 2015"
+  },
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jim_Obergefell.jpg?width=1280",
+   "cap": "Jim Obergefell, whose name is on the 2015 Supreme Court case"
+  }
+ ],
+ "patriot": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Senate_in_session.jpg?width=1280",
+   "cap": "The U.S. Senate, which passed the Patriot Act in October 2001"
+  }
+ ]
+};
+  Object.keys(MORE_PHOTOS).forEach(k => { PL[k].photos = PL[k].photos.concat(MORE_PHOTOS[k]); });
   Object.keys(Q).forEach(k => { PL[k].q = Q[k].q; PL[k].backup = Q[k].backup; PL[k].help = HELP[k]; });
 
   const CUR = {
