@@ -387,4 +387,19 @@
     },
     links: {}
   };
+
+  // Fynn 12-07: "add more images to choose from". Real Commons photos (file names from Commons search).
+  const MORE = {
+    container: [["Ideal_X.jpg", "The Ideal-X, the first container ship, 1956"], ["Cranes_at_Oakland's_container_terminal.jpg", "Container cranes at the Port of Oakland, California"]],
+    chinashock: [["Shenzhen_Skyline_from_Nanshan.jpg", "Shenzhen, China, one of the factory cities that grew as China opened to trade"]],
+    ranaplaza: [["Garment_factory_in_Bangladesh_Women_working.jpg", "Women sewing in a garment factory in Bangladesh"], ["Bangladeshi_women_sewing_clothes.jpg", "Bangladeshi women sewing clothes"]],
+    un: [["UN_General_Assembly_hall.jpg", "The UN General Assembly hall, where every member country gets one vote"]],
+    euexit: [["European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg", "The European Parliament in Strasbourg, France"], ["United_Kingdom_EU_referendum_2016_area_results_2-tone.svg", "Map of the 2016 Brexit vote by area: Leave vs. Remain"]],
+    tradewar: [["Container_ship_NYK_Themis_at_the_Port_of_Los_Angeles.jpg", "A container ship bringing imports into the Port of Los Angeles"]],
+    kpop: [["180524_BTS_at_a_press_conference_for_Love_Yourself_Tear_(1).png", "BTS at a press conference, May 2018"], ["Cosplayers_of_Hatsune_Miku_and_Kaito_at_Anime_Expo_20110702.jpg", "Fans in costume at Anime Expo in Los Angeles, 2011"]],
+    glocal: [["Bad_Bunny_concierto_Ecuador.jpg", "Bad Bunny performing in Ecuador"], ["Shooting_a_nollywood_movie_in_Awka.jpg", "Shooting a Nollywood movie in Awka, Nigeria"]],
+    rise: [["RIAN_archive_58833_Withdrawal_of_Soviet_troops_from_Afghanistan.jpg", "Soviet troops pull out of Afghanistan (1988–89)"], ["Afghan_mujahideen.jpg", "Afghan mujahideen, the fighters who battled the Soviets"]],
+    fight: [["TSA_Security_Checkpoint_at_Airport.jpg", "A TSA security checkpoint at a U.S. airport"]]
+  };
+  Object.keys(MORE).forEach(k => MORE[k].forEach(([n, cap]) => window.EXHIBIT.places[k].photos.push({ src: F(n), cap })));
 })();

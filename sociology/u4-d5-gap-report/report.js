@@ -382,4 +382,16 @@
     },
     links: {}
   };
+
+  // Fynn 12-07: "add more images to choose from". Real Commons photos (file names from Commons search).
+  const MORE = {
+    layers: [["Grand_Dining_Saloon_Titanic.jpg", "The Titanic's first-class dining saloon"], ["Titanic_survivors_on_the_Carpathia,_1912.jpg", "Titanic survivors aboard the rescue ship Carpathia, 1912"]],
+    global: [["BlackMarble20161km.jpg", "Earth at night, 2016 (NASA). Lights show where electricity and wealth are."], ["Black_Marble_-_Africa,_Europe,_and_the_Middle_East_(8247962102).jpg", "Africa, Europe, and the Middle East at night (NASA)"], ["Mina_de_Mutanda_na_República_Democrática_do_Congo.jpg", "The Mutanda mine in DR Congo"]],
+    katrina: [["Katrina-new-orleans-flooding3-2005.jpg", "Flooded New Orleans after Hurricane Katrina, 2005"], ["Katrina_NOLA_levee_break_FEMA.jpg", "A broken levee in New Orleans after Katrina (FEMA photo)"]],
+    paygap: [["NASA_human_computers_-_l_to_r_Christine_Darden_-_Katherine_Johnson_-_Janet_Stephens_-_Katherine_Smith_-_Sharon_Stack.jpg", "NASA mathematicians, including Katherine Johnson (second from left)"], ["Mary_Jackson_working_2.jpg", "Mary Jackson at work at NASA"]],
+    conflict: [["Warrior_Met_Coal_protesters.jpg", "Union coal miners on strike protest against Warrior Met Coal in Alabama"]],
+    movements: [["Woman_Suffrage_Procession_1913_opening.jpg", "The Woman Suffrage Procession in Washington, D.C., March 3, 1913"], ["President_George_H._W._Bush_signs_into_law_the_Americans_with_Disabilities_Act_of_1990.jpg", "President George H. W. Bush signs the ADA, July 26, 1990"]],
+    policy: [["FDR-SSA-August-14-1935.jpg", "President Franklin Roosevelt signs the Social Security Act, Aug. 14, 1935"]]
+  };
+  Object.keys(MORE).forEach(k => MORE[k].forEach(([n, cap]) => window.EXHIBIT.places[k].photos.push({ src: F(n), cap })));
 })();
