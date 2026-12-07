@@ -55,10 +55,10 @@
   "q": {
    "t": "Which one is an example of checks and balances?",
    "o": [
-    "The Senate rejects the President's pick for the Supreme Court",
-    "Iowa sets its own age for a driver's license",
-    "Voters in Marion elect a new mayor",
-    "A city council passes a new curfew"
+    "The Senate rejects the President's Supreme Court pick",
+    "Iowa sets its own age for getting a driver's license",
+    "Voters in Marion elect a new mayor for their city",
+    "A city council passes a new nighttime curfew for teens"
    ],
    "why": "One branch (the Senate) blocked another (the President)."
   }
@@ -78,7 +78,7 @@
    "o": [
     "Congress, by passing a spending law",
     "The Supreme Court, by hearing a case",
-    "The Cabinet, by taking a vote",
+    "The Cabinet, by taking a group vote",
     "The states, by a two-thirds vote"
    ],
    "why": "That's the power of the purse."
@@ -97,10 +97,10 @@
   "q": {
    "t": "Which can a President do ALONE, with no vote from Congress?",
    "o": [
-    "Sign an executive order telling agencies what to do",
-    "Declare war on another country",
-    "Spend money Congress never approved",
-    "Approve a treaty with another country"
+    "Sign an executive order to direct agencies",
+    "Declare war on a country that attacked an ally",
+    "Spend tax money that Congress never approved",
+    "Approve a trade treaty with another country"
    ],
    "why": "Executive orders don't need a vote. War, money, and treaties need Congress."
   }
@@ -118,10 +118,10 @@
   "q": {
    "t": "A court rules that a law is unconstitutional. What happens to the law?",
    "o": [
-    "It can't be enforced anymore",
+    "It can't be enforced by the government anymore",
     "It goes back to the President to sign again",
     "It stays, but people can choose to ignore it",
-    "It goes to the voters in the next election"
+    "It goes to the voters to decide in the next election"
    ],
    "why": "That's what judicial review does."
   }
@@ -140,9 +140,9 @@
    "t": "Iowa and the national government BOTH do this. Which power is concurrent?",
    "o": [
     "Collecting taxes",
-    "Printing money",
-    "Running Iowa's schools",
-    "Making treaties"
+    "Printing U.S. money",
+    "Running Iowa schools",
+    "Signing treaties"
    ],
    "why": "Concurrent = shared. Both collect taxes."
   }
@@ -161,7 +161,7 @@
    "t": "How does an Iowa Supreme Court justice keep the job?",
    "o": [
     "Voters vote yes in a retention election",
-    "They win a race against another lawyer",
+    "They win an election against another lawyer",
     "The President re-appoints them every 4 years",
     "The General Assembly votes on them each January"
    ],
@@ -280,9 +280,9 @@
         wait: ["Two-thirds of the House is 290 of 435 members. Two-thirds of the Senate is 67 of 100."],
         extraWords: "veto override president congress two-thirds bill law",
         help: {"brk": {"know": ["Veto = the President rejects a bill and sends it back with written objections (Article I, Section 7)", "Override = two-thirds of the House (290 of 435) AND two-thirds of the Senate (67 of 100) vote yes again → it becomes law anyway", "Pocket veto = Congress goes home, President doesn't sign within 10 days → the bill dies, and there's no chance to override", "Who's checking whom: Congress (legislative) checks the President (executive)"], "ask": ["With no override, who gets the final word on every law: 535 elected lawmakers or 1 person?", "What kind of law might a President block for good if nobody could beat a veto?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["The President is the only official elected by the whole country, so some say his no should be hard to beat", "Overrides are rare: about 112 out of about 2,600 vetoes", "Two-thirds is a very high bar, on purpose: it takes members of both parties", "Even when it isn't used, the THREAT of an override pushes Presidents to bargain"], "ask": ["If overrides almost never happen, does the check still matter? Why or why not?", "What would you say back to someone who thinks the President should always get the last word?"]}},
-        backup: { std: "SS.9-12.Gov.4", kind: "Do the math", t: "A President vetoes a bill. To override, 60 senators and 300 House members vote yes. What happens?", o: ["The veto stands, because the Senate needed 67", "The bill becomes law, because both houses had a majority", "The bill goes back to the President for a second try", "The Supreme Court decides because the vote was split"] },
+        backup: { std: "SS.9-12.Gov.4", kind: "Do the math", t: "A President vetoes a bill. To override, 60 senators and 300 House members vote yes. What happens?", o: ["The veto stands, because the Senate needed 67 votes", "The bill becomes law, because both houses had a majority", "The bill goes back to the President for a second try", "The Supreme Court decides because the vote was split"] },
         q: [
-          { std: "SS.9-12.Gov.4", kind: "What if?", t: "Pretend the override is gone. 80 senators and 400 House members pass a bill. The President vetoes it. What happens?", o: ["The bill is dead, even though most of Congress wanted it", "The bill becomes law because most of Congress voted yes", "The Supreme Court decides if the bill becomes law", "The bill goes to the 50 states for a vote"], why: "With no override, one person's veto beats 480 lawmakers." },
+          { std: "SS.9-12.Gov.4", kind: "What if?", t: "Pretend the override is gone. 80 senators and 400 House members pass a bill. The President vetoes it. What happens?", o: ["The bill dies, even though most of Congress wanted it", "The Vice President can sign the bill into law instead", "The Supreme Court votes on whether the bill becomes law", "The bill goes to the 50 states for a final yes-or-no vote"], why: "With no override, one person's veto beats 480 lawmakers." },
           { std: "SS.9-12.Gov.4", kind: "Read the numbers", t: "Only 112 of about 2,600 vetoes were ever overridden. What does that tell you about this check?", o: ["Two-thirds of both houses is very hard to reach", "Most Presidents have never vetoed a single bill", "Congress overrides almost every veto it dislikes", "Courts throw out most vetoes before Congress votes"], why: "The bar is high on purpose: a veto stands unless Congress strongly agrees." }
         ]
       },
@@ -305,10 +305,10 @@
         wait: ["In 2026, the Department of Homeland Security alone shut down for a record 76 days."],
         extraWords: "spend spending money purse appropriation shutdown congress president treasury",
         help: {"brk": {"know": ["Power of the purse = no money leaves the Treasury unless Congress passes a spending law (an appropriation)", "The President can ASK for money (a budget), but only Congress can approve it", "No deal on spending → parts of government run out of money → shutdown", "Madison, Federalist No. 58: the purse is the people's “most complete and effectual weapon”"], "ask": ["If the President could spend tax money with no vote, what could he pay for that Congress said no to?", "Why would Madison call money a weapon? Whose weapon is it, and who is it aimed at?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["Shutdowns close offices and parks; many federal workers go without pay until it ends", "2025: 43 days, the longest full shutdown ever", "Some say money fights hurt regular Americans more than the politicians fighting", "Others say saying no to money is how Congress stops plans it thinks are wrong"], "ask": ["Who gets hurt most in a shutdown: politicians or regular people? Does that make the check bad?", "What's a better way to settle money fights than a shutdown, if there is one?"]}},
-        backup: { std: "SS.9-12.Gov.6", kind: "What happens next?", t: "The deadline passes and Congress and the President still haven't agreed on a spending law. What happens?", o: ["Parts of the government run out of money and close", "The President keeps spending money without a vote", "The Supreme Court writes the budget for them", "The 50 states pay the federal government's bills"] },
+        backup: { std: "SS.9-12.Gov.6", kind: "What happens next?", t: "The deadline passes and Congress and the President still haven't agreed on a spending law. What happens?", o: ["Parts of the government run out of money and close", "The President keeps spending money without a vote", "The Supreme Court writes a budget for the government", "The 50 states pay the federal government's bills"] },
         q: [
-          { std: "SS.9-12.Gov.6", kind: "What if?", t: "A President wants a new military base. Congress refuses to pay for it. Under the Constitution, what can the President do?", o: ["Nothing, until Congress passes a law to spend the money", "Sign an executive order that pays for the base", "Take the money straight out of the Treasury", "Ask the Supreme Court to order the payment"], why: "No money leaves the Treasury without a law from Congress." },
-          { std: "SS.9-12.Gov.4", kind: "Why it matters", t: "Why would Madison call control of money a “weapon”?", o: ["Congress can stop a plan just by refusing to fund it", "Congress can use money to arrest officials", "Money lets Congress strike down court rulings", "The President hands out money to win votes"], why: "No funding means the plan can't happen. That's real power." }
+          { std: "SS.9-12.Gov.6", kind: "What if?", t: "A President wants a new military base. Congress refuses to pay for it. Under the Constitution, what can the President do?", o: ["Nothing until Congress passes a spending law", "Sign an executive order that pays for the base", "Take the money straight out of the U.S. Treasury", "Ask the Supreme Court to order Congress to pay"], why: "No money leaves the Treasury without a law from Congress." },
+          { std: "SS.9-12.Gov.4", kind: "Why it matters", t: "Why would Madison call control of money a “weapon”?", o: ["Congress can stop a plan by refusing to fund it", "Congress can use money to overturn court rulings", "The President can use money to punish Congress", "Congress can use money to remove a President"], why: "No funding means the plan can't happen. That's real power." }
         ]
       },
       impeach: {
@@ -330,10 +330,10 @@
         wait: ["In 1868, 35 senators voted to remove Andrew Johnson. Removal needed 36. He stayed by one vote."],
         extraWords: "impeach impeachment senate trial remove removal house president",
         help: {"brk": {"know": ["Impeach = the House formally CHARGES an official with serious wrongdoing (simple majority)", "Then the Senate holds a trial; removal takes two-thirds (67 of 100)", "Works on Presidents AND federal judges (8 judges have been removed)", "Who's checking whom: Congress checks the President and the courts"], "ask": ["If no one could remove a President until the next election, what could a President get away with for up to 4 years?", "Why split it: the House charges, but the Senate decides?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["Three Presidents impeached: Johnson 1868, Clinton 1998, Trump 2019 + 2021; none removed", "The party that controls the House decides whether to charge", "Critics: it can turn into a political weapon against a President the other party dislikes", "Supporters: even without removal, the trial puts the evidence in front of the public"], "ask": ["If no President was ever removed, does impeachment still check anything?", "How could you tell a fair impeachment from a political one?"]}},
-        backup: { std: "SS.9-12.Gov.4", kind: "Do the math", t: "After an impeachment, the Senate votes 60–40 to remove the President. What happens?", o: ["The President stays, because removal needs 67 votes", "The President is removed, because most senators said yes", "The House has to vote one more time first", "The Vice President breaks the tie and decides"] },
+        backup: { std: "SS.9-12.Gov.4", kind: "Do the math", t: "After an impeachment, the Senate votes 60–40 to remove the President. What happens?", o: ["The President stays, because removal needs 67 votes", "The President is removed, because most senators said yes", "The House has to vote one more time before removal", "The Vice President breaks the tie and makes the call"] },
         q: [
-          { std: "SS.9-12.Gov.4", kind: "What happens next?", t: "The House votes 230–200 to impeach a President. What happens next?", o: ["The Senate holds a trial to decide on removal", "The President is removed from office that day", "The Supreme Court holds the trial instead", "Voters decide in a special election"], why: "The House charges. The Senate decides." },
-          { std: "SS.9-12.Gov.4", kind: "Read the evidence", t: "Three Presidents were impeached and none was removed. What does that show about this check?", o: ["Removal needs two-thirds of the Senate, which is very hard to get", "Impeachment is only a warning and can't remove anyone", "The House has never actually voted to impeach anyone", "Courts overturned each removal vote afterward"], why: "The check exists, but the bar for removal is set very high." }
+          { std: "SS.9-12.Gov.4", kind: "What happens next?", t: "The House votes 230–200 to impeach a President. What happens next?", o: ["The Senate holds a trial to decide on removal", "The President is removed from office that same day", "The Supreme Court holds the trial to decide", "Voters decide in a special national election"], why: "The House charges. The Senate decides." },
+          { std: "SS.9-12.Gov.4", kind: "Read the evidence", t: "Three Presidents were impeached and none was removed. What does that show about this check?", o: ["Removal takes two-thirds of the Senate, a high bar", "Impeachment is only a warning and can't remove anyone", "The House has never actually voted to impeach anyone", "Courts overturned each Senate removal vote afterward"], why: "The check exists, but the bar for removal is set very high." }
         ]
       },
       confirm: {
@@ -354,7 +354,7 @@
         wait: ["After Bork lost, Reagan picked Anthony Kennedy. The Senate confirmed him 97–0."],
         extraWords: "senate confirm confirmation judge judges supreme court president pick life",
         help: {"brk": {"know": ["The President NOMINATES federal judges and Cabinet members; the Senate must CONFIRM (majority vote)", "Federal judges serve “during good behavior”, which can mean for life", "The Senate Judiciary Committee holds hearings and questions the nominee first", "Treaties need two-thirds of the Senate too"], "ask": ["If a President picked judges alone, how long would those picks shape the country?", "Why does a check BEFORE a lifetime job matter more than a check after?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["Confirmation fights can leave seats empty for months", "Critics: hearings turn into political shows instead of judging the person", "Supporters: a job for life deserves the toughest check", "The Senate is elected, so it gives voters an indirect say in who becomes a judge"], "ask": ["Is it fair for the Senate to reject a pick because of the judge's views, or only for being unqualified?", "What would happen to the Court if seats stayed empty for a long time?"]}},
-        backup: { std: "SS.9-12.Gov.7", kind: "What happens next?", t: "The Senate votes 45–55 on a President's Supreme Court pick. What happens?", o: ["The pick is rejected, and the President must choose someone else", "The pick joins the Court, because the President chose them", "The House of Representatives votes next to break it", "The pick serves one year on the Court as a test"] },
+        backup: { std: "SS.9-12.Gov.7", kind: "What happens next?", t: "The Senate votes 45–55 on a President's Supreme Court pick. What happens?", o: ["The pick is rejected, so the President must pick again", "The pick joins the Court, since the President chose them", "The House of Representatives votes next to break it", "The pick serves one year on the Court as a trial run"] },
         q: [
           { std: "SS.9-12.Gov.7", kind: "What if?", t: "With no Senate confirmation, what could a President do when a Supreme Court seat opens?", o: ["Put anyone there for life, and no one could say no", "Nothing, because voters elect Supreme Court justices", "Only pick someone the House of Representatives approves", "Pick a justice who serves until the next election"], why: "The Senate vote is the only check before a lifetime job starts." },
           { std: "SS.9-12.Gov.4", kind: "Why it matters", t: "Why does a check BEFORE a judge starts matter so much?", o: ["Judges serve for life, so a bad pick is hard to undo", "Judges can be fired any time by the President", "Judges only serve until the next President takes over", "The Senate can overturn a judge's rulings later"], why: "Life terms mean the Senate vote is the main moment to say no." }
@@ -381,10 +381,10 @@
         wait: ["The Chief Justice who wrote the ruling against Nixon, Warren Burger, was picked by Nixon himself."],
         extraWords: "court courts supreme nixon tapes watergate truman steel president judicial review ruled",
         help: {"brk": {"know": ["Judicial review = courts can rule that a President's action breaks the Constitution", "Courts can ORDER a President to follow the law, like handing over evidence", "Executive privilege = a President's right to keep some talks secret, but it's not unlimited", "The President carries out laws; he doesn't make them (steel mill case, 1952)"], "ask": ["If courts could never give a President an order, who could stop him from hiding evidence of a crime?", "What's the difference between a President carrying out a law and making one?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["Nixon's side: a President needs private advice to do the job, and courts shouldn't boss the President around", "The Court agreed privilege is real, but said a criminal trial's need for evidence comes first", "Truman's side: in a war emergency, the President has to act fast to keep steel flowing", "Trump v. U.S. (2024): Presidents have immunity for official acts, but “not above the law”"], "ask": ["When should a President be allowed to keep secrets? When shouldn't he?", "Does an emergency like a war give a President more power? Who should decide?"]}},
-        backup: { std: "SS.9-12.Gov.8", kind: "Apply it", t: "A President refuses a court order to hand over evidence for a criminal trial. Using U.S. v. Nixon, who wins?", o: ["The court, because evidence in a criminal case beats a general need for secrecy", "The President, because courts can never give a President orders", "The President, because executive privilege always wins", "Neither one, because only Congress can settle it"] },
+        backup: { std: "SS.9-12.Gov.8", kind: "Apply it", t: "A President refuses a court order to hand over evidence for a criminal trial. Using U.S. v. Nixon, who wins?", o: ["The court, because a criminal trial needs the evidence", "The President, because courts can't give Presidents orders", "The President, because executive privilege always wins", "Neither one, because only Congress can settle this fight"] },
         q: [
-          { std: "SS.9-12.Gov.8", kind: "What if?", t: "Pretend courts could never give orders to a President. What most likely happens in 1974?", o: ["Nixon keeps the tapes, and the cover-up stays hidden", "Congress has to hand over the tapes instead", "The FBI forces Nixon to give up the tapes", "Nothing changes, because Nixon resigns anyway"], why: "The tapes were the proof. Without the Court's order, Nixon could keep them." },
-          { std: "SS.9-12.Gov.7", kind: "Apply it", t: "Truman said a war emergency let him take over the steel mills. Why did the Court say no?", o: ["Making rules like that is Congress's job, not the President's", "Presidents are never allowed to act during a war", "Steel mills are owned and run by the states", "The Court ruled that the Korean War was illegal"], why: "The President carries out laws. He doesn't make them, even in a war." }
+          { std: "SS.9-12.Gov.8", kind: "What if?", t: "Pretend courts could never give orders to a President. What most likely happens in 1974?", o: ["Nixon keeps the tapes, and the cover-up stays hidden", "A state court orders Nixon to hand over the tapes", "The Vice President orders Nixon to hand over the tapes", "Nothing changes, because Nixon would resign anyway"], why: "The tapes were the proof. Without the Court's order, Nixon could keep them." },
+          { std: "SS.9-12.Gov.7", kind: "Apply it", t: "Truman said a war emergency let him take over the steel mills. Why did the Court say no?", o: ["Making laws is Congress's job, not the President's", "Presidents are never allowed to act alone during a war", "Steel mills are under the control of the states", "The Court ruled that the Korean War was illegal"], why: "The President carries out laws. He doesn't make them, even in a war." }
         ]
       },
       review: {
@@ -408,10 +408,10 @@
         wait: ["Lopez was a high school senior in San Antonio, Texas, when he brought a hidden handgun to school in 1992."],
         extraWords: "court courts supreme judicial review strike struck law laws congress constitution marbury lopez",
         help: {"brk": {"know": ["Judicial review = courts can strike down a law that breaks the Constitution, so it can't be enforced", "Started with Marbury v. Madison (1803); Marshall: courts “say what the law is”", "Congress only has the powers the Constitution lists (like regulating trade between states)", "Courts also review state and school rules (Brown, Tinker)"], "ask": ["If no court could throw out a law, what could stop Congress from passing one that breaks your rights?", "Why might the framers want unelected judges, not voters, to make this call?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["Judges aren't elected, but Congress is, so some say judges shouldn't overrule the people's lawmakers", "In Lopez (5–4), the dissent said gun violence hurts learning and the economy, so Congress should be able to act", "Courts don't always strike laws down: TikTok (9–0) and Raich upheld Congress", "Close votes (5–4) show judges disagree about how far Congress's power goes"], "ask": ["Should 9 unelected judges be able to cancel a law passed by 535 elected lawmakers? Why?", "What does a 5–4 vote tell you about how settled a question is?"]}},
-        backup: { std: "SS.9-12.Gov.8", kind: "Apply it", t: "Lawmakers pass a law banning newspapers from criticizing the governor. Someone sues. What can a court do?", o: ["Rule it unconstitutional, so it can't be enforced", "Nothing, because only lawmakers can change a law", "Rewrite the law so that it is fair to newspapers", "Arrest the lawmakers who voted for the law"] },
+        backup: { std: "SS.9-12.Gov.8", kind: "Apply it", t: "Lawmakers pass a law banning newspapers from criticizing the governor. Someone sues. What can a court do?", o: ["Rule it unconstitutional, so it can't be enforced", "Nothing, because only lawmakers can change their law", "Rewrite the law so that it is fair to newspapers", "Send the law to the voters for a yes-or-no vote"] },
         q: [
-          { std: "SS.9-12.Gov.8", kind: "What if?", t: "Congress passes a law the Constitution doesn't allow. Without judicial review, who could stop it?", o: ["No court could; the law stays unless Congress changes it", "The Supreme Court would strike it down anyway", "Each state would vote on whether to keep it", "The Vice President would cancel it in the Senate"], why: "Judicial review is the only way a court can throw out a law." },
-          { std: "SS.9-12.Gov.6", kind: "Apply it", t: "In Lopez, why did it matter that the Court said a gun at school is NOT trade?", o: ["Congress can only use the powers the Constitution gives it", "No government is allowed to make any gun laws", "Only the President can make laws about schools", "The President had already vetoed the law"], why: "Congress used its trade power. If it's not trade, Congress had no power to pass it." }
+          { std: "SS.9-12.Gov.8", kind: "What if?", t: "Congress passes a law the Constitution doesn't allow. Without judicial review, who could stop it?", o: ["No court could; it stays until Congress changes it", "The Supreme Court would still strike it down anyway", "Each state would hold a vote on whether to keep it", "The Vice President would cancel it in the Senate"], why: "Judicial review is the only way a court can throw out a law." },
+          { std: "SS.9-12.Gov.6", kind: "Apply it", t: "In Lopez, why did it matter that the Court said a gun at school is NOT trade?", o: ["Congress only has the powers the Constitution lists", "No government in the U.S. is allowed to make gun laws", "Only the President can make laws about public schools", "The President had already vetoed the school gun law"], why: "Congress used its trade power. If it's not trade, Congress had no power to pass it." }
         ]
       },
       retention: {
@@ -432,10 +432,10 @@
         wait: ["Voters almost always vote yes to keep Iowa judges. 2010 was the first time Iowa voters removed Supreme Court justices."],
         extraWords: "iowa voters vote judge judges justices retention supreme court remove varnum",
         help: {"brk": {"know": ["Iowa uses merit selection: a commission of 17 Iowans sends the governor 3 names; the governor must pick one", "After at least a year, the judge faces a retention vote: yes or no, no opponent", "More than half vote no → the judge loses the seat", "Federal judges never face this; they can serve for life"], "ask": ["Without retention votes, how could Iowa voters check a judge they think went too far?", "Is a yes/no vote with no opponent a strong check or a weak one? Why?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["2009: Varnum v. Brien, 7–0. 2010: about 54–55% voted no, and 3 justices lost their seats", "No side: judges must be accountable (answerable) to the people", "Yes side: judges shouldn't lose their jobs over one unpopular ruling", "Worry: judges might rule by what's popular instead of by the law"], "ask": ["Should a judge be able to lose the job for one ruling? Explain.", "What's the danger of judges who are afraid of voters? What's the danger of judges who answer to no one?"]}},
-        backup: { std: "SS.9-12.Gov.18", kind: "What happens next?", t: "An Iowa Supreme Court justice is on the retention ballot, and 52% of voters mark no. What happens?", o: ["The justice loses the seat, and a new justice is picked by merit selection", "The justice stays, because no one ran against them", "The justice and the top challenger go to a runoff", "Iowa lawmakers vote on whether the justice stays"] },
+        backup: { std: "SS.9-12.Gov.18", kind: "What happens next?", t: "An Iowa Supreme Court justice is on the retention ballot, and 52% of voters mark no. What happens?", o: ["The justice loses the seat, and a new one is picked", "The justice stays, because no one ran against them", "The justice and the top challenger go to a runoff", "Iowa lawmakers then vote on whether the justice stays"] },
         q: [
-          { std: "SS.9-12.Gov.18", kind: "What if?", t: "If Iowa had no retention votes, how could voters check an Iowa Supreme Court justice?", o: ["They'd have no direct way to remove the justice", "They'd elect a new justice in a two-person race", "They'd ask the President to remove the justice", "They'd vote out the governor who picked the justice"], why: "The retention vote is voters' own direct check on Iowa judges." },
-          { std: "SS.9-12.Gov.4", kind: "See both sides", t: "In 2010, the yes side said judges shouldn't lose their jobs over one ruling. What were they worried about?", o: ["Judges might rule by what's popular instead of by the law", "Judges would start getting paid much more money", "Voters would have to pick judges in big campaigns", "The governor would lose the power to pick judges"], why: "That's the tradeoff: judges who answer to voters might fear unpopular rulings." }
+          { std: "SS.9-12.Gov.18", kind: "What if?", t: "If Iowa had no retention votes, how could voters check an Iowa Supreme Court justice?", o: ["They'd have no direct way to remove a justice", "They'd elect a new justice in a two-person race", "They'd ask the President to remove the justice", "They'd vote out the governor who picked the justice"], why: "The retention vote is voters' own direct check on Iowa judges." },
+          { std: "SS.9-12.Gov.4", kind: "See both sides", t: "In 2010, the yes side said judges shouldn't lose their jobs over one ruling. What were they worried about?", o: ["Judges might rule by what's popular, not by the law", "Judges would start getting paid a lot more money", "Voters would have to pick judges in big, costly campaigns", "The governor would lose the power to pick judges"], why: "That's the tradeoff: judges who answer to voters might fear unpopular rulings." }
         ]
       },
       itemveto: {
@@ -459,7 +459,7 @@
         backup: { std: "SS.9-12.Gov.18", kind: "What happens next?", t: "Iowa's governor item-vetoes a road project. Lawmakers want it back. What can they do?", o: ["Override it with two-thirds of each chamber", "Ask the President to cancel the item veto", "Pass it again with a simple majority the next day", "Nothing, because item vetoes can't be overridden"] },
         q: [
           { std: "SS.9-12.Gov.18", kind: "Apply it", t: "Iowa lawmakers pass a budget with 20 items. The governor likes 19. What can Iowa's governor do that the President can't?", o: ["Cross out the one item and sign the other 19", "Rewrite that item and sign the new version", "Send that one item to the Iowa Supreme Court", "Move that item's money to a different program"], why: "The item veto cuts a part. It can't rewrite or move money." },
-          { std: "SS.9-12.Gov.4", kind: "What happens next?", t: "Starting in 2027, a Democratic governor and Republican lawmakers share power. Why will vetoes and overrides matter more?", o: ["Each side can block the other, so they must bargain or reach two-thirds", "The governor can now pass laws without the lawmakers", "Divided government ends the item veto for two years", "Lawmakers no longer need the governor to sign any bill"], why: "Divided government means checks get used, so bargaining matters." }
+          { std: "SS.9-12.Gov.4", kind: "What happens next?", t: "Starting in 2027, a Democratic governor and Republican lawmakers share power. Why will vetoes and overrides matter more?", o: ["Each side can block the other, so they must bargain", "The governor can now pass laws without the lawmakers", "Divided government ends the item veto for two years", "Lawmakers no longer need the governor to sign any bill"], why: "Divided government means checks get used, so bargaining matters." }
         ]
       },
       supremacy: {
@@ -481,9 +481,9 @@
         wait: ["No federal law says “the drinking age is 21.” The money did it."],
         extraWords: "federal state states iowa national supremacy clause law clash federalism immigration highway",
         help: {"brk": {"know": ["Federalism = power split between the nation and the states", "Delegated (nation): money, war, treaties. Reserved (states): schools, licenses, elections. Concurrent (both): taxes", "Supremacy Clause = when a valid federal law and a state law clash, federal law wins", "Federal courts decide when a clash has happened"], "ask": ["Without the Supremacy Clause, what would happen when Iowa's law says one thing and the U.S. law says the opposite?", "Which issues need ONE rule for the whole country? Which are fine to differ state by state?"]}, "proof": "Pick a case above. Its notes will show up here.", "other": {"know": ["Iowa's 2024 immigration law: Iowa said it was helping enforce the law; federal courts blocked it", "Some say states know their own people best", "Drinking age: Congress used highway money to push every state to 21, without a direct order", "Critics call that kind of money pressure a way around state power"], "ask": ["Is using money to pressure states fair, or a sneaky way around federalism?", "When Iowa disagrees with the national government, what are Iowa's fair options?"]}},
-        backup: { std: "SS.9-12.Gov.9", kind: "Sort it", t: "Which of these is a reserved power that belongs to Iowa, not the national government?", o: ["Running elections and issuing driver's licenses", "Printing money for the whole country", "Declaring war on another country", "Making treaties with other nations"] },
+        backup: { std: "SS.9-12.Gov.9", kind: "Sort it", t: "Which of these is a reserved power that belongs to Iowa, not the national government?", o: ["Issuing driver's licenses to Iowans", "Printing money for the whole country", "Declaring war on another country", "Making treaties with other nations"] },
         q: [
-          { std: "SS.9-12.Gov.9", kind: "What if?", t: "Without the Supremacy Clause, what could happen when Iowa and federal immigration laws clash?", o: ["Each state could enforce its own rules, and no one law would win", "Federal law would still win every single time", "The President would pick which law wins each time", "Iowa would have to leave the United States"], why: "The Supremacy Clause is what says which law wins." },
+          { std: "SS.9-12.Gov.9", kind: "What if?", t: "Without the Supremacy Clause, what could happen when Iowa and federal immigration laws clash?", o: ["No law would win; each state could set its own rules", "Federal law would still win every time, just like now", "The President would pick which law wins each time", "Iowa's governor would get to decide which law wins"], why: "The Supremacy Clause is what says which law wins." },
           { std: "SS.9-12.Gov.9", kind: "Apply it", t: "How did Congress get every state to a drinking age of 21 without a law that directly ordered it?", o: ["It threatened to cut their highway money", "The Supreme Court ordered every state to change", "The President signed an executive order", "It added a new amendment to the Constitution"], why: "Money with strings attached is a big federal tool." }
         ]
       }

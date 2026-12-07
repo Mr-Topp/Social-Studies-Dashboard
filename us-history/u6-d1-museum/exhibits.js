@@ -10,44 +10,44 @@
   const PL = window.MUSEUM_PLACES;
   const Q = {
     warnings: { q: [
-      { std: "SS.9-12.US.52", kind: "Look back", t: "Why do historians call the 1993 and 1998 attacks “warning signs”?", o: ["They showed al-Qaeda was already trying to hit U.S. targets", "They were the start of the U.S. war in Iraq", "They led Congress to pass the Patriot Act right away", "They proved the Taliban had already left Afghanistan"], why: "Both attacks came years before 9/11 and pointed to the same enemy." },
+      { std: "SS.9-12.US.52", kind: "Look back", t: "Why do historians call the 1993 and 1998 attacks “warning signs”?", o: ["They showed al-Qaeda was already attacking U.S. targets", "They were the opening attacks of the U.S. war in Iraq", "They led Congress to pass the Patriot Act right away", "They proved the Taliban had already been driven from Afghanistan"], why: "Both attacks came years before 9/11 and pointed to the same enemy." },
       { std: "SS.9-12.US.52", kind: "What does it show?", t: "Clinton answered the embassy bombings with missiles, not an invasion. What does that show about U.S. policy before 9/11?", o: ["The U.S. used limited strikes, not full-scale war", "The U.S. had already decided to invade Afghanistan", "Congress refused to let the President use the military", "The U.S. ignored the bombings and did nothing"], why: "After 9/11, the response changed from missile strikes to two wars." } ],
       backup: { std: "SS.9-12.US.52", kind: "Connect it", t: "Why did Clinton aim the 1998 missiles at Afghanistan?", o: ["The Taliban let bin Laden and al-Qaeda hide there", "Iraq's army had its main bases in Afghanistan", "Afghanistan's government planned the 1993 bombing", "The embassies that were bombed were in Afghanistan"] } },
     sept11: { q: [
       { std: "SS.9-12.US.56", kind: "Compare", t: "The Flight 93 passengers and the 343 firefighters both showed civic virtue. What do their actions have in common?", o: ["They risked their own lives to protect other people", "They both followed direct orders from the President", "They both stopped the attacks before they began", "They both worked for the federal government that day"], why: "Civic virtue = putting the common good ahead of yourself." },
-      { std: "SS.9-12.US.53", kind: "Why did he say it?", t: "After some Americans attacked Muslims and Sikhs, Bush said, “The face of terror is not the true faith of Islam.” Why?", o: ["To stop Americans from blaming a whole religion for the terrorists", "To announce that the U.S. would invade Iraq next", "To explain why the Twin Towers fell so quickly", "To ask Muslim countries to pay to rebuild New York"], why: "He was trying to stop hate crimes against innocent people." } ],
-      backup: { std: "SS.9-12.US.53", kind: "Cause and effect", t: "Why did Flight 93 crash in a Pennsylvania field instead of reaching Washington, D.C.?", o: ["The passengers fought back and rushed the hijackers", "Air Force jets shot it down over Washington", "The pilots took back control and tried to land", "It ran out of fuel on the way to New York"] } },
+      { std: "SS.9-12.US.53", kind: "Why did he say it?", t: "After some Americans attacked Muslims and Sikhs, Bush said, “The face of terror is not the true faith of Islam.” Why?", o: ["To stop Americans from blaming a whole religion for 9/11", "To announce that the U.S. would soon invade Iraq as well", "To explain to Americans why the Twin Towers fell so quickly", "To ask Muslim countries to pay for rebuilding New York City"], why: "He was trying to stop hate crimes against innocent people." } ],
+      backup: { std: "SS.9-12.US.53", kind: "Cause and effect", t: "Why did Flight 93 crash in a Pennsylvania field instead of reaching Washington, D.C.?", o: ["The passengers fought back and rushed the hijackers", "Air Force jets shot it down before it reached the city", "The pilots took back control and tried to land in a field", "It ran out of fuel on its long way to New York City"] } },
     wars: { q: [
-      { std: "SS.9-12.US.52", kind: "Compare", t: "Afghanistan and Iraq were both part of the War on Terror. Which reason fits Afghanistan but NOT Iraq?", o: ["Its rulers were protecting al-Qaeda's leaders", "Leaders said it had weapons of mass destruction", "Its dictator was named Saddam Hussein", "U.S. troops stayed there for less than a year"], why: "Afghanistan = the Taliban hiding al-Qaeda. Iraq = the weapons claim." },
-      { std: "SS.9-12.US.52", kind: "What does it show?", t: "In 2021, U.S. troops left Afghanistan and the Taliban took over again. What does that suggest about the 20-year war?", o: ["Pushing a group from power didn't mean it was gone for good", "The war ended with the Taliban giving up for good", "The U.S. finally found the weapons it was looking for", "Iraq's army took over the fight in Afghanistan"], why: "The Taliban lost power in 2001 and won it back in 2021." } ],
-      backup: { std: "SS.9-12.US.52", kind: "Cause and effect", t: "Why did many Americans start doubting the Iraq War?", o: ["The weapons used to justify it weren't found in large supplies", "Saddam Hussein stayed in power for the whole war", "Iraq was the country that hid bin Laden", "The war ended before it really started"] } },
+      { std: "SS.9-12.US.52", kind: "Compare", t: "Afghanistan and Iraq were both part of the War on Terror. Which reason fits Afghanistan but NOT Iraq?", o: ["Its rulers were protecting al-Qaeda's leaders", "Leaders said it had weapons of mass destruction", "Its dictator, Saddam Hussein, ruled the country", "U.S. troops stayed there for less than a year"], why: "Afghanistan = the Taliban hiding al-Qaeda. Iraq = the weapons claim." },
+      { std: "SS.9-12.US.52", kind: "What does it show?", t: "In 2021, U.S. troops left Afghanistan and the Taliban took over again. What does that suggest about the 20-year war?", o: ["Pushing a group from power didn't mean it was gone for good", "The war ended when the Taliban surrendered and gave up for good", "The U.S. finally found the weapons it had been looking for", "Iraq's army took over the fight in Afghanistan after 2021"], why: "The Taliban lost power in 2001 and won it back in 2021." } ],
+      backup: { std: "SS.9-12.US.52", kind: "Cause and effect", t: "Why did many Americans start doubting the Iraq War?", o: ["The claimed weapons of mass destruction weren't found", "Saddam Hussein stayed in power for the whole war", "Iraq turned out to be the country that hid bin Laden", "The war ended just a few weeks after it first started"] } },
     patriot: { q: [
-      { std: "SS.9-12.US.55", kind: "Find the tradeoff", t: "Supporters and critics of the Patriot Act were really arguing about one tradeoff. What was it?", o: ["Safety from attacks vs. Americans' privacy", "Jobs for workers vs. the environment", "State power vs. city power", "Lower taxes vs. more military spending"], why: "More records collected = maybe safer, but less private." },
-      { std: "SS.9-12.US.55", kind: "Apply it", t: "Bush said, “Either you are with us, or you are with the terrorists.” What would that mean for a country that let terrorists hide there?", o: ["The U.S. would treat that country as an enemy", "The U.S. would send it money to fight terror", "The U.N. would decide what happened to it", "Nothing would change unless it attacked first"], why: "Hiding terrorists = being on their side, in Bush's words." } ],
-      backup: { std: "SS.9-12.US.55", kind: "Connect it", t: "Before 9/11, the FBI and CIA didn't share warnings. Which change was made to fix that?", o: ["Creating the Department of Homeland Security", "Passing the Americans with Disabilities Act", "Building new flood walls in New York", "Bailing out the biggest banks"] } },
+      { std: "SS.9-12.US.55", kind: "Find the tradeoff", t: "Supporters and critics of the Patriot Act were really arguing about one tradeoff. What was it?", o: ["Safety from attacks vs. Americans' privacy", "Jobs for workers vs. protecting the environment", "State power vs. the power of city governments", "Lower taxes vs. more money for the military"], why: "More records collected = maybe safer, but less private." },
+      { std: "SS.9-12.US.55", kind: "Apply it", t: "Bush said, “Either you are with us, or you are with the terrorists.” What would that mean for a country that let terrorists hide there?", o: ["The U.S. would treat that country as an enemy", "The U.S. would send it money to help fight terror", "The U.N. would decide what happened to it", "Nothing would change unless it attacked first"], why: "Hiding terrorists = being on their side, in Bush's words." } ],
+      backup: { std: "SS.9-12.US.55", kind: "Connect it", t: "Before 9/11, the FBI and CIA didn't share warnings. Which change was made to fix that?", o: ["Creating the Department of Homeland Security", "Passing the Americans with Disabilities Act", "Building new flood walls around New York City", "Bailing out the biggest banks in New York City"] } },
     katrina: { q: [
-      { std: "SS.9-12.US.53", kind: "Cause and effect", t: "Many New Orleans families had no car. How did that make Katrina deadlier?", o: ["They couldn't leave before the levees broke, so they got trapped", "They couldn't drive to vote for new FEMA leaders", "Their cars would have blocked the broken levees", "It made the hurricane's winds much stronger"], why: "Being poor with no car meant no way out." },
-      { std: "SS.9-12.US.53", kind: "What does it show?", t: "FEMA's leader resigned after Katrina. What does that show about how people judged the response?", o: ["Many blamed the federal government for being too slow", "People thought FEMA built the levees too high", "FEMA was blamed for moving people out too early", "People blamed the city for opening the Superdome"], why: "Thousands waited days on rooftops for help." } ],
+      { std: "SS.9-12.US.53", kind: "Cause and effect", t: "Many New Orleans families had no car. How did that make Katrina deadlier?", o: ["They had no way to leave before the levees broke", "It meant they were the first people moved out of the city", "It made the hurricane's winds hit their homes much harder", "It meant they stayed dry while people with cars flooded"], why: "Being poor with no car meant no way out." },
+      { std: "SS.9-12.US.53", kind: "What does it show?", t: "FEMA's leader resigned after Katrina. What does that show about how people judged the response?", o: ["Many blamed the federal government for being too slow", "People thought FEMA had built the city's levees too high", "People said FEMA moved families out of the city too early", "Most people blamed the city for opening up the Superdome"], why: "Thousands waited days on rooftops for help." } ],
       backup: { std: "SS.9-12.US.53", kind: "Cause and effect", t: "About 80 percent of New Orleans flooded. What caused that?", o: ["The levees, or flood walls, broke", "The Mississippi River changed course", "FEMA opened the city's flood gates", "An earthquake cracked the city's streets"] } },
     flood: { q: [
-      { std: "SS.9-12.US.53", kind: "Read the numbers", t: "The Cedar River hit 31 feet; the old record was 20. How does that help explain why Cedar Rapids is still building flood walls?", o: ["The city learned floods can be far worse than anyone planned for", "The flood walls were already finished before 2008", "Scientists expect the river to dry up soon", "The state ordered the old walls taken down"], why: "An 11-foot jump over the record changed what the city plans for." },
-      { std: "SS.9-12.US.53", kind: "Compare", t: "Compare the 2008 Cedar Rapids flood to Hurricane Katrina. What is true about BOTH?", o: ["Local, state, and federal governments, including FEMA, had roles in the response", "Both were caused by a hurricane from the Gulf", "Both happened when the New Orleans levees broke", "Both were caused by risky home loans"], why: "In both, FEMA worked with the city and state." } ],
-      backup: { std: "SS.9-12.US.53", kind: "Cause and effect", t: "Why did rebuilding Cedar Rapids take years, not weeks?", o: ["Water covered over 10 square miles, including downtown and 5,000+ homes", "FEMA refused to send any help to Iowa", "The river kept rising for five more years", "The city decided to move to Des Moines"] } },
+      { std: "SS.9-12.US.53", kind: "Read the numbers", t: "The Cedar River hit 31 feet; the old record was 20. How does that help explain why Cedar Rapids is still building flood walls?", o: ["The city learned floods can be far worse than it planned for", "The city's flood walls were already finished before 2008", "Scientists expect the Cedar River to dry up in a few years", "The state ordered the city's old flood walls to be taken down"], why: "An 11-foot jump over the record changed what the city plans for." },
+      { std: "SS.9-12.US.53", kind: "Compare", t: "Compare the 2008 Cedar Rapids flood to Hurricane Katrina. What is true about BOTH?", o: ["In both, FEMA worked with the city and state governments", "Both were caused by a hurricane that came in from the Gulf", "In both, the flooding came from the New Orleans levees breaking", "Both were caused by banks giving out risky home loans"], why: "In both, FEMA worked with the city and state." } ],
+      backup: { std: "SS.9-12.US.53", kind: "Cause and effect", t: "Why did rebuilding Cedar Rapids take years, not weeks?", o: ["The water covered over 10 square miles and 5,000+ homes", "FEMA refused to send any help to Iowa after the flood", "The Cedar River kept on rising for five more years", "The state made the city wait until the flood walls were done"] } },
     recession: { q: [
-      { std: "SS.9-12.US.54", kind: "Fill the chain", t: "Risky home loans → ??? → millions lose jobs and homes. What's the missing middle step?", o: ["Home prices fell, people couldn't pay, and big banks lost huge amounts", "A hurricane destroyed millions of homes at once", "Congress banned all home loans for a year", "A pandemic closed every bank in the country"], why: "When people couldn't pay, the banks holding the loans crashed." },
-      { std: "SS.9-12.US.54", kind: "Connect it", t: "In 2010, Dodd-Frank set new rules for banks. Which problem was it trying to stop from happening again?", o: ["Banks making huge, risky loans people couldn't repay", "Hurricanes flooding bank buildings", "Terrorists attacking the stock market", "States printing their own money"], why: "New rules were aimed at the cause: risky lending." } ],
-      backup: { std: "SS.9-12.US.54", kind: "See both sides", t: "Why did critics say the 2008 bailout was unfair?", o: ["It rescued banks that took big risks and added to the debt", "It was too small to help a single bank", "It paid for the war in Afghanistan", "It gave every family a new house"] } },
+      { std: "SS.9-12.US.54", kind: "Fill the chain", t: "Risky home loans → ??? → millions lose jobs and homes. What's the missing middle step?", o: ["Prices fell, people couldn't pay, and banks lost huge amounts", "A huge hurricane destroyed millions of American homes at once", "Congress banned banks from giving any home loans for a year", "A pandemic closed every bank in the country for six months"], why: "When people couldn't pay, the banks holding the loans crashed." },
+      { std: "SS.9-12.US.54", kind: "Connect it", t: "In 2010, Dodd-Frank set new rules for banks. Which problem was it trying to stop from happening again?", o: ["Banks making huge, risky loans people couldn't repay", "Hurricanes flooding bank buildings along the Gulf Coast", "Terrorists attacking the stock market in New York City", "States printing their own money instead of using dollars"], why: "New rules were aimed at the cause: risky lending." } ],
+      backup: { std: "SS.9-12.US.54", kind: "See both sides", t: "Why did critics say the 2008 bailout was unfair?", o: ["It rescued risky banks and added to the national debt", "It was too small to rescue even a single bank in trouble", "It paid for the war in Afghanistan instead of for banks", "It gave every American family money to buy a new house"] } },
     covid: { q: [
-      { std: "SS.9-12.US.53", kind: "Why?", t: "During COVID-19, Iowa and other states made different rules. Why could they do that?", o: ["The 10th Amendment leaves many powers to the states", "The President ordered each state to pick its own", "The Supreme Court shut down during the pandemic", "Congress was closed, so states took over"], why: "Powers not given to the nation stay with the states." },
-      { std: "SS.9-12.US.53", kind: "Find the tradeoff", t: "One person says COVID closings saved lives. Another says they hurt jobs and school. What are they really disagreeing about?", o: ["How to balance public health against jobs, school, and freedom", "Whether COVID-19 was a real disease at all", "Who should be the leader of FEMA", "Whether to rebuild the Twin Towers"], why: "Both sides want good things; they rank them differently." } ],
-      backup: { std: "SS.9-12.US.53", kind: "Sort it", t: "Which COVID-19 response came from the federal government?", o: ["Sending relief checks and helping speed up vaccines", "Building flood walls in every state", "Passing the Americans with Disabilities Act", "Moving the U.S. capital out of Washington"] } },
+      { std: "SS.9-12.US.53", kind: "Why?", t: "During COVID-19, Iowa and other states made different rules. Why could they do that?", o: ["The 10th Amendment leaves many powers to the states", "The President ordered each state to pick its own rules", "The Supreme Court shut down during the pandemic", "Congress was closed, so the states took over its job"], why: "Powers not given to the nation stay with the states." },
+      { std: "SS.9-12.US.53", kind: "Find the tradeoff", t: "One person says COVID closings saved lives. Another says they hurt jobs and school. What are they really disagreeing about?", o: ["Balancing public health against jobs, school, and freedom", "Whether FEMA or the TSA should be put in charge of hospitals", "Whether banks should have to pay back the bailout money", "Whether to spend the money on rebuilding the Twin Towers"], why: "Both sides want good things; they rank them differently." } ],
+      backup: { std: "SS.9-12.US.53", kind: "Sort it", t: "Which COVID-19 response came from the federal government?", o: ["Sending relief checks and helping speed up vaccines", "Building new flood walls along rivers in every state", "Ordering every state to close schools for two years", "Bailing out the biggest banks with $700 billion in TARP"] } },
     ada: { q: [
-      { std: "SS.9-12.US.51", kind: "Why did they do it?", t: "Why did activists crawl up the Capitol steps instead of just writing letters?", o: ["To make Congress and the public SEE the barriers they faced", "Because the Capitol building had no doors that day", "Because the President asked them to do it", "To protest the war in Iraq at the same time"], why: "A protest people can see is hard to ignore." },
-      { std: "SS.9-12.US.51", kind: "What does it show?", t: "The 1977 sit-in and the 1990 Capitol Crawl both led to change. What does that show about social movements?", o: ["Public protest can push the government to act on a law", "Protests only work when the President joins them", "Courts, not protests, wrote and passed the ADA", "Movements usually get their law the same week"], why: "The sit-in got Section 504 enforced; the Crawl helped pass the ADA." } ],
-      backup: { std: "SS.9-12.US.56", kind: "Connect it", t: "How did Iowa's Senator Tom Harkin help people with disabilities?", o: ["He led the ADA bill in Congress", "He led the 1977 sit-in in San Francisco", "He signed the ADA as President", "He ruled on the ADA as a judge"] } },
+      { std: "SS.9-12.US.51", kind: "Why did they do it?", t: "Why did activists crawl up the Capitol steps instead of just writing letters?", o: ["To make Congress and everyone SEE the barriers they faced", "Because letters to Congress were against the law back then", "Because the President had asked them to come and do it", "To protest the war in Iraq while they were at the Capitol"], why: "A protest people can see is hard to ignore." },
+      { std: "SS.9-12.US.51", kind: "What does it show?", t: "The 1977 sit-in and the 1990 Capitol Crawl both led to change. What does that show about social movements?", o: ["Public protest can push the government to act on a law", "Protests only work when the President joins in with them", "Courts, not protests, wrote the ADA and passed it into law", "Movements usually get the law they want the very same week"], why: "The sit-in got Section 504 enforced; the Crawl helped pass the ADA." } ],
+      backup: { std: "SS.9-12.US.56", kind: "Connect it", t: "How did Iowa's Senator Tom Harkin help people with disabilities?", o: ["He led the ADA bill through Congress", "He led the 1977 sit-in in San Francisco", "He signed the ADA into law as President", "He ruled on the ADA as a federal judge"] } },
     marriage: { q: [
-      { std: "SS.9-12.US.51", kind: "What does it show?", t: "Iowa allowed same-sex marriage 6 years before Obergefell. What does that show about states?", o: ["A state court can expand rights before the national government does", "States must always wait for the Supreme Court first", "Obergefell overturned Iowa's 2009 ruling", "Only Congress is allowed to expand rights"], why: "Varnum (2009) came first; the nation followed in 2015." },
-      { std: "SS.9-12.US.51", kind: "See both sides", t: "After Varnum, critics said voters, not judges, should decide. What would the other side argue?", o: ["Judges should protect rights even when a ruling is unpopular", "Voters should elect brand-new judges every year", "The governor should decide all marriage laws", "Only Congress is allowed to rule on marriage"], why: "That's the debate behind the 2010 retention vote." } ],
+      { std: "SS.9-12.US.51", kind: "What does it show?", t: "Iowa allowed same-sex marriage 6 years before Obergefell. What does that show about states?", o: ["A state court can expand rights before the nation does", "States must always wait for the U.S. Supreme Court first", "The Obergefell case later overturned Iowa's 2009 ruling", "Only Congress is allowed to expand people's rights"], why: "Varnum (2009) came first; the nation followed in 2015." },
+      { std: "SS.9-12.US.51", kind: "See both sides", t: "After Varnum, critics said voters, not judges, should decide. What would the other side argue?", o: ["Judges must protect rights even when it's unpopular", "Voters should elect brand-new judges every single year", "The governor alone should decide all marriage laws", "Only Congress should be allowed to rule on marriage"], why: "That's the debate behind the 2010 retention vote." } ],
       backup: { std: "SS.9-12.US.51", kind: "Connect it", t: "What did the U.S. Supreme Court decide in Obergefell v. Hodges (2015)?", o: ["Every state must allow same-sex marriage", "Each state could decide for itself forever", "Only Iowa had to allow same-sex marriage", "Judges could no longer face retention votes"] } }
   };
   // What each writing box needs, shown under the box as "💡 Use this" (Fynn 12-04: give them the information to fill it out).
@@ -556,7 +556,7 @@
   "q": {
    "t": "Which is an example of a reactionary movement (pushing back against a change)?",
    "o": [
-    "Iowa voters removing three justices after the Varnum ruling",
+    "Iowa voters removing three justices after Varnum",
     "Activists crawling up the Capitol steps for the ADA",
     "Congress passing the Americans with Disabilities Act",
     "The Supreme Court deciding Obergefell v. Hodges"
@@ -578,9 +578,9 @@
    "t": "Put them in order. Which happened FIRST?",
    "o": [
     "The World Trade Center truck bomb",
-    "The September 11 attacks",
-    "The invasion of Afghanistan",
-    "The invasion of Iraq"
+    "The September 11 plane attacks",
+    "The U.S. invasion of Afghanistan",
+    "The U.S. war to remove Saddam Hussein"
    ],
    "why": "1993 came before 2001, 2001 (Afghanistan), and 2003."
   }
@@ -599,9 +599,9 @@
    "t": "Which federal agency helps after disasters like Katrina and the 2008 flood?",
    "o": [
     "FEMA",
-    "The TSA",
-    "The CIA",
-    "The Supreme Court"
+    "TSA",
+    "CIA",
+    "NASA"
    ],
    "why": "FEMA = the Federal Emergency Management Agency."
   }
@@ -619,10 +619,10 @@
   "q": {
    "t": "What was Dodd-Frank (2010) for?",
    "o": [
-    "Setting new rules so banks wouldn't take such big risks",
-    "Sending COVID relief checks to families",
-    "Creating the Department of Homeland Security",
-    "Rebuilding Cedar Rapids after the flood"
+    "Setting new rules so banks wouldn't take big risks",
+    "Sending COVID-19 relief checks out to American families",
+    "Creating the Department of Homeland Security after 9/11",
+    "Paying to rebuild Cedar Rapids after the 2008 flood"
    ],
    "why": "It went after the cause: risky banking."
   }
@@ -662,9 +662,9 @@
    "t": "Which is the best example of civic virtue?",
    "o": [
     "Firefighters rushing into the towers to save others",
-    "A senator running for a second term",
-    "A company making money from flood repairs",
-    "A country picking a side in a war"
+    "A senator running to win a second term in Congress",
+    "A company making big money off of fixing flood damage",
+    "A country picking a side in the War on Terror"
    ],
    "why": "They put others ahead of themselves."
   }
