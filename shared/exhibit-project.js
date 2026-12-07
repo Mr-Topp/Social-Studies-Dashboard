@@ -224,7 +224,7 @@
       <span class="tag${q.backup ? " bk" : ""}">${q.backup ? "Backup question · you missed one, so prove it here" : "Question " + n + " · " + esc(q.kind || "Think it through")} · ${esc(q.std.replace(/SS\.9-12\./g, ""))}</span>
       <p class="q">${esc(q.t)}</p>
       ${done ? `<p class="ok">✓ ${esc(q.o[0])}${q.why ? `<small>${esc(q.why)}</small>` : ""}</p>` :
-        `<div class="opts">${order[cid].map(i => `<button type="button" class="opt" data-c="${cid}" data-i="${i}"${locked ? " disabled" : ""}>${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}"${locked ? "" : " hidden"}>${locked ? "Not quite. Think about what that check (or event) actually does. Try again in a second." : ""}</p>`}
+        `<div class="opts">${order[cid].map(i => `<button type="button" class="opt" data-c="${cid}" data-i="${i}"${locked ? " disabled" : ""}>${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}"${locked ? "" : " hidden"}>${locked ? "Not quite. Read it again and think it through. Try again in a few seconds." : ""}</p>`}
     </div>`;
   }
   function wireChecks(root, onRight, redraw) {
@@ -274,14 +274,14 @@
   function startScreen(app) {
     const samples = T.samples.map(curator);
     app.innerHTML = `<section class="card entrance-card">
-      <div class="entrance">${samples.map((e, i) => `<div class="ent" style="--r:${[-2, 1.5, -1, 2][i]}deg">${boardHTML(e.ex, { mini: true })}</div>`).join("")}</div>
       <h2>${esc(T.startH2)}</h2>
       <p>${T.startP}</p>
-      <div class="three">${T.three.map(t => `<div><b>${esc(t[0])}</b>${esc(t[1])} <i>(${esc(t[2])})</i></div>`).join("")}</div>
       <label class="nm" for="studentName">First name + last initial (like Jordan M.)</label>
       <input class="txt" id="studentName" maxlength="40" autocomplete="off" placeholder="Jordan M." value="${esc(st.name)}">
       <div class="row" style="margin-top:16px"><button type="button" class="btn big gold" id="startBtn">${esc(T.startBtn)} ▶</button><span class="muted">${esc(T.time)}</span></div>
       <p class="msg" id="startMsg"></p>
+      <div class="entrance">${samples.map((e, i) => `<div class="ent" style="--r:${[-2, 1.5, -1, 2][i]}deg">${boardHTML(e.ex, { mini: true })}</div>`).join("")}</div>
+      <div class="three">${T.three.map(t => `<div><b>${esc(t[0])}</b>${esc(t[1])} <i>(${esc(t[2])})</i></div>`).join("")}</div>
     </section>`;
     $("startBtn").onclick = () => {
       const nm = short($("studentName").value);
@@ -368,6 +368,7 @@
     app.innerHTML = `<section class="card studio">
       <h2>🎨 Design studio: ${esc(P.name)}</h2>
       <p>${T.studioP}</p>
+      <p class="muted"><a href="#" id="toWriting">✍️ Jump to the writing boxes ↓</a> · Style it first or after. Your call.</p>
       <div class="studio-grid">
         <div class="tools">
           <div class="tool"><h3>1 · Layout + style</h3><div class="seg" id="laySeg">${LAYOUTS.map(l => `<button type="button" data-l="${l.id}" class="${ex.l === l.id ? "on" : ""}"><span>${l.icon}</span>${esc(l.name)}</button>`).join("")}</div>
@@ -392,7 +393,7 @@
           <div class="tool"><h3>3 · Title</h3><p class="hint">${esc(T.titleHint)}</p>
             <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc(T.titlePh)}"></div>
           <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
-          ${FIELDS.map((f, i) => `<div class="tool"><h3>${i + 4} · ${esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>
+          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>
             ${f.pickCase ? casePicker() : ""}
             ${f.pickCase && CASES[ex.cs] ? notesHTML("📒 Research notes: " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")", CASES[ex.cs].notes ? { know: CASES[ex.cs].notes, ask: CASES[ex.cs].ask } : CASES[ex.cs].sum)
               : f.pickCase ? `<div class="usethis"><p class="ut-h">📒 Research notes</p><p>Pick a case above. Its notes will show up here.</p></div>`
@@ -443,6 +444,7 @@
     $("tBox").oninput = e => { ex.t = e.target.value; redrawCanvas(); };
     const blank = box => { box.focus(); const k = box.value.indexOf("____"); if (k >= 0) box.setSelectionRange(k, k + 4); };
     app.querySelectorAll(".lblStarter").forEach(b => b.onclick = () => { const n = +b.dataset.n, box = document.querySelector(`input.cp[data-n="${n}"]`); if (!box.value.trim()) { box.value = LABEL_STARTER; ex.cp[n] = LABEL_STARTER; redrawCanvas(); } blank(box); });
+    if ($("toWriting")) $("toWriting").onclick = ev => { ev.preventDefault(); const w = $("writeStart"); if (w) w.scrollIntoView({ block: "start", behavior: "smooth" }); };
     app.querySelectorAll(".fxStarter").forEach(b => b.onclick = () => { const f = FIELDS.find(x => x.k === b.dataset.k), box = document.querySelector(`textarea.fx[data-k="${f.k}"]`); if (!box.value.trim()) { box.value = f.starter; ex.fx[f.k] = f.starter; redrawCanvas(); } blank(box); });
     if ($("caseSel")) $("caseSel").onchange = e => {
       const id = e.target.value, m = $("caseMsg");
@@ -458,7 +460,7 @@
 
   function hang() {
     const msg = $("buildMsg"), ex = st.ex;
-    const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } };
+    const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; const old = document.getElementById("gateNear"); if (old) old.remove(); if (el) { const near = document.createElement("p"); near.id = "gateNear"; near.className = "msg bad"; near.textContent = t; (el.closest(".tool") || el.parentNode).appendChild(near); el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } };
     const plainOk = s => { const w = String(s).toLowerCase().match(/[a-z']+/g) || []; return !(w.some(x => JUNK.test(x)) || /(.)\1{3,}/.test(s) || new Set(w).size < Math.ceil(w.length / 2)); };
     if (!isTestT()) {
       const placed = ex.ph.filter(n => n != null);
@@ -589,6 +591,7 @@
     if (!x.pick) return "Pick ONE question to answer.";
     if (words(v) < 25) return "Write at least 3 sentences (25+ words).";
     if (/_{2,}/.test(v)) return "Fill in the blanks (____) with your own words.";
+    if (!isTestT() && Math.max(0, ...Object.keys(PL).map(k => topicHits(k, v))) < 4) return "Use facts from the wall: name the topic and give a fact, a name, a date, or a number you saw.";
     return "";
   };
   function drawFinish() {
@@ -621,7 +624,7 @@
     const label = (e.curator ? "Curator's pick" : T.Thing + " #" + numOf(e.key)) + " · " + P.name;
     let ov = $("zoom");
     if (!ov) { ov = document.createElement("div"); ov.id = "zoom"; ov.className = "zoom"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); document.body.appendChild(ov); document.body.classList.add("zoomed"); }
-    const close = () => { ov.remove(); document.body.classList.remove("zoomed"); route(); drawWall(); };
+    const close = () => { ov.remove(); document.body.classList.remove("zoomed"); route(); drawWall(); if (!toVisit().some(p => !(st.visits[p] && st.visits[p].done)) && $("finish")) setTimeout(() => $("finish").scrollIntoView({ block: "start", behavior: "smooth" }), 50); };
     const draw = () => {
       const v = st.visits[pk];
       const done = i => !!(v && v.right && v.right[i]);
@@ -726,8 +729,9 @@
   function levelHTML(lv) {
     return `<p class="lv-kick">Your level this time</p>
       <div class="lv-big"><span class="lv-num">${lv.overall}</span><span><b>${LV_WORDS[lv.overall]}</b><small>${lv.first} of ${lv.total} questions right on the first try (${lv.pct}%)</small></span></div>
-      <ul class="lv-rows">${lv.rows.map(r => `<li><span>${esc(r.std.replace("SS.9-12.", ""))}</span><b>Level ${r.level}</b><small>${r.right} of ${r.of}</small></li>`).join("")}</ul>
-      <p class="lv-note">Your teacher reads your ${esc(T.thing)} and your Explain It answer. Strong writing that explains <b>why</b> can raise you to a <b>4</b>. Want a higher level? You can redo this anytime; your best try counts.</p>`;
+      <p class="lv-done">✓ You finished the whole project. That counts.</p>
+      <ul class="lv-rows">${lv.rows.map(r => { const k = KNOW.find(c => c.std === r.std); return `<li><span>${k ? esc(k.title) + " <small>(" + esc(r.std.replace("SS.9-12.", "")) + ")</small>" : esc(r.std.replace("SS.9-12.", ""))}</span><b>Level ${r.level}</b><small>${r.right} of ${r.of}</small></li>`; }).join("")}</ul>
+      ${lv.overall === 1 ? `<p class="lv-note"><b>Level 1 so far</b> just means a lot of first tries missed. It is not your final grade.</p>` : ""}<p class="lv-note">Your teacher reads your ${esc(T.thing)} and your Explain It answer. Strong writing that explains <b>why</b> can raise you to a <b>4</b>. Want a higher level? You can redo this anytime; your best try counts.</p>`;
   }
 
   // ---------------- Start over / welcome back ----------------

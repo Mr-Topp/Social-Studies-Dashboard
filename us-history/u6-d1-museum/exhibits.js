@@ -690,7 +690,7 @@
         starter: "I give ____ a ____ because ____.",
         ph: "I give FEMA a D because…",
         need: "back up your grade with a fact from your packet.",
-        must: /\b[A-F][+-]?(?=\W|$)/, mustMsg: "give a letter grade, A to F." },
+        must: /\b[B-F][+-]?(?![\w'])|\bA[+-]|\bA(?=\s*[.,!;:)]|$)|\b(an?|grade|gets?|give[sn]?|deserves?|of)\s+(it\s+|them\s+|an?\s+)*A\b/, mustMsg: "give a letter grade, A to F." },
       { k: "other", head: "The other side says", std: "your exhibit's standard", min: 12, hits: 1,
         hint: "What would someone who disagrees with your grade say? Then answer them.",
         starter: "Some people say ____ because ____. But ____.",
