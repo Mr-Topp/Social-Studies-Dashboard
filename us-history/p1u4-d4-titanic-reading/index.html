@@ -43,15 +43,25 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 
 </style>
 <script src="../../shared/assignments.js?v=20261128t3"></script><script src="../../shared/turnin.js?v=20261128t3"></script><script src="../../shared/drive-pages.js?v=20261128rp"></script>
+<style>
+.bonus{margin:1.2rem 0 .8rem;border:2px dashed #c9a227;border-radius:12px;padding:.6rem .9rem;background:rgba(201,162,39,.07)}
+.bonus>summary{cursor:pointer;font-size:1.02rem;line-height:1.4;padding:.3rem 0}
+.bonus-intro{margin:.5rem 0 .8rem}
+.bonus-item{border-top:1px solid rgba(127,127,127,.3);padding:.8rem 0}
+.bonus-item h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.bonus-item img{display:block;width:100%;max-width:620px;height:auto;margin:.5rem auto;border-radius:6px;background:#fff}
+.bonus-think{margin:.4rem 0 0}
+</style>
 </head><body>
-<!-- Fynn 12/07/26: added parts 6–8, nine real 1912 records he scanned from his Titanic: The Official Story box (pages kept in his Linn-Mar-only Drive folder): Birma SOS telegrams, White Star letters Apr 15 + 16, Omont statement p3, NY Evening Journal "The Titanic Crime" editorial (2 crops), Ryan statement of claim pp1-2, Mersey report cover. The final write moved from part 5 to part 8 (old saved answer5 moves to answer8); part 5 is check-only now. Lifeboat-seat number (1,178) from the Board of Trade survey at The National Archives.
+<!-- Fynn 12/07/26 (later): "make it a 30 minute assignment that doesnt feel too much", chose "Core + bonus". Core = 19 pages, 4 parts, 6 checks, 2 short writes (old reader pages 4–7, 12–19, 28–32, 41–42). Cut from the core: old parts 2 checks (who paid / 36 laws, still in the part 4 "Know this" box), the 1909 strike check, the court-case check. The other 7 real records (old pages 37–40, 43–45) are an optional, ungraded bonus inside the turn-in card. New save prefix so old saves don't mix in. Original 45-page version saved in git history.
+     Earlier, Fynn 12/07/26: added parts 6–8, nine real 1912 records he scanned from his Titanic: The Official Story box (pages kept in his Linn-Mar-only Drive folder): Birma SOS telegrams, White Star letters Apr 15 + 16, Omont statement p3, NY Evening Journal "The Titanic Crime" editorial (2 crops), Ryan statement of claim pp1-2, Mersey report cover. The final write moved from part 5 to part 8 (old saved answer5 moves to answer8); part 5 is check-only now. Lifeboat-seat number (1,178) from the Board of Trade survey at The National Archives.
      Moved 11/28/26 (Fynn: wrong time period for Westward) to U.S. History Part 1 Unit 4 Day 4 (US.14, US.16), rewritten around workplace safety + the Triangle fire. Was Part 1 Unit 3 Day 3 (US.10, US.9). Fynn 11/28/26: uploaded his PDF of I Survived the Sinking of the Titanic, 1912: The Graphic Novel; chose this day, said use up to 35-40 pages since it's an easy read, made it the main Day 3 reading, and kept The Golden Door (1953 comic) as the alternative. Book pages used: 11-13, 15-18, 63-66, 73-76 and 81-96, 140-142, and the two "More Titanic Facts" pages. Skipped: the mummy subplot and the drowning scenes.
      11/29/26 trim to the Unit 4 test (US.14 Triangle laws / owners not guilty): cut the 1894-rules and lifeboat-number fact files (checks on pages 10 and 29 now read the page) and an unverified "most factory workers" box.
      11/29/26 (Fynn: checks ask the test's big ideas, not class on the ship): Part 2 and Part 4 checks now ask about the Triangle fire, the 36 new laws, the 1909 strike, and why workers' compensation was needed. Pages unchanged. -->
 <header class="gr-head" data-years="1912"><div class="gr-wrap">
 <div class="kicker">U.S. History · Part 1 · Unit 4 Day 4 · The Progressive Era</div>
 <h1>Locked Below: The Titanic</h1>
-<p class="hook"><span class="dime">April 1912</span>One year after 146 workers died behind a locked door in the Triangle fire, the biggest ship in the world sails with locked gates and not enough lifeboats. Read real pages from the graphic novel <i>I Survived the Sinking of the Titanic, 1912</i>, then dig into the real 1912 records: radio messages, letters, a lawsuit, and a newspaper that called it a crime. 45 pages · 12 checks · 2 short answers. <b>About 45 minutes.</b></p>
+<p class="hook"><span class="dime">April 1912</span>One year after 146 workers died behind a locked door in the Triangle fire, the biggest ship in the world sails with locked gates and not enough lifeboats. Read real pages from the graphic novel <i>I Survived the Sinking of the Titanic, 1912</i>, plus a real 1912 newspaper that called it a crime. 19 pages · 6 checks · 2 short answers. <b>About 30 minutes.</b></p>
 <p class="goal"><b>Today's goal:</b> Explain how disasters like the Triangle fire and the Titanic pushed the government to keep people safer at work.</p>
 <details class="std-details"><summary>Iowa standards for today</summary>
 <p><b>Standard SS.9-12.US.14</b> — Analyze how labor and government actions during the Progressive Era influenced American economic systems, urbanization, and cultural development.</p><p><b>Standard SS.9-12.US.16</b> — Assess the goals of the Progressive Era through the changes and continuities of the period to determine the influence of reformers.</p>
@@ -61,20 +71,20 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <nav class="route" aria-label="Your progress"><ol id="flipRoute"></ol></nav>
 <main class="gr-main gr-wrap">
 <section class="card">
-<p class="intro-line"><b>How it works:</b> read the comic pages in order → get each check right → write 1–2 sentences in parts 3 and 8. Parts 6–8 are real records from 1912. Done = 8 green parts, then turn in at the bottom. The yellow line above each page tells you what's going on.</p>
-<p class="content-note"><span><strong>Content note:</strong> The story is made up, but the ship, the iceberg, and the facts are real. Reader page 18 shows a crewman pointing a gun at the crowd. The drowning scenes are left out.</span></p>
+<p class="intro-line"><b>How it works:</b> read the pages in order → get each check right → write 1–2 sentences in parts 2 and 4. Done = 4 green parts, then turn in. The yellow line above each page tells you what's going on.</p>
+<p class="content-note"><span><strong>Content note:</strong> The story is made up, but the ship, the iceberg, and the facts are real. Reader page 11 shows a crewman pointing a gun at the crowd. The drowning scenes are left out.</span></p>
 <details class="wordhelp"><summary>Word help (tap to open)</summary>
 <ul class="words" aria-label="Word help"><li><b>Immigrant</b> = a person who moves to a new country to live</li><li><b>Shirtwaist</b> = a women's blouse, made in factories like Triangle</li><li><b>Crew</b> = the people who worked on the ship</li><li><b>Third class (steerage)</b> = the cheapest tickets, low in the ship</li><li><b>Well deck</b> = an open deck where third class got fresh air</li><li><b>Regulations</b> = official rules</li><li><b>Senate hearings</b> = Congress asking questions to find out what went wrong</li><li><b>Seamen's Act</b> = 1915 law that protected sailors</li><li><b>Carpathia</b> = the ship that rescued the survivors</li><li><b>Editorial</b> = a newspaper's opinion article</li><li><b>Negligence</b> = not being careful enough, so someone gets hurt</li><li><b>Damages</b> = money paid to make up for a loss</li><li><b>Foundered</b> = sank</li></ul></details>
 <p class="welcome" id="welcome" role="status"></p>
 </section>
 <div class="flip-layout">
 <section class="flip-reader reading" id="flipReader" aria-label="Pages from I Survived the Sinking of the Titanic, 1912: The Graphic Novel">
-<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel + real records · 45 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
+<div class="flip-bar"><div><p class="eyebrow">The reading</p><h2>A graphic novel + a real 1912 newspaper · 19 pages</h2></div><span class="flip-pos" id="flipPos"></span></div>
 <div class="flip-tools"><button type="button" class="quiet" id="flipBack">← Back a page</button><span class="grow"><span id="flipPart"></span><span id="flipTimer" aria-live="polite"></span></span><button type="button" class="secondary" id="flipNext">Next page →</button><button type="button" class="quiet" id="flipZoom">Make page bigger</button></div>
 <p class="pg-cap" id="pgCap" aria-live="polite"></p>
 <details class="pg-text" id="pgText" open hidden><summary>📝 Typed text of this page (hard-to-read writing or print)</summary><div id="pgTextBody"></div></details>
 <p class="login-help" id="loginHelp" hidden>Pages not showing? Check your internet and reload this page. Still stuck? <a id="loginLink" href="#" target="_blank" rel="noopener">Open this page in Google Drive</a> and read it there.</p>
-<div class="flip-stage"><img id="flipImg" alt="" src="https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmzYx&sz=w1600" referrerpolicy="no-referrer"></div>
+<div class="flip-stage"><img id="flipImg" alt="" src="https://drive.google.com/thumbnail?id=1VT9phBwWhcJVPXLpOV4f7Qh9nxDYCrHX&sz=w1600" referrerpolicy="no-referrer"></div>
 <div class="pg-bottom"><span id="pgBotPos"></span><button type="button" class="secondary" id="flipNext3">Next page →</button></div>
 </section>
 <div class="qcol">
@@ -84,6 +94,7 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <section class="card finish" id="finish">
 <h2>Turn in your work</h2>
 <div class="actions"><button id="submitBtn" class="primary" type="button">Turn in answers</button></div><p id="submitStatus" class="status" role="status" aria-live="polite"></p><p class="reader-note">Your work saves on this device, so you can come back later. Your teacher sees it after you turn it in.</p>
+<details class="bonus" id="bonus"><summary>⭐ <b>Bonus, if you have time</b> (optional, not graded): see the real 1912 records · 7 pages</summary><p class="bonus-intro">These are copies of real papers from 1912: the SOS, the company's letters, a passenger's sworn statement, a lawsuit, and the official report. Tap a page to make it bigger.</p><article class="bonus-item"><h3>The SOS</h3><p class="pg-cap">Two radio messages the Titanic sent that night, written down by a ship called the <i>Birma</i>. (<b>MGY</b> was the Titanic's radio name.)</p><a href="https://drive.google.com/thumbnail?id=1LmEsIRtP6BWchoo4vYqWy4cDtdCnwqo1&sz=w2400" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1LmEsIRtP6BWchoo4vYqWy4cDtdCnwqo1&sz=w1600" alt="Two typed radio telegrams written down by the ship Birma. Top: from the Titanic (MGY) at 11:45 p.m., April 14: We have struck iceberg sinking fast come to our assistance, with the ship&#x27;s position. Bottom, about 1:40 a.m.: SOS SOS CQD, We are sinking fast passengers being put into boats." referrerpolicy="no-referrer"></a><p class="bonus-think"><b>Think about it:</b> How fast did things go wrong? Compare the times on the two messages.</p></article><article class="bonus-item"><h3>"No danger"</h3><p class="pg-cap">April 15: the company that ran the Titanic writes to the British government. Read the <b>P.S.</b> at the very bottom.</p><a href="https://drive.google.com/thumbnail?id=1zyJ_uXbp4PhxQ4j0OyHXoXT9awBaush6&sz=w2400" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1zyJ_uXbp4PhxQ4j0OyHXoXT9awBaush6&sz=w1600" alt="A typed White Star Line letter from Liverpool, April 15, 1912, to Sir Walter Howell at the Board of Trade. It repeats news reports that women were being put in lifeboats. A P.S. at the bottom says the Virginian is standing by the Titanic and there is no danger of loss of life, and that all passengers were transferred, probably to the Virginian." referrerpolicy="no-referrer"></a><p class="bonus-think"><b>Think about it:</b> The ship had already sunk when this was written. Why might the company have believed, or wanted to believe, there was no danger?</p></article><article class="bonus-item"><h3>One day later</h3><p class="pg-cap">April 16: the same company writes again. (<i>Foundered</i> = sank.)</p><a href="https://drive.google.com/thumbnail?id=1V6bNhJKBKmjR3X8b0jLjQZ0HCJvWZ5mK&sz=w2400" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1V6bNhJKBKmjR3X8b0jLjQZ0HCJvWZ5mK&sz=w1600" alt="A typed White Star Line letter, April 16, 1912. It says the company is deeply grieved: during the night the steamer foundered, and about 675 souls, mostly women and children, were saved." referrerpolicy="no-referrer"></a><p class="bonus-think"><b>Think about it:</b> How did the story change in one day?</p></article><article class="bonus-item"><h3>A passenger speaks up</h3><p class="pg-cap">Alfred Omont, a first-class passenger, under oath. <b>In plain words:</b> the company's boss and the captain both knew icebergs were near, so why didn't either say a word about our safety? Do passengers have to risk their lives so companies can set speed records?</p><a href="https://drive.google.com/thumbnail?id=1roTk1JI9RMspcx5Y0YxoRyy3Z95cq5M6&sz=w2400" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1roTk1JI9RMspcx5Y0YxoRyy3Z95cq5M6&sz=w1600" alt="Handwritten sworn statement by Alfred Omont, a first-class passenger. He says the head of the company and the captain knew icebergs were around, and asks why neither said a word about the passengers&#x27; safety, and whether passengers have to risk their lives for speed records that benefit companies." referrerpolicy="no-referrer"></a><details class="pg-text"><summary>📝 Typed text of this page</summary><p>After the ship had gone down and before, we saw a light far off, about eight or ten miles. Everyone thought it was another ship, a sailing or steam boat. We saw it plainly. We all cheered up, thinking we were going to be saved; we saw it gradually disappear.</p><p>…</p><p>Then we waited until dawn; then the <i>Carpathia</i> came up. We were royally treated on board the <i>Carpathia</i>.</p><p>One of the lookout men was in our boat. He told us that he had seen the iceberg about three minutes before the shock. I am no sailor, but if he did so, we must take into consideration that the ship was going 20 miles an hour at least.</p><p><b>I consider as a passenger, that two people knew that the icebergs were around us; these two are the head of the company and the Captain. I ask, how is it that neither of those two said a word for the safety of the passengers?</b> We passengers always consider that we have to deliver our safety to the captain, and therefore have a right to know if our life is properly looked after, and if in case of records for speed we have to risk it for the benefit of companies.</p><p>After the disaster, the captain and officers behaved like gentlemen.</p><p class="src">Typed from the page. … means some words were skipped.</p></details><p class="bonus-think"><b>Think about it:</b> Who does Omont blame? Do you agree?</p></article><article class="bonus-item"><h3>A father sues</h3><p class="pg-cap">Thomas Ryan sues the company because his son Patrick, a third-class passenger from Ireland, drowned. <i>Negligence</i> = not being careful enough, so someone gets hurt. Read "Particulars of negligence."</p><a href="https://drive.google.com/thumbnail?id=1uafSNMTuR1pvD9O602UmJVIqC4oRb4XL&sz=w2400" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1uafSNMTuR1pvD9O602UmJVIqC4oRb4XL&sz=w1600" alt="Typed court paper: In the High Court of Justice, 1912. Thomas Ryan versus the Oceanic Steam Navigation Company. Statement of claim: his son Patrick Ryan drowned on the Titanic because of the company&#x27;s negligence. Particulars of negligence: excessive speed in the dark and haze near icebergs, not changing course or slowing down, no binoculars for the lookouts, and not enough lifeboats." referrerpolicy="no-referrer"></a><p class="bonus-think"><b>Think about it:</b> In 1913 a jury agreed the ship should have slowed down, and the company had to pay. Before workers' comp, hurt workers had to sue like this too.</p></article><article class="bonus-item"><h3>Page 2 of the lawsuit</h3><p class="pg-cap">Patrick earned about £2 a week and was his father's only support. <i>Damages</i> = money to make up for a loss.</p><a href="https://drive.google.com/thumbnail?id=1zuxbIa7P4YTE_d_NBTvyrYOKLQb9Euao&sz=w2400" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1zuxbIa7P4YTE_d_NBTvyrYOKLQb9Euao&sz=w1600" alt="Second page of the court paper: the crew was not drilled for filling and launching lifeboats. Patrick Ryan was a cattle dealer earning about 2 pounds a week and was the only support of his father, who has lost all means of support. The father claims damages." referrerpolicy="no-referrer"></a><p class="bonus-think"><b>Think about it:</b> Why does it matter that Patrick was his father's only support?</p></article><article class="bonus-item"><h3>The official answer</h3><p class="pg-cap">The British government's report, July 30, 1912. Read the box under "Report of the Court." It counted 1,490 deaths.</p><a href="https://drive.google.com/thumbnail?id=1MvglwiDTEL2C0kmZRfDhxIIqNBU3DXoJ&sz=w2400" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1MvglwiDTEL2C0kmZRfDhxIIqNBU3DXoJ&sz=w1600" alt="Cover of the Report on the Loss of the Titanic, British inquiry, dated July 30, 1912, signed by Lord Mersey. It says 1,490 lives were lost, and the court finds the loss was due to collision with an iceberg, brought about by the excessive speed at which the ship was being navigated." referrerpolicy="no-referrer"></a><p class="bonus-think"><b>Think about it:</b> What does the report say caused the disaster? Does it match what Omont and Ryan said?</p></article></details>
 <p class="credits">Pages from <i>I Survived the Sinking of the Titanic, 1912: The Graphic Novel</i>, based on the novel by Lauren Tarshis, adapted by Georgia Ball, art by Haus Studio (Scholastic, 2020). The pages are kept in Mr. Toppert's school Google Drive and open only for Linn-Mar accounts. Used for classroom teaching. Fact files: Encyclopedia Titanica; National Park Service (Ellis Island); British and U.S. Titanic inquiries, 1912; survival figures from the British inquiry as compiled by Sandra Takis. Real 1912 records (reader pages 37–45): copies from <i>Titanic: The Official Story</i> (Random House, 1997), reproduced from the Public Record Office, now The National Archives (UK): the <i>Birma</i> radio telegrams, White Star Line letters of April 15–16, 1912, Alfred Omont's sworn statement, the <i>Ryan v. Oceanic Steam Navigation Co.</i> statement of claim, and the <i>Report on the Loss of the "Titanic"</i> (1912); plus the <i>New York Evening Journal</i> editorial, April 16, 1912. Lifeboat seats: Board of Trade survey, The National Archives. Ryan verdict: The National Archives; newspaper reports, June 1913. Scans kept in Mr. Toppert's school Google Drive (Linn-Mar accounts only).</p>
 </section>
 <p class="credits" style="text-align:center"><button id="clearBtn" class="quiet" type="button" style="font-size:.8rem">Start over</button></p>
@@ -91,79 +102,44 @@ body.reading-now .choices{opacity:.45;pointer-events:none}
 <div class="flip-big" id="flipBig" hidden role="dialog" aria-label="Bigger page"><button type="button" class="quiet" id="flipBigClose">✕ Close</button><img id="flipBigImg" alt="Bigger view of the current page" referrerpolicy="no-referrer"></div>
 <script>
 window.FLIP={
-pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmzYx&sz=w1600", "https://drive.google.com/thumbnail?id=1PEo404q11gDdr0DAIEuyvtYehdVxOmBV&sz=w1600", "https://drive.google.com/thumbnail?id=1CX8AiB023VpRR823jJBKSt-f4g1cXnri&sz=w1600", "https://drive.google.com/thumbnail?id=1VT9phBwWhcJVPXLpOV4f7Qh9nxDYCrHX&sz=w1600", "https://drive.google.com/thumbnail?id=1rKl4zvnPpdUwV2g68BH4JRANnjsLFgCb&sz=w1600", "https://drive.google.com/thumbnail?id=1OffTZQn8BMsz1E8oAh1pRZvWzpTWcbQg&sz=w1600", "https://drive.google.com/thumbnail?id=1kSeBS2A591DOMxw0YXH6bXo6bkmWKGho&sz=w1600", "https://drive.google.com/thumbnail?id=1U-QpoMRW5UVSGFesMgkBq6Nxzv3uy6J9&sz=w1600", "https://drive.google.com/thumbnail?id=1ADSmJJ-zQkmTbHcYTP0afeMQVZgimU65&sz=w1600", "https://drive.google.com/thumbnail?id=1tFRH1n42TxQyKUPPS5ZQb-Hg39DSTEp5&sz=w1600", "https://drive.google.com/thumbnail?id=1ZAQMKMtkt5t49ZKnkaCfSalDcOL31EP1&sz=w1600", "https://drive.google.com/thumbnail?id=1EYv9RHGGCoaNKmav3LduZ0CVlp9hixlj&sz=w1600", "https://drive.google.com/thumbnail?id=1hMjfXnd7DsYP90SZpS3EIOoJa9lrwmDx&sz=w1600", "https://drive.google.com/thumbnail?id=1sGmj_0jQifjKjNPC0iizSGtirqvttngU&sz=w1600", "https://drive.google.com/thumbnail?id=1pGaTpx9LmTCmluDp_orSsmVOHpQ6qt15&sz=w1600", "https://drive.google.com/thumbnail?id=1yuA0BvjeDZ9COew0xDuQSxnC4IJB9UWE&sz=w1600", "https://drive.google.com/thumbnail?id=1b3-SJEvQzoEkzkh-UODAci2IGrwuj4V1&sz=w1600", "https://drive.google.com/thumbnail?id=1GXmV32S9di1s6YhkR1KYLNyiLl_kHaXC&sz=w1600", "https://drive.google.com/thumbnail?id=1UbnC4pJW4qawxWTBGMFwmW0yT76dKJQF&sz=w1600", "https://drive.google.com/thumbnail?id=1fW2FB60LIuz4EoBeoKzP7nmMw0mjVlxz&sz=w1600", "https://drive.google.com/thumbnail?id=1ja-ShEJDvexU9ltPmOPGLSSm-aOmwd3K&sz=w1600", "https://drive.google.com/thumbnail?id=1Oun-78meb_DbM-2NT65My8Uvree1EVlG&sz=w1600", "https://drive.google.com/thumbnail?id=1Ry4iLXroxaZdsWCbn6teR9LxsQSnqBe1&sz=w1600", "https://drive.google.com/thumbnail?id=1jYPOkQ9V0nGXWeuclODqsiFtUWRpoaPd&sz=w1600", "https://drive.google.com/thumbnail?id=1fF6mRrlpI54AQ_0Lz1nr744ozXgiE7eU&sz=w1600", "https://drive.google.com/thumbnail?id=1dhWIhFLozcsb5iMs0LwfUFht02W5vhM-&sz=w1600", "https://drive.google.com/thumbnail?id=1H_Wc0X7_dARMTsTVAcG_ONEznFtOH8U0&sz=w1600", "https://drive.google.com/thumbnail?id=1lXVXid8mYKCs906LZT97TxV662d3Iwzv&sz=w1600", "https://drive.google.com/thumbnail?id=1OyeYhutQ5FyeDuSFt-P2jw247W5-Ncua&sz=w1600", "https://drive.google.com/thumbnail?id=1tcKKZi1aoabx6e2uTBawS6BtdFkV0FOk&sz=w1600", "https://drive.google.com/thumbnail?id=18U0UMgcY6lNNH8HXJRD9hqFTNPXhQMOp&sz=w1600", "https://drive.google.com/thumbnail?id=1gFoXms5W27fRoLm2VLhLqKwAHI8bimyO&sz=w1600", "https://drive.google.com/thumbnail?id=1z4y3gl7-X4h5Fp0ZLP0ZrG9hvErn0m1s&sz=w1600", "https://drive.google.com/thumbnail?id=1Hz4qrHB5xMI7GWcuJAaFt1b2Mh2mzwUo&sz=w1600", "https://drive.google.com/thumbnail?id=1V1kn3rd9I7GKISZaLAWUgVp1-sLHziyD&sz=w1600", "https://drive.google.com/thumbnail?id=148socrwJJyCU05sHn8BNBppMWmEmSWOw&sz=w1600", "https://drive.google.com/thumbnail?id=1LmEsIRtP6BWchoo4vYqWy4cDtdCnwqo1&sz=w1600", "https://drive.google.com/thumbnail?id=1zyJ_uXbp4PhxQ4j0OyHXoXT9awBaush6&sz=w1600", "https://drive.google.com/thumbnail?id=1V6bNhJKBKmjR3X8b0jLjQZ0HCJvWZ5mK&sz=w1600", "https://drive.google.com/thumbnail?id=1roTk1JI9RMspcx5Y0YxoRyy3Z95cq5M6&sz=w1600", "https://drive.google.com/thumbnail?id=1TFleqyHOcgdnUpQ9ol6C6ciDNi6EK0ER&sz=w1600", "https://drive.google.com/thumbnail?id=1WndEEz_2cztEx57hqTGgW4WC5g0A2Gsa&sz=w1600", "https://drive.google.com/thumbnail?id=1uafSNMTuR1pvD9O602UmJVIqC4oRb4XL&sz=w1600", "https://drive.google.com/thumbnail?id=1zuxbIa7P4YTE_d_NBTvyrYOKLQb9Euao&sz=w1600", "https://drive.google.com/thumbnail?id=1MvglwiDTEL2C0kmZRfDhxIIqNBU3DXoJ&sz=w1600"],
+pageUrls:["https://drive.google.com/thumbnail?id=1VT9phBwWhcJVPXLpOV4f7Qh9nxDYCrHX&sz=w1600", "https://drive.google.com/thumbnail?id=1rKl4zvnPpdUwV2g68BH4JRANnjsLFgCb&sz=w1600", "https://drive.google.com/thumbnail?id=1OffTZQn8BMsz1E8oAh1pRZvWzpTWcbQg&sz=w1600", "https://drive.google.com/thumbnail?id=1kSeBS2A591DOMxw0YXH6bXo6bkmWKGho&sz=w1600", "https://drive.google.com/thumbnail?id=1EYv9RHGGCoaNKmav3LduZ0CVlp9hixlj&sz=w1600", "https://drive.google.com/thumbnail?id=1hMjfXnd7DsYP90SZpS3EIOoJa9lrwmDx&sz=w1600", "https://drive.google.com/thumbnail?id=1sGmj_0jQifjKjNPC0iizSGtirqvttngU&sz=w1600", "https://drive.google.com/thumbnail?id=1pGaTpx9LmTCmluDp_orSsmVOHpQ6qt15&sz=w1600", "https://drive.google.com/thumbnail?id=1yuA0BvjeDZ9COew0xDuQSxnC4IJB9UWE&sz=w1600", "https://drive.google.com/thumbnail?id=1b3-SJEvQzoEkzkh-UODAci2IGrwuj4V1&sz=w1600", "https://drive.google.com/thumbnail?id=1GXmV32S9di1s6YhkR1KYLNyiLl_kHaXC&sz=w1600", "https://drive.google.com/thumbnail?id=1UbnC4pJW4qawxWTBGMFwmW0yT76dKJQF&sz=w1600", "https://drive.google.com/thumbnail?id=1lXVXid8mYKCs906LZT97TxV662d3Iwzv&sz=w1600", "https://drive.google.com/thumbnail?id=1OyeYhutQ5FyeDuSFt-P2jw247W5-Ncua&sz=w1600", "https://drive.google.com/thumbnail?id=1tcKKZi1aoabx6e2uTBawS6BtdFkV0FOk&sz=w1600", "https://drive.google.com/thumbnail?id=18U0UMgcY6lNNH8HXJRD9hqFTNPXhQMOp&sz=w1600", "https://drive.google.com/thumbnail?id=1gFoXms5W27fRoLm2VLhLqKwAHI8bimyO&sz=w1600", "https://drive.google.com/thumbnail?id=1TFleqyHOcgdnUpQ9ol6C6ciDNi6EK0ER&sz=w1600", "https://drive.google.com/thumbnail?id=1WndEEz_2cztEx57hqTGgW4WC5g0A2Gsa&sz=w1600"],
 "title": "Pages from I Survived the Sinking of the Titanic, 1912: The Graphic Novel",
-"prefix": "ush-p1u4d4-titanic-",
-"pages": 45,
+"prefix": "ush-p1u4d4-titanic30-",
+"pages": 19,
 "readSeconds": 12,
 "pageSeconds": {
-"35": 30,
-"36": 30,
-"37": 15,
-"38": 25,
-"39": 15,
-"40": 25,
-"41": 25,
-"42": 25,
-"43": 25,
-"44": 15,
-"45": 15
+ "18": 25,
+ "19": 25
 },
 "lockSeconds": 10,
 "lockSteps": [
-10,
-20,
-30
+ 10,
+ 20,
+ 30
 ],
 "qReadWps": 2.5,
 "qMin": 8,
 "qDuringRead": true,
 "alts": [
-"A boy in pajamas opens curtains in a fancy cabin with canopy beds. His little sister asks what he's looking at.",
-"Aunt Daisy, a young woman in a robe, jokes with the kids. A drawing shows passengers walking up a ramp onto the ship.",
-"The Titanic at sea. Aunt Daisy drinks tea in a room with a fireplace. A steward named Henry brings hot drinks.",
-"George walks the deck, sees the boiler rooms, and ends up in the third-class recreation area, where a small boy holds up a postcard.",
-"The postcard shows the Statue of Liberty. George shows his knife. The boy says his name is Enzo. His father reads a book labeled English–Italian.",
-"Marco shakes George's hand: he's Enzo's father, they come from Italy, and they're moving to New York City. Enzo is four and lost his mother. Marco says they'll start a new life in America. George says he lost his mama too.",
-"Enzo cries as George leaves. Back in the suite, Aunt Daisy thought George fell overboard.",
-"At night, men in tuxedos smoke and laugh at the rail. George asks what's so funny about the well deck.",
-"From above, George sees people in plain coats and caps playing and throwing ice on the deck below.",
-"A man says the ship nudged an iceberg and the engines stopped. Another says it's just regulations and they'll be moving soon. An old man asks for ice to be tossed up.",
-"George catches a chunk of ice. The old man says keep it, there's plenty for everyone.",
-"Steward Henry knocks on Aunt Daisy's door and says there's been an incident.",
-"Henry says the ship bumped an iceberg and the captain wants everyone on deck. He hands out life jackets.",
-"Aunt Daisy says they'll have an adventure to tell about in New York. She goes to wake Phoebe, but the bed is empty.",
-"George admits he went exploring. Aunt Daisy realizes Phoebe is out looking for him.",
-"George runs down the stairs. A metal folding gate blocks the way. It's locked.",
-"Phoebe is behind the gate. A crewman says the captain wants first-class passengers on the boat deck. Aunt Daisy demands he open it. He says, \"I'm sorry, madam. Regulations.\"",
-"A crewman shouts \"Get back! We'll tell you when it's time for you to go up!\" and points a gun. The gate clangs shut. George thinks they're trapped down here, just like everyone else.",
-"In the crowd of third-class passengers, Enzo runs to George. Marco says they're old friends.",
-"George and Enzo look into the mail room. It is filling with seawater.",
-"George whispers \"unsinkable.\" Marco says they must go up and will find a way, and lifts Enzo onto his shoulders.",
-"Enzo shouts for Phoebe from Marco's shoulders. Phoebe runs to George and they hug.",
-"Phoebe says it was like a stampede. A loud boom shakes the crowd.",
-"The ship lurches and people fall. Enzo thinks it's a game. Nobody answers George, but they all know the Titanic is sinking.",
-"Marco and Aunt Daisy say George knows the ship better than anyone. He remembers Mr. Andrews said escape ladders are in the stokers' quarters.",
-"They run through flooded hallways. A box says third-class passengers must have known right away. A door is locked, and Marco crashes through it.",
-"In a crew room with bunk beds, they find a ladder. Marco says \"Bravo, Giorgio!\"",
-"They climb the ladder, go through a crew dining room, up the Grand Staircase, and onto the boat deck.",
-"An officer says women and children only; Marco must stay. George sees there aren't enough lifeboats and wonders about the men, the crew, and the people on G deck.",
-"Marco tells Enzo he'll go on a special boat ride. Aunt Daisy promises Marco she won't leave Enzo.",
-"Phoebe cries. A crewman says \"Come on now!\" George looks at the men left on deck.",
-"The Carpathia docks in New York at night. George walks down the gangplank and runs to hug his Papa.",
-"Marco, with bandaged feet, is helped to an ambulance. Aunt Daisy will care for Enzo in New York.",
-"Aunt Daisy and Marco look at each other. Enzo hugs George goodbye.",
-"Facts page: the Titanic was the largest moving object ever built. 2,208 people were on board. Passengers came from 28 countries, including many from America, England, Ireland, and Finland, plus a few from China, Japan, Mexico, South Africa, and Italy.",
-"Facts page: the most expensive ticket was about $4,500; the cheapest about $40. First-class cabins were very fancy; third-class cabins had bunk beds and a sink. Many third-class passengers didn't have running water at home.",
-"Two typed radio telegrams written down by the ship Birma. Top: from the Titanic (MGY) at 11:45 p.m., April 14: We have struck iceberg sinking fast come to our assistance, with the ship's position. Bottom, about 1:40 a.m.: SOS SOS CQD, We are sinking fast passengers being put into boats.",
-"A typed White Star Line letter from Liverpool, April 15, 1912, to Sir Walter Howell at the Board of Trade. It repeats news reports that women were being put in lifeboats. A P.S. at the bottom says the Virginian is standing by the Titanic and there is no danger of loss of life, and that all passengers were transferred, probably to the Virginian.",
-"A typed White Star Line letter, April 16, 1912. It says the company is deeply grieved: during the night the steamer foundered, and about 675 souls, mostly women and children, were saved.",
-"Handwritten sworn statement by Alfred Omont, a first-class passenger. He says the head of the company and the captain knew icebergs were around, and asks why neither said a word about the passengers' safety, and whether passengers have to risk their lives for speed records that benefit companies.",
-"Top half of a newspaper editorial, The Titanic Crime, New York Evening Journal, April 16, 1912. It blames the criminal carelessness of the White Star Company for not carrying enough lifeboats.",
-"Bottom half of the editorial. It says the reform should be enforced by law, and in capital letters says federal authorities should impose new regulations so that no ship leaves an American port without enough life-saving equipment for everyone on board.",
-"Typed court paper: In the High Court of Justice, 1912. Thomas Ryan versus the Oceanic Steam Navigation Company. Statement of claim: his son Patrick Ryan drowned on the Titanic because of the company's negligence. Particulars of negligence: excessive speed in the dark and haze near icebergs, not changing course or slowing down, no binoculars for the lookouts, and not enough lifeboats.",
-"Second page of the court paper: the crew was not drilled for filling and launching lifeboats. Patrick Ryan was a cattle dealer earning about 2 pounds a week and was the only support of his father, who has lost all means of support. The father claims damages.",
-"Cover of the Report on the Loss of the Titanic, British inquiry, dated July 30, 1912, signed by Lord Mersey. It says 1,490 lives were lost, and the court finds the loss was due to collision with an iceberg, brought about by the excessive speed at which the ship was being navigated."
+ "George walks the deck, sees the boiler rooms, and ends up in the third-class recreation area, where a small boy holds up a postcard.",
+ "The postcard shows the Statue of Liberty. George shows his knife. The boy says his name is Enzo. His father reads a book labeled English–Italian.",
+ "Marco shakes George's hand: he's Enzo's father, they come from Italy, and they're moving to New York City. Enzo is four and lost his mother. Marco says they'll start a new life in America. George says he lost his mama too.",
+ "Enzo cries as George leaves. Back in the suite, Aunt Daisy thought George fell overboard.",
+ "Steward Henry knocks on Aunt Daisy's door and says there's been an incident.",
+ "Henry says the ship bumped an iceberg and the captain wants everyone on deck. He hands out life jackets.",
+ "Aunt Daisy says they'll have an adventure to tell about in New York. She goes to wake Phoebe, but the bed is empty.",
+ "George admits he went exploring. Aunt Daisy realizes Phoebe is out looking for him.",
+ "George runs down the stairs. A metal folding gate blocks the way. It's locked.",
+ "Phoebe is behind the gate. A crewman says the captain wants first-class passengers on the boat deck. Aunt Daisy demands he open it. He says, \"I'm sorry, madam. Regulations.\"",
+ "A crewman shouts \"Get back! We'll tell you when it's time for you to go up!\" and points a gun. The gate clangs shut. George thinks they're trapped down here, just like everyone else.",
+ "In the crowd of third-class passengers, Enzo runs to George. Marco says they're old friends.",
+ "They climb the ladder, go through a crew dining room, up the Grand Staircase, and onto the boat deck.",
+ "An officer says women and children only; Marco must stay. George sees there aren't enough lifeboats and wonders about the men, the crew, and the people on G deck.",
+ "Marco tells Enzo he'll go on a special boat ride. Aunt Daisy promises Marco she won't leave Enzo.",
+ "Phoebe cries. A crewman says \"Come on now!\" George looks at the men left on deck.",
+ "The Carpathia docks in New York at night. George walks down the gangplank and runs to hug his Papa.",
+ "Top half of a newspaper editorial, The Titanic Crime, New York Evening Journal, April 16, 1912. It blames the criminal carelessness of the White Star Company for not carrying enough lifeboats.",
+ "Bottom half of the editorial. It says the reform should be enforced by law, and in capital letters says federal authorities should impose new regulations so that no ship leaves an American port without enough life-saving equipment for everyone on board."
 ],
 "assignmentId": "ush-p1u4-d4-titanic-reading",
 "api": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
@@ -171,14 +147,14 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
 "parts": [
  {
   "short": "Two tickets",
-  "ref": "Reader pages 1–7",
+  "ref": "Reader pages 1–4",
   "title": "1. Who's on this ship?",
   "from": 1,
-  "to": 7,
+  "to": 4,
   "check": {
-   "page": 6,
-   "tag": "Reading check · Reader page 6",
-   "q": "On reader page 6, Marco says they're moving to New York to \"start a new life in America.\" What is Marco most likely looking for there?",
+   "page": 3,
+   "tag": "Reading check · Reader page 3",
+   "q": "On reader page 3, Marco says they're moving to New York to \"start a new life in America.\" What is Marco most likely looking for there?",
    "right": "A job, so he can take care of Enzo",
    "wrong": [
     "A short vacation before going back to Italy",
@@ -202,47 +178,15 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
   }
  },
  {
-  "short": "Ice on deck",
-  "ref": "Reader pages 8–11",
-  "title": "2. Who pays when the rules are weak?",
-  "from": 8,
-  "to": 11,
-  "check": {
-   "page": 9,
-   "tag": "Reading check · Reader pages 8–9",
-   "q": "On reader pages 8 and 9, rich passengers laugh up top while others are crowded down below. At the Triangle factory a year earlier, who paid the price for weak safety rules?",
-   "right": "The workers: 146 died behind a locked door",
-   "wrong": [
-    "The owners: they went to prison for years",
-    "The city: it had to rebuild the whole block",
-    "The shoppers: blouses cost twice as much"
-   ],
-   "why": "✓ Correct. The workers paid with their lives. A jury later found the Triangle owners not guilty.",
-   "hint": "Look back at the Triangle fact file in Part 1: who died, and why couldn't they get out?"
-  },
-  "check2": {
-   "tag": "Second check · Reader page 10 + fact file",
-   "q": "<span class=\"declass\"><b>Fact file · After the Triangle fire</b><span class=\"line\">New York set up a <b>Factory Investigating Commission</b> to inspect factories. Its work led to <b>36 new state laws</b> to make workplaces safer.</span></span>On reader page 10, a man says the ship stopped for \"just regulations\" (official rules). What regulations did New York pass after the Triangle fire?",
-   "right": "Fire drills, sprinklers, and shorter hours",
-   "wrong": [
-    "Rules letting owners lock stairway doors",
-    "A ban on unions in clothing factories",
-    "Lower pay for workers who took breaks"
-   ],
-   "why": "✓ Correct. The government was starting to take responsibility for keeping workers safe, instead of leaving it up to the owners.",
-   "hint": "Read the fact file: the new laws were meant to make workplaces safer. Which choice does that?"
-  }
- },
- {
   "short": "The gate",
-  "ref": "Reader pages 12–19",
-  "title": "3. Why is the gate locked?",
-  "from": 12,
-  "to": 19,
+  "ref": "Reader pages 5–12",
+  "title": "2. Why is the gate locked?",
+  "from": 5,
+  "to": 12,
   "check": {
-   "page": 17,
-   "tag": "Reading check · Reader page 17",
-   "q": "On reader page 17, Aunt Daisy tells the crewman to open the gate. What reason does he give for keeping it shut?",
+   "page": 10,
+   "tag": "Reading check · Reader page 10",
+   "q": "On reader page 10, Aunt Daisy tells the crewman to open the gate. What reason does he give for keeping it shut?",
    "right": "Regulations: the rules say the gate stays shut",
    "wrong": [
     "The key to the gate was lost in the flooding",
@@ -250,7 +194,7 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
     "The stairs on the other side are underwater"
    ],
    "why": "✓ Correct. He also says the captain wants first-class passengers up on the boat deck. The gate keeps third class below and apart.",
-   "hint": "Read the crewman's last speech bubble at the bottom of page 17."
+   "hint": "Read the crewman's last speech bubble at the bottom of page 10."
   },
   "prompt": "The Titanic's gates and the Triangle factory's door were both locked. Why were people locked in, and what did it cost?",
   "stem": "<span class=\"declass\"><b>Comic vs. real life</b><span class=\"fix\"><span class=\"cs\">A crewman locks the gate and pulls a gun to keep third class below.</span><span class=\"rl\">The Titanic had gates to keep third class apart. U.S. immigration rules required it, because officials worried immigrants carried disease. Survivors still disagree about whether gates were locked that night.</span></span><b class=\"kf\">Remember</b><span class=\"line\">At the Triangle factory, the owners locked a stairway door so workers couldn't take breaks. When the fire started, many workers couldn't get out.</span></span>Write 1–2 sentences. Start like this: <i>On the Titanic, the gate was locked because ___. At the Triangle factory, ___. Both show ___.</i>",
@@ -308,27 +252,14 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
   }
  },
  {
-  "short": "Up from G deck",
-  "ref": "Reader pages 20–31",
-  "title": "4. Workers left on deck",
-  "from": 20,
-  "to": 31,
+  "short": "Not enough boats",
+  "ref": "Reader pages 13–17",
+  "title": "3. Who gets left behind?",
+  "from": 13,
+  "to": 17,
   "check": {
-   "page": 26,
-   "tag": "Reading check · Reader page 26",
-   "q": "Read the box on reader page 26: the people on the lowest decks knew first that the ship was in trouble. Workers at the bottom often see danger first too. In 1909, how did New York's shirtwaist workers push for better jobs?",
-   "right": "More than 20,000 walked out on strike",
-   "wrong": [
-    "They asked the owners to build a school",
-    "They voted the factory owners out of office",
-    "They moved to farms out on the Great Plains"
-   ],
-   "why": "✓ Correct. Clara Lemlich called for a strike, and most shops agreed to a 52-hour week and better pay. Together, workers had power one worker alone didn't.",
-   "hint": "Think of Clara Lemlich on today's slides. What did she call for at the union meeting?"
-  },
-  "check2": {
-   "tag": "Second check · Reader page 29",
-   "q": "On reader page 29, there aren't enough lifeboats, and many crew members, the ship's workers, are left on deck. In 1912, if a worker got hurt on the job, how did he usually get money?",
+   "tag": "Reading check · Reader page 14",
+   "q": "On reader page 14, there aren't enough lifeboats, and many crew members, the ship's workers, are left on deck. In 1912, if a worker got hurt on the job, how did he usually get money?",
    "right": "He had to sue the company, and often lost",
    "wrong": [
     "The state paid his bills from a fund",
@@ -336,18 +267,11 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
     "The company had to pay him within a week"
    ],
    "why": "✓ Correct. Lawsuits took years. So in 1913, Iowa passed workers' compensation: it pays hurt workers' medical bills and lost wages, with no lawsuit needed.",
-   "hint": "Think of today's slide on workers' compensation. What did a hurt worker have to do BEFORE that law?"
-  }
- },
- {
-  "short": "New York",
-  "ref": "Reader pages 32–36",
-  "title": "5. What changed after?",
-  "from": 32,
-  "to": 36,
-  "check": {
-   "page": 32,
-   "tag": "Reading check · Reader page 32 + fact file",
+   "hint": "Think of today's slide on workers' compensation. What did a hurt worker have to do BEFORE that law?",
+   "page": 14
+  },
+  "check2": {
+   "tag": "Fact file · After the Titanic",
    "q": "<span class=\"declass\"><b>Fact file · After the Titanic</b><span class=\"line\">Within a week, the U.S. Senate held hearings on what went wrong.</span><span class=\"line\"><i>1912:</i> new U.S. rules said big passenger ships must have a radio operator listening day and night.</span><span class=\"line\"><i>1914:</i> countries agreed every ship must carry lifeboats for everyone on board.</span><span class=\"line\"><i>1915:</i> the U.S. <i>Seamen's Act</i> gave sailors better hours and required lifeboats with trained crews to run them.</span></span>On reader page 32, the survivors finally reach New York. What did the government do after the Titanic?",
    "right": "Passed new safety laws for ships and the people who worked on them",
    "wrong": [
@@ -357,52 +281,18 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
    ],
    "why": "✓ Correct. A disaster made people demand action, and the government stepped in. The same thing happened after the Triangle fire: New York's Factory Investigating Commission led to 36 new laws, like fire drills and sprinklers. But a jury found the Triangle owners not guilty.",
    "hint": "Read every line of the fact file. Who made the new rules?"
-  },
-  "noWrite": true
- },
- {
-  "short": "The messages",
-  "ref": "Reader pages 37–39",
-  "title": "6. The real messages",
-  "from": 37,
-  "to": 39,
-  "check": {
-   "page": 38,
-   "tag": "Real record · Reader page 38",
-   "q": "Read the P.S. at the bottom of reader page 38. On April 15, what did White Star tell the British government?",
-   "right": "There was no danger, and passengers moved to another ship",
-   "wrong": [
-    "The ship sank fast, and most of the people on it drowned",
-    "Third-class passengers were locked below the decks",
-    "The captain was racing to set a new speed record"
-   ],
-   "why": "✓ Correct. But it was only a rumor. The Titanic had sunk hours before. Look back at reader page 37: at 11:45 p.m., the ship's own radio said \"sinking fast.\"",
-   "hint": "Find \"P.S.\" at the very bottom of the letter and read the two quotes under it."
-  },
-  "check2": {
-   "tag": "Second check · Reader page 39",
-   "q": "On reader page 39, White Star writes again one day later. What does the company say now?",
-   "right": "The ship sank, and only about 675 people were saved",
-   "wrong": [
-    "The Virginian towed the Titanic safely into port",
-    "Every passenger made it into a lifeboat in time",
-    "The ship was fixed at sea and sailed to New York"
-   ],
-   "why": "✓ Correct. In one day the story flipped from \"no danger\" to disaster. About 700 of the 2,208 people lived. People wanted answers, so within a week the U.S. Senate held hearings to find out what went wrong.",
-   "hint": "Read the quote in the middle of the letter, starting with \"Referring telegram yesterday.\""
   }
  },
  {
-  "short": "Who's to blame?",
-  "ref": "Reader pages 40–42",
-  "title": "7. Who's to blame?",
-  "from": 40,
-  "to": 42,
-  "noWrite": true,
+  "short": "The crime",
+  "ref": "Reader pages 18–19",
+  "title": "4. Who's to blame, and what changed?",
+  "from": 18,
+  "to": 19,
   "check": {
-   "page": 42,
-   "tag": "Real record · Reader pages 41–42",
-   "q": "On reader pages 41 and 42, the New York Evening Journal calls the Titanic a \"crime.\" What does the paper want the government to do?",
+   "page": 19,
+   "tag": "Real 1912 newspaper · Reader pages 18–19",
+   "q": "On reader pages 18 and 19, the New York Evening Journal calls the Titanic a \"crime.\" What does the paper want the government to do?",
    "right": "Pass a law making every ship carry enough lifeboats",
    "wrong": [
     "Let each ship company make its own safety rules",
@@ -410,27 +300,7 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
     "Give the White Star Line a medal for the rescue"
    ],
    "why": "✓ Correct. Like the muckrakers on Day 3, the paper exposed a danger and demanded a law. That's a big Progressive idea: when companies won't keep people safe, the government should make them.",
-   "hint": "Read the big capital letters at the bottom of reader page 42. Who should make the new rules?"
-  }
- },
- {
-  "short": "The court",
-  "ref": "Reader pages 43–45",
-  "title": "8. The court and the report",
-  "from": 43,
-  "to": 45,
-  "check": {
-   "page": 43,
-   "tag": "Real record · Reader page 43",
-   "q": "On reader page 43, Patrick Ryan's father takes the company to court. What does he say the company did wrong?",
-   "right": "Sailed too fast near ice and had too few lifeboats",
-   "wrong": [
-    "Charged third-class passengers far too much money",
-    "Refused to sell Patrick a first-class ticket",
-    "Left Ireland without a captain on board the ship"
-   ],
-   "why": "✓ Correct. In 1913 a jury agreed the ship should have slowed down, and the company had to pay Thomas Ryan £100. The company argued the fine print on the ticket meant it owed nothing, and it lost. Like a hurt worker before workers' compensation, a family had to sue to get anything.",
-   "hint": "Read the part under \"Particulars of negligence.\" What does it say about speed and lifeboats?"
+   "hint": "Read the big capital letters at the bottom of reader page 19. Who should make the new rules?"
   },
   "prompt": "Pick ONE disaster: the Triangle fire (1911) or the Titanic (1912). What did the government do afterward, and did it help working people?",
   "stem": "<span class=\"declass\"><b>Know this</b><span class=\"line\"><b>Triangle fire:</b> New York's Factory Investigating Commission led to 36 new laws, like fire drills, sprinklers, unlocked doors, and shorter hours for women and children. A jury found the owners not guilty.</span><span class=\"line\"><b>Titanic:</b> The British government's own inspectors had passed the ship with lifeboat seats for only 1,178 of the 2,208 people on board. Afterward came Senate hearings, radio operators on duty day and night, lifeboats for everyone, and the 1915 Seamen's Act, which protected sailors.</span></span>Use what you read today, from the comic or the real records. Write 2 sentences. Start like this: <i>After the ___, the government ___. This (helped / didn't help) working people because ___.</i>",
@@ -463,44 +333,39 @@ pageUrls:["https://drive.google.com/thumbnail?id=1RN896M9j8VhIrlozj-ICtc12UdzXmz
  }
 ]
 ,
-questions:["(Check) What is Marco looking for in New York?", "Why were people locked in on the Titanic and at the Triangle factory, and what did it cost?", "(Check) Before workers' compensation, how did a hurt worker usually get money?", "(Check) What regulations did New York pass after the Triangle fire?", "What did the government do after the Triangle fire or the Titanic, and did it help working people?"],
-migrate(ls){try{if(ls.get("answer5")&&!ls.get("answer8")){ls.set("answer8",ls.get("answer5"));ls.del("answer5")}}catch(e){}},
+questions:["(Check) What is Marco looking for in New York?", "Why were people locked in on the Titanic and at the Triangle factory, and what did it cost?", "(Check) Before workers' compensation, how did a hurt worker usually get money?", "(Check) What did the government do after the Titanic?", "(Real record) What law did the Evening Journal want?", "What did the government do after the Triangle fire or the Titanic, and did it help working people?"],
 clearConfirm:"Start over? This clears your checks and answers on this device.",
-successText:"Turned in! Your teacher got your 12 checks and 2 answers. You are done.",
+successText:"Turned in! Your teacher got your 6 checks and 2 answers. You're done. Want more? Open the bonus below.",
 wrongText:(c,left)=>left>0?"Not quite. "+c.hint+" Try again in "+left+"…":"Not quite. "+c.hint+" The choices were mixed up. Try again.",
 validate(s){if(!s.name)return{text:"Type your first name + last initial (like Jordan M.) at the top of the questions.",focus:"studentName"};
- const mc=[1,2,3,4,5,6,7,8].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
- const m2=[1,2,4,6].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
- const ma=[3,8].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
- for(const i of [3,8]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}
- for(const i of [3,8]){const f=s.mustProblem&&s.mustProblem(i);if(f)return{text:"Part "+i+": "+f,part:i,focus:"answer"+i}}return null},
+ const mc=[1,2,3,4].find(i=>!s.checkDone(i));if(mc)return{text:"Get the check right for part "+mc+" first.",part:mc};
+ const m2=[1,3].find(i=>!s.check2Done(i));if(m2)return{text:"Get the second check right for part "+m2+" first.",part:m2};
+ const ma=[2,4].find(i=>!s.answer(i));if(ma)return{text:"Write your answer for part "+ma+" before turning in.",part:ma,focus:"answer"+ma};
+ for(const i of [2,4]){const j=window.classJunkStop&&window.classJunkStop(document.getElementById("answer"+i));if(j)return{text:"Part "+i+": "+j,part:i}}
+ for(const i of [2,4]){const f=s.mustProblem&&s.mustProblem(i);if(f)return{text:"Part "+i+": "+f,part:i,focus:"answer"+i}}return null},
 buildAnswers(s){const t1=i=>(s.tries(i)||1),t2=i=>(s.tries2(i)||1);
- const first=[1,2,3,4,5,6,7,8].filter(i=>t1(i)===1).length+[1,2,4,6].filter(i=>t2(i)===1).length;
- const a={Standard:"SS.9-12.US.14, SS.9-12.US.16","First-try correct":first+" of 12"};
+ const first=[1,2,3,4].filter(i=>t1(i)===1).length+[1,3].filter(i=>t2(i)===1).length;
+ const a={Standard:"SS.9-12.US.14, SS.9-12.US.16","First-try correct":first+" of 6"};
  const ft=n=>n===1?"Right on first try":"Right after "+(n-1)+" wrong";
  a["[US.14] "+this.questions[0]]=ft(t1(1));
  a["[US.14] (Check) Why does the Triangle fire matter to families like Marco's?"]=ft(t2(1));
- a["[US.14] "+this.questions[3]]=ft(t2(2));
- a["[US.14] "+this.questions[1]]=s.answer(3);
- a["[US.14] "+this.questions[2]]=ft(t2(4));
- a["[US.16] (Check) What did the government do after the Titanic?"]=ft(t1(5));
- a["[US.16] (Real record) What did White Star tell the government on April 15?"]=ft(t1(6));
- a["[US.16] (Real record) What did White Star say on April 16?"]=ft(t2(6));
- a["[US.16] (Real record) What law did the Evening Journal want?"]=ft(t1(7));
- a["[US.14] (Real record) What did Thomas Ryan say the company did wrong?"]=ft(t1(8));
- a["[US.14, US.16] "+this.questions[4]]=s.answer(8);
- a["Reading checks"]="12 of 12 correct · tries: "+[1,2,3,4,5,6,7,8].map(t1).join(", ")+" · second checks: "+t2(1)+", "+t2(2)+", "+t2(4)+", "+t2(6);return a}
+ a["[US.14] "+this.questions[1]]=s.answer(2);
+ a["[US.14] "+this.questions[2]]=ft(t1(3));
+ a["[US.16] "+this.questions[3]]=ft(t2(3));
+ a["[US.16] "+this.questions[4]]=ft(t1(4));
+ a["[US.14, US.16] "+this.questions[5]]=s.answer(4);
+ a["Reading checks"]="6 of 6 correct · tries: "+[1,2,3,4].map(t1).join(", ")+" · second checks: "+t2(1)+", "+t2(3);return a}
 };
 </script>
 <script src="../../shared/flip-reader.js?v=5urls"></script>
 <script>
 // One-line "what's going on" caption above each page (also covers the skipped pages).
-(function(){const caps=["<b>Sunday, April 14, 1912.</b> George (10) and his sister Phoebe wake up in first class.", "Their Aunt Daisy is taking them home to America on the Titanic's first trip.", "First class: three rooms, a fireplace, and a steward named Henry to bring them anything.", "George explores the whole ship and ends up in the <b>third-class</b> area. A little boy shows him a postcard.", "The boy is Enzo. His father, Marco, is studying an English–Italian book.", "Marco and Enzo are <b>Italian immigrants</b> moving to New York City.", "Enzo doesn't want George to go. Back in first class, Aunt Daisy was worried sick.", "<b>Skipped:</b> that night George sneaks to the baggage room and meets a scary thief. <b>11:40 p.m.:</b> rich men laugh at something below.", "Below them, on the <b>well deck</b>, third-class passengers play in chunks of ice.", "The ship just brushed an <b>iceberg</b>. The rich men aren't worried.", "\"There's plenty for everyone.\" George keeps a chunk of ice.", "<b>Skipped:</b> George goes back to bed. <b>Just after midnight,</b> Henry knocks on the door.", "Henry says the ship hit an iceberg. Everyone must put on life jackets.", "Aunt Daisy goes to wake Phoebe. Her bed is empty.", "George figures Phoebe went out looking for him.", "<b>Skipped:</b> Phoebe left a trail of lemon drops. George and Aunt Daisy put on life jackets and follow it downstairs. A gate blocks the way, and it's <b>locked</b>.", "Phoebe is on the other side. Aunt Daisy demands the crewman open the gate.", "The crewman locks them in with everyone else below.", "Behind the gate, they run into Marco and Enzo again.", "Water is pouring into the mail room. The Titanic is sinking.", "Marco: \"We must go up. We find a way.\"", "Marco spots Phoebe in the crowd.", "Phoebe got caught in a \"stampede.\" The ship booms and groans.", "The ship tilts. Everyone knows now: the Titanic is sinking.", "George knows the ship. He remembers secret ladders for the crew.", "The bottom decks are flooding. A door is locked, so Marco breaks it down.", "They find the crew's ladder.", "Up the ladder, up the Grand Staircase, onto the <b>boat deck</b>.", "\"Women and children only.\" There aren't nearly enough lifeboats.", "Marco has to stay. He hands Enzo to Aunt Daisy.", "Hundreds of men are left standing on the deck.", "<b>Skipped:</b> George gets left behind, the ship sinks at 2:20 a.m., and he and Marco end up in the freezing water. They help each other reach a lifeboat. The ship <b>Carpathia</b> rescues about 700 survivors and reaches New York 3 days later.", "Marco's feet are frozen, so he goes to the hospital. Aunt Daisy watches Enzo.", "George says goodbye. Marco and Enzo stay in New York, with Aunt Daisy close by.", "<b>Real facts</b> from the back of the book: who was on board.", "<b>Real facts:</b> what each class got. Careful: the book's \"today\" prices are too low. A $40 ticket in 1912 is more like $1,300 in today's money.", "<b>Real record · 11:45 p.m., April 14, 1912.</b> The Titanic radios for help. (<b>MGY</b> was the Titanic's radio name.) A ship called the <i>Birma</i> wrote down both messages.", "<b>Real letter · April 15, 1912.</b> The company that ran the Titanic writes to the British government's ship office. Read the <b>P.S.</b> at the very bottom.", "<b>Real letter · April 16, 1912.</b> One day later, the same company writes again. (<i>Foundered</i> = sank.)", "<b>Real statement · Alfred Omont, a first-class passenger, under oath.</b> <b>In plain words:</b> The company's boss and the captain both knew icebergs were near. Why didn't either of them say a word about our safety? Do passengers have to risk their lives so companies can set speed records?", "<b>Real newspaper · New York Evening Journal, April 16, 1912.</b> An <i>editorial</i> (the paper's opinion) called \"The Titanic Crime.\" <b>Careful:</b> the paper's first numbers were off. The lifeboats really had seats for about half the people (1,178 seats for 2,208 people), not a quarter.", "<b>The editorial, bottom half.</b> <b>In plain words:</b> This must change now, and the change should be a law with tough penalties. U.S. officials should make every ship leaving an American port carry enough lifeboats for everyone.", "<b>Real court paper · 1912.</b> Thomas Ryan sues the <i>Oceanic Steam Navigation Company</i> (the company that owned the Titanic) because his son Patrick, a third-class passenger from Ireland, drowned. <i>Negligence</i> = not being careful enough, so someone gets hurt.", "<b>Page 2 of the court paper.</b> Patrick earned about £2 a week, and he was his father's only support. <i>Damages</i> = money to make up for a loss.", "<b>Real report · British investigation, July 30, 1912.</b> Read the box under \"Report of the Court.\" (This report counted 1,490 deaths.)"];
+(function(){const caps=["<b>April 1912.</b> George (10) is sailing home to America in first class with his little sister Phoebe and their Aunt Daisy. He explores the ship and ends up in the <b>third-class</b> area. A little boy shows him a postcard.", "The boy is Enzo. His father, Marco, is studying an English–Italian book.", "Marco and Enzo are <b>Italian immigrants</b> moving to New York City.", "Enzo doesn't want George to go. Back in first class, Aunt Daisy was worried sick.", "<b>Skipped:</b> late that night the ship brushes an <b>iceberg</b>. Rich passengers up top aren't worried. <b>Just after midnight,</b> Henry the steward knocks on the door.", "Henry says the ship hit an iceberg. Everyone must put on life jackets.", "Aunt Daisy goes to wake Phoebe. Her bed is empty.", "George figures Phoebe went out looking for him.", "<b>Skipped:</b> Phoebe left a trail of lemon drops. George and Aunt Daisy put on life jackets and follow it downstairs. A gate blocks the way, and it's <b>locked</b>.", "Phoebe is on the other side. Aunt Daisy demands the crewman open the gate.", "The crewman locks them in with everyone else below.", "Behind the gate, they run into Marco and Enzo again.", "<b>Skipped:</b> water floods the lower decks. George remembers a ladder the crew uses, and Marco breaks down a locked door to reach it. Now: up the ladder and onto the <b>boat deck</b>.", "\"Women and children only.\" There aren't nearly enough lifeboats.", "Marco has to stay. He hands Enzo to Aunt Daisy.", "Hundreds of men are left standing on the deck.", "<b>Skipped:</b> George gets left behind, the ship sinks at 2:20 a.m., and he and Marco end up in the freezing water. They help each other reach a lifeboat. The ship <b>Carpathia</b> rescues about 700 survivors and reaches New York 3 days later.", "<b>Jump ahead to real life · New York Evening Journal, April 16, 1912</b>, the day after the news hit. An <i>editorial</i> (the paper's opinion) called \"The Titanic Crime.\" <b>Careful:</b> the paper's first numbers were off. The lifeboats really had seats for about half the people (1,178 seats for 2,208 people).", "<b>The editorial, bottom half.</b> <b>In plain words:</b> This must change now, and the change should be a law with tough penalties. U.S. officials should make every ship leaving an American port carry enough lifeboats for everyone."];
  const pos=document.getElementById("flipPos"),cap=document.getElementById("pgCap");
- const TXT={"40": ["After the ship had gone down and before, we saw a light far off, about eight or ten miles. Everyone thought it was another ship, a sailing or steam boat. We saw it plainly. We all cheered up, thinking we were going to be saved; we saw it gradually disappear.", "…", "Then we waited until dawn; then the <i>Carpathia</i> came up. We were royally treated on board the <i>Carpathia</i>.", "One of the lookout men was in our boat. He told us that he had seen the iceberg about three minutes before the shock. I am no sailor, but if he did so, we must take into consideration that the ship was going 20 miles an hour at least.", "<b>I consider as a passenger, that two people knew that the icebergs were around us; these two are the head of the company and the Captain. I ask, how is it that neither of those two said a word for the safety of the passengers?</b> We passengers always consider that we have to deliver our safety to the captain, and therefore have a right to know if our life is properly looked after, and if in case of records for speed we have to risk it for the benefit of companies.", "After the disaster, the captain and officers behaved like gentlemen."], "41": ["<b>The Titanic Crime.</b> The judgment of the world upon the … criminal carelessness of the White Star Company in its failure to provide lifeboats sufficient to transport its passengers from a sinking ship, should be crushing.", "In a calm sea, a gigantic steamship, freighted with thousands of lives, sinks slowly down. There is time and opportunity to carry off from the ship as many people as the lifeboats will hold. BUT THE LIFEBOATS WILL HOLD ONLY A FEW MORE THAN A QUARTER OF THE NUMBER OF MEN, WOMEN AND CHILDREN WHO HAVE COMMITTED THEMSELVES TO THE CARE OF THIS STEAMSHIP COMPANY!", "It was equipped with all the luxuries … of modern travel. BUT THE PRIME NECESSARY OF LIFE WAS LACKING.", "The company simply took the risk. They staked the lives of passengers and crew on the chance that that kind of an accident would not happen."], "42": ["The White Star Company may have such consolation as they can get from the fact that OTHER STEAMSHIP COMPANIES ARE EQUALLY GUILTY.", "It is a kind of gambler's spirit that rules in this matter. The steamship companies, in their hurry for the last increment of dividends [profits], lie under the illusion that the inevitable disaster will always strike elsewhere than upon their own greed and folly.", "There must be a reform in this matter. And it must be immediate. … <b>The reform should be enforced by law, under the severest penalties.</b>", "<b>THE FEDERAL AUTHORITIES SHOULD WITHOUT LOSS OF TIME IMPOSE NEW REGULATIONS UPON BRITISH SHIPS AND ALL OTHER SHIPS ENTERING AMERICAN PORTS, REGULATIONS THAT WOULD MAKE THE LIFE-SAVING EQUIPMENT OF EVERY SHIP SUIT THE NUMBERS OF THE PASSENGERS AND CREW.</b>", "NO SEA-GOING VESSEL SHOULD BE PERMITTED TO CLEAR FROM AN AMERICAN PORT WITHOUT … LIFE-SAVING APPLIANCES … EVEN IF THE SHIP WENT DOWN, AS THE TITANIC DID, IN A QUIET SEA."]},tb=document.getElementById("pgText"),tbb=document.getElementById("pgTextBody");
+ const TXT={"18": ["<b>The Titanic Crime.</b> The judgment of the world upon the … criminal carelessness of the White Star Company in its failure to provide lifeboats sufficient to transport its passengers from a sinking ship, should be crushing.", "In a calm sea, a gigantic steamship, freighted with thousands of lives, sinks slowly down. There is time and opportunity to carry off from the ship as many people as the lifeboats will hold. BUT THE LIFEBOATS WILL HOLD ONLY A FEW MORE THAN A QUARTER OF THE NUMBER OF MEN, WOMEN AND CHILDREN WHO HAVE COMMITTED THEMSELVES TO THE CARE OF THIS STEAMSHIP COMPANY!", "It was equipped with all the luxuries … of modern travel. BUT THE PRIME NECESSARY OF LIFE WAS LACKING.", "The company simply took the risk. They staked the lives of passengers and crew on the chance that that kind of an accident would not happen."], "19": ["The White Star Company may have such consolation as they can get from the fact that OTHER STEAMSHIP COMPANIES ARE EQUALLY GUILTY.", "It is a kind of gambler's spirit that rules in this matter. The steamship companies, in their hurry for the last increment of dividends [profits], lie under the illusion that the inevitable disaster will always strike elsewhere than upon their own greed and folly.", "There must be a reform in this matter. And it must be immediate. … <b>The reform should be enforced by law, under the severest penalties.</b>", "<b>THE FEDERAL AUTHORITIES SHOULD WITHOUT LOSS OF TIME IMPOSE NEW REGULATIONS UPON BRITISH SHIPS AND ALL OTHER SHIPS ENTERING AMERICAN PORTS, REGULATIONS THAT WOULD MAKE THE LIFE-SAVING EQUIPMENT OF EVERY SHIP SUIT THE NUMBERS OF THE PASSENGERS AND CREW.</b>", "NO SEA-GOING VESSEL SHOULD BE PERMITTED TO CLEAR FROM AN AMERICAN PORT WITHOUT … LIFE-SAVING APPLIANCES … EVEN IF THE SHIP WENT DOWN, AS THE TITANIC DID, IN A QUIET SEA."]},tb=document.getElementById("pgText"),tbb=document.getElementById("pgTextBody");
  const sync=()=>{const m=pos.textContent.match(/page (\d+)/);cap.innerHTML=m?caps[+m[1]-1]||"":"";const t=m&&TXT[m[1]];tb.hidden=!t;if(t){tbb.innerHTML=t.map(x=>"<p>"+x+"</p>").join("")+"<p class=\"src\">Typed from the page. … means some words were skipped.</p>";tb.open=true}};
  new MutationObserver(sync).observe(pos,{childList:true,characterData:true,subtree:true});sync();})();
-// Turn in card shows once all 5 parts are green (Test T. always sees it).
+// Turn in card shows once all 4 parts are green (Test T. always sees it).
 (function(){const f=document.getElementById("finish"),r=document.getElementById("flipRoute");
  const sync=()=>{const all=[...r.querySelectorAll("li[id^=r]:not(#rFinish)")];f.hidden=!((window.classIsTestT&&window.classIsTestT())||(all.length&&all.every(li=>li.classList.contains("done"))))};
  new MutationObserver(sync).observe(r,{attributes:true,subtree:true,attributeFilter:["class"]});sync();})();
