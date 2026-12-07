@@ -50,6 +50,7 @@ Object.assign(window.CLASS_ASSIGNMENTS, {
   // ---- U.S. History · Unit 4 (Schoology page isn't split into days — best topic matches only) ----
   "ush-u4-d1-video--FcVBWIuR1U": { course: "us-history", unit: 4, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · The law that desegregated schools overnight", path: "https://www.youtube.com/watch?v=-FcVBWIuR1U" },
   "ush-u4-d1-video-Zozxw0TuJEE": { course: "us-history", unit: 4, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · Say Their Stories: Emmett Till as Told by DK Metcalf", path: "https://www.youtube.com/watch?v=Zozxw0TuJEE" },
+  "ush-u4-d1-video-S0Dn3tOmyKk": { course: "us-history", unit: 4, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · How the Little Rock 9 Impacted the Civil Rights Movement (The American Presidency w/ Bill Clinton; starts 4:18)", path: "https://www.youtube.com/watch?v=S0Dn3tOmyKk&t=258s" },
   "ush-u4-d1-video-_omQ841ZAWg": { course: "us-history", unit: 4, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · The Montgomery Bus Boycott of 1955", path: "https://www.youtube.com/watch?v=_omQ841ZAWg" },
   "ush-u4-d2-video-TLberHUJgHY": { course: "us-history", unit: 4, day: 2, turnIn: false, video: true, std: [], title: "Day 2 · The Fight Against Segregation in Birmingham", path: "https://www.youtube.com/watch?v=TLberHUJgHY" },
   "ush-u4-d2-video-dJqA6PQRh3U": { course: "us-history", unit: 4, day: 2, turnIn: false, video: true, std: [], title: "Day 2 · Sound Smart: The Freedom Rides", path: "https://www.youtube.com/watch?v=dJqA6PQRh3U" },
