@@ -438,7 +438,10 @@ async function load() {
   render();
 }
 
-function tabRows(t) { return rows.filter(r => r.course === t); }
+// Alternates (Drive "Alternative reading/assignment" and Backup Bell Ringers, REG .alt) never show in the grading
+// section: no grade column, no list/standards/needs-attention/CSV (Fynn, 12-07). They stay on the Lessons view; turn-ins stay in the Sheet.
+const isAltId = id => !!(REG[id] || {}).alt;
+function tabRows(t) { return rows.filter(r => r.course === t && !isAltId(r.assignmentId)); }
 
 // ================= Paper grades + exemptions (works like PowerSchool) =================
 // Paper column = printed work on a lesson day. Type 1-4 in a box, EX = exempt, M = missing. Saves by itself.
@@ -1856,13 +1859,13 @@ function renderGrid(list) {
   const unitsUsed = new Set(list.map(r => unitOf(r.assignmentId)));
   Object.keys(REG).forEach(id => { if (REG[id].paper && REG[id].course === tab) unitsUsed.add(unitOf(id)); });
   // Every unit with a graded activity goes in "Look at another unit", even before anyone turns something in (Fynn, 11-03).
-  Object.keys(REG).forEach(id => { if (REG[id].course === tab && REG[id].path && REG[id].turnIn !== false && !/-presentation$/.test(id)) unitsUsed.add(unitOf(id)); });
+  Object.keys(REG).forEach(id => { if (REG[id].course === tab && REG[id].path && REG[id].turnIn !== false && !REG[id].alt && !/-presentation$/.test(id)) unitsUsed.add(unitOf(id)); });
   // Only the unit you're teaching now. It switches the day after each green-sheet test date.
   const nowUnit = currentUnit(tab);
   if (nowUnit) unitsUsed.add(nowUnit);
   // Slides aren't graded (Fynn, 11-03): never a column in the grade table.
   const isSlides = id => /-presentation$/.test(id) || /\(Slides\)/.test((REG[id] || {}).title || "");
-  const allUnits = byUnit([...new Set([...activitiesFor(list), ...Object.keys(REG).filter(id => REG[id].course === tab && ((REG[id].path && REG[id].turnIn !== false) || REG[id].paper) && unitsUsed.has(unitOf(id)))])].filter(id => !isSlides(id)), tab);
+  const allUnits = byUnit([...new Set([...activitiesFor(list), ...Object.keys(REG).filter(id => REG[id].course === tab && ((REG[id].path && REG[id].turnIn !== false) || REG[id].paper) && unitsUsed.has(unitOf(id)))])].filter(id => !isSlides(id) && !isAltId(id)), tab);
   // "Look at another unit" only lists units from the part the class is on now (Fynn, 11-03): Part 1 units
   // (keys below zero) or Part 2 units, never both, and no "Other activities".
   const partUnits = nowUnit ? allUnits.filter(g => nowUnit < 0 ? g.unit < 0 : g.unit > 0) : allUnits;
