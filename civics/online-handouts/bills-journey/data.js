@@ -1,6 +1,6 @@
 // Gov U4 Day 2 · Build the Bill's Journey — Mr. Toppert's printed "Bill to Law Poster" cut-outs made online (Fynn, 2026-11-19).
 // Paper task: put the six cards in order, add a title and arrows. Online: number the six cards (shown out of order),
-// then "What could stop it?" on the three spots a bill can get stuck, then title the poster + explain the hardest step.
+// then "What could stop it?" on the three spots a bill can get stuck. Fynn 12-08: Part C (poster title + hardest step) removed to leave more time for LawCraft.
 window.WS = {
   id: "gov-u4-d2-bills-journey-online",
   title: "Day 2 · Build the Bill’s Journey (Online)",
@@ -8,7 +8,7 @@ window.WS = {
   name: "Build the Bill’s Journey",
   source: "Mr. Toppert’s “Build the Bill’s Journey” poster cut-outs",
   hook: ["📜 From Idea to Law", "Thousands of bills are introduced in Congress every session — and most never become law. Put a bill’s journey in order and find where it can get stuck."],
-  minutes: 15,
+  minutes: 10,
   parts: [
     { key: "A", name: "Put the Cards in Order", plan: "Number the 6 cards of a bill’s journey, 1 to 6",
       dir: "<b>Build the Bill’s Journey.</b> The six cards are mixed up. Give each card its step number, 1 to 6, from the first step to the last. Each number is used once.",
@@ -46,15 +46,6 @@ window.WS = {
             { v: "B", label: "No — the states vote on it next, and most must agree", ltr: "B" },
             { v: "C", label: "No — the Supreme Court can sign it into law instead", ltr: "C" },
             { v: "D", label: "No — 2/3 of both chambers can override the veto", ltr: "D" } ] }] }
-      ] },
-    { key: "C", name: "Finish Your Poster", plan: "Title your poster + the hardest step",
-      dir: "<b>Finish your poster.</b> Every poster needs a title — and a point.",
-      navLabel: "Task", ic: "🖼️",
-      items: [
-        { text: "Give your Bill’s Journey poster a title.", ic: "🏷️", short: "Poster title",
-          qs: [{ type: "write", line: true, ask: "Poster title", fix: "Give your poster a real title." }] },
-        { text: "Which step do you think is the <b>hardest</b> for a bill to get past? Explain why.", ic: "✍️", short: "Hardest step",
-          qs: [{ type: "write", ask: "The hardest step is … because …" }] }
       ] }
   ]
 };
