@@ -8,7 +8,7 @@
 //   Part 2 · A Different Path (Day 3): Malcolm X + Black Power/Panthers. New play: Self-defense.
 //   Part 3 · Who Borrowed It? (Day 3): farmworkers (East L.A. walkouts folded in), Red Power,
 //            second-wave feminism vs. STOP ERA (reactionary, US.42), disability rights (504 sit-in → ADA).
-//  19 checks + scorecard + 1 written answer. ~40–45 min. Saves progress. No scores shown to students;
+//  17 checks + scorecard + 1 written answer (also the Day 3 exit ticket, Fynn 12-08). ~35–45 min. Saves progress. No scores shown to students;
 //  first-try data goes to the teacher dashboard only. Facts match the Unit 4 Days 1–3 slides.
 // =====================================================================
 (function () {
@@ -112,23 +112,10 @@
       reveal: "Iowa's story goes back even further. In <b>1868</b>, Alexander Clark of Muscatine won a case that kept Iowa schools from separating students by race, 86 years before the U.S. Supreme Court did.",
       words: [["Civic virtue", "helping everyone, not just yourself"], ["Discrimination", "treating people unfairly because of who they are"]] },
 
-    { id: "a1", part: 0, type: "play", m: 0, std: "US.43", ans: "court", photo: "brown", short: "Brown v. Board: the lawsuit play",
-      tag: "Day 1 · Topeka, Kansas · 1954",
-      lines: ["<b>Linda Brown</b>, a Black third grader, has to travel far to a Black school, even though a white school sits close to her home.",
-              "The <b>NAACP</b> and its lawyer, <b>Thurgood Marshall</b>, take her family's case all the way to the <b>Supreme Court</b>. The photo is the Court's 1955 order that carried out its ruling."],
-      ask: "Which play is the NAACP running?",
-      miss: { boycott: "Nobody is refusing to buy or ride. Where did the NAACP take the case?",
-              sitin: "Nobody is sitting anywhere. Where did the NAACP take the case?",
-              march: "No crowd in the streets. Where did the NAACP take the case?",
-              law: "Close, but this went to judges, not lawmakers. Who is the Supreme Court?" },
-      reveal: "<b>Lawsuit</b>. May 17, 1954: the Court ruled <b>9–0</b> that separate schools are \"inherently unequal\" (unequal by their very nature). \"Separate but equal\" was over in public schools. Play #1 is in your playbook.",
-      stamp: [["court", "Brown v. Board, 1954"]],
-      words: [["NAACP", "a group that fought for Black Americans' rights"], ["Separate but equal", "the 1896 rule that let states keep races apart"]] },
-
     { id: "a2", part: 0, type: "result", m: 0, std: "US.43", photo: "littlerock", short: "Little Rock (1957): Army sent to make the school follow the court",
       tag: "Day 1 · Little Rock, Arkansas · 1957",
       push: "Angry white crowds yelled threats. Many Southern leaders fought Brown: 101 members of Congress signed the Southern Manifesto, a promise to fight the ruling.",
-      lines: ["A federal court orders Central High School to let in nine Black students: the <b>Little Rock Nine</b>.",
+      lines: ["<b>1954:</b> the NAACP and its lawyer, <b>Thurgood Marshall</b>, win <b>Brown v. Board</b>. The Supreme Court rules 9–0 that separate schools are unequal. <b>1957:</b> a federal court orders Little Rock's Central High to let in nine Black students: the <b>Little Rock Nine</b>.",
               "Governor Orval Faubus sends <b>state soldiers</b> (the National Guard) to block them. Then <b>President Eisenhower</b> steps in."],
       ask: "Why are soldiers walking with this student?",
       options: ["The President sent the Army to make the school follow the court.",
@@ -138,7 +125,8 @@
       miss: ["Close: the governor's soldiers BLOCKED them. These soldiers walk WITH the student. Reread line 2.",
              "Nothing here is about the school board. Who stepped in, in line 2?",
              "No new law here. The court already ruled. Who stepped in, in line 2?"],
-      reveal: "Eisenhower sent 1,000+ U.S. Army soldiers of the <b>101st Airborne</b>. People who fight to stop a change, like the Southern Manifesto signers, are a <b>reactionary movement</b>.",
+      reveal: "Eisenhower sent 1,000+ U.S. Army soldiers of the <b>101st Airborne</b>. Brown was the <b>lawsuit</b> play: it's in your playbook. People who fight to stop a change, like the Southern Manifesto signers, are a <b>reactionary movement</b>.",
+      stamp: [["court", "Brown v. Board, 1954"]],
       words: [["Federal", "the U.S. government, not a state"], ["Reactionary movement", "a movement that fights to stop a change"]] },
 
     { id: "a3", part: 0, type: "play", m: 0, std: "US.44", ans: "boycott", photo: "parks", short: "Montgomery (1955–56): the boycott play",
@@ -221,25 +209,11 @@
       reveal: "Same goal, different path. New play unlocked: <b>Self-defense</b>. In February 1965, Malcolm X was shot and killed in New York.",
       words: [["Nation of Islam", "a Black Muslim group"], ["Self-defense", "protecting yourself if someone attacks you"]] },
 
-    { id: "b2", part: 1, type: "play", m: 1, std: "US.44", ans: "self", photo: "panthers", short: "Black Panthers: the self-defense play",
-      tag: "Day 3 · Black Panthers · 1966",
-      push: "Some Panthers got into deadly shootouts with police. The FBI called them a threat and worked to break them up.",
-      lines: ["<b>Oakland, California, 1966:</b> Huey Newton and Bobby Seale start the <b>Black Panther Party</b>.",
-              "Panther members carry legal guns and follow police cars around Black neighborhoods, watching for police abuse (cruel or unfair treatment)."],
-      ask: "Which play are the Panthers running?",
-      miss: { boycott: "Nobody is refusing to buy anything. What are they doing when they follow police?",
-              sitin: "They aren't staying put in one place. Why do they carry guns?",
-              march: "They're following police cars, not crowding the streets. Why do they carry guns?",
-              court: "No judge here. Why do they carry guns?",
-              law: "No lawmakers here. Why do they carry guns?" },
-      reveal: "<b>Self-defense</b>: Malcolm X's idea, put into action. Supporters saw the Panthers as heroes protecting their neighborhoods. Critics saw armed groups that made violence more likely.",
-      stamp: [["self", "Black Panthers, 1966"]],
-      words: [["Abuse", "cruel or unfair treatment"], ["FBI", "the U.S. government's national police"]] },
-
     { id: "b3", part: 1, type: "result", m: 1, std: "US.44", photo: "panthers", short: "Black Power: pride + running your own communities",
       tag: "Day 3 · Black Power · 1966–1970",
+      push: "Some Panthers got into deadly shootouts with police. The FBI called them a threat and worked to break them up. Supporters saw them as heroes.",
       lines: ["<b>1966:</b> activist <b>Stokely Carmichael</b> calls for \"<b>Black Power</b>.\" He means Black pride, plus Black people in charge of Black communities, from businesses to elections.",
-              "Starting in 1969, the Panthers also serve <b>free breakfasts</b> to kids in their neighborhoods."],
+              "<b>Oakland, 1966:</b> Huey Newton and Bobby Seale start the <b>Black Panther Party</b>. Members carry legal guns and follow police to watch for abuse. Starting in 1969, they also serve <b>free breakfasts</b> to kids."],
       ask: "What did \"Black Power\" mean?",
       options: ["Being proud and running your own neighborhoods.",
                 "Moving to a new country of their own.",
@@ -248,8 +222,9 @@
       miss: ["Reread line 1. They wanted to be in charge HERE, in their own communities.",
              "Reread line 1. Who did they want in charge of Black communities?",
              "Reread line 1. Nothing about a party. What did they want to be in charge of?"],
-      reveal: "Black Power kept the goal but changed the plays: <b>self-defense</b> and <b>building your own community</b>, not waiting for others to change. The Panthers show up again in Part 3.",
-      words: [["Activist", "someone who works hard for a cause"]] },
+      reveal: "Black Power kept the goal but changed the plays: <b>self-defense</b> (the Panthers' patrols) and <b>building your own community</b> (the breakfasts). The Panthers show up again in Part 3.",
+      stamp: [["self", "Black Panthers, 1966"]],
+      words: [["Activist", "someone who works hard for a cause"], ["Abuse", "cruel or unfair treatment"], ["FBI", "the U.S. government's national police"]] },
 
     // ================= PART 3 · WHO BORROWED IT? (Day 3) =================
     { id: "p1", part: 2, type: "play", m: 2, std: "US.44", ans: "boycott", photo: "pickets", short: "Grape strike: borrowed the boycott",
@@ -719,7 +694,7 @@
         <h1>Borrowed Playbook</h1>
         <p class="hook">You're the scout. Watch the civil rights movement write its playbook, then track who changed it and who copied it. Call each play from a real photo, then decide: did it work?</p>
         <ol class="how"><li><span>📷</span>Look at a real photo.</li><li><span>👆</span>Call the play they used.</li><li><span>⚖️</span>Decide if it worked.</li></ol>
-        <p class="tchips"><span>⏱️ 40–50 min</span><span>✊🏾 🛡️ 🍇 🪶 ♀️ ♿ 6 movements</span><span>✅ ${CHECKS.length} quick checks</span><span>✏️ 1 short answer</span><span>💾 Saves as you go</span></p>
+        <p class="tchips"><span>⏱️ 35–45 min</span><span>✊🏾 🛡️ 🍇 🪶 ♀️ ♿ 6 movements</span><span>✅ ${CHECKS.length} quick checks</span><span>✏️ 1 short answer</span><span>💾 Saves as you go</span></p>
         <label for="nameBox">Your name (first name + last initial)</label>
         <div class="namerow"><input id="nameBox" maxlength="60" autocomplete="off" placeholder="Like Jordan M." value="${esc(pre || "")}"><button type="button" class="go big" id="startBtn">Open the playbook ▶</button></div>
         <p id="introMsg" class="msg bad" role="status"></p>
