@@ -1740,15 +1740,17 @@ function startWorkingTimer() {
   workTimer = setInterval(async () => {
     const code = $("teacherCode").value.trim();
     if (!loaded || !code) return;
+    const gridShowing = document.visibilityState === "visible" && mode === "grades" && tab !== "todo" && view === "grid";
+    if (!gridShowing && !rushHours()) return;   // outside 9:00–3:30 only the open Grades grid refreshes, like before
     const changed = await fetchWorking(code);
     rushCheck();
-    if (document.visibilityState !== "visible" || mode !== "grades" || tab === "todo" || view !== "grid") return;
+    if (!gridShowing) return;
     if (changed && !$("pop") && !(document.activeElement && document.activeElement.matches && document.activeElement.matches("input.pg"))) renderKeep();
   }, 20000);
 }
 // ================= Live rushing alert (Fynn, 12-08: "i actually just want you to live alert me when they do it") =================
 // When a student's page catches them guessing (shared/turnin.js, classRush), it sends "Rushing" in the live "working" update.
-// Every check (on Open, then every 20 s) pops a red card for any catch today that this browser hasn't shown yet:
+// Every check (on Open, then every 20 s, 9:00–3:30 only) pops a red card for any catch today that this browser hasn't shown yet:
 // student, class, activity, and the catch times. Stays until "Got it". Optional chime and computer notification.
 // "Seen" is remembered in this browser for today only, so a refresh doesn't re-alert.
 const RUSH_SEEN_KEY = () => { const d = new Date(); return "rush-seen-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
@@ -1782,8 +1784,10 @@ function rushBeep() {
       o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.22); });
   } catch (e) {}
 }
+// Fynn, 12-08: "only be checking during school hours 9-3:30" (his computer's clock).
+function rushHours() { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m >= 9 * 60 && m < 15 * 60 + 30; }
 function rushCheck() {
-  if (!loaded) return;
+  if (!loaded || !rushHours()) return;
   const seen = rushSeenSet(), today = new Date().toDateString(), fresh = [];
   Object.entries(WORKING).forEach(([k, w]) => {
     if (!w.rush || !w.at || new Date(w.at).toDateString() !== today) return;
