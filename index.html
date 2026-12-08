@@ -160,7 +160,7 @@ footer a{color:var(--muted)}
 </style>
 <script src="shared/theme.js?v=20261111dark1"></script>
 <script>window.HUB_PAGE = true;   // student home page: feedback card pops up here, name boxes are not auto-filled</script>
-<script src="shared/assignments.js?v=20261204days1"></script>
+<script src="shared/assignments.js?v=20261208to1"></script>
 <script src="shared/recaps.js?v=20261115soc89"></script>
 <script src="shared/targets.js?v=20261129aud4"></script>
 <script src="teacher-submissions/presentations.js?v=20261129sl2"></script>
@@ -935,12 +935,27 @@ else { pill = `<span class="pill p-wait">Coming up</span>`; btn = "Look ahead"; 
     return `<section class="unitflat"><h3>${esc(unitLabel(course, k))}${isNow ? ` <span class="now">NOW</span>` : ""}<span class="count">${countTxt}${past && on.length && got === on.length ? " ✓" : ""}</span></h3>${dayBlocks}</section>`;
   }).join("");
 
+  // Today only during class (Fynn, 12-08; window.CLASS_TODAY_ONLY in shared/assignments.js): Fynn set this student to see only
+  // today's work during class time. Missing work and "All my work" come back after class (the page redraws itself then).
+  const TO = window.CLASS_TODAY_ONLY;
+  if (TO && !civ && classToday && markedM.has(TO.id) && window.classTodayOnlyNow()) {
+    todayOnlyTimer(course);
+    return goalCard + `<section class="status done" aria-label="Today's work"><div class="shead"><h2>Today's work</h2></div><p>Right now, just work on today's work. Your other work shows up here after class.</p>${todayRow0 || `<p class="muted">Nothing online today. Follow along with your teacher.</p>`}</section>`;
+  }
   // Review focus (Fynn, 12-02): just the plan, the review and this unit's missing work. Everything else comes back once the review is done.
   if (focusOn && FOCUS.only) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review. The rest of your page comes back when the review is done.</p></section>` + status;
   if (focusOn) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review first, then your missing ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} work. The rest of your page comes back when the review is done.</p></section>` + status + testLine + retakeLine;
   return goalCard + (testCard ? testCard + status : status + testLine) + retakeLine + `<details class="allwork"${allOpen[course] ? " open" : ""}><summary>📋 All my ${esc(COURSES[course])} work</summary><div class="allinner">${units}</div></details>`;
 }
 const allOpen = {};
+// Today only (Fynn, 12-08): when class time ends, redraw the page so the student's missing work shows up without a reload.
+let todayOnlyT = 0;
+function todayOnlyTimer(course) {
+  if (todayOnlyT) return;
+  const to = window.CLASS_TODAY_ONLY.to.split(":"), end = new Date(); end.setHours(+to[0], +to[1], 5, 0);
+  const ms = end - new Date();
+  if (ms > 0) todayOnlyT = setTimeout(() => { todayOnlyT = 0; if (me.current === course && screen === "home") draw(); }, ms);
+}
 
 function footer() {
   return `<footer><span>Your name fills in by itself on every activity on this Chromebook.</span></footer>`;
