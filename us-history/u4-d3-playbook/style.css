@@ -34,8 +34,12 @@ b{font-weight:700}
 .card .ci{position:absolute;left:7px;top:50%;transform:translateY(-50%);font-size:24px}
 .card b{font-size:15px;line-height:1.15}
 .card small{font-size:12px;color:var(--ink2);line-height:1.2}
-.card .marks{position:absolute;right:6px;top:-9px;display:flex;gap:3px}
-.card .stamp{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.card .marks{position:absolute;right:4px;top:-10px;display:flex;gap:0;padding-left:6px}
+.card .stamp{display:grid;place-items:center;width:21px;height:21px;margin-left:-6px;border-radius:50%;background:#fff;border:2px solid var(--ink);font-size:11px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.card .stamp.more{font-size:10px;font-weight:800;background:var(--gold)}
+.card b{margin-top:6px}
+.brow.need{border-color:#c0392b;background:#fff4f2}
+#app{padding-bottom:64px}
 .card .newtag{position:absolute;left:6px;top:-9px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px}
 .card.locked{border-style:dashed;opacity:.55;background:transparent}
 button.card{box-shadow:var(--sh);border-color:var(--ink)}
