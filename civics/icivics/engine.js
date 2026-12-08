@@ -251,6 +251,7 @@ function check(part){
   }));
   FIX[pk]={}; bad.forEach(b=>{ if(b.i in FIX[pk]) return; const boxes=bad.filter(x=>x.i===b.i&&x.box).map(x=>x.box);
     FIX[pk][b.i] = b.box && qsOf(part,part.items[b.i]).length>1 ? b.m.replace(/\.$/,"")+": "+boxes.join(", ")+"." : b.m; });
+  if(wrong.length && window.classRush) window.classRush.answer(false);   // rushing check (Fynn, 12-08)
   if(!wrong.length && !bad.length){ save(); renderPart(); return; }
   const wrongItems=[...new Set(wrong.map(x=>x[0]))], badItems=Object.keys(FIX[pk]).map(Number);
   document.querySelectorAll(".nav .dot").forEach(d=>{ if(wrongItems.includes(+d.dataset.i)) d.classList.add("shake"); });

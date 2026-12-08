@@ -248,6 +248,8 @@ td.ex button.mk.box,td.ex .box{background:#ecebe8;color:#5d6670;border:0;box-sha
 td.miss button.mk.box.blank{background:transparent;color:#b9ad97}td.miss button.mk.box.blank:hover{background:#f1ebde;color:var(--navy)}
 td.ex:has(.box){background:none}
 td.done button{position:relative}td.done .flag{position:absolute;top:3px;right:4px;font-size:.66rem;line-height:1;color:#8a5a00}
+/* Rushing (Fynn, 12-08): red ⚡ = caught guessing instead of reading. */
+td.done .rush,td.working .rush{position:absolute;top:3px;left:4px;font-size:.72rem;line-height:1;color:#c62828;font-weight:800}td.working button{position:relative}.att.rush{background:#fdeaea}
 /* Working on it right now (Fynn, 12-01): yellow dashed box "4 of 9 · now". Left unfinished: dashed box with a partial grade. */
 td.working button.mk.box{background:#fff4c2;color:#6b4e00;box-shadow:inset 0 0 0 2px #e2b100;border-radius:8px}
 td.working button.mk.box:hover{background:#ffeca0}
@@ -832,7 +834,10 @@ function attentionHtml(list) {
   const flags = [...latest.values()].filter(r => flagText(r)).map(r => `<li><b>${safe(r.studentName)}</b> · ${safe(titleOf(r))}: ${safe(flagText(r))}</li>`);
   const data = masteryData(list), ones = [];
   Object.keys(data).sort().forEach(s => { const c = Object.keys(data[s]).filter(c => data[s][c].n === 1); if (c.length) ones.push(`<li><b>${safe(s)}</b> · Level 1 on ${safe(c.map(shortStd).join(", "))}</li>`); });
-  const count = flags.length + ones.length, parts = [];
+  // Rushing (Fynn, 12-08): turned-in work where the student got caught guessing instead of reading.
+  const rushes = [...latest.values()].filter(r => !isTestStudent(r.studentName) && (r.answers || {}).Rushing).map(r => `<li><b>${safe(r.studentName)}</b> · ${safe(titleOf(r))}: ${safe(r.answers.Rushing)}</li>`);
+  const count = flags.length + ones.length + rushes.length, parts = [];
+  if (rushes.length) parts.push(`<div class="att rush"><b>⚡ Rushing: guessed instead of reading (${rushes.length})</b> <small>The page locked them out for a bit each time. Score not changed.</small><ul>${rushes.join("")}</ul></div>`);
   if (flags.length) parts.push(`<div class="att flag"><b>⚠ Possible AI or copied work (${flags.length})</b> <small>A flag means “check with the student,” not proof.</small><ul>${flags.join("")}</ul></div>`);
   if (ones.length) parts.push(`<div class="att low"><b>Level 1 on a standard (${ones.length})</b><ul>${ones.join("")}</ul></div>`);
   return `<details class="attention"${attentionOpen ? " open" : ""}><summary>Needs attention${count ? " (" + count + ")" : ": nothing right now"}</summary>${parts.join("")}
@@ -1710,7 +1715,7 @@ function applyWorking(raw) {
       o.answered += w.answered || 0; o.right += w.right || 0; o.writing += w.writing || 0; o.parts++;
       if (w.total > 0) o.total += w.total; else o.totalKnown = false;
       if (w.updatedAt > o.at) o.at = w.updatedAt;
-      Object.entries(w.answers || {}).forEach(([q, a]) => { o.texts[(o.parts > 1 ? w.part + " · " : "") + q] = a; });
+      Object.entries(w.answers || {}).forEach(([q, a]) => { if (q === "Rushing") { o.rush = (o.rush ? o.rush + " · " : "") + a; return; } o.texts[(o.parts > 1 ? w.part + " · " : "") + q] = a; });
     });
     const sig = JSON.stringify(out);
     WORKING = out;
@@ -1757,7 +1762,7 @@ function workOf(course, id, s) {
   const today = localDay(w.at) === TODAY, live = Date.now() - new Date(w.at) < 180000;
   let partial = null;
   if (!today && w.answered > 0 && ftTotal) { const pct = Math.round(Math.min(w.right, ftTotal) / ftTotal * 100); partial = { n: levelOf(pct).n, pct }; }
-  return { today, live, at: w.at, answered: w.answered, right: w.right, writing: w.writing, done, of, ftTotal, partial, texts: w.texts };
+  return { today, live, at: w.at, answered: w.answered, right: w.right, writing: w.writing, done, of, ftTotal, partial, texts: w.texts, rush: w.rush || "" };
 }
 // Should a work-in-progress line show for this box? Only when nothing else is there: no turn-in, and none of your marks.
 function workShows(course, id, s, hits) {
@@ -1782,8 +1787,8 @@ function workCell(s, id, w) {
   const name = safe(s);
   if (w.today) {
     const big = w.of ? w.done + " of " + w.of : w.done ? w.done + " done" : "Started";
-    const tip = `${s} is working on this and hasn't turned it in.\n` + (w.answered ? w.answered + " question" + (w.answered === 1 ? "" : "s") + " answered (" + w.right + " right on the first try)" : "No questions answered yet") + (w.writing ? "\n" + w.writing + " writing box" + (w.writing === 1 ? "" : "es") + " started" : "") + "\nLast active: " + agoText(w.at) + "\nClick to read what they have so far.";
-    return `<td class="working"><button class="mk box" data-s="${name}" data-a="${safe(id)}" title="${safe(tip)}"><b class="grade">${safe(big)}</b><span class="lvl">${w.live ? '<i class="live" aria-hidden="true"></i>' : ""}Working</span><span class="when">${safe(agoText(w.at))}</span></button></td>`;
+    const tip = `${s} is working on this and hasn't turned it in.\n` + (w.answered ? w.answered + " question" + (w.answered === 1 ? "" : "s") + " answered (" + w.right + " right on the first try)" : "No questions answered yet") + (w.writing ? "\n" + w.writing + " writing box" + (w.writing === 1 ? "" : "es") + " started" : "") + (w.rush ? "\n⚡ RUSHING: " + w.rush : "") + "\nLast active: " + agoText(w.at) + "\nClick to read what they have so far.";
+    return `<td class="working"><button class="mk box" data-s="${name}" data-a="${safe(id)}" title="${safe(tip)}">${w.rush ? '<span class="rush" aria-label="Rushing">⚡</span>' : ""}<b class="grade">${safe(big)}</b><span class="lvl">${w.live ? '<i class="live" aria-hidden="true"></i>' : ""}Working</span><span class="when">${safe(agoText(w.at))}</span></button></td>`;
   }
   const day = dateShort(w.at);
   if (w.partial) {
@@ -1799,6 +1804,7 @@ function workMenuHtml(w) {
   const lines = [];
   lines.push(w.today ? `<p><b>Working on it now</b> (last active ${safe(agoText(w.at))}). Not turned in yet.</p>` : `<p><b>Left unfinished</b> on ${dateShort(w.at)}.${w.partial ? ` Partial grade: <b>Level ${w.partial.n}</b> (${Math.min(w.right, w.ftTotal)} right out of ${w.ftTotal} = ${w.partial.pct}%). Keep it, or pick a different grade below.` : " Pick a grade below if you want it to count."}</p>`);
   lines.push(`<p>${w.answered} question${w.answered === 1 ? "" : "s"} answered${w.answered ? ", " + w.right + " right on the first try" : ""}${w.writing ? " · " + w.writing + " writing box" + (w.writing === 1 ? "" : "es") + " started" : ""}.</p>`);
+  if (w.rush) lines.push(`<p class="warn">⚡ <b>Rushing:</b> ${safe(w.rush)}</p>`);
   const t = Object.entries(w.texts || {});
   if (t.length) lines.push(`<div class="popwork">${t.map(([q, a]) => "<b>" + safe(q) + "</b>\n" + safe(a)).join("\n\n")}</div>`);
   return lines.join("");
@@ -1840,8 +1846,9 @@ function renderGrid(list) {
     if (!g) return `<td class="done check"><button data-s="${safe(s)}" data-a="${safe(id)}" title="Not graded yet. Open to read their answers."><b class="grade">Check</b><span class="lvl">Not graded yet</span><span class="when">${when}</span></button></td>`;
     // Every graded box: big "Level N" / one short label saying what it is / turn-in day (Fynn picked "Same box, every time", 11-04).
     const label = g.ai && g.ai.teacher ? "Hand-graded" : g.f && g.ai ? g.pct + "% + written" : g.f ? (levelLabel(g.n, false) === "On track for 3" ? "On track · " : "Online ") + g.pct + "%" : "Written answer";
-    const flag = g.ai && g.ai.flag && !g.ai.teacher ? `<span class="flag" aria-label="Flag: ${safe(g.ai.flag)}">⚠</span>` : "";
-    const tip = [g.f ? g.f.right + " of " + g.f.total + " right on the first try" : "", g.ai ? "Written answer Level " + g.ai.n + ": " + g.ai.reason + (g.ai.flag ? " ⚠ " + g.ai.flag : "") : "", "Day level: " + levelLabel(g.n, !!g.ai), "Open to read their answers."].filter(Boolean).join("\n");
+    const rushed = String((best.answers || {}).Rushing || "");
+    const flag = (g.ai && g.ai.flag && !g.ai.teacher ? `<span class="flag" aria-label="Flag: ${safe(g.ai.flag)}">⚠</span>` : "") + (rushed ? `<span class="rush" aria-label="Rushing">⚡</span>` : "");
+    const tip = [g.f ? g.f.right + " of " + g.f.total + " right on the first try" : "", g.ai ? "Written answer Level " + g.ai.n + ": " + g.ai.reason + (g.ai.flag ? " ⚠ " + g.ai.flag : "") : "", "Day level: " + levelLabel(g.n, !!g.ai), rushed ? "⚡ RUSHING: " + rushed : "", "Open to read their answers."].filter(Boolean).join("\n");
     return `<td class="done ${LCLS(g.n)}"><button data-s="${safe(s)}" data-a="${safe(id)}" title="${safe(tip)}">${flag}<b class="grade">Level ${g.n}</b><span class="lvl">${safe(label)}</span><span class="when">${when}</span></button></td>`;
   };
   // Unit summary for one student: activities done + average day level.

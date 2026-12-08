@@ -67,6 +67,9 @@ Also write **`"AI student feedback"`**: what the student will see on a card the 
 - Example: "You explained why the French paid for rat tails. Next step: add what some people did to earn more money."
 - Flagged (copied) work: leave `"AI student feedback"` out. The student card just says the teacher will talk with them.
 
+Not student writing (never grade these as answers): `"Rushing"` (added 2026-12-08) is the site's note that the
+student got caught guessing instead of reading. It is not AI or copying evidence and never changes the level.
+
 ## 3b. AI check (every turn-in with written answers)
 
 Every turn-in with student-written text gets an AI check, including rows graded before this check existed.

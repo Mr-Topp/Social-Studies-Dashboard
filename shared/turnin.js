@@ -691,11 +691,93 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     if (!st || typeof st !== "object" || !st.done) st = { done: {}, miss: false };
     const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} };
     return {
-      wrong() { st.miss = true; save(); if (window.classProgress) window.classProgress.poke(); },
-      right(id) { id = String(id); if (!(id in st.done)) st.done[id] = !st.miss; st.miss = false; save(); if (window.classProgress) window.classProgress.poke(); },
+      wrong() { st.miss = true; save(); if (window.classRush) window.classRush.answer(false); if (window.classProgress) window.classProgress.poke(); },
+      right(id) { id = String(id); if (!(id in st.done)) st.done[id] = !st.miss; st.miss = false; save(); if (window.classRush) window.classRush.answer(true); if (window.classProgress) window.classProgress.poke(); },
       count() { const v = Object.values(st.done); return { right: v.filter(Boolean).length, total: v.length }; },
       text() { const c = this.count(); return c.right + " of " + c.total; },
-      reset() { st = { done: {}, miss: false }; save(); }
+      reset() { st = { done: {}, miss: false }; save(); if (window.classRush) window.classRush.reset(); }
+    };
+  })();
+
+  // --- Rushing check (Fynn, 2026-12-08: "if kids are just pressing answers to get through instead of trying,
+  // alert them and me and penalize them"). Fynn picked "Cooldown + flag": no change to the score.
+  //   Caught = 3 wrong answers inside 10 seconds, OR 2 wrong answers in a row that each came less than
+  //   2.5 seconds after the answer before (no time to read the question).
+  //   Student: the page locks with a "Slow down" message for 15 s, then 25 s, then 40 s for each catch after that.
+  //   The lock survives a refresh. Teacher: "Rushing" goes into the turn-in and the live "working" update, and the
+  //   dashboard shows a red ⚡ on that box and a "Rushing" list in Needs attention.
+  // Pages using classFirstTry report by themselves. Other games can call classRush.answer(isRight) on every answer.
+  // Test T. is never caught. Never on the teacher dashboard or the home page.
+  window.classRush = (function () {
+    const off = /teacher-submissions|setup-|update-teacher/.test(location.pathname) || window.HUB_PAGE;
+    const KEY = "rush:" + location.pathname + location.hash;
+    const WINDOW = 10000, FAST = 2500, LOCKS = [15, 25, 40];
+    let st; try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!st || typeof st !== "object" || !Array.isArray(st.caught)) st = { caught: [], until: 0 };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+    let wrongs = [], last = 0, fastRun = 0, box = null, tick = 0;
+    const isTest = () => { try { return !!(window.classIsTestT && window.classIsTestT()); } catch (e) { return false; } };
+
+    function css() {
+      if (document.getElementById("rush-css")) return;
+      const c = document.createElement("style"); c.id = "rush-css";
+      c.textContent = "#rush-lock{position:fixed;inset:0;z-index:2147483646;background:rgba(20,24,32,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
+        "#rush-lock .rl-card{background:#fff;color:#1d1d1f;max-width:440px;width:100%;border-radius:16px;padding:24px 22px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35);border-top:8px solid #c62828}" +
+        "#rush-lock h2{margin:0 0 8px;font-size:1.5rem;color:#b71c1c}#rush-lock p{margin:8px 0;font-size:1.05rem;line-height:1.45}" +
+        "#rush-lock .rl-num{display:block;font-size:3rem;font-weight:800;color:#b71c1c;margin:10px 0 2px}#rush-lock small{color:#555;font-size:.9rem}";
+      (document.head || document.documentElement).appendChild(c);
+    }
+    function stopEvent(e) { if (box && box.contains(e.target)) { e.stopPropagation(); return; } e.preventDefault(); e.stopImmediatePropagation(); }
+    const EVENTS = ["click", "pointerdown", "mousedown", "touchstart", "keydown", "submit"];
+    function unlock() {
+      clearInterval(tick); tick = 0;
+      if (box) { box.remove(); box = null; }
+      EVENTS.forEach(t => window.removeEventListener(t, stopEvent, true));
+      wrongs = []; fastRun = 0; last = 0;
+    }
+    function showLock() {
+      if (!document.body) { document.addEventListener("DOMContentLoaded", showLock); return; }
+      const left = () => Math.max(0, Math.ceil((st.until - Date.now()) / 1000));
+      if (left() <= 0) return unlock();
+      css();
+      if (!box) {
+        box = document.createElement("div"); box.id = "rush-lock"; box.setAttribute("role", "alertdialog"); box.setAttribute("aria-live", "assertive");
+        box.innerHTML = '<div class="rl-card"><h2>Slow down ✋</h2><p>You\'re guessing instead of reading. Your teacher gets a note when answers are rushed.</p>' +
+          '<p><b>Use this time to reread the question and the page.</b></p><span class="rl-num"></span><small>seconds until you can answer again</small></div>';
+        document.body.appendChild(box);
+        EVENTS.forEach(t => window.addEventListener(t, stopEvent, true));
+        try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+      }
+      const paint = () => { const n = left(); if (n <= 0) return unlock(); box.querySelector(".rl-num").textContent = n; };
+      paint(); clearInterval(tick); tick = setInterval(paint, 250);
+    }
+    function caught() {
+      const secs = LOCKS[Math.min(st.caught.length, LOCKS.length - 1)];
+      const t = new Date();
+      st.caught.push(t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " (" + secs + " s lock)");
+      st.until = Date.now() + secs * 1000; save();
+      wrongs = []; fastRun = 0;
+      showLock();
+      try { if (window.classProgress) window.classProgress.poke(); } catch (e) {}
+    }
+    if (!off && st.until > Date.now() && !isTest()) showLock();
+    return {
+      // Every answer a student gives: isRight = true / false.
+      answer(isRight) {
+        if (off || isTest() || box) return;
+        const now = Date.now();
+        if (last && now - last < 400) return;   // one tap that scored several things at once (a "Check" button) = one answer
+        const fast = last && now - last < FAST;
+        last = now;
+        if (isRight) { fastRun = 0; return; }
+        wrongs = wrongs.filter(t => now - t < WINDOW); wrongs.push(now);
+        fastRun = fast ? fastRun + 1 : 0;
+        if (wrongs.length >= 3 || fastRun >= 2) caught();
+      },
+      count() { return st.caught.length; },
+      // One line for the teacher, or "" if never caught.
+      text() { const n = st.caught.length; return n ? "Caught guessing " + n + " time" + (n === 1 ? "" : "s") + ": " + st.caught.join(", ") : ""; },
+      reset() { st = { caught: [], until: 0 }; save(); unlock(); }
     };
   })();
 
@@ -755,7 +837,8 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
         const v = String(t.value || "").trim();
         if (v.split(/\s+/).filter(Boolean).length >= 3) writing[(i + 1) + ". " + promptOf(t)] = v.slice(0, 1500);
       });
-      return { answered, right, total: st.total, writing };
+      const rush = window.classRush ? window.classRush.text() : "";
+      return { answered, right, total: st.total, writing, rush };
     }
     function send(final) {
       clearTimeout(timer); timer = 0;
@@ -765,11 +848,12 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
       if (!id || !name) return;
       const s = snapshot(), nw = Object.keys(s.writing).length;
       if (!s.answered && !nw && taps < 4) return;   // just opened it: nothing yet (games that don't report answers still show "Started" once they play)
-      const sig = [name, id, s.answered, s.right, s.total, JSON.stringify(s.writing).length].join("|");
+      const sig = [name, id, s.answered, s.right, s.total, JSON.stringify(s.writing).length, s.rush].join("|");
       const beat = touched && Date.now() - lastBeat > 90000;   // still working, nothing new: a "still here" every 90 s
       if (sig === sentSig && !beat && !(final && touched)) return;
       if (!final && Date.now() - lastSent < 20000) { timer = setTimeout(send, 20000 - (Date.now() - lastSent)); return; }
       const answers = Object.assign({}, s.writing);
+      if (s.rush) answers.Rushing = s.rush;
       const body = JSON.stringify({ action: "working", studentName: name, assignmentId: id, course: window.classCourseFor ? window.classCourseFor(id) : "",
         part: BUN ? "part " + BUN.part : location.pathname + hash, answered: s.answered, right: s.right, total: s.total, writing: nw, answers });
       sentSig = sig; lastSent = lastBeat = Date.now(); touched = false;
@@ -790,7 +874,7 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
     return {
       poke() { touched = true; soon(); },
       // A game's question was answered correctly: right = true if it was the first try.
-      step(itemId, right) { itemId = String(itemId); if (!(itemId in st.items)) { st.items[itemId] = !!right; save(); } touched = true; soon(); },
+      step(itemId, right) { itemId = String(itemId); if (!(itemId in st.items)) { st.items[itemId] = !!right; save(); } if (window.classRush) window.classRush.answer(true); touched = true; soon(); },
       // How many questions the whole activity has (so the dashboard can show "4 of 9").
       total(n) { n = Math.floor(Number(n)); if (n > 0 && st.total !== n) { st.total = n; save(); } },
       // Turned in: stop sending (the Sheet clears this activity's lines). A redo starts again.
@@ -849,6 +933,11 @@ const TEACHER_TOOLS_URL = "https://script.google.com/macros/s/AKfycbwiVW6Cufw8Dq
       if (qs.length) body.answers["Questions on the page"] = qs;
     }
 
+
+    // Rushing check (Fynn, 12-08): if this student got caught guessing on this page, the teacher sees it.
+    if (body.answers && typeof body.answers === "object" && !Array.isArray(body.answers) && !("Rushing" in body.answers) && window.classRush && window.classRush.text()) {
+      body.answers.Rushing = window.classRush.text();
+    }
 
     // Writing check: how much of the written answers was typed vs. pasted in (see "Writing check" below).
     if (body.answers && typeof body.answers === "object" && !Array.isArray(body.answers) && !("Writing check" in body.answers)) {

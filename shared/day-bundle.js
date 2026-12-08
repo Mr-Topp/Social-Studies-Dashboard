@@ -87,14 +87,14 @@
   const firstOpen = () => { for (let n = 1; n <= OF; n++) if (!isDone(n)) return n; return lastWork || OF; };
 
   // ---------- Merge every part into one turn-in ----------
-  const META = new Set(["Standard", "First-try correct", "First-try by part", "Questions on the page", "Writing check", "Pasted writing", "Receipt"]);
+  const META = new Set(["Standard", "First-try correct", "First-try by part", "Questions on the page", "Writing check", "Pasted writing", "Rushing", "Receipt"]);
   function merge(lastPart, lastBody) {
     switchTo(lastBody.studentName);
     rec.parts[lastPart] = lastBody; save();
     const bodies = workParts.map(n => ({ n, b: rec.parts[n] || null }));
     const std = new Set(D.std || []);
     let right = 0, total = 0;
-    const byPart = [], qs = [], wc = [], pasted = [];
+    const byPart = [], qs = [], wc = [], pasted = [], rush = [];
     bodies.forEach(({ n, b }) => {
       const a = (b && b.answers) || {};
       String(a.Standard || "").split(/\s*,\s*/).filter(Boolean).forEach(s => std.add(s));
@@ -103,6 +103,7 @@
       (a["Questions on the page"] || []).forEach(q => { if (!qs.includes(q)) qs.push(q); });
       if (a["Writing check"]) wc.push("Part " + n + ": " + a["Writing check"]);
       if (a["Pasted writing"]) pasted.push("Part " + n + ": " + a["Pasted writing"]);
+      if (a.Rushing) rush.push("Part " + n + ": " + a.Rushing);
     });
     const out = { Standard: [...std].join(", ") };
     if (total) { out["First-try correct"] = right + " of " + total; out["First-try by part"] = byPart.join(" · "); }
@@ -115,6 +116,7 @@
     if (qs.length) out["Questions on the page"] = qs;
     if (wc.length) out["Writing check"] = wc.join(" | ");
     if (pasted.length) out["Pasted writing"] = pasted.join(" | ");
+    if (rush.length) out.Rushing = rush.join(" | ");
     return Object.assign({}, lastBody, { assignmentId: D.id, assignmentTitle: D.title, answers: out });
   }
 

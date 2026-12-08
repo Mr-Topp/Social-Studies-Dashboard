@@ -117,7 +117,7 @@
       if (done) { after(); return; }
       box.querySelectorAll(".ch").forEach(b => b.onclick = () => {
         if (b.textContent === c.right) { st.done[c.id] = true; save(); draw(); return; }
-        st.wrong[c.id] = (st.wrong[c.id] || 0) + 1; save();
+        st.wrong[c.id] = (st.wrong[c.id] || 0) + 1; save(); if (window.classRush) window.classRush.answer(false);   // rushing check (Fynn, 12-08)
         box.querySelectorAll(".ch").forEach(x => x.disabled = true);
         let left = TT() ? 0 : LOCK;
         const tick = () => { const f = $("fb_" + c.id); if (f) f.textContent = "Not quite. " + c.hint + (left > 0 ? " Try again in " + left + "…" : ""); };

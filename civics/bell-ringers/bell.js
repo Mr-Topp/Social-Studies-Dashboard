@@ -131,7 +131,7 @@
       $("fb").innerHTML = `<div class="fb good"><span><b>Right!</b> ${esc(q.why)}</span><button class="btn" id="nx" type="button">${nextNew ? "Next reading →" : "Next →"}</button></div>`;
       $("nx").onclick = () => { st.step++; view = -1; save(); draw(); };
     } else {
-      st.wrong[st.step]++; save();
+      st.wrong[st.step]++; save(); if (window.classRush) window.classRush.answer(false);
       draw();   // reshuffle, nothing left marked red
       $("fb").innerHTML = `<div class="fb try"><b>Not quite.</b> ${esc(q.hint)} The choices have been mixed up. Try again.</div>`;
     }
