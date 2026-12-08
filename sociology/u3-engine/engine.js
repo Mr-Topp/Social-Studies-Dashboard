@@ -20,10 +20,13 @@
   // Fynn (11/15/26): "even the rusher takes 15 minutes." Choices stay locked for a fair read time
   // (on-screen words at a fast reader's pace), and each wrong answer on a screen locks longer than the last.
   const PACE = G.pace || 200, MIN_READ = G.minRead || 8;
+  // Fynn 12-08: "the wait time for the readings is too much" - Sociology pages set maxRead: 30 (no screen waits longer).
+  // Pages that don't set it (World History) keep waiting the full read time.
+  const MAX_READ = G.maxRead || Infinity;
   const WRONG = G.wrongLocks || [8, 15, 25, 35];
   const wrongLock = n => WRONG[Math.min(Math.max(n, 1), WRONG.length) - 1];
   const words = h => (String(h || "").replace(/<[^>]+>/g, " ").replace(/\[\[|\]\]|\{\{|\}\}/g, " ").match(/[A-Za-z0-9'’]+/g) || []).length;
-  const readFor = (h, min) => Math.max(min == null ? MIN_READ : min, Math.ceil(words(h) * 60 / PACE));
+  const readFor = (h, min) => Math.min(MAX_READ, Math.max(min == null ? MIN_READ : min, Math.ceil(words(h) * 60 / PACE)));
   // Lock a button (or a set of buttons) for n seconds with a countdown line. Test T. never waits.
   function countdown(n, setOff, lineEl, msg) {
     if (isT() || n <= 0) { setOff(false); if (lineEl) lineEl.textContent = ""; return; }

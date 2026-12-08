@@ -75,7 +75,7 @@ const who = (k, icon, name, sub) => { const pl = PLACE[k]; return `<figure class
 const AG = { fam: "Family", sch: "School", peer: "Peers", media: "Mass media", rel: "Religion", work: "The workplace" };
 window.U3GAME = {
   key: "soc-u3-d2-origin-story-v1",
-  pace: 250, minRead: 5, wrongLocks: [3, 5, 8, 10], readBook: 5,
+  pace: 250, minRead: 5, maxRead: 30, wrongLocks: [3, 5, 8, 10], readBook: 5,
   assignmentId: "soc-u3-d2-origin-story",
   title: "Sociology · Unit 3 · Day 2 · Origin Story",
   standard: "SS.9-12.Soc.9",
@@ -232,7 +232,7 @@ window.U3GAME = {
   }
 };
 </script>
-<script src="../u3-engine/engine.js?v=20261130t1"></script>
+<script src="../u3-engine/engine.js?v=20261208w30"></script>
 <script>
 // 11-30 (review fix): the "build your own star" card saved and turned in "idk idk idk idk idk idk" (the engine only
 // counts 6 words). Before the engine saves, the star's name and each fact now go through the site's junk check

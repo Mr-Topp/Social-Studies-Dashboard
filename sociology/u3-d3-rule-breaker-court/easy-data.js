@@ -4,7 +4,7 @@
 // Opened automatically by index.html for students with reading support on (shared/reading-support.js).
 window.U3GAME = {
   key: "soc-u3-d3-rule-breaker-court-easy-v1",
-  pace: 270, minRead: 5, wrongLocks: [3, 5, 8, 10], readBook: 5,
+  pace: 270, minRead: 5, maxRead: 30, wrongLocks: [3, 5, 8, 10], readBook: 5,
   assignmentId: "soc-u3-d3-rule-breaker-court",
   title: "Sociology · Unit 3 · Day 3 · Rule Breaker Court",
   standard: "SS.9-12.Soc.4, SS.9-12.Soc.9",
