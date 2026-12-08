@@ -250,6 +250,12 @@ td.ex:has(.box){background:none}
 td.done button{position:relative}td.done .flag{position:absolute;top:3px;right:4px;font-size:.66rem;line-height:1;color:#8a5a00}
 /* Rushing (Fynn, 12-08): red ⚡ = caught guessing instead of reading. */
 td.done .rush,td.working .rush{position:absolute;top:3px;left:4px;font-size:.72rem;line-height:1;color:#c62828;font-weight:800}td.working button{position:relative}.att.rush{background:#fdeaea}
+/* Live rushing alert (Fynn, 12-08: "live alert me when they do it"). Red card, top right, stays until "Got it". */
+#rushAlerts{position:fixed;top:12px;right:12px;z-index:9999;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 24px))}
+.ra{background:#fff;color:#1d1d1f;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);border-left:8px solid #c62828;padding:12px 14px;font-size:.95rem;line-height:1.4}
+.ra h3{margin:0 0 6px;font-size:1.05rem;color:#b71c1c}.ra ul{margin:0 0 8px;padding-left:18px}.ra li{margin:3px 0}.ra li small{display:block;color:#5d6670}
+.ra .ra-btns{display:flex;flex-wrap:wrap;gap:6px}.ra button{font-size:.85rem;padding:5px 10px}
+#rushSet{font-size:.8rem}
 /* Working on it right now (Fynn, 12-01): yellow dashed box "4 of 9 · now". Left unfinished: dashed box with a partial grade. */
 td.working button.mk.box{background:#fff4c2;color:#6b4e00;box-shadow:inset 0 0 0 2px #e2b100;border-radius:8px}
 td.working button.mk.box:hover{background:#ffeca0}
@@ -282,6 +288,7 @@ button.colmenu:hover{background:#e7e0d1}
 <script src="../shared/theme.js?v=20261111dark1"></script>
 </head>
 <body>
+<div id="rushAlerts" aria-live="assertive"></div>
 <main>
 <div class="topbar">
   <h1>Teacher Dashboard</h1>
@@ -295,6 +302,8 @@ button.colmenu:hover{background:#e7e0d1}
     <button id="loadBtn">Open</button>
     <button class="light" id="refreshBtn">Refresh</button>
     <button class="light" id="lockBtn">Lock</button>
+    <button class="light" id="rushSound" title="Live rushing alerts: play a chime">🔔 Chime on</button>
+    <button class="light" id="rushNotify" title="Also pop a computer notification when this tab is in the background">Alert me in other tabs</button>
     <span class="status" id="status" role="status" aria-live="polite">Enter your code to see grades.</span>
   </div>
 </section>
@@ -434,6 +443,7 @@ async function load() {
   Object.keys(SHAPE).forEach(k => delete SHAPE[k]);
   applyWorking(codeOk ? await workJob : null);
   if (codeOk) startWorkingTimer();
+  rushCheck();   // live rushing alert (Fynn, 12-08)
   if (got.length) sessionStorage.setItem("teacher-code", code);
   $("status").innerHTML = rows.length + " turn-ins loaded" + (notes.some(n => /warn/.test(n)) ? " (" + notes.join(" · ") + ")" : "") + ".";
   $("importPanel").hidden = !(GOOGLE && READ_OLD_SITE && oldRows.length);
@@ -1726,12 +1736,91 @@ function applyWorking(raw) {
 // Every 30 seconds while the Grades view is open: get fresh "working" boxes. Skips while a menu is open.
 function startWorkingTimer() {
   clearInterval(workTimer);
+  // Fynn, 12-08: also checks for rushing every 20 s on any tab or view (and in the background), so the live alert can pop.
   workTimer = setInterval(async () => {
     const code = $("teacherCode").value.trim();
-    if (!loaded || !code || document.visibilityState !== "visible" || mode !== "grades" || tab === "todo" || view !== "grid") return;
-    if (await fetchWorking(code) && !$("pop") && !(document.activeElement && document.activeElement.matches && document.activeElement.matches("input.pg"))) renderKeep();
-  }, 30000);
+    if (!loaded || !code) return;
+    const changed = await fetchWorking(code);
+    rushCheck();
+    if (document.visibilityState !== "visible" || mode !== "grades" || tab === "todo" || view !== "grid") return;
+    if (changed && !$("pop") && !(document.activeElement && document.activeElement.matches && document.activeElement.matches("input.pg"))) renderKeep();
+  }, 20000);
 }
+// ================= Live rushing alert (Fynn, 12-08: "i actually just want you to live alert me when they do it") =================
+// When a student's page catches them guessing (shared/turnin.js, classRush), it sends "Rushing" in the live "working" update.
+// Every check (on Open, then every 20 s) pops a red card for any catch today that this browser hasn't shown yet:
+// student, class, activity, and the catch times. Stays until "Got it". Optional chime and computer notification.
+// "Seen" is remembered in this browser for today only, so a refresh doesn't re-alert.
+const RUSH_SEEN_KEY = () => { const d = new Date(); return "rush-seen-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+let rushSeen = null;
+function rushSeenSet() {
+  if (rushSeen) return rushSeen;
+  rushSeen = new Set();
+  try { (JSON.parse(localStorage.getItem(RUSH_SEEN_KEY()) || "[]")).forEach(k => rushSeen.add(k)); } catch (e) {}
+  try { Object.keys(localStorage).filter(k => /^rush-seen-/.test(k) && k !== RUSH_SEEN_KEY()).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  return rushSeen;
+}
+const rushPref = (k, def) => { try { const v = localStorage.getItem(k); return v === null ? def : v === "1"; } catch (e) { return def; } };
+let rushChime = rushPref("rush-chime", true);
+function rushButtons() {
+  const sb = $("rushSound"), nb = $("rushNotify");
+  if (sb) sb.textContent = rushChime ? "🔔 Chime on" : "🔕 Chime off";
+  if (nb) {
+    const p = "Notification" in window ? Notification.permission : "none";
+    nb.hidden = p === "none";
+    nb.textContent = p === "granted" ? "✓ Alerts in other tabs on" : p === "denied" ? "Other-tab alerts blocked" : "Alert me in other tabs";
+    nb.disabled = p !== "default";
+  }
+}
+function rushBeep() {
+  if (!rushChime) return;
+  try {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    const ctx = rushBeep.ctx = rushBeep.ctx || new A(); if (ctx.state === "suspended") ctx.resume();
+    [0, 0.22].forEach(t => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = t ? 660 : 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.2);
+      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.22); });
+  } catch (e) {}
+}
+function rushCheck() {
+  if (!loaded) return;
+  const seen = rushSeenSet(), today = new Date().toDateString(), fresh = [];
+  Object.entries(WORKING).forEach(([k, w]) => {
+    if (!w.rush || !w.at || new Date(w.at).toDateString() !== today) return;
+    const key = k + "|" + w.rush;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const [course, id, student] = k.split("|");
+    fresh.push({ course, id, student, rush: w.rush });
+  });
+  if (!fresh.length) return;
+  try { localStorage.setItem(RUSH_SEEN_KEY(), JSON.stringify([...seen])); } catch (e) {}
+  rushShow(fresh);
+}
+function rushShow(list) {
+  const box = $("rushAlerts"); if (!box) return;
+  const card = document.createElement("div"); card.className = "ra"; card.setAttribute("role", "alert");
+  const n = list.length, courses = [...new Set(list.map(x => x.course))];
+  card.innerHTML = `<h3>⚡ ${n === 1 ? safe(list[0].student) + " is rushing" : n + " students rushing"}</h3><ul>` +
+    list.map(x => `<li><b>${safe(x.student)}</b> · ${safe(COURSES[x.course] || x.course)}<small>${safe(titleOf({ assignmentId: x.id }))} · ${safe(x.rush)}</small></li>`).join("") +
+    `</ul><div class="ra-btns">${courses.length === 1 ? `<button class="ra-open">Open ${safe(COURSES[courses[0]] || courses[0])}</button>` : ""}<button class="light ra-ok">Got it</button></div>`;
+  card.querySelector(".ra-ok").onclick = () => card.remove();
+  const ob = card.querySelector(".ra-open");
+  if (ob) ob.onclick = () => { tab = courses[0]; mode = "grades"; view = "grid"; sessionStorage.setItem("dash-tab", tab); sessionStorage.setItem("dash-mode", mode); render(); card.remove(); };
+  box.prepend(card);
+  while (box.children.length > 4) box.lastElementChild.remove();
+  rushBeep();
+  try {
+    if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
+      const nt = new Notification(n === 1 ? "⚡ " + list[0].student + " is rushing" : "⚡ " + n + " students rushing",
+        { body: list.map(x => x.student + " · " + (COURSES[x.course] || x.course)).join("\n"), tag: "rush-" + Date.now() });
+      nt.onclick = () => { window.focus(); nt.close(); };
+    }
+  } catch (e) {}
+}
+$("rushSound").onclick = () => { rushChime = !rushChime; try { localStorage.setItem("rush-chime", rushChime ? "1" : "0"); } catch (e) {} rushButtons(); if (rushChime) rushBeep(); };
+$("rushNotify").onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} rushButtons(); };
+rushButtons();
 // How many first-try questions / written questions an activity has, learned from turn-ins already in (most common wins).
 const SHAPE = {};
 function shapeOf(id) {
@@ -1978,7 +2067,7 @@ $("loadBtn").onclick = load; $("refreshBtn").onclick = load;
 // Lock clears everything that can show a student's name (11-29 review fix): the class lists used to stay on screen
 // (every tab, Standards, "Edit class list") until the page was reloaded. Also the search box, any open grade menu,
 // and the paper-grades box.
-$("lockBtn").onclick = () => { sessionStorage.removeItem("teacher-code"); $("teacherCode").value = ""; rows = []; baseRows = []; oldRows = []; rosters = {}; rosterAlias = {}; rosterLines = {}; LINKS = cachedVideos(); PAPER = {}; MARKS = {}; COLEX = {}; WORKING = {}; workSig = ""; clearInterval(workTimer); loaded = false; $("search").value = ""; closePop(); $("paperBox").hidden = true; $("paperBox").innerHTML = ""; applyLinks(); applyPaper(); $("importPanel").hidden = true; render(); $("status").textContent = "Dashboard locked."; loadPublicVideos(); };
+$("lockBtn").onclick = () => { sessionStorage.removeItem("teacher-code"); $("teacherCode").value = ""; rows = []; baseRows = []; oldRows = []; rosters = {}; rosterAlias = {}; rosterLines = {}; LINKS = cachedVideos(); PAPER = {}; MARKS = {}; COLEX = {}; WORKING = {}; workSig = ""; clearInterval(workTimer); loaded = false; $("rushAlerts").innerHTML = ""; $("search").value = ""; closePop(); $("paperBox").hidden = true; $("paperBox").innerHTML = ""; applyLinks(); applyPaper(); $("importPanel").hidden = true; render(); $("status").textContent = "Dashboard locked."; loadPublicVideos(); };
 $("gradesMode").onclick = () => { mode = "grades"; sessionStorage.setItem("dash-mode", mode); render(); };
 $("lessonsMode").onclick = () => { mode = "lessons"; sessionStorage.setItem("dash-mode", mode); render(); };
 $("gridView").onclick = () => { view = "grid"; render(); };
