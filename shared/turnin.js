@@ -1607,21 +1607,21 @@ return isEs() ? "Agrega la inicial de tu apellido. Ejemplo: Jordan M." : "Add yo
 
 
 /* ============================================================
-   GOVERNMENT 2:00 PM LOCK (Fynn decided 2026-11-23; make-up rule added 2026-11-30)
+   GOVERNMENT 2:15 PM LOCK (Fynn decided 2026-11-23 at 2:00; make-up rule added 2026-11-30; moved to 2:15 on 2026-12-08)
    Every class day (Mon-Thu, not a no-school day), TODAY'S Government work and anything newer (later days and
-   later units) stays locked until 2:00 PM Central, so students can't do it before class. Locks the links on the
+   later units) stays locked until 2:15 PM Central, so students can't do it before class. Locks the links on the
    student home page and shows a lock screen on the activity page itself. Earlier days' work stays open.
-   Fynn 11-30: work Fynn marked M (missing) for THIS student opens anytime, even before 2:00, so they can make it
+   Fynn 11-30: work Fynn marked M (missing) for THIS student opens anytime, even before 2:15, so they can make it
    up. Only his M marks count (the "missing" list Teacher Tools sends for the name the student signed in with).
    EX'd work doesn't count as missing, and a unit he opened early for the student (Work ahead) stays open.
-   Test T. is never locked. To change the time, change HOUR (24-hour clock). Don't remove without Fynn saying so.
+   Test T. is never locked. To change the time, change HOUR (24-hour clock) and MIN, plus OPENS (what students see). Don't remove without Fynn saying so.
    ============================================================ */
 ;(function(){try{
-var HOUR=14,COURSE="government",LOCK="🔒";
+var HOUR=14,MIN=15,OPENS="2:15",COURSE="government",LOCK="🔒";
 var me=(document.currentScript&&document.currentScript.src)||"";
 var root=me.replace(/shared\/turnin\.js.*$/,"");
 if(!root||/\/teacher-submissions\//.test(location.pathname))return;
-function now(){var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return{date:p.year+"-"+p.month+"-"+p.day,hour:+p.hour,wd:p.weekday};}
+function now(){var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return{date:p.year+"-"+p.month+"-"+p.day,hour:+p.hour,min:+p.minute,wd:p.weekday};}
 // The name this student signed in with for Government (same name the home page asks Teacher Tools about).
 function myName(){var n="";try{var m=JSON.parse(localStorage.getItem("hub-me")||"null");n=(m&&m.classes&&m.classes[COURSE])||localStorage.getItem("site-student-name")||"";}catch(e){}
 return window.classShortName?window.classShortName(n):String(n||"").trim();}
@@ -1641,7 +1641,7 @@ function spanEnd(a){var m=String(a.title||"").match(/^Days (\d+)[–-](\d+)/);re
 function lockedList(){
 if(window.classIsTestT&&window.classIsTestT())return null;
 var n=now();
-if(n.hour>=HOUR||!/^(Mon|Tue|Wed|Thu)$/.test(n.wd))return null;
+if(n.hour*60+n.min>=HOUR*60+MIN||!/^(Mon|Tue|Wed|Thu)$/.test(n.wd))return null;
 if((window.CLASS_NO_SCHOOL||[]).some(function(r){return n.date>=r[0]&&n.date<=r[1];}))return null;
 var L=window.classLessonOn&&window.classLessonOn(COURSE,n.date);
 if(!L)return null;
@@ -1664,7 +1664,7 @@ function apply(){
 var list=lockedList(),here=!!list&&hit(new URL(location.href),list),o=document.getElementById("govLock");
 if(here)check();
 if(here&&!o&&document.body){o=document.createElement("div");o.id="govLock";o.setAttribute("role","alertdialog");o.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#101522;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 22px/1.4 system-ui,sans-serif";
-o.innerHTML='<div style="font-size:64px">'+LOCK+'</div><div style="font-size:30px;margin:12px 0">This opens at 2:00 PM</div><div style="font-weight:400;max-width:520px">Today’s Government work starts in class. Come back at 2:00.</div>';document.body.appendChild(o);}
+o.innerHTML='<div style="font-size:64px">'+LOCK+'</div><div style="font-size:30px;margin:12px 0">This opens at '+OPENS+' PM</div><div style="font-weight:400;max-width:520px">Today’s Government work starts in class. Come back at '+OPENS+'.</div>';document.body.appendChild(o);}
 if(!here&&o)o.remove();
 var as=document.querySelectorAll("a[href],a[data-gov-href]");
 for(var i=0;i<as.length;i++){var a=as[i],raw=a.getAttribute("data-gov-href")||a.getAttribute("href"),u;
@@ -1672,7 +1672,7 @@ if(!raw||raw.charAt(0)==="#")continue;
 try{u=new URL(raw,location.href);}catch(e){continue;}
 var lk=!!list&&hit(u,list);
 if(lk&&a.hasAttribute("href")){a.setAttribute("data-gov-href",raw);a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.style.opacity=".55";a.style.cursor="not-allowed";
-if(!a.querySelector(".gov-lock-tag")){var s=document.createElement("span");s.className="gov-lock-tag";s.textContent=" "+LOCK+" Opens at 2:00 PM";a.appendChild(s);}}
+if(!a.querySelector(".gov-lock-tag")){var s=document.createElement("span");s.className="gov-lock-tag";s.textContent=" "+LOCK+" Opens at "+OPENS+" PM";a.appendChild(s);}}
 else if(!lk&&a.hasAttribute("data-gov-href")){a.setAttribute("href",raw);a.removeAttribute("data-gov-href");a.removeAttribute("aria-disabled");a.style.opacity="";a.style.cursor="";var t=a.querySelector(".gov-lock-tag");if(t)t.remove();}}}
 var wait=0;function soon(){if(wait)return;wait=setTimeout(function(){wait=0;try{apply();}catch(e){}},60);}
 soon();document.addEventListener("DOMContentLoaded",soon);
