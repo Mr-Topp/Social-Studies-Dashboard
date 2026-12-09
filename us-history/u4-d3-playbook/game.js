@@ -6,9 +6,10 @@
 //   Part 1 · Write the Playbook (Days 1–2): Edna Griffin, Brown, Little Rock, Montgomery, Greensboro,
 //            Freedom Rides, Birmingham → Civil Rights Act, Selma → Voting Rights Act. Each case stamps a play.
 //   Part 2 · A Different Path (Day 3): Malcolm X + Black Power/Panthers. New play: Self-defense.
-//   Part 3 · Who Borrowed It? (Day 3): farmworkers (East L.A. walkouts folded in), Red Power,
-//            second-wave feminism vs. STOP ERA (reactionary, US.42), disability rights (504 sit-in → ADA).
-//  12 checks + scorecard, no writing (Fynn 12-09: 'more like 30 minutes, take out any writing'; cut the 'did it work?' follow-ups, outcomes moved into the reveals). ~30 min. No exit ticket on Day 3. Saves progress. No scores shown to students;
+//   Part 3 · Who Borrowed It? (Day 3): farmworkers (East L.A. walkouts folded in), gay liberation (Fynn 12-09), second-wave feminism
+//            (Title IX), disability rights (504 sit-in → ADA).
+//  12-09 (Fynn): ~30 min, no writing ('did it work?' follow-ups cut, outcomes in the reveals), no Day 3 exit ticket;
+//  Red Power + STOP ERA removed because he took them out of the slides. Gay liberation added (Fynn 12-09). 11 checks + scorecard, ~25–30 min. Saves progress. No scores shown to students;
 //  first-try data goes to the teacher dashboard only. Facts match the Unit 4 Days 1–3 slides.
 // =====================================================================
 (function () {
@@ -33,8 +34,8 @@
     { id: "sitin", icon: "🪑", name: "Sit-in", def: "Refuse to leave a place" },
     { id: "march", icon: "🚶🏾", name: "March", def: "Crowd the streets together" },
     { id: "law", icon: "🏛️", name: "Push lawmakers", def: "Pressure them to pass a law" },
-    { id: "self", icon: "🛡️", name: "Self-defense", def: "Protect yourself if attacked", isNew: true, opens: "b1" },
-    { id: "occupy", icon: "🏝️", name: "Occupation", def: "Take land and claim it", isNew: true, showAt: "p1" }
+    { id: "self", icon: "🛡️", name: "Self-defense", def: "Protect yourself if attacked", isNew: true, opens: "b1" }
+
   ];
   const P = id => PLAYS.find(p => p.id === id);
   const BASE = ["court", "boycott", "sitin", "march", "law"];
@@ -46,7 +47,8 @@
     { id: "farm", icon: "🍇", name: "Farmworkers" },
     { id: "red", icon: "🪶", name: "Red Power" },
     { id: "women", icon: "♀️", name: "Second-wave feminism" },
-    { id: "dis", icon: "♿", name: "Disability rights" }
+    { id: "dis", icon: "♿", name: "Disability rights" },
+    { id: "gay", icon: "🏳️‍🌈", name: "Gay liberation" }
   ];
   const PARTS = ["Part 1 · Write the playbook", "Part 2 · A different path", "Part 3 · Who borrowed it?"];
 
@@ -78,12 +80,10 @@
       credit: "Encino, California, December 1965. Los Angeles Times Photographic Archive, UCLA Library (CC BY 4.0)" },
     contract: { src: "img/grape-contract-1970.jpg", alt: "César Chávez, seated at a table of microphones, shakes hands with a grower. Priests and workers stand behind them under a LA HUELGA poster.",
       credit: "Delano, California, July 1970. Photo: John Malmin. Los Angeles Times Photographic Archive, UCLA Library (CC BY 4.0)" },
-    alcatraz: { src: "img/alcatraz-sign.jpg", alt: "The old UNITED STATES PENITENTIARY sign at the Alcatraz Island dock. Around it, activists painted INDIANS WELCOME and INDIAN LAND in red.",
-      credit: "Alcatraz dock sign, photographed in 2006. The red paint is from the 1969–71 occupation. Photo: Tewy (CC BY 2.5), Wikimedia Commons" },
+    stonewall: { src: "img/stonewall-inn-2016.jpg", alt: "The Stonewall Inn, a two-story bar on a New York City street, with rainbow flags in its windows and a banner reading Stonewall National Monument.",
+      credit: "The Stonewall Inn, New York City, in 2016. A 1969 police raid here started the Stonewall uprising. Photo: Rhododendrites (CC BY-SA 4.0), Wikimedia Commons" },
     march: { src: "img/womens-march-1970.jpg", alt: "A crowd of women marches down a street in Washington, D.C., carrying banners that say WOMEN DEMAND EQUALITY and GWU WOMEN'S LIBERATION.",
       credit: "Women's Strike for Equality, Washington, D.C., August 26, 1970. Photo: Warren K. Leffler, Library of Congress (public domain)" },
-    stopera: { src: "img/stop-era-1977.jpg", alt: "Phyllis Schlafly, wearing a STOP ERA badge, stands with other women protesting the Equal Rights Amendment in front of the White House.",
-      credit: "Phyllis Schlafly (center) at a STOP ERA protest, White House, February 4, 1977. Photo: Warren K. Leffler, Library of Congress (public domain)" },
     heumann: { src: "img/heumann-2014.jpg", alt: "Judith Heumann, smiling, in a red jacket, photographed in 2014.",
       credit: "Judith Heumann, a leader of the 1977 protest, in 2014. U.S. Department of State photo (public domain)" },
     ada: { src: "img/ada-signing-1990.jpg", alt: "President George H. W. Bush signs the Americans with Disabilities Act at a table on the White House lawn. Two disability rights leaders in wheelchairs, Evan Kemp and Justin Dart, sit beside him.",
@@ -218,26 +218,25 @@
               march: "They're standing at one store, not crowding the streets. Zoom in on the signs.",
               court: "No court here. Who are the signs talking to?",
               law: "No lawmakers here. Who are the signs talking to?",
-              self: "Nobody is fighting anyone. Who are the signs talking to?",
-              occupy: "Nobody is claiming land. Zoom in on the signs." },
+              self: "Nobody is fighting anyone. Who are the signs talking to?" },
       reveal: "<b>Boycott</b>, just like Montgomery. Millions stopped buying grapes. Growers said it could ruin them, but it worked: in <b>July 1970</b>, 26 growers signed <b>union contracts</b> that raised pay. In 1968, thousands of East L.A. students also <b>walked out</b> of school to demand better schools.",
       stamp: [["boycott", "Farmworkers, 1965"]],
       words: [["Strike", "workers refuse to work until things change"], ["Picket", "standing outside a place with protest signs"]] },
 
-    { id: "p2", part: 2, type: "play", m: 3, std: "US.44", ans: "occupy", photo: "alcatraz", short: "Alcatraz: the new occupation play",
-      tag: "Day 3 · Red Power · 1969",
-      lines: ["In the 1950s, the U.S. stopped treating some tribes as their own nations and pushed Native people to move to big cities.",
-              "<b>Nov. 1969:</b> Native students and activists, calling themselves <b>Indians of All Tribes</b>, land on <b>Alcatraz</b>, an empty prison island. They move in and live there, and they say the island is <b>Native land</b>. Their message: the U.S. broke its <b>treaties</b>. Tribes are <b>nations</b>."],
-      ask: "Which play is this?",
-      miss: { boycott: "A boycott means not buying. They moved onto the island.",
-              sitin: "Close. A sit-in means staying until you're served or arrested. They moved in to live there and said the land was theirs.",
-              march: "A march moves through a place. They landed and stayed.",
-              court: "No court. They went to the island themselves.",
-              law: "They weren't meeting lawmakers. They went to the island.",
-              self: "Nobody is fighting off an attack. What did they say about the island?" },
-      reveal: "<b>Occupation</b>, a brand-new play. They stayed <b>19 months</b> before U.S. marshals removed them. They lost the island, but tribes won more control: in <b>1975</b>, Congress let tribes run their own schools and programs.",
-      stamp: [["occupy", "Alcatraz, 1969"]],
-      words: [["Treaty", "an official agreement between nations"], ["Occupation", "taking over a place and claiming it"]] },
+    { id: "g1", part: 2, type: "play", m: 6, std: "US.44", ans: "march", photo: "stonewall", short: "Gay liberation: the first Pride march (1970)",
+      tag: "Day 3 · Gay liberation · 1969–1970",
+      push: "Police kept raiding gay bars. Until 1973, the main U.S. group of mental health doctors called being gay an illness.",
+      lines: ["In the 1960s, gay Americans could be arrested, fired from their jobs, or kicked out of the military for who they loved. Police often raided gay bars.",
+              "<b>June 28, 1969:</b> police raid the <b>Stonewall Inn</b> in New York City (photo). This time the crowd fights back, and protests go on for days. <b>One year later,</b> thousands of people walk about 50 blocks through New York to remember Stonewall and demand equal rights."],
+      ask: "Which play did they run one year later?",
+      miss: { boycott: "Nobody is refusing to buy anything. What did they do one year later?",
+              sitin: "They didn't stay in one place. What did they do one year later?",
+              court: "No judge here. What did they do one year later?",
+              law: "Not yet. What did thousands of people do one year later?",
+              self: "The crowd did fight back at the raid. But what play did they run ONE YEAR LATER?" },
+      reveal: "<b>March</b>, like Selma. That first march became today's <b>Pride</b> marches. The fight kept going: in <b>1977</b>, Harvey Milk won a seat on San Francisco's city government, one of the first openly gay elected officials in the U.S. In <b>2009</b>, Iowa's Supreme Court made Iowa the third state to allow same-sex marriage.",
+      stamp: [["march", "Gay liberation, 1970"]],
+      words: [["Gay liberation", "the movement for equal rights for gay people"], ["Raid", "police suddenly storming a place to arrest people"]] },
 
     { id: "f1", part: 2, type: "play", m: 4, std: "US.44", ans: "march", photo: "march", short: "Second-wave feminism: the Women's Strike march",
       tag: "Day 3 · Second-wave feminism · 1963–1970",
@@ -248,28 +247,10 @@
               sitin: "They're moving down the street, not sitting in one place.",
               court: "No judge here. What are they doing in the photo?",
               law: "Not in this photo. What are they doing in the street?",
-              self: "Nobody is fighting off an attack. What are they doing in the photo?",
-              occupy: "They aren't claiming land. What are they doing in the photo?" },
+              self: "Nobody is fighting off an attack. What are they doing in the photo?" },
       reveal: "<b>March</b>, like Selma. This 1960s–70s women's movement is <b>second-wave feminism</b>. Next they <b>pushed lawmakers</b>: <b>Title IX</b> (1972) says schools that get federal money can't treat students unfairly because of sex. Girls' sports grew from 295,000 players to over 3 million.",
       stamp: [["march", "Women's Strike, 1970"], ["law", "Title IX, 1972"]],
       words: [["Feminism", "the belief that women and men should have equal rights"], ["Second wave", "the women's movement of the 1960s–70s"]] },
-
-    { id: "era", part: 2, type: "result", m: 4, std: "US.42", photo: "stopera", short: "ERA fell short: STOP ERA turned states (reactionary movement)",
-      tag: "Day 3 · The ERA fight · 1972–1982",
-      lines: ["<b>1972:</b> Congress passes the <b>ERA</b> (Equal Rights Amendment): rights can't be denied because of sex. Now <b>38 states</b> must <b>ratify</b> it. Iowa says yes within days.",
-              "Phyllis Schlafly (in the photo) starts <b>STOP ERA</b>. Her side warns women could be drafted and homemakers could lose legal protections. Many women agree. They press state lawmakers to vote no.",
-              "<b>1982 deadline:</b> <span class=\"tally\"><span class=\"tbar\"><span style=\"width:92%\"></span></span><b>35 of 38</b> states</span>"],
-      ask: "Why did the ERA fall short?",
-      options: ["People against it worked together and got states to vote no.",
-                "Congress voted it down before the states could vote.",
-                "The Supreme Court ruled it broke the Constitution.",
-                "Women's groups stopped pushing for it after 1972."],
-      miss: ["Reread 1972. Congress passed it. Who had to say yes next?",
-             "No court case here. Look at the state count.",
-             "Women's groups kept pushing. Who pushed back? Look at the photo."],
-      reveal: "STOP ERA was a <b>reactionary movement</b>: it fought to stop a change, using the <b>push lawmakers</b> play. Critics said it kept women from equal rights.",
-      stamp: [["law", "STOP ERA (pushback)", "🛑"]],
-      words: [["Amendment", "a change to the Constitution"], ["Ratify", "approve; 38 of 50 states had to say yes"], ["Draft", "the government making people join the military"], ["Homemaker", "someone who works at home, not at a paid job"]] },
 
     { id: "p5", part: 2, type: "play", m: 5, std: "US.44", ans: "sitin", photo: "heumann", short: "1977 disability protest: borrowed the sit-in",
       tag: "Day 3 · Disability rights · 1977",
@@ -281,8 +262,7 @@
               march: "They didn't move through the streets. Where did they sleep?",
               court: "No court here. Where did they sleep?",
               law: "Close, but they didn't go to Congress. Where did they sleep?",
-              self: "Nobody fought anyone. Where did they sleep?",
-              occupy: "Close, and some people call it the \"504 occupation.\" But they never claimed the building as theirs, and Occupation isn't a Days 1–2 play." },
+              self: "Nobody fought anyone. Where did they sleep?" },
       reveal: "<b>Sit-in</b>, like Greensboro, and the <b>Black Panthers</b> brought them hot meals. It worked: on April 28, 1977, the government signed the 504 rules. In 1990, the <b>Americans with Disabilities Act</b> banned disability discrimination nationwide.",
       stamp: [["sitin", "Disability rights, 1977"]],
       words: [["Disability", "a condition that affects how a person moves, sees, hears, learns, or thinks"], ["Section 504", "1973 law: groups that get federal money can't shut out people with disabilities"]] },
@@ -299,8 +279,8 @@
     { id: "civil", icon: "✊🏾", name: "Civil rights movement", play: "⚖️ 🛒 🪑 🚶🏾 🏛️ All five", push: "Southern Manifesto, mobs, filibuster", res: "Brown; 1964 and 1965 laws" },
     { id: "bp", icon: "🛡️", name: "Black Power", play: "🛡️ Self-defense (new) + community programs", push: "FBI saw a threat", res: "More Black pride and control; no big new law" },
     { id: "farm", icon: "🍇", name: "Farmworkers", play: "🛒 Boycott", push: "Growers hired other pickers", res: "Union contracts, 1970" },
-    { id: "red", icon: "🪶", name: "Red Power", play: "🏝️ Occupation (new)", push: "Marshals removed them", res: "Lost the island; 1975 law" },
-    { id: "women", icon: "♀️", name: "Second-wave feminism", play: "🚶🏾 March + 🏛️ Push lawmakers", push: "STOP ERA", res: "Title IX won; ERA fell short" },
+    { id: "gay", icon: "🏳️‍🌈", name: "Gay liberation", play: "🚶🏾 March", push: "Police raids; called an illness until 1973", res: "Pride marches; later wins like Iowa, 2009" },
+    { id: "women", icon: "♀️", name: "Second-wave feminism", play: "🚶🏾 March + 🏛️ Push lawmakers", push: "Many jobs closed to women", res: "Title IX, 1972" },
     { id: "dis", icon: "♿", name: "Disability rights", play: "🪑 Sit-in", push: "Phone lines cut", res: "504 rules signed; ADA, 1990" }
   ];
   const VERDICTS = [{ id: "won", icon: "✅", t: "Yes" }, { id: "part", icon: "🟡", t: "Partly" }, { id: "lost", icon: "❌", t: "No" }];
@@ -579,7 +559,7 @@
         <h1>Borrowed Playbook</h1>
         <p class="hook">You're the scout. Watch the civil rights movement write its playbook, then track who changed it and who copied it. Call each play from a real photo, then decide: did it work?</p>
         <ol class="how"><li><span>📷</span>Look at a real photo.</li><li><span>👆</span>Call the play they used.</li><li><span>⚖️</span>Decide if it worked.</li></ol>
-        <p class="tchips"><span>⏱️ about 30 min</span><span>✊🏾 🛡️ 🍇 🪶 ♀️ ♿ 6 movements</span><span>✅ ${CHECKS.length} quick checks</span><span>📋 1 scorecard</span><span>💾 Saves as you go</span></p>
+        <p class="tchips"><span>⏱️ about 25–30 min</span><span>✊🏾 🛡️ 🍇 🏳️‍🌈 ♀️ ♿ 6 movements</span><span>✅ ${CHECKS.length} quick checks</span><span>📋 1 scorecard</span><span>💾 Saves as you go</span></p>
         <label for="nameBox">Your name (first name + last initial)</label>
         <div class="namerow"><input id="nameBox" maxlength="60" autocomplete="off" placeholder="Like Jordan M." value="${esc(pre || "")}"><button type="button" class="go big" id="startBtn">Open the playbook ▶</button></div>
         <p id="introMsg" class="msg bad" role="status"></p>
