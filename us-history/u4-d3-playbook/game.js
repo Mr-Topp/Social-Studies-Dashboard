@@ -8,7 +8,7 @@
 //   Part 2 · A Different Path (Day 3): Malcolm X + Black Power/Panthers. New play: Self-defense.
 //   Part 3 · Who Borrowed It? (Day 3): farmworkers (East L.A. walkouts folded in), Red Power,
 //            second-wave feminism vs. STOP ERA (reactionary, US.42), disability rights (504 sit-in → ADA).
-//  17 checks + scorecard + 1 written answer (also the Day 3 exit ticket, Fynn 12-08). ~35–45 min. Saves progress. No scores shown to students;
+//  12 checks + scorecard, no writing (Fynn 12-09: 'more like 30 minutes, take out any writing'; cut the 'did it work?' follow-ups, outcomes moved into the reveals). ~30 min. No exit ticket on Day 3. Saves progress. No scores shown to students;
 //  first-try data goes to the teacher dashboard only. Facts match the Unit 4 Days 1–3 slides.
 // =====================================================================
 (function () {
@@ -156,24 +156,6 @@
       stamp: [["sitin", "Greensboro, 1960"]],
       words: [["Civil disobedience", "openly and peacefully breaking an unfair rule"], ["Nonviolence", "not fighting back, even when attacked"]] },
 
-    { id: "a6", part: 0, type: "result", m: 0, std: "US.43", photo: "mow", short: "Birmingham + March on Washington → Civil Rights Act (TV changed opinion)",
-      tag: "Day 2 · Birmingham to Washington · 1963–1964",
-      push: "Southern senators tried to kill the bill with a filibuster that lasted more than two months.",
-      lines: ["<b>May 1963, Birmingham:</b> police turn <b>fire hoses and dogs</b> on marching students, some just kids. <b>TV</b> shows it to the whole country.",
-              "<b>Aug. 28, 1963:</b> about <b>250,000</b> people march on Washington (photo). Dr. King gives his \"I Have a Dream\" speech.",
-              "<b>July 2, 1964:</b> President Johnson signs the <b>Civil Rights Act</b>. It bans segregation in restaurants, hotels, and theaters, and unfair treatment at work."],
-      ask: "Why did more Americans start to support a civil rights law?",
-      options: ["TV showed peaceful protesters being attacked.",
-                "The Supreme Court ordered Congress to pass one.",
-                "Southern senators asked for a stronger law.",
-                "The marchers used force to scare Congress."],
-      miss: ["Courts don't order Congress to pass laws. What did TV show the country?",
-             "Reread the Pushback line. Southern senators tried to BLOCK it.",
-             "The marchers were peaceful. What did TV show the country?"],
-      reveal: "<b>Public opinion</b> (what most people think) shifted. Two more plays go in your playbook: the <b>march</b> and <b>pushing lawmakers</b>.",
-      stamp: [["march", "March on Washington, 1963"], ["law", "Civil Rights Act, 1964"]],
-      words: [["Public opinion", "what most people think"], ["Filibuster", "talking on and on to block a vote"]] },
-
     { id: "a7", part: 0, type: "result", m: 0, std: "US.42", photo: "selma", photoAfter: "vra", short: "Selma → Voting Rights Act: literacy tests stopped",
       tag: "Day 2 · Selma, Alabama · 1965",
       push: "March 7, 1965 (Bloody Sunday): state police beat marchers with clubs and tear gas on the Edmund Pettus Bridge. TV showed it that night.",
@@ -188,8 +170,8 @@
       miss: ["Nothing here is about moving. Reread line 2: what did the law change?",
              "That's the 26th Amendment (1971), from a bell ringer. Reread line 2.",
              "No court case here. Reread line 2: what did the law do?"],
-      reveal: "A <b>march</b> plus <b>pushing lawmakers</b> worked again. Your playbook now has <b>five plays</b>. Next: a leader who said no to one of its rules.",
-      stamp: [["march", "Selma, 1965"], ["law", "Voting Rights Act, 1965"]],
+      reveal: "A <b>march</b> plus <b>pushing lawmakers</b>. It worked before, too: after TV showed Birmingham police attacking marching kids in 1963, public opinion shifted and Congress passed the <b>Civil Rights Act of 1964</b>. Your playbook now has <b>five plays</b>.",
+      stamp: [["march", "Selma, 1965"], ["law", "Civil Rights Act, 1964"], ["law", "Voting Rights Act, 1965"]],
       words: [["Literacy test", "an unfair reading quiz used to block voters"], ["Register", "sign up so you're allowed to vote"]] },
 
     // ================= PART 2 · A DIFFERENT PATH (Day 3) =================
@@ -238,25 +220,9 @@
               law: "No lawmakers here. Who are the signs talking to?",
               self: "Nobody is fighting anyone. Who are the signs talking to?",
               occupy: "Nobody is claiming land. Zoom in on the signs." },
-      reveal: "<b>Boycott</b>, just like Montgomery. This time it's shoppers, not bus riders.",
+      reveal: "<b>Boycott</b>, just like Montgomery. Millions stopped buying grapes. Growers said it could ruin them, but it worked: in <b>July 1970</b>, 26 growers signed <b>union contracts</b> that raised pay. In 1968, thousands of East L.A. students also <b>walked out</b> of school to demand better schools.",
       stamp: [["boycott", "Farmworkers, 1965"]],
       words: [["Strike", "workers refuse to work until things change"], ["Picket", "standing outside a place with protest signs"]] },
-
-    { id: "r1", part: 2, type: "result", m: 2, std: "US.42", photo: "contract", short: "Growers signed (1970): lost sales from the boycott",
-      tag: "Day 3 · Farmworkers · Did it work?",
-      push: "Growers said the boycott could ruin their farms. They hired other workers to pick the grapes.",
-      lines: ["The boycott spread. <b>Millions</b> of Americans stopped buying grapes.",
-              "<b>July 1970:</b> Chávez (seated) shakes hands with a grower. That day, <b>26 growers</b> sign <b>union contracts</b> that raise pay."],
-      ask: "The play worked. Why did the growers finally sign?",
-      options: ["Their grapes weren't selling, so they lost money.",
-                "A court ordered them to sign or close down.",
-                "Congress passed a law that forced them to.",
-                "The strikers gave up and went back for the old pay."],
-      miss: ["No court in this story. What did millions of shoppers do?",
-             "No new law in this story. What did millions of shoppers do?",
-             "Reread line 2: the contracts RAISED pay."],
-      reveal: "It took <b>five years</b>. Chávez had studied Dr. King's nonviolence. The fight inspired young Mexican Americans too: in <b>1968</b>, thousands of East L.A. students <b>walked out</b> of their high schools to demand better schools.",
-      words: [["Union", "a group of workers who bargain together"], ["Union contract", "a written deal on pay and working conditions"]] },
 
     { id: "p2", part: 2, type: "play", m: 3, std: "US.44", ans: "occupy", photo: "alcatraz", short: "Alcatraz: the new occupation play",
       tag: "Day 3 · Red Power · 1969",
@@ -269,26 +235,9 @@
               court: "No court. They went to the island themselves.",
               law: "They weren't meeting lawmakers. They went to the island.",
               self: "Nobody is fighting off an attack. What did they say about the island?" },
-      reveal: "<b>Occupation</b>, a brand-new play. It started like a sit-in, but they stayed <b>19 months</b> and claimed the island as Native land.",
+      reveal: "<b>Occupation</b>, a brand-new play. They stayed <b>19 months</b> before U.S. marshals removed them. They lost the island, but tribes won more control: in <b>1975</b>, Congress let tribes run their own schools and programs.",
       stamp: [["occupy", "Alcatraz, 1969"]],
       words: [["Treaty", "an official agreement between nations"], ["Occupation", "taking over a place and claiming it"]] },
-
-    { id: "r2", part: 2, type: "result", m: 3, std: "US.42", photo: "alcatraz", short: "Alcatraz: lost the island, won more tribal control (1975 law)",
-      tag: "Day 3 · Red Power · Did it work?",
-      push: "June 1971: U.S. marshals (federal police) removed the last 15 people.",
-      lines: ["The island stays in U.S. hands. The <b>American Indian Movement</b> (AIM) leads more protests.",
-              "<b>1970:</b> President Nixon calls to end <b>termination</b>, the plan to stop treating tribes as nations.",
-              "<b>1975:</b> Congress lets tribes run their own schools and programs. Many historians say Alcatraz helped push these changes."],
-      ask: "Which sentence is most true about Alcatraz?",
-      options: ["They lost the island, but tribes won more control.",
-                "They won the island, and it became tribal land.",
-                "They lost the island, and nothing changed for tribes.",
-                "They won the island, but tribes lost their treaties."],
-      miss: ["Reread the Pushback line. Who left the island?",
-             "Reread 1970 and 1975. Did anything change?",
-             "Reread the Pushback line. Did they keep the island?"],
-      reveal: "Red Power fought for <b>sovereignty</b>, a nation's right to govern itself. They lost the island but still moved the country.",
-      words: [["Termination", "U.S. plan to stop treating tribes as nations"], ["Sovereignty", "a nation's right to govern itself"]] },
 
     { id: "f1", part: 2, type: "play", m: 4, std: "US.44", ans: "march", photo: "march", short: "Second-wave feminism: the Women's Strike march",
       tag: "Day 3 · Second-wave feminism · 1963–1970",
@@ -301,26 +250,9 @@
               law: "Not in this photo. What are they doing in the street?",
               self: "Nobody is fighting off an attack. What are they doing in the photo?",
               occupy: "They aren't claiming land. What are they doing in the photo?" },
-      reveal: "<b>March</b>, like Washington and Selma. This 1960s–70s women's movement is called <b>second-wave feminism</b>. (The first wave won women the vote in 1920.)",
-      stamp: [["march", "Women's Strike, 1970"]],
+      reveal: "<b>March</b>, like Selma. This 1960s–70s women's movement is <b>second-wave feminism</b>. Next they <b>pushed lawmakers</b>: <b>Title IX</b> (1972) says schools that get federal money can't treat students unfairly because of sex. Girls' sports grew from 295,000 players to over 3 million.",
+      stamp: [["march", "Women's Strike, 1970"], ["law", "Title IX, 1972"]],
       words: [["Feminism", "the belief that women and men should have equal rights"], ["Second wave", "the women's movement of the 1960s–70s"]] },
-
-    { id: "t9", part: 2, type: "result", m: 4, std: "US.42", photo: "march", short: "Title IX: schools could lose federal money",
-      tag: "Day 3 · Second-wave feminism · 1972",
-      lines: ["After the marches, women's groups press Congress.",
-              "<b>1972: Title IX.</b> This law says schools that get <b>federal money</b> can't treat students unfairly because of sex. A school that breaks it can lose that money.",
-              "<span class=\"sport\">Girls in high school sports: <b>295,000</b> (1972) → <b>3 million+</b> (today)</span>"],
-      ask: "Why did schools add girls' teams?",
-      options: ["They could lose money from the U.S. government.",
-                "A new amendment made girls' teams the law.",
-                "A court told every school to add teams.",
-                "Students walked out until they got teams."],
-      miss: ["No amendment here. Reread the Title IX line.",
-             "No court case here. Reread the Title IX line.",
-             "No walkout here. Reread the Title IX line."],
-      reveal: "A second play: <b>push lawmakers</b>. Title IX worked.",
-      stamp: [["law", "Title IX, 1972"]],
-      words: [["Title IX", "a 1972 law against sex discrimination in schools that get federal money"], ["Federal money", "money from the U.S. government"]] },
 
     { id: "era", part: 2, type: "result", m: 4, std: "US.42", photo: "stopera", short: "ERA fell short: STOP ERA turned states (reactionary movement)",
       tag: "Day 3 · The ERA fight · 1972–1982",
@@ -351,33 +283,18 @@
               law: "Close, but they didn't go to Congress. Where did they sleep?",
               self: "Nobody fought anyone. Where did they sleep?",
               occupy: "Close, and some people call it the \"504 occupation.\" But they never claimed the building as theirs, and Occupation isn't a Days 1–2 play." },
-      reveal: "<b>Sit-in</b>, like Greensboro, but almost a month long. The <b>Black Panthers</b> from Part 2 brought the protesters hot meals.",
+      reveal: "<b>Sit-in</b>, like Greensboro, and the <b>Black Panthers</b> brought them hot meals. It worked: on April 28, 1977, the government signed the 504 rules. In 1990, the <b>Americans with Disabilities Act</b> banned disability discrimination nationwide.",
       stamp: [["sitin", "Disability rights, 1977"]],
       words: [["Disability", "a condition that affects how a person moves, sees, hears, learns, or thinks"], ["Section 504", "1973 law: groups that get federal money can't shut out people with disabilities"]] },
 
-    { id: "d2", part: 2, type: "result", m: 5, std: "US.42", photo: "heumann", photoAfter: "ada", short: "1977 sit-in won the 504 rules; ADA came in 1990",
-      tag: "Day 3 · Disability rights · Did it work?",
-      lines: ["<b>April 28, 1977:</b> the government finally signs the rules for <b>Section 504</b>. Schools, hospitals, and other groups that get federal money must let people with disabilities in.",
-              "<b>1990:</b> Congress passes the <b>Americans with Disabilities Act</b>, the ADA. It bans disability discrimination across the whole country."],
-      ask: "What did the 1977 sit-in win?",
-      options: ["The government finally put the 1973 law into action.",
-                "The Americans with Disabilities Act passed that year.",
-                "A court ordered every building to add ramps by 1978.",
-                "The protesters got to keep the office as their own."],
-      miss: ["Check the dates. The ADA came 13 years later, in 1990.",
-             "No court in this story. What did the government finally sign?",
-             "They held the office for a month, but didn't keep it. What got signed?"],
-      reveal: "It worked, and it led toward the <b>ADA</b> (new photo). Heumann risked arrest so other people could get into schools, jobs, and buses: <b>civic virtue</b>.",
-      words: [["ADA", "Americans with Disabilities Act, 1990"], ["Discrimination", "treating people unfairly because of who they are"]] },
-
-    { id: "write", type: "write", part: 2, m: 5, short: "Scorecard + write + turn in", tag: "Last step · Your answer" }
+    { id: "write", type: "write", part: 2, m: 5, short: "Scorecard + turn in", tag: "Last step · Scorecard" }
   ];
   const TOTAL = STEPS.length;
   const CHECKS = STEPS.filter(s => s.type === "play" || s.type === "result");
 
   // Final scorecard rows (one per movement). Shown on the last step.
   // The student gives each movement a verdict (worked / partly / fell short). Not graded: it's their
-  // judgment call, sent to the teacher with the writing.
+  // judgment call, sent to the teacher.
   const SCORE = [
     { id: "civil", icon: "✊🏾", name: "Civil rights movement", play: "⚖️ 🛒 🪑 🚶🏾 🏛️ All five", push: "Southern Manifesto, mobs, filibuster", res: "Brown; 1964 and 1965 laws" },
     { id: "bp", icon: "🛡️", name: "Black Power", play: "🛡️ Self-defense (new) + community programs", push: "FBI saw a threat", res: "More Black pride and control; no big new law" },
@@ -388,17 +305,6 @@
   ];
   const VERDICTS = [{ id: "won", icon: "✅", t: "Yes" }, { id: "part", icon: "🟡", t: "Partly" }, { id: "lost", icon: "❌", t: "No" }];
 
-  const PROMPT = { id: "borrow", short: "Play used + did it work",
-    label: "Pick one group from this unit. What play did they use? Did it work? Give one fact.",
-    stem: "The ___ used the ___ play. I say it (worked / partly worked / fell short) because ___.",
-    min: 60, newWords: 4,
-    mustAll: [
-      ["boycott", "sit-in", "sit in", "sitin", "march", "occup", "walkout", "walk out", "walked out", "lawsuit", "court", " sued", "lawmaker", "congress", " push", "self-defense", "self defense", "defend", "strike", "freedom ride", "nonviol", " law "],
-      ["because", "since", "so ", "after", "which"],
-      [" 19", "contract", "title ix", " 504 ", " ada ", "disabilities act", "alcatraz", "island", "voting rights", "civil rights act", " vote", "voting", "grape", "grower", " fbi ", "breakfast", "supreme court", "segregat", "literacy", " draft", "ratif", " 35 ", " 38 ", "eisenhower", " army", "soldier", "troops", " tv ", "television", "termination", "tribal", "381", "lunch counter", " union", "ruling", " ruled", "girls"],
-      ["civil rights", "naacp", " brown", " parks", " king", "montgomery", "greensboro", "freedom rid", "selma", " lewis", " hamer", "griffin", "malcolm", "black power", "panther", "farm", "grape", "chavez", "huerta", "itliong", " ufw ", " union", "alcatraz", "red power", "native", "tribe", " indian", "women", "woman", "femin", "title ix", " era ", " now ", "friedan", "schlafly", "disab", " 504 ", "heumann", " ada "]
-    ],
-    mustMsg: ["Name the play they used (like lawsuit, boycott, sit-in, march, or self-defense).", "Add “because” and a fact about whether it worked.", "Add one real fact from the game: a year, a law, or what changed (like union contracts, Title IX, Alcatraz, or the ADA).", "Name the group you picked (like the farmworkers or Black Power)."] };
 
   // ---------------- State ----------------
   const fresh = () => ({ name: "", step: -1, done: {}, wrong: {}, writing: "", turnedIn: false, order: {}, verdict: {} });
@@ -613,18 +519,10 @@
     const board = `<div class="board"><p class="gh">📋 Scorecard: did it work? <small>· tap Yes, Partly, or No on every row</small></p>
       <div class="brow bhead"><span>Movement</span><span>Plays used</span><span>🛑 Pushback</span><span>What happened · did it work?</span></div>
       ${SCORE.map(r => `<div class="brow" data-row="${r.id}"><span><b>${r.icon} ${esc(r.name)}</b></span><span>${esc(r.play)}</span><span>${esc(r.push)}</span><span class="vcell"><span>${esc(r.res)}</span>${vbtns(r)}</span></div>`).join("")}</div>`;
-    shell(step, board, `<h2 class="wh">Your answer</h2>
-      <label for="wbox" class="wl">✏️ ${esc(PROMPT.label)}</label>
-      <p class="stem">Starter: ${esc(PROMPT.stem)} <button type="button" class="mini" id="stemBtn">Use the starter</button></p>
-      <textarea id="wbox" rows="4" placeholder="2 full sentences…">${esc(st.writing || "")}</textarea>
+    shell(step, board, `<h2 class="wh">Last step</h2>
+      <p class="wl">Rate every movement on the scorecard: did its plays work? Then turn in.</p>
       <div class="sendrow"><button type="button" class="go" id="sendBtn"${sent ? " disabled" : ""}>${sent ? "✓ Turned in" : "Turn in ▶"}</button>
       <p id="sendMsg" class="msg${sent ? " good" : ""}" role="status" aria-live="polite">${sent ? "✓ Turned in. Your teacher can see your work." : ""}</p></div>`);
-    const box = $("wbox");
-    box.addEventListener("input", () => { st.writing = box.value; save(); });
-    $("stemBtn").onclick = () => {
-      if (!box.value.trim()) { box.value = PROMPT.stem; st.writing = box.value; save(); }
-      box.focus(); const i = box.value.indexOf("___"); if (i >= 0) box.setSelectionRange(i, i + 3);
-    };
     document.querySelectorAll(".vb").forEach(b => b.onclick = () => {
       if (st.turnedIn) return;
       st.verdict[b.dataset.r] = b.dataset.v; save();
@@ -635,25 +533,13 @@
   }
   const plain = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   async function send() {
-    const msg = $("sendMsg"), box = $("wbox"), v = (box.value || "").trim();
-    const bad = t => { msg.textContent = t; msg.className = "msg bad"; box.focus(); };
+    const msg = $("sendMsg");
     if (!isTest()) {
       const missing = SCORE.filter(r => !st.verdict[r.id]);
       document.querySelectorAll(".brow.need").forEach(x => x.classList.remove("need"));
       if (missing.length) {
         missing.forEach(r => { const row = document.querySelector(`.brow[data-row="${r.id}"]`); if (row) row.classList.add("need"); });
         msg.textContent = "Tap Yes, Partly, or No on every row first. Missing: " + missing.map(r => r.name).join(", ") + "."; msg.className = "msg bad"; return;
-      }
-      if (window.classJunkStop) { const junk = window.classJunkStop(box, { starter: PROMPT.stem, source: "from today's photos" }); if (junk) { msg.textContent = junk; msg.className = "msg"; return; } }
-      if (/_{2,}/.test(v)) return bad("Fill in the blanks (___) with your own words.");
-      if (/worked\s*\/\s*partly|partly worked\s*\/|\/\s*fell short/i.test(v)) return bad("Pick just one: worked, partly worked, or fell short.");
-      if (v.length < PROMPT.min) return bad("Write a little more (2 full sentences).");
-      const stemWords = new Set(plain(PROMPT.stem).match(/[a-z']+/g) || []);
-      const freshWords = new Set((plain(v).match(/[a-z']{3,}/g) || []).filter(w => !stemWords.has(w)));
-      if (freshWords.size < PROMPT.newWords) return bad("Add more of your own words. Use a fact from today.");
-      const pv = " " + plain(v).replace(/[^a-z0-9' -]/g, " ") + " ";
-      for (let g = 0; g < PROMPT.mustAll.length; g++) {
-        if (!PROMPT.mustAll[g].some(w => pv.includes(plain(w)))) return bad(PROMPT.mustMsg[g]);
       }
     }
     if (typeof window.classTurnIn !== "function") { msg.textContent = "Turn-in isn't working right now. Keep this page open and tell your teacher."; msg.className = "msg bad"; return; }
@@ -662,7 +548,6 @@
     const byStd = {};
     CHECKS.forEach(c => { byStd[c.std] = byStd[c.std] || [0, 0]; byStd[c.std][1]++; if (st.done[c.id] && !st.wrong[c.id]) byStd[c.std][0]++; });
     answers["First-try by standard"] = Object.keys(byStd).sort().map(k => k + ": " + byStd[k][0] + " of " + byStd[k][1]).join(" · ");
-    answers["Writing: " + PROMPT.short] = v;
     answers["Did it work? (student's scorecard)"] = SCORE.map(r => { const vv = VERDICTS.find(x => x.id === st.verdict[r.id]); return r.name + ": " + (vv ? vv.t : "—"); }).join(" · ");
     CHECKS.forEach(c => {
       const w = st.wrong[c.id], a = c.type === "play" ? P(c.ans).name : c.options[0];
@@ -694,7 +579,7 @@
         <h1>Borrowed Playbook</h1>
         <p class="hook">You're the scout. Watch the civil rights movement write its playbook, then track who changed it and who copied it. Call each play from a real photo, then decide: did it work?</p>
         <ol class="how"><li><span>📷</span>Look at a real photo.</li><li><span>👆</span>Call the play they used.</li><li><span>⚖️</span>Decide if it worked.</li></ol>
-        <p class="tchips"><span>⏱️ 35–45 min</span><span>✊🏾 🛡️ 🍇 🪶 ♀️ ♿ 6 movements</span><span>✅ ${CHECKS.length} quick checks</span><span>✏️ 1 short answer</span><span>💾 Saves as you go</span></p>
+        <p class="tchips"><span>⏱️ about 30 min</span><span>✊🏾 🛡️ 🍇 🪶 ♀️ ♿ 6 movements</span><span>✅ ${CHECKS.length} quick checks</span><span>📋 1 scorecard</span><span>💾 Saves as you go</span></p>
         <label for="nameBox">Your name (first name + last initial)</label>
         <div class="namerow"><input id="nameBox" maxlength="60" autocomplete="off" placeholder="Like Jordan M." value="${esc(pre || "")}"><button type="button" class="go big" id="startBtn">Open the playbook ▶</button></div>
         <p id="introMsg" class="msg bad" role="status"></p>
