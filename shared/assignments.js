@@ -176,7 +176,8 @@ window.CLASS_ASSIGNMENTS = {
   "ush-u3-d4-bell-tinker": { course: "us-history", unit: 3, day: 4, title: "Day 4 · Bell Ringer: Tinker v. Des Moines", path: "us-history/bell-u3-d4-tinker/", std: ["SS.9-12.US.35","SS.9-12.US.40"] },
   "ush-u4-d1-bell-equal": { course: "us-history", unit: 4, day: 1, title: "Day 1 · Bell Ringer: Separate Is Not Equal", path: "us-history/bell-u4-d1-equal/", std: ["SS.9-12.US.42","SS.9-12.US.43"] },
   "ush-u4-d2-bell-voting": { course: "us-history", unit: 4, day: 2, title: "Day 2 · Bell Ringer: Who Gets to Vote?", path: "us-history/bell-u4-d2-voting/", std: ["SS.9-12.US.42","SS.9-12.US.44"] },
-  "ush-u4-d3-bell-youthvote": { course: "us-history", unit: 4, day: 3, title: "Day 3 · Bell Ringer: Old Enough to Fight, Old Enough to Vote", path: "us-history/bell-u4-d3-youthvote/", std: ["SS.9-12.US.42","SS.9-12.US.44"] },
+  // Fynn 12-09: removed today's bell ringer; page kept, unlinked.
+  // "ush-u4-d3-bell-youthvote": { course: "us-history", unit: 4, day: 3, title: "Day 3 · Bell Ringer: Old Enough to Fight, Old Enough to Vote", path: "us-history/bell-u4-d3-youthvote/", std: ["SS.9-12.US.42","SS.9-12.US.44"] },
   // ---- U.S. History Part 1 day games built from the bell-ringer readings (Fynn, 2026-11-16). Listed right after the bell ringers so each day shows bell ringer first, then the game.
   // ---- U.S. History Part 1 comic readings (Fynn, 2026-11-21: fill the empty Part 1 days; 1953 USIS comic) ----
   "ush-p1u1-d1-i-survived-revolution": { course: "us-history", unit: 1, day: 1, part: 1, title: "Day 1 · I Survived: The American Revolution, 1776 (Reading)", path: "us-history/p1u1-d1-i-survived-revolution/", std: ["SS.9-12.US.2", "SS.9-12.US.1"] },  // Fynn 11-29: MAIN Day 1 reading (1953 comic moved to alternate) from his own scan (pages in his Linn-Mar-only Drive folder)
