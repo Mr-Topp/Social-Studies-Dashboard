@@ -63,6 +63,11 @@ Object.assign(window.CLASS_ASSIGNMENTS, {
   "ush-u4-d3-video-tFh4OloaJMo": { course: "us-history", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · The Life of Malcolm X", path: "https://www.youtube.com/watch?v=tFh4OloaJMo" },
   "ush-u4-d3-video-6UBOl5Yq-ms": { course: "us-history", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · The Birth of the Black Panthers", path: "https://www.youtube.com/watch?v=6UBOl5Yq-ms" },
   "ush-u4-d3-video-KRCs9Bo1nMo": { course: "us-history", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · How one 8-year-old girl changed history", path: "https://www.youtube.com/watch?v=KRCs9Bo1nMo" },
+  // Fynn 12-09: added to Day 3 (Who Else Fought?) and linked on the matching Day 3 slides.
+  "ush-u4-d3-video-Ns5NMHTk-yY": { course: "us-history", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · César Chávez: Mini Bio", path: "https://www.youtube.com/watch?v=Ns5NMHTk-yY" },
+  "ush-u4-d3-video-MLSCjRqtzWY": { course: "us-history", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · Judy Heumann: The Mother of the ADA", path: "https://www.youtube.com/watch?v=MLSCjRqtzWY" },
+  "ush-u4-d3-video-Q9wdMJmuBlA": { course: "us-history", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · How the Stonewall Riots Sparked a Movement", path: "https://www.youtube.com/watch?v=Q9wdMJmuBlA" },
+  "ush-u4-d3-video-TZn8ilA1dcE": { course: "us-history", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · Harvey Milk: Leading the Way", path: "https://www.youtube.com/watch?v=TZn8ilA1dcE" },
 
   // ---- U.S. History · Unit 5 (Schoology page isn't split into days — best topic matches only) ----
   "ush-u5-d1-video-MX_HYL6-0Co": { course: "us-history", unit: 5, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · History vs. Richard Nixon - Alex Gendler", path: "https://www.youtube.com/watch?v=MX_HYL6-0Co" },
