@@ -9,6 +9,7 @@ window.VIDEO_CHANNELS = (function () {
   "AJ+": "GJwxa4rxjxM hZZmMrFQzVs",
   "American Battlefield Trust": "3-gsVVa9bJ0 CRUqhh1tDm4",
   "AP Archive": "UpvMVTNSV6I",
+  "Reuters": "-Xx6DQvX-i4",
   "BBC": "DduN1cU2p9U 1VIe42pAhuA NF4LQaWJRDg kVAztNx0rHQ",
   "BBC News": "sXAOTjNheVg ywJS7swbqeE",
   "Biography": "HaLstb_t8yc S8Qr62pANjc tFh4OloaJMo Ns5NMHTk-yY",
