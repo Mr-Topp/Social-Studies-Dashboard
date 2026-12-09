@@ -1537,7 +1537,7 @@ function wireVideoEdits(root) {
 const STDTXT = window.CLASS_STANDARDS || {};
 // One short color key for the grade views; the full explanation sits behind "How grades work".
 const KEYLINE = `<div class="keyline"><span><i class="sw" style="background:#dbe8fb"></i>4</span><span><i class="sw" style="background:#dff0e2"></i>3</span><span><i class="sw" style="background:#fff1c9"></i>2</span><span><i class="sw" style="background:#f8dcd8"></i>1</span><span>Check = not graded yet</span><span><i class="sw" style="background:#fff4c2;box-shadow:inset 0 0 0 2px #e2b100"></i>Working on it now</span><span>Dashed = left unfinished (partial grade)</span><span>⚠ = flagged</span><span>— = nothing yet</span><span>EX = exempt</span><span>M = missing</span></div>`;
-const HOWTO = `<details class="mini"><summary>How grades work</summary><p>Each activity gets one level: its first-try score (90%+ = 3, 70–89% = 2, under 70% = 1) averaged with the AI grade of the written answers (1–4), rounded down. Your own grade replaces the AI grade.</p><p><b>Redos:</b> students can redo any activity, anytime (↻ Redo on their page). Their <b>best</b> try counts here; “best of 2” means they turned it in twice. Click the box to read every try.</p><p>A real 3 needs a written answer. 90%+ with no written answer shows as “On track for 3.”</p><p>Hover a box for the details. Click it to read the student's answers and change the grade.</p><p><b>Working on it:</b> a yellow dashed box means they started but haven't turned it in yet (“4 of 9” = questions answered; the green dot = active in the last 3 minutes). It updates by itself every 30 seconds. If they leave without turning it in, the next day the box shows a <b>partial grade</b>: right answers out of the whole activity, so skipped questions count as not right. Click it to read what they did and keep or change it. Your own M, EX or grade always wins.</p><p><b>Paper work</b> (like iCivics printables) is never graded here. Once its day has passed it shows “Done in class” for every student and never counts as missing.</p><p><b>Exempt:</b> click a student's “—” box to exempt just them, or use a column's <b>⋮</b> menu to exempt everyone. Exempt work doesn't count in averages, standards or Missing.</p></details>`;
+const HOWTO = `<details class="mini"><summary>How grades work</summary><p>Each activity gets one level: its first-try score (90%+ = 3, 70–89% = 2, under 70% = 1) averaged with the AI grade of the written answers (1–4), rounded up on a half (1.5 = 2). Your own grade replaces the AI grade.</p><p><b>Redos:</b> students can redo any activity, anytime (↻ Redo on their page). Their <b>best</b> try counts here; “best of 2” means they turned it in twice. Click the box to read every try.</p><p>A real 3 needs a written answer. 90%+ with no written answer shows as “On track for 3.”</p><p>Hover a box for the details. Click it to read the student's answers and change the grade.</p><p><b>Working on it:</b> a yellow dashed box means they started but haven't turned it in yet (“4 of 9” = questions answered; the green dot = active in the last 3 minutes). It updates by itself every 30 seconds. If they leave without turning it in, the next day the box shows a <b>partial grade</b>: right answers out of the whole activity, so skipped questions count as not right. Click it to read what they did and keep or change it. Your own M, EX or grade always wins.</p><p><b>Paper work</b> (like iCivics printables) is never graded here. Once its day has passed it shows “Done in class” for every student and never counts as missing.</p><p><b>Exempt:</b> click a student's “—” box to exempt just them, or use a column's <b>⋮</b> menu to exempt everyone. Exempt work doesn't count in averages, standards or Missing.</p></details>`;
 const STD_RE = /SS\.9-12\.(?:WH|US|Gov|Soc)\.\d+/g;
 const shortStd = c => c.replace("SS.9-12.", "");
 function stdsOf(r) { const got = String((r.answers || {}).Standard || "").match(STD_RE); return [...new Set(got && got.length ? got : (REG[r.assignmentId] && REG[r.assignmentId].std) || [])]; }
@@ -1551,8 +1551,8 @@ function aiOf(r) {
   const n = parseInt(a["AI level"], 10);
   return n >= 1 && n <= 4 ? { n, reason: String(a["AI reason"] || ""), flag: noAiFlag(r.studentName) ? "" : String(a["AI flag"] || ""), teacher: false } : null;
 }
-// Halves round down: a 3 has to be earned, not reached by rounding (2.5 -> 2, 3.5 -> 3).
-const roundDown = x => Math.ceil(x - 0.5);
+// Halves round up (Fynn, 12-09: "round halves up instead"): 1.5 -> 2, 2.5 -> 3, 3.5 -> 4.
+const roundHalfUp = x => Math.floor(x + 0.5);
 const LCLS = n => n >= 4 ? "l4" : n >= 3 ? "l3" : n >= 2 ? "l2" : "l1";
 // One turn-in's grade: the auto (first-try) level and the written (AI) level, averaged when both exist.
 function dayGrade(r) {
@@ -1560,7 +1560,7 @@ function dayGrade(r) {
   const auto = f ? levelOf(Math.round(f.right / f.total * 100)).n : null;
   if (auto) parts.push(auto); if (ai) parts.push(ai.n);
   if (!parts.length) return null;
-  const n = ai && ai.teacher ? ai.n : roundDown(parts.reduce((a, b) => a + b, 0) / parts.length);
+  const n = ai && ai.teacher ? ai.n : roundHalfUp(parts.reduce((a, b) => a + b, 0) / parts.length);
   return { n, f, ai, auto, pct: f ? Math.round(f.right / f.total * 100) : null };
 }
 // Students can redo anything, anytime (Fynn, 11-29: "highest counts"). Of one student's turn-ins for one activity
@@ -1592,7 +1592,7 @@ function masteryData(list) {
       if (g) { cell.levels.push(g.n); if (g.ai) cell.written = true; } else cell.unscored++;
     });
   });
-  Object.values(out).forEach(s => Object.values(s).forEach(c => { c.avg = c.levels.length ? c.levels.reduce((a, b) => a + b, 0) / c.levels.length : null; c.n = c.avg === null ? null : roundDown(c.avg); }));
+  Object.values(out).forEach(s => Object.values(s).forEach(c => { c.avg = c.levels.length ? c.levels.reduce((a, b) => a + b, 0) / c.levels.length : null; c.n = c.avg === null ? null : roundHalfUp(c.avg); }));
   return out;
 }
 function itemText(x) {
@@ -1955,7 +1955,7 @@ function renderGrid(list) {
     const done = new Set([...inUnit.filter(r => r.studentName === s && ids.includes(r.assignmentId)).map(r => r.assignmentId), ...ids.filter(id => doneAll(tab, id) || markOf(tab, id, s) === "IC")]);
     const lv = []; let written = false;
     ids.forEach(id => { const h = list.filter(x => x.studentName === s && x.assignmentId === id), r = bestTry(h); const g = r && dayGrade(r); if (g) { lv.push(g.n); if (g.ai) written = true; } else if (!h.length) { const w = workShows(tab, id, s, h); if (w && w.partial) lv.push(w.partial.n); } });   // best try counts (Fynn, 11-29); left unfinished = partial grade (Fynn, 12-01)
-    const avg = lv.length ? lv.reduce((a, b) => a + b, 0) / lv.length : null, n = avg === null ? null : roundDown(avg);
+    const avg = lv.length ? lv.reduce((a, b) => a + b, 0) / lv.length : null, n = avg === null ? null : roundHalfUp(avg);
     return `<td class="sum ${n ? LCLS(n) : ""}"><b>${done.size}/${ids.length}</b> done${n === null ? "" : `<span class="lvl">${levelLabel(n, written) === "On track for 3" ? "On track for 3" : "Level " + n} · avg ${avg.toFixed(1)}</span>`}</td>`;
   };
   // One table per unit, Unit 1 first. Each unit only shows students who turned in something in it.
