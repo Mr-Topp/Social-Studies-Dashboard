@@ -4,7 +4,7 @@
 //
 //  Flow (strict order, saves on this Chromebook):
 //    1. Pick a side BEFORE the episode (locks in).
-//    2. Watch screen. Part 2 opens when Fynn says the class code word, or 18 minutes after locking in.
+//    2. Watch screen. Part 2 opens when Fynn says the class code word, or 27 minutes after locking in (the episode chunk).
 //    3. Pick again (did you switch?).
 //    4. Zoom Out: real moments from the episode. Pick the explanation that zooms out (sociological imagination).
 //       Need 5 right. A miss swaps in a NEW moment. 2 misses = re-teach card. 3 misses = "See your teacher"
@@ -26,7 +26,7 @@
   // SHA-256 of the class code word Fynn says when the episode ends, and of his unlock code. Not the codes themselves.
   const CLASS_WORD_HASH = "cf9da59885848f8d391f109b10fe90385f93305f278af74725732369576742c6";
   const TEACHER_CODE_HASH = "cd91c5876cd288087223b6e1b844a78dfeb0d2298d56814e3388934274fb9277";
-  const WAIT_MIN = 18;          // Part 2 opens by itself this many minutes after locking in a side
+  const WAIT_MIN = 27;          // Part 2 opens by itself this many minutes after locking in a side
   const NEED_RIGHT = 5;         // Zoom Out: right answers needed
   const RETEACH_AT = 2, STUCK_AT = 3;
   const EPISODE_URL = "https://archive.org/details/01.-im-trying-to-be-a-leader-here_202108";
@@ -59,21 +59,21 @@
   // Real moments from Ep. 1 (0:00-27:00), checked frame by frame 12-10. options[0] zooms out (right); the screen shuffles.
   const MOMENTS = [
     { id: "haul", img: "img/haul.jpg", at: "about 8:15", cap: "Kids drag heavy handcarts full of supplies across the desert into town. Some fall down.",
-      options: ["The show made 40 kids haul everything in, with no adults and no trucks.", "Some kids just aren't strong, so they should have tried a lot harder.", "The desert is hot, and heat makes anybody tired, no matter who they are."] },
+      options: ["The show made 40 kids haul everything in, with no adults, no trucks, and no help.", "Some kids just aren't strong, so they should have tried a lot harder.", "The desert is hot, and heat makes anybody tired, no matter who they are."] },
     { id: "bunks", img: "img/bunks.jpg", at: "about 10:50", cap: "Kids open the bunkhouses: old mattresses, dust, and no plan for who sleeps where.",
-      options: ["No one had set rules for sharing the bunks, so kids had to figure it out alone.", "A few kids are picky and would complain about any place they slept.", "Old buildings are always dusty, so this doesn't really tell us anything."] },
+      options: ["No one set rules for sharing the bunks, so kids had to figure it out.", "A few kids are just picky, and they would complain about any place they slept.", "Old buildings are always dusty, so this doesn't really tell us anything."] },
     { id: "pasta", img: "img/pasta.jpg", at: "about 12:50", cap: "The first dinner goes wrong: \"way too much pasta,\" and \"it's not going to cook.\"",
-      options: ["Nobody was taught to cook for 40 people, and the town gave them no plan.", "The kids cooking were just bad at it and didn't pay any attention.", "Pasta is hard to make, so this dinner was going to fail anyway."] },
+      options: ["Nobody was taught to cook for 40 people, and the town gave them no plan.", "The kids who were cooking were just bad at it and didn't pay attention to the pot.", "Pasta is hard to make, so this dinner was going to fail anyway."] },
     { id: "wait", img: "img/wait-dinner.jpg", at: "about 14:05", cap: "Dinner still isn't ready. Hungry kids wait at the tables. \"Fifteen minutes... fifteen minutes.\"",
-      options: ["One small kitchen and a few cooks had to feed 40 kids at the same time.", "The hungry kids are impatient and should have just waited quietly.", "Kids always complain about food, so this would happen anywhere."] },
+      options: ["One small kitchen and a few cooks had to feed 40 kids at the same time.", "The hungry kids are impatient and should have just waited quietly at their tables.", "Kids always complain about food, so this would happen anywhere."] },
     { id: "pancake", img: "img/pancake.jpg", at: "about 18:10", cap: "Breakfast the next morning: one pancake each.",
-      options: ["The town only had so much food, so 40 kids had to split what there was.", "The cooks were stingy and kept the extra pancakes for themselves.", "Pancakes are filling, so one each is plenty for anybody."] },
+      options: ["The town only had so much food, so 40 kids had to split what little there was.", "The cooks were being stingy and kept all of the extra pancakes for themselves.", "Pancakes are filling, so one each should be plenty for anybody."] },
     { id: "council-night", img: "img/council-night.jpg", at: "about 17:00", cap: "Late at night, Town Council kids sit together, stressed about running the town.",
-      options: ["The show handed four kids a whole town to run, with no adults to help.", "Those four kids worry way too much and should just relax and have fun.", "Leaders always look stressed, so this doesn't tell us anything new."] },
+      options: ["The show handed four kids a whole town to run, with no adults there to help them.", "Those four kids just worry way too much and should relax and have some fun.", "Leaders always look stressed, so this doesn't tell us anything new."] },
     { id: "argue", img: "img/council-argue.jpg", at: "about 20:00", cap: "A town meeting turns into yelling: \"Don't get in my face.\"",
-      options: ["Four kids were put in charge of 36 others with no training for how to lead.", "A couple of loud kids just love drama and start fights on purpose.", "Kids never listen to anybody, so any meeting would end up like this."] },
+      options: ["Four kids were put in charge of 36 others with no training for how to lead.", "A couple of loud kids just love drama, and they start fights on purpose for fun.", "Kids never listen to anybody, so any meeting would end up like this."] },
     { id: "homesick", img: "img/homesick.jpg", at: "about 25:45", cap: "One of the youngest kids sits outside crying. He misses home.",
-      options: ["Kids as young as 8 were cut off from every parent and adult for 40 days.", "He is just more sensitive than the other kids and needs to toughen up.", "Everybody gets sad sometimes, so it has nothing to do with the town."] }
+      options: ["Kids as young as 8 were cut off from every parent for 40 days.", "He is just more sensitive than the other kids and needs to toughen up.", "Everybody gets sad sometimes, so it has nothing to do with how the town works."] }
   ];
   const RIGHT_WHY = "That one <b>zooms out</b>: it connects one kid's problem to how the whole town was set up. That's the <b>sociological imagination</b>.";
   const WRONG_WHY = "That one blames a person (or says it means nothing). A sociologist <b>zooms out</b>: what about the town's setup caused this for lots of kids?";
@@ -189,14 +189,14 @@
       <div><p class="kicker">Locked in</p><h2>Now watch</h2>
         <p class="lockedin">Your pick: <b>${esc((SIDES[st.side1] || {}).t || "")}</b> 🔒</p>
         <p>Watch <b>Kid Nation, Episode 1</b>. You can close your Chromebook.</p>
-        <p><b>Part 2 opens</b> when your teacher says the code word, or in <span class="timer" id="waitLeft"></span>.</p>
+        <p id="waitLine"><b>Part 2 opens</b> when your teacher says the code word, or in <span class="timer" id="waitLeft"></span>.</p>
         <div class="codebox"><input id="classWord" autocomplete="off" aria-label="Code word" placeholder="Code word"><button type="button" id="wordGo">Open Part 2</button></div>
         <p class="msg" id="wordMsg"></p>
         <details><summary>Missed class?</summary><p>Watch Episode 1 from the start to the "Day 3" title card (0:00 to 27:00): <a href="${EPISODE_URL}" target="_blank" rel="noopener">Kid Nation, Episode 1</a>. Then come back here.</p></details>
         <button class="big" id="openBtn" type="button" hidden>Open Part 2 ▶</button></div></div></div>`;
     const paint = () => {
       const left = openAt - Date.now();
-      if (left <= 0 || isTest()) { clearInterval(waitTick); $("waitLeft").textContent = "now"; $("openBtn").hidden = false; return; }
+      if (left <= 0 || isTest()) { clearInterval(waitTick); $("waitLine").innerHTML = "<b>Part 2 is open.</b> Type the code word, or tap the button below."; $("openBtn").hidden = false; return; }
       const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
       $("waitLeft").textContent = m + ":" + String(s).padStart(2, "0");
     };

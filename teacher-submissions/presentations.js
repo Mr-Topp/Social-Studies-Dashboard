@@ -111,6 +111,11 @@
       ],
       days: [{ day: 1, title: "Sociology: Does Everyone Start Out Equal?", std: "SOC.12", slide: "s41s02" }, { day: 2, title: "Sociology: Who Can Afford a Bad Day?", std: "SOC.12, 13", slide: "s42s01" }, { day: 3, title: "Sociology: Why Are Some Countries Rich?", std: "SOC.12", slide: "s43s01" }, { day: 4, title: "Sociology: Do Institutions Treat Us Equally?", std: "SOC.14", slide: "s44s02" }, { day: 5, title: "Sociology: Why Does Inequality Cause Conflict?", std: "SOC.13", slide: "s45s01" }, { day: 6, title: "Sociology: How Do People Fight Inequality?", std: "SOC.15", slide: "s46s02" }] },
 
+    // ---- sociology-next (Next Semester Sociology, teacher-only build tab; Fynn, 2026-12-10) ----
+    // New deck made for next quarter so Pear Deck can be added (Pear Deck plans are in the speaker notes). No "pub" link yet.
+    { course: "sociology-next", unit: 1, title: "Foundations: Kid Nation & Three Identical Strangers", url: g("1s0wYCv_N0_XXgCdW9rFWM92oe21Yo5OTe-9dLXYMd6Q"),
+      days: [{ day: 1, title: "Bonanza City: Night One (Kid Nation Ep. 1)", std: "SOC.2", slide: "p1" }] },
+
     // ---- government ----
     { course: "government", unit: 1, title: "Foundations", url: g("16kOZNiGGwIK4CfQXlpSoumBXYRtuYIaL1zjc3IiWJus"), pub: "2PACX-1vRD0AQT47rhk_tccJw-EKPnNBUusxbD76uAgohgkFyfzRP_A-MZGsP5YIUWyAcUIcG0DDK0LklGrDL6", summativeSlide: "g1d1s01summ",
       // 2026-11-04: deck re-split to match Fynn's 10 Schoology day posts (slides now say DAY 1–10), so each row opens its own deck day.
