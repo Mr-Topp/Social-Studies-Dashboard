@@ -4,7 +4,8 @@
 //
 //  Flow (strict order, saves on this Chromebook):
 //    1. Pick a side BEFORE the episode (locks in).
-//    2. Watch screen. Part 2 opens when Fynn says the class code word, or 27 minutes after locking in (the episode chunk).
+//    2. Watch screen. Part 2 opens by itself 27 minutes after locking in (the episode chunk). No student code word (Fynn, 12-10).
+//       Fynn can open it early with his teacher code (small "Teacher" link).
 //    3. Pick again (did you switch?).
 //    4. Zoom Out: real moments from the episode. Pick the explanation that zooms out (sociological imagination).
 //       Need 5 right. A miss swaps in a NEW moment. 2 misses = re-teach card. 3 misses = "See your teacher"
@@ -23,9 +24,8 @@
   const TITLE = "Next Sociology · Unit 1 · Day 1 · Bonanza City: Night One";
   const STANDARD = "SS.9-12.Soc.2";
   const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
-  // SHA-256 of the class code word Fynn says when the episode ends, and of his unlock code. Not the codes themselves.
-  const CLASS_WORD_HASH = "cf9da59885848f8d391f109b10fe90385f93305f278af74725732369576742c6";
-  const TEACHER_CODE_HASH = "cd91c5876cd288087223b6e1b844a78dfeb0d2298d56814e3388934274fb9277";
+  // SHA-256 of Fynn's teacher code (unlocks locked pages, opens Part 2 early). Not the code itself. Changed 12-10.
+  const TEACHER_CODE_HASH = "a5f643933b06668a9f74e6a6d378d41da76b4a7048fbabfd493c005eb2547a2e";
   const WAIT_MIN = 27;          // Part 2 opens by itself this many minutes after locking in a side
   const NEED_RIGHT = 5;         // Zoom Out: right answers needed
   const RETEACH_AT = 2, STUCK_AT = 3;
@@ -189,24 +189,23 @@
       <div><p class="kicker">Locked in</p><h2>Now watch</h2>
         <p class="lockedin">Your pick: <b>${esc((SIDES[st.side1] || {}).t || "")}</b> 🔒</p>
         <p>Watch <b>Kid Nation, Episode 1</b>. You can close your Chromebook.</p>
-        <p id="waitLine"><b>Part 2 opens</b> when your teacher says the code word, or in <span class="timer" id="waitLeft"></span>.</p>
-        <div class="codebox"><input id="classWord" autocomplete="off" aria-label="Code word" placeholder="Code word"><button type="button" id="wordGo">Open Part 2</button></div>
-        <p class="msg" id="wordMsg"></p>
+        <p id="waitLine"><b>Part 2 opens</b> when the episode is over, in <span class="timer" id="waitLeft"></span>.</p>
         <details><summary>Missed class?</summary><p>Watch Episode 1 from the start to the "Day 3" title card (0:00 to 27:00): <a href="${EPISODE_URL}" target="_blank" rel="noopener">Kid Nation, Episode 1</a>. Then come back here.</p></details>
-        <button class="big" id="openBtn" type="button" hidden>Open Part 2 ▶</button></div></div></div>`;
+        <button class="big" id="openBtn" type="button" hidden>Open Part 2 ▶</button>
+        <details class="early"><summary>Teacher</summary><div class="codebox"><input id="earlyCode" inputmode="numeric" autocomplete="off" aria-label="Teacher code" placeholder="Teacher code"><button type="button" id="earlyGo">Open Part 2 now</button></div><p class="msg" id="earlyMsg"></p></details></div></div></div>`;
     const paint = () => {
       const left = openAt - Date.now();
-      if (left <= 0 || isTest()) { clearInterval(waitTick); $("waitLine").innerHTML = "<b>Part 2 is open.</b> Type the code word, or tap the button below."; $("openBtn").hidden = false; return; }
+      if (left <= 0 || isTest()) { clearInterval(waitTick); $("waitLine").innerHTML = "<b>Part 2 is open.</b> Tap the button below."; $("openBtn").hidden = false; return; }
       const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
       $("waitLeft").textContent = m + ":" + String(s).padStart(2, "0");
     };
     clearInterval(waitTick); paint(); waitTick = setInterval(paint, 1000);
     const go = async () => {
-      const v = ($("classWord").value || "").trim().toUpperCase();
-      if (await sha(v) === CLASS_WORD_HASH) { st.partTwoBy = "code word"; clearInterval(waitTick); goFull(); next(S.REPICK); }
-      else { $("wordMsg").textContent = "Not the word. Wait for your teacher to say it."; $("wordMsg").className = "msg bad"; $("classWord").value = ""; }
+      const v = ($("earlyCode").value || "").trim();
+      if (await sha(v) === TEACHER_CODE_HASH) { st.partTwoBy = "teacher opened early"; clearInterval(waitTick); goFull(); next(S.REPICK); }
+      else { $("earlyMsg").textContent = "That's not the code."; $("earlyMsg").className = "msg bad"; $("earlyCode").value = ""; }
     };
-    $("wordGo").onclick = go; $("classWord").onkeydown = e => { if (e.key === "Enter") go(); };
+    $("earlyGo").onclick = go; $("earlyCode").onkeydown = e => { if (e.key === "Enter") go(); };
     $("openBtn").onclick = () => { st.partTwoBy = st.partTwoBy || (isTest() ? "Test T." : "timer"); clearInterval(waitTick); goFull(); next(S.REPICK); };
   }
 
