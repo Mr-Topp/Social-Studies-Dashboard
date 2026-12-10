@@ -112,7 +112,8 @@
   // ---------------- Full screen + lock ----------------
   function goFull() { try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }
   function leaveFull() { try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {} }
-  const armed = () => !isTest() && !st.turnedIn && LOCKED_SCREENS.includes(st.step) && st.step !== S.DONE;
+  let pauseLock = false;   // while the "Start over?" box is open (it can drop full screen)
+  const armed = () => !pauseLock && !isTest() && !st.turnedIn && LOCKED_SCREENS.includes(st.step) && st.step !== S.DONE;
   let leavingOnPurpose = false;   // our own exitFullscreen() (going to the watch screen) is not "leaving"
   function lockIt(why) {
     if (!armed() || st.lockOpen) return;
@@ -419,6 +420,16 @@
     else doneScreen();
   }
   render();
+
+  // ---------------- Start over (shared/turnin.js moves this button to the very bottom of the page) ----------------
+  $("startOverBtn").onclick = () => {
+    if (st.lockOpen && armed()) return;   // a locked page stays locked until the teacher unlocks it
+    pauseLock = true;
+    const ok = confirm("Start over? This erases your work on this Chromebook and starts Day 1 from the beginning.");
+    setTimeout(() => { pauseLock = false; }, 800);
+    if (!ok) { if (st.step !== S.START && st.step !== S.WATCH && !st.turnedIn) goFull(); return; }
+    const keepName = st.name; leaveFull(); st = fresh(); st.name = keepName; save(); render(); window.scrollTo(0, 0);
+  };
 
   // ---------------- Test T. skip bar (shared/turnin.js) ----------------
   try {
