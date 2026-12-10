@@ -1014,16 +1014,6 @@ window.classFocus = function (course, hasMark, isDone) {
   }
   return null;
 };
-// ---- Today only during class (Fynn, 2026-12-08) ----
-// For ONE student: during class time on a class day, their page shows ONLY today's work (no missing work, no "All my work").
-// After class time ends, their missing work comes back like normal. Saved privately in Teacher Tools as an M mark on the
-// pretend activity "todayonly" in that class (no names in this public file). Times use the Chromebook's clock.
-window.CLASS_TODAY_ONLY = { id: "todayonly", from: "09:00", to: "10:15", label: "9:00–10:15" };
-window.classTodayOnlyNow = function (d) {
-  const t = window.CLASS_TODAY_ONLY, n = d || new Date(), m = n.getHours() * 60 + n.getMinutes();
-  const min = s => +s.split(":")[0] * 60 + +s.split(":")[1];
-  return m >= min(t.from) && m < min(t.to);
-};
 window.classUnitPast = function (course, unit, today) {
   const c = ((window.CLASS_CALENDAR || {})[course] || {})[unit];
   return !!(c && c.summative && today > c.summative);
