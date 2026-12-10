@@ -20,7 +20,7 @@
 // =====================================================================
 (function () {
   "use strict";
-  const KEY = "socnext-u1-d1-night-one-v2";
+  const KEY = "socnext-u1-d1-night-one-v3";
   const ASSIGNMENT_ID = "socnext-u1-d1-night-one";
   const TITLE = "Next Sociology · Unit 1 · Day 1 · Bonanza City: Night One";
   const STANDARD = "SS.9-12.Soc.2";
@@ -61,31 +61,27 @@
   // share it because of how the town was set up (the Day 1 hot question). Both cards ask the slide question (Fynn, 12-10).
   // Each is paired with a moment from a teen's own life (Fynn, 12-10: "so they can see it in their lives too").
   // life.k: "trouble" = personal trouble, "issue" = public issue (4 and 4).
+  // Rewritten 12-10 after Fynn missed some: every card is clear-cut. Personal trouble = ONE person, their OWN choice,
+  // nobody else affected. Public issue = LOTS of people, caused by a rule, money, or how things are set up.
   const ROUNDS = [
     { id: "haul", img: "img/haul.jpg", at: "about 8:15", cap: "Kids drag heavy carts of supplies across the desert. Some fall down.",
-      who: "Who has this problem? Every kid. The show made 40 kids haul it all in, with no adults and no trucks.",
-      life: { icon: "🛒", t: "Everyone on your shift has to stay late because the store is short 3 workers.", k: "issue" } },
-    { id: "bunks", img: "img/bunks.jpg", at: "about 10:50", cap: "Kids open the bunkhouses: old mattresses, dust, and no plan for who sleeps where.",
-      who: "Who has this problem? Every kid. Nobody made a plan for who sleeps where.",
+      who: "Who has this problem? All 40 kids. The show made them haul everything in, with no trucks and no adults.",
       life: { icon: "🎧", t: "You lost your earbuds because you left them on the bus.", k: "trouble" } },
+    { id: "bunks", img: "img/bunks.jpg", at: "about 10:50", cap: "Kids open the bunkhouses: old mattresses, dust, and no plan for who sleeps where.",
+      who: "Who has this problem? All 40 kids. Nobody made a plan for who sleeps where.",
+      life: { icon: "🚌", t: "The city cut two bus routes, so lots of students can't get to school on time.", k: "issue" } },
     { id: "pasta", img: "img/pasta.jpg", at: "about 12:50", cap: "The first dinner goes wrong: \"way too much pasta\" and \"it's not going to cook.\"",
-      who: "Who has this problem? The whole town goes hungry. Nobody was taught to cook for 40 people.",
+      who: "Who has this problem? All 40 kids go hungry. Nobody in town was taught to cook for 40 people.",
       life: { icon: "🧀", t: "You burned your mac and cheese because you were on your phone.", k: "trouble" } },
     { id: "wait", img: "img/wait-dinner.jpg", at: "about 14:05", cap: "Dinner still isn't ready. Hungry kids wait: \"Fifteen minutes... fifteen minutes.\"",
       who: "Who has this problem? All 40 kids wait. One small kitchen has to feed everyone at once.",
-      life: { icon: "🍕", t: "The lunch line is so long that half the school only gets 10 minutes to eat.", k: "issue" } },
+      life: { icon: "🍕", t: "Your school has one lunch line for 500 students, so most kids only get 10 minutes to eat.", k: "issue" } },
     { id: "pancake", img: "img/pancake.jpg", at: "about 18:10", cap: "Breakfast the next morning: one pancake each.",
-      who: "Who has this problem? Everybody gets one. The town only has so much food for 40 kids.",
-      life: { icon: "🏠", t: "Rent in town went up, so lots of families have less money for groceries.", k: "issue" } },
+      who: "Who has this problem? All 40 kids. The town only has so much food to split.",
+      life: { icon: "🎮", t: "You failed a quiz because you played video games instead of studying.", k: "trouble" } },
     { id: "council-night", img: "img/council-night.jpg", at: "about 17:00", cap: "Late at night, Town Council kids sit together, stressed about running the town.",
-      who: "Who has this problem? All four leaders. The show handed kids a whole town with no adults to help.",
-      life: { icon: "📚", t: "You're stressed because you waited until the night before to start your project.", k: "trouble" } },
-    { id: "argue", img: "img/council-argue.jpg", at: "about 20:00", cap: "A town meeting turns into yelling: \"Don't get in my face.\"",
-      who: "Who has this problem? The whole town. Four kids are in charge of 36 others with no training.",
-      life: { icon: "📱", t: "You and your friend aren't talking because of a text you sent.", k: "trouble" } },
-    { id: "homesick", img: "img/homesick.jpg", at: "about 25:45", cap: "One of the youngest kids sits outside crying. He misses home.",
-      who: "Who has this problem? Lots of the little kids. Kids as young as 8 have no parent around for 40 days.",
-      life: { icon: "🌙", t: "Lots of kids at your school are home alone at night because their parents work night shifts.", k: "issue" } }
+      who: "Who has this problem? The whole town. The show put four kids in charge of 40, with no adults to help.",
+      life: { icon: "🏠", t: "Rent goes up all over town, so lots of families have less money for groceries.", k: "issue" } }
   ];
   const LIFE_WHY = {
     trouble: "That came from <b>one person's own choice</b>. It's a <b>personal trouble</b>.",
@@ -93,7 +89,7 @@
   };
   const BON_WHY = "It's a <b>public issue</b>: lots of kids share this problem because of how the town was set up.";
   // Same two buttons on both cards, with the slide definitions on them.
-  const WORD_BTNS = `<button class="opt wb" type="button" data-k="trouble"><b>Personal trouble</b><small>one person's own choice or situation</small></button><button class="opt wb" type="button" data-k="issue"><b>Public issue</b><small>lots of people, because of how things are set up</small></button>`;
+  const WORD_BTNS = `<button class="opt wb" type="button" data-k="trouble"><b>Personal trouble</b><small>just one person, from their own choice</small></button><button class="opt wb" type="button" data-k="issue"><b>Public issue</b><small>lots of people, because of how things are set up</small></button>`;
 
   const STEPS = ["Start", "Pick a side", "Watch", "Pick again", "Bonanza vs. You", "Your turn", "Turn in"];
   const S = { START: 0, PICK: 1, WATCH: 2, REPICK: 3, ZOOM: 4, WRITE: 5, DONE: 6 };
