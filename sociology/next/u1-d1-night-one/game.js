@@ -20,7 +20,7 @@
 // =====================================================================
 (function () {
   "use strict";
-  const KEY = "socnext-u1-d1-night-one-v3";
+  const KEY = "socnext-u1-d1-night-one-v4";
   const ASSIGNMENT_ID = "socnext-u1-d1-night-one";
   const TITLE = "Next Sociology · Unit 1 · Day 1 · Bonanza City: Night One";
   const STANDARD = "SS.9-12.Soc.2";
@@ -65,23 +65,23 @@
   // nobody else affected. Public issue = LOTS of people, caused by a rule, money, or how things are set up.
   const ROUNDS = [
     { id: "haul", img: "img/haul.jpg", at: "about 8:15", cap: "Kids drag heavy carts of supplies across the desert. Some fall down.",
-      who: "Who has this problem? All 40 kids. The show made them haul everything in, with no trucks and no adults.",
-      life: { icon: "🎧", t: "You lost your earbuds because you left them on the bus.", k: "trouble" } },
+      who: "Who has this problem? All 40 kids. The show made them haul everything in, with no trucks and no adults.", clue: ["with no trucks and no adults", "heavy carts of supplies", "across the desert"],
+      life: { icon: "🎧", t: "You lost your earbuds because you left them on the bus.", k: "trouble", clue: ["you left them", "You lost your earbuds", "on the bus"] } },
     { id: "bunks", img: "img/bunks.jpg", at: "about 10:50", cap: "Kids open the bunkhouses: old mattresses, dust, and no plan for who sleeps where.",
-      who: "Who has this problem? All 40 kids. Nobody made a plan for who sleeps where.",
-      life: { icon: "🚌", t: "The city cut two bus routes, so lots of students can't get to school on time.", k: "issue" } },
+      who: "Who has this problem? All 40 kids. Nobody made a plan for who sleeps where.", clue: ["Nobody made a plan", "Kids open the bunkhouses", "old mattresses"],
+      life: { icon: "🚌", t: "The city cut two bus routes, so lots of students can't get to school on time.", k: "issue", clue: ["The city cut two bus routes", "get to school on time", "lots of students"] } },
     { id: "pasta", img: "img/pasta.jpg", at: "about 12:50", cap: "The first dinner goes wrong: \"way too much pasta\" and \"it's not going to cook.\"",
-      who: "Who has this problem? All 40 kids go hungry. Nobody in town was taught to cook for 40 people.",
-      life: { icon: "🧀", t: "You burned your mac and cheese because you were on your phone.", k: "trouble" } },
+      who: "Who has this problem? All 40 kids go hungry. Nobody in town was taught to cook for 40 people.", clue: ["Nobody in town was taught to cook", "The first dinner goes wrong", "way too much pasta"],
+      life: { icon: "🧀", t: "You burned your mac and cheese because you were on your phone.", k: "trouble", clue: ["you were on your phone", "You burned your mac and cheese", "mac and cheese"] } },
     { id: "wait", img: "img/wait-dinner.jpg", at: "about 14:05", cap: "Dinner still isn't ready. Hungry kids wait: \"Fifteen minutes... fifteen minutes.\"",
-      who: "Who has this problem? All 40 kids wait. One small kitchen has to feed everyone at once.",
-      life: { icon: "🍕", t: "Your school has one lunch line for 500 students, so most kids only get 10 minutes to eat.", k: "issue" } },
+      who: "Who has this problem? All 40 kids wait. One small kitchen has to feed everyone at once.", clue: ["One small kitchen", "Dinner still isn't ready", "Hungry kids wait"],
+      life: { icon: "🍕", t: "Your school has one lunch line for 500 students, so most kids only get 10 minutes to eat.", k: "issue", clue: ["one lunch line for 500 students", "only get 10 minutes to eat", "Your school"] } },
     { id: "pancake", img: "img/pancake.jpg", at: "about 18:10", cap: "Breakfast the next morning: one pancake each.",
-      who: "Who has this problem? All 40 kids. The town only has so much food to split.",
-      life: { icon: "🎮", t: "You failed a quiz because you played video games instead of studying.", k: "trouble" } },
+      who: "Who has this problem? All 40 kids. The town only has so much food to split.", clue: ["only has so much food", "Breakfast the next morning", "one pancake each"],
+      life: { icon: "🎮", t: "You failed a quiz because you played video games instead of studying.", k: "trouble", clue: ["you played video games", "You failed a quiz", "a quiz"] } },
     { id: "council-night", img: "img/council-night.jpg", at: "about 17:00", cap: "Late at night, Town Council kids sit together, stressed about running the town.",
-      who: "Who has this problem? The whole town. The show put four kids in charge of 40, with no adults to help.",
-      life: { icon: "🏠", t: "Rent goes up all over town, so lots of families have less money for groceries.", k: "issue" } }
+      who: "Who has this problem? The whole town. The show put four kids in charge of 40, with no adults to help.", clue: ["with no adults to help", "stressed about running the town", "Late at night"],
+      life: { icon: "🏠", t: "Rent goes up all over town, so lots of families have less money for groceries.", k: "issue", clue: ["Rent goes up all over town", "less money for groceries", "groceries"] } }
   ];
   const LIFE_WHY = {
     trouble: "That came from <b>one person's own choice</b>. It's a <b>personal trouble</b>.",
@@ -166,7 +166,7 @@
       <figure class="shot"><img src="img/bonanza-town.jpg" alt="Bonanza City from the air: old wooden buildings on a dirt street in the New Mexico desert."><figcaption>Bonanza City, New Mexico. Kid Nation, Episode 1.</figcaption></figure>
       <div><p class="kicker">Kid Nation · Episode 1</p><h1>Bonanza City: Night One</h1>
         <p class="hook">40 kids. No parents. One ghost town. What could go wrong?</p>
-        <ul class="plan"><li><b>1.</b> Pick a side</li><li><b>2.</b> Watch the episode</li><li><b>3.</b> Bonanza vs. Your Life: 4 quick rounds</li></ul>
+        <ul class="plan"><li><b>1.</b> Pick a side</li><li><b>2.</b> Watch the episode</li><li><b>3.</b> Bonanza vs. Your Life: 4 rounds. Pick the word, then prove it.</li></ul>
         <p><b>Heads up:</b> this page goes full screen. If you leave it, it locks until your teacher unlocks it.</p>
         <div class="namebox"><label for="studentName"><b>Your name:</b></label><input id="studentName" data-student-name="1" placeholder="First name + last initial (Jordan M.)" autocomplete="off" value="${esc(st.name)}"></div>
         <p class="msg bad" id="startMsg"></p>
@@ -251,55 +251,77 @@
   }
   const WORD_HELP = () => `<p>${VOCAB.trouble}</p><p>${VOCAB.issue}</p>`;
   let roundLocked = false;
+  // Prove it (Fynn, 12-10: "they will wiz right through this"): after the label, tap the words in the card that prove it.
+  // clue[0] is the proof; the other two are details from the same card. A card counts only with the right label AND clue.
+  const PROOF_WHY = {
+    bon: c => `"${c}" shows the town's setup caused it for everyone.`,
+    trouble: c => `"${c}" shows it was one person's own choice.`,
+    issue: c => `"${c}" shows a rule or setup causes it for lots of people.`
+  };
+  const mark = (text, clue) => { const i = text.indexOf(clue); return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(clue) + "</mark>" + esc(text.slice(i + clue.length)); };
   function zoomScreen() {
     if (st.stuckOpen && !isTest()) return stuckScreen();
     if (st.right.length >= NEED_RIGHT) return next(S.WRITE);
     const m = currentRound();
     const pk = st.pick[m.id] || (st.pick[m.id] = {});
+    if (!st.opts[m.id]) { st.opts[m.id] = { bon: shuffle([0, 1, 2]), life: shuffle([0, 1, 2]) }; save(); }
     const meter = Array.from({ length: NEED_RIGHT }, (_, i) => `<span class="${i < st.right.length ? "on" : ""}"></span>`).join("");
+    const chips = side => (side === "bon" ? st.opts[m.id].bon.map(i => m.clue[i]) : st.opts[m.id].life.map(i => m.life.clue[i]))
+      .map(c => `<button class="chip" type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
     app().innerHTML = `<div class="card vs">
       <div class="vsHead"><p class="kicker">Round ${Math.min(st.right.length + 1, NEED_RIGHT)} of ${NEED_RIGHT}</p><div class="meter" aria-label="${st.right.length} of ${NEED_RIGHT} done">${meter}</div>
+        <p class="howto">1. Pick the word. 2. <b>Prove it:</b> tap the words that show it.</p>
         <details class="wordhelp"${st.reteach ? " open" : ""}><summary>Word help</summary>${WORD_HELP()}</details></div>
       <div class="vsRow">
         <section class="vsCard bon"><p class="tag">🏜️ Bonanza City</p>
-          <img src="${esc(m.img)}" alt="${esc(m.cap)}"><p class="cap">${esc(m.cap)} <span class="muted">(Ep. 1, ${esc(m.at)})</span></p>
-          <p class="who">${esc(m.who)}</p>
-          <p class="q">Personal trouble or public issue?</p>
-          <div class="opts two" id="bonOpts">${WORD_BTNS}</div></section>
+          <img src="${esc(m.img)}" alt="${esc(m.cap)}"><p class="cap" id="bonCap">${esc(m.cap)} <span class="muted">(Ep. 1, ${esc(m.at)})</span></p>
+          <p class="who" id="bonWho">${esc(m.who)}</p>
+          <div class="opts two" id="bonOpts">${WORD_BTNS}</div>
+          <div class="prove" id="bonProve" hidden><p class="q">Prove it: which words show that?</p><div class="chips" id="bonChips">${chips("bon")}</div></div></section>
         <div class="vsMid">VS</div>
         <section class="vsCard you"><p class="tag">🙋 Your life</p>
-          <div class="icon" aria-hidden="true">${m.life.icon}</div><p class="lifeT">${esc(m.life.t)}</p>
-          <p class="q">Personal trouble or public issue?</p>
-          <div class="opts two" id="lifeOpts">${WORD_BTNS}</div></section>
+          <div class="icon" aria-hidden="true">${m.life.icon}</div><p class="lifeT" id="lifeT">${esc(m.life.t)}</p>
+          <div class="opts two" id="lifeOpts">${WORD_BTNS}</div>
+          <div class="prove" id="lifeProve" hidden><p class="q">Prove it: which words show that?</p><div class="chips" id="lifeChips">${chips("life")}</div></div></section>
       </div>
       <div id="why"></div><button class="big" id="zNext" type="button" hidden>Next round ▶</button></div>`;
     roundLocked = false;
     const paint = () => {
       app().querySelectorAll("#bonOpts .opt").forEach(x => x.classList.toggle("sel", x.dataset.k === pk.bon));
       app().querySelectorAll("#lifeOpts .opt").forEach(x => x.classList.toggle("sel", x.dataset.k === pk.life));
+      app().querySelectorAll("#bonChips .chip").forEach(x => x.classList.toggle("sel", x.dataset.c === pk.bonC));
+      app().querySelectorAll("#lifeChips .chip").forEach(x => x.classList.toggle("sel", x.dataset.c === pk.lifeC));
+      $("bonProve").hidden = !pk.bon; $("lifeProve").hidden = !pk.life;
     };
     const check = () => {
-      if (roundLocked || !pk.bon || !pk.life) return; roundLocked = true;
-      app().querySelectorAll(".vs .opt").forEach(x => x.disabled = true);
-      const bonOk = pk.bon === "issue", lifeOk = pk.life === m.life.k;
-      const lines = `<p>${bonOk ? "✓" : "✗"} <b>Bonanza:</b> ${BON_WHY}</p><p>${lifeOk ? "✓" : "✗"} <b>Your life:</b> ${LIFE_WHY[m.life.k]}</p>`;
+      if (roundLocked || !pk.bon || !pk.life || !pk.bonC || !pk.lifeC) return; roundLocked = true;
+      app().querySelectorAll(".vs .opt, .vs .chip").forEach(x => x.disabled = true);
+      const bonOk = pk.bon === "issue" && pk.bonC === m.clue[0], lifeOk = pk.life === m.life.k && pk.lifeC === m.life.clue[0];
+      // Show the proof right in the cards.
+      if (m.cap.includes(m.clue[0])) $("bonCap").innerHTML = mark(m.cap, m.clue[0]) + ` <span class="muted">(Ep. 1, ${esc(m.at)})</span>`; else $("bonWho").innerHTML = mark(m.who, m.clue[0]);
+      $("lifeT").innerHTML = mark(m.life.t, m.life.clue[0]);
+      const lines = `<p>${bonOk ? "✓" : "✗"} <b>Bonanza:</b> ${BON_WHY} ${esc(PROOF_WHY.bon(m.clue[0]))}</p>` +
+        `<p>${lifeOk ? "✓" : "✗"} <b>Your life:</b> ${LIFE_WHY[m.life.k]} ${esc(PROOF_WHY[m.life.k](m.life.clue[0]))}</p>`;
       if (bonOk && lifeOk) {
         const first = !st.misses.includes(m.id);
         st.right.push(m.id); st.firstTry[m.id] = first; save();
         try { if (window.classFirstTry) window.classFirstTry.right(m.id); } catch (e) {}
         $("why").innerHTML = `<div class="why good">${lines}</div>`;
       } else {
-        st.misses.push(m.id); delete st.pick[m.id]; save();
+        st.misses.push(m.id); delete st.pick[m.id]; delete st.opts[m.id]; save();
         try { if (window.classFirstTry) window.classFirstTry.wrong(); } catch (e) {}
         const n = st.misses.length;
         if (n >= STUCK_AT && st.stuck < Math.floor(n / STUCK_AT)) { st.stuck++; st.stuckOpen = true; save(); }
         if (n >= RETEACH_AT && !st.reteach) { st.reteach = true; save(); }
-        $("why").innerHTML = `<div class="why bad">${lines}<p>You need both right. New round coming.</p></div>`;
+        $("why").innerHTML = `<div class="why bad">${lines}<p>You need the word AND the proof right on both cards. New round coming.</p></div>`;
       }
       $("zNext").hidden = false; $("zNext").focus();
     };
-    app().querySelectorAll("#bonOpts .opt").forEach(b => b.onclick = () => { if (roundLocked) return; pk.bon = b.dataset.k; save(); paint(); check(); });
-    app().querySelectorAll("#lifeOpts .opt").forEach(b => b.onclick = () => { if (roundLocked) return; pk.life = b.dataset.k; save(); paint(); check(); });
+    const pickF = (k, v) => { if (roundLocked) return; pk[k] = v; save(); paint(); check(); };
+    app().querySelectorAll("#bonOpts .opt").forEach(b => b.onclick = () => pickF("bon", b.dataset.k));
+    app().querySelectorAll("#lifeOpts .opt").forEach(b => b.onclick = () => pickF("life", b.dataset.k));
+    app().querySelectorAll("#bonChips .chip").forEach(b => b.onclick = () => pickF("bonC", b.dataset.c));
+    app().querySelectorAll("#lifeChips .chip").forEach(b => b.onclick = () => pickF("lifeC", b.dataset.c));
     paint();
     $("zNext").onclick = () => render();
   }
