@@ -20,7 +20,7 @@
 // =====================================================================
 (function () {
   "use strict";
-  const KEY = "socnext-u1-d1-night-one-v4";
+  const KEY = "socnext-u1-d1-night-one-v5";
   const ASSIGNMENT_ID = "socnext-u1-d1-night-one";
   const TITLE = "Next Sociology · Unit 1 · Day 1 · Bonanza City: Night One";
   const STANDARD = "SS.9-12.Soc.2";
@@ -61,27 +61,27 @@
   // share it because of how the town was set up (the Day 1 hot question). Both cards ask the slide question (Fynn, 12-10).
   // Each is paired with a moment from a teen's own life (Fynn, 12-10: "so they can see it in their lives too").
   // life.k: "trouble" = personal trouble, "issue" = public issue (4 and 4).
-  // Rewritten 12-10 after Fynn missed some: every card is clear-cut. Personal trouble = ONE person, their OWN choice,
+  // Rewritten 12-10 after Fynn missed some (then paired by theme so the two cards match, 12-10): every card is clear-cut. Personal trouble = ONE person, their OWN choice,
   // nobody else affected. Public issue = LOTS of people, caused by a rule, money, or how things are set up.
   const ROUNDS = [
-    { id: "haul", img: "img/haul.jpg", at: "about 8:15", cap: "Kids drag heavy carts of supplies across the desert. Some fall down.",
+    { id: "haul", theme: "🎒 Carrying the load", img: "img/haul.jpg", at: "about 8:15", cap: "Kids drag heavy carts of supplies across the desert. Some fall down.",
       who: "Who has this problem? All 40 kids. The show made them haul everything in, with no trucks and no adults.", clue: ["with no trucks and no adults", "heavy carts of supplies", "across the desert"],
-      life: { icon: "🎧", t: "You lost your earbuds because you left them on the bus.", k: "trouble", clue: ["you left them", "You lost your earbuds", "on the bus"] } },
-    { id: "bunks", img: "img/bunks.jpg", at: "about 10:50", cap: "Kids open the bunkhouses: old mattresses, dust, and no plan for who sleeps where.",
+      life: { icon: "🛍️", t: "Carrying groceries in, you hurt your back because you tried to carry it all in one trip.", k: "trouble", clue: ["tried to carry it all in one trip", "Carrying groceries in", "you hurt your back"] } },
+    { id: "bunks", theme: "🛏️ Not enough space", img: "img/bunks.jpg", at: "about 10:50", cap: "Kids open the bunkhouses: old mattresses, dust, and no plan for who sleeps where.",
       who: "Who has this problem? All 40 kids. Nobody made a plan for who sleeps where.", clue: ["Nobody made a plan", "Kids open the bunkhouses", "old mattresses"],
-      life: { icon: "🚌", t: "The city cut two bus routes, so lots of students can't get to school on time.", k: "issue", clue: ["The city cut two bus routes", "get to school on time", "lots of students"] } },
-    { id: "pasta", img: "img/pasta.jpg", at: "about 12:50", cap: "The first dinner goes wrong: \"way too much pasta\" and \"it's not going to cook.\"",
+      life: { icon: "🔒", t: "Your school only has 300 lockers for 600 students, so lots of kids have to share.", k: "issue", clue: ["300 lockers for 600 students", "so lots of kids have to share", "Your school"] } },
+    { id: "pasta", theme: "🍝 Cooking", img: "img/pasta.jpg", at: "about 12:50", cap: "The first dinner goes wrong: \"way too much pasta\" and \"it's not going to cook.\"",
       who: "Who has this problem? All 40 kids go hungry. Nobody in town was taught to cook for 40 people.", clue: ["Nobody in town was taught to cook", "The first dinner goes wrong", "way too much pasta"],
       life: { icon: "🧀", t: "You burned your mac and cheese because you were on your phone.", k: "trouble", clue: ["you were on your phone", "You burned your mac and cheese", "mac and cheese"] } },
-    { id: "wait", img: "img/wait-dinner.jpg", at: "about 14:05", cap: "Dinner still isn't ready. Hungry kids wait: \"Fifteen minutes... fifteen minutes.\"",
+    { id: "wait", theme: "⏳ Waiting to eat", img: "img/wait-dinner.jpg", at: "about 14:05", cap: "Dinner still isn't ready. Hungry kids wait: \"Fifteen minutes... fifteen minutes.\"",
       who: "Who has this problem? All 40 kids wait. One small kitchen has to feed everyone at once.", clue: ["One small kitchen", "Dinner still isn't ready", "Hungry kids wait"],
-      life: { icon: "🍕", t: "Your school has one lunch line for 500 students, so most kids only get 10 minutes to eat.", k: "issue", clue: ["one lunch line for 500 students", "only get 10 minutes to eat", "Your school"] } },
-    { id: "pancake", img: "img/pancake.jpg", at: "about 18:10", cap: "Breakfast the next morning: one pancake each.",
+      life: { icon: "🍕", t: "Your school has one lunch line for 500 students, so most kids only get 10 minutes to eat.", k: "issue", clue: ["one lunch line for 500 students", "so most kids only get 10 minutes to eat", "Your school"] } },
+    { id: "pancake", theme: "🥞 Not enough food", img: "img/pancake.jpg", at: "about 18:10", cap: "Breakfast the next morning: one pancake each.",
       who: "Who has this problem? All 40 kids. The town only has so much food to split.", clue: ["only has so much food", "Breakfast the next morning", "one pancake each"],
-      life: { icon: "🎮", t: "You failed a quiz because you played video games instead of studying.", k: "trouble", clue: ["you played video games", "You failed a quiz", "a quiz"] } },
-    { id: "council-night", img: "img/council-night.jpg", at: "about 17:00", cap: "Late at night, Town Council kids sit together, stressed about running the town.",
+      life: { icon: "🛒", t: "Rent goes up all over town, so lots of families have less money for groceries.", k: "issue", clue: ["Rent goes up all over town", "lots of families have less money for groceries", "groceries"] } },
+    { id: "council-night", theme: "😩 Stressed about being in charge", img: "img/council-night.jpg", at: "about 17:00", cap: "Late at night, Town Council kids sit together, stressed about running the town.",
       who: "Who has this problem? The whole town. The show put four kids in charge of 40, with no adults to help.", clue: ["with no adults to help", "stressed about running the town", "Late at night"],
-      life: { icon: "🏠", t: "Rent goes up all over town, so lots of families have less money for groceries.", k: "issue", clue: ["Rent goes up all over town", "less money for groceries", "groceries"] } }
+      life: { icon: "📋", t: "You're stressed running your group project because you waited until the night before to start.", k: "trouble", clue: ["you waited until the night before", "You're stressed running your group project", "You're stressed"] } }
   ];
   const LIFE_WHY = {
     trouble: "That came from <b>one person's own choice</b>. It's a <b>personal trouble</b>.",
@@ -270,19 +270,19 @@
       .map(c => `<button class="chip" type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
     app().innerHTML = `<div class="card vs">
       <div class="vsHead"><p class="kicker">Round ${Math.min(st.right.length + 1, NEED_RIGHT)} of ${NEED_RIGHT}</p><div class="meter" aria-label="${st.right.length} of ${NEED_RIGHT} done">${meter}</div>
-        <p class="howto">1. Pick the word. 2. <b>Prove it:</b> tap the words that show it.</p>
+        <p class="howto">Both cards: <b>${esc(m.theme)}</b></p>
         <details class="wordhelp"${st.reteach ? " open" : ""}><summary>Word help</summary>${WORD_HELP()}</details></div>
       <div class="vsRow">
-        <section class="vsCard bon"><p class="tag">🏜️ Bonanza City</p>
+        <section class="vsCard bon"><p class="tag">🏜️ In Bonanza City</p>
           <img src="${esc(m.img)}" alt="${esc(m.cap)}"><p class="cap" id="bonCap">${esc(m.cap)} <span class="muted">(Ep. 1, ${esc(m.at)})</span></p>
           <p class="who" id="bonWho">${esc(m.who)}</p>
           <div class="opts two" id="bonOpts">${WORD_BTNS}</div>
-          <div class="prove" id="bonProve" hidden><p class="q">Prove it: which words show that?</p><div class="chips" id="bonChips">${chips("bon")}</div></div></section>
+          <div class="prove" id="bonProve" hidden><p class="q">Prove it: which words show the <b>cause</b>?</p><div class="chips" id="bonChips">${chips("bon")}</div></div></section>
         <div class="vsMid">VS</div>
-        <section class="vsCard you"><p class="tag">🙋 Your life</p>
+        <section class="vsCard you"><p class="tag">🙋 In your life</p>
           <div class="icon" aria-hidden="true">${m.life.icon}</div><p class="lifeT" id="lifeT">${esc(m.life.t)}</p>
           <div class="opts two" id="lifeOpts">${WORD_BTNS}</div>
-          <div class="prove" id="lifeProve" hidden><p class="q">Prove it: which words show that?</p><div class="chips" id="lifeChips">${chips("life")}</div></div></section>
+          <div class="prove" id="lifeProve" hidden><p class="q">Prove it: which words show the <b>cause</b>?</p><div class="chips" id="lifeChips">${chips("life")}</div></div></section>
       </div>
       <div id="why"></div><button class="big" id="zNext" type="button" hidden>Next round ▶</button></div>`;
     roundLocked = false;
