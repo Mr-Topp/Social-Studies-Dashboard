@@ -7,10 +7,11 @@
 //    2. Watch screen. No codes (Fynn, 12-10): Part 2 opens at 10:20 AM on the day the student picks a side, and stays open after
 //       that, so kids who miss class can make it up any time (picking after 10:20 opens it right away).
 //    3. Pick again (did you switch?).
-//    4. Zoom Out: real moments from the episode. Pick the explanation that zooms out (sociological imagination).
-//       Need 5 right. A miss swaps in a NEW moment. 2 misses = re-teach card. 3 misses = "See your teacher"
-//       (locked until Fynn types the teacher code) and flagged in the turn-in.
-//    5. Write it: one kid's problem -> personal trouble vs. public issue. Must name a real moment.
+//    4. Bonanza vs. Your Life (redo 12-10: Fynn said the first version was overwhelming and worksheet-like).
+//       Each round = 2 quick taps: a real Bonanza moment (why did it happen: a kid's fault or the setup?) next to a
+//       moment from a teen's own life (personal trouble or public issue?). Need 4 rounds with both right. A miss swaps
+//       in a NEW round. 2 misses = word help opens. 3 misses = "See your teacher" (teacher code) and flagged.
+//    5. Your turn: one problem from Bonanza or their own life -> personal trouble or public issue, plus one "because".
 //    6. Turn in.
 //  Fynn's rules (12-10): no submitting below Level 2; copying a neighbor doesn't work (each student gets
 //  different moments, shuffled); the page goes full screen and LOCKS if they leave it (teacher code to unlock,
@@ -19,7 +20,7 @@
 // =====================================================================
 (function () {
   "use strict";
-  const KEY = "socnext-u1-d1-night-one-v1";
+  const KEY = "socnext-u1-d1-night-one-v2";
   const ASSIGNMENT_ID = "socnext-u1-d1-night-one";
   const TITLE = "Next Sociology · Unit 1 · Day 1 · Bonanza City: Night One";
   const STANDARD = "SS.9-12.Soc.2";
@@ -27,7 +28,7 @@
   // SHA-256 of Fynn's teacher code (unlocks a page that locked when the student left it). Not the code itself. Changed 12-10.
   const TEACHER_CODE_HASH = "a5f643933b06668a9f74e6a6d378d41da76b4a7048fbabfd493c005eb2547a2e";
   const OPEN_H = 10, OPEN_M = 20; // Part 2 opens at 10:20 AM (Chromebook time) on the day the side was picked, then stays open
-  const NEED_RIGHT = 5;         // Zoom Out: right answers needed
+  const NEED_RIGHT = 4;         // Bonanza vs. Your Life: rounds needed (both taps right)
   const RETEACH_AT = 2, STUCK_AT = 3;
   const EPISODE_URL = "https://archive.org/details/01.-im-trying-to-be-a-leader-here_202108";
 
@@ -56,45 +57,56 @@
   };
   const HOT_Q = "When things go wrong in Bonanza City, is it the kids' fault or how the town was set up?";
 
-  // Real moments from Ep. 1 (0:00-27:00), checked frame by frame 12-10. options[0] zooms out (right); the screen shuffles.
-  const MOMENTS = [
-    { id: "haul", img: "img/haul.jpg", at: "about 8:15", cap: "Kids drag heavy handcarts full of supplies across the desert into town. Some fall down.",
-      options: ["The show made 40 kids haul everything in, with no adults, no trucks, and no help.", "Some kids just aren't strong, so they should have tried a lot harder.", "The desert is hot, and heat makes anybody tired, no matter who they are."] },
+  // Real moments from Ep. 1 (0:00-27:00), checked frame by frame 12-10. setup = the right "why" (zooms out); kid = blames a person.
+  // Each is paired with a moment from a teen's own life (Fynn, 12-10: "so they can see it in their lives too").
+  // life.k: "trouble" = personal trouble, "issue" = public issue (4 and 4).
+  const ROUNDS = [
+    { id: "haul", img: "img/haul.jpg", at: "about 8:15", cap: "Kids drag heavy carts of supplies across the desert. Some fall down.",
+      setup: "The show made 40 kids haul it all in, with no adults and no trucks.", kid: "Some kids are just too weak, and they should have tried a whole lot harder.",
+      life: { icon: "🛒", t: "Everyone on your shift has to stay late because the store is short 3 workers.", k: "issue" } },
     { id: "bunks", img: "img/bunks.jpg", at: "about 10:50", cap: "Kids open the bunkhouses: old mattresses, dust, and no plan for who sleeps where.",
-      options: ["No one set rules for sharing the bunks, so kids had to figure it out.", "A few kids are just picky, and they would complain about any place they slept.", "Old buildings are always dusty, so this doesn't really tell us anything."] },
-    { id: "pasta", img: "img/pasta.jpg", at: "about 12:50", cap: "The first dinner goes wrong: \"way too much pasta,\" and \"it's not going to cook.\"",
-      options: ["Nobody was taught to cook for 40 people, and the town gave them no plan.", "The kids who were cooking were just bad at it and didn't pay attention to the pot.", "Pasta is hard to make, so this dinner was going to fail anyway."] },
-    { id: "wait", img: "img/wait-dinner.jpg", at: "about 14:05", cap: "Dinner still isn't ready. Hungry kids wait at the tables. \"Fifteen minutes... fifteen minutes.\"",
-      options: ["One small kitchen and a few cooks had to feed 40 kids at the same time.", "The hungry kids are impatient and should have just waited quietly at their tables.", "Kids always complain about food, so this would happen anywhere."] },
+      setup: "No one made a plan for the bunks, so 40 kids had to fight it out.", kid: "A few picky kids would complain about any place they ended up sleeping.",
+      life: { icon: "🎧", t: "You lost your earbuds because you left them on the bus.", k: "trouble" } },
+    { id: "pasta", img: "img/pasta.jpg", at: "about 12:50", cap: "The first dinner goes wrong: \"way too much pasta\" and \"it's not going to cook.\"",
+      setup: "Nobody was taught to cook for 40, and the town gave them no plan.", kid: "The kids cooking were bad at it and didn't watch the pot.",
+      life: { icon: "🧀", t: "You burned your mac and cheese because you were on your phone.", k: "trouble" } },
+    { id: "wait", img: "img/wait-dinner.jpg", at: "about 14:05", cap: "Dinner still isn't ready. Hungry kids wait: \"Fifteen minutes... fifteen minutes.\"",
+      setup: "One small kitchen had to feed 40 kids at the same time.", kid: "The hungry kids are impatient and should just wait quietly.",
+      life: { icon: "🍕", t: "The lunch line is so long that half the school only gets 10 minutes to eat.", k: "issue" } },
     { id: "pancake", img: "img/pancake.jpg", at: "about 18:10", cap: "Breakfast the next morning: one pancake each.",
-      options: ["The town only had so much food, so 40 kids had to split what little there was.", "The cooks were being stingy and kept all of the extra pancakes for themselves.", "Pancakes are filling, so one each should be plenty for anybody."] },
+      setup: "The town only had so much food, so 40 kids had to split it.", kid: "The cooks were stingy and kept the extra pancakes.",
+      life: { icon: "🏠", t: "Rent in town went up, so lots of families have less money for groceries.", k: "issue" } },
     { id: "council-night", img: "img/council-night.jpg", at: "about 17:00", cap: "Late at night, Town Council kids sit together, stressed about running the town.",
-      options: ["The show handed four kids a whole town to run, with no adults there to help them.", "Those four kids just worry way too much and should relax and have some fun.", "Leaders always look stressed, so this doesn't tell us anything new."] },
+      setup: "The show handed four kids a whole town, with no adults to help.", kid: "Those four kids just worry way too much and should relax and have fun.",
+      life: { icon: "📚", t: "You're stressed because you waited until the night before to start your project.", k: "trouble" } },
     { id: "argue", img: "img/council-argue.jpg", at: "about 20:00", cap: "A town meeting turns into yelling: \"Don't get in my face.\"",
-      options: ["Four kids were put in charge of 36 others with no training for how to lead.", "A couple of loud kids just love drama, and they start fights on purpose for fun.", "Kids never listen to anybody, so any meeting would end up like this."] },
+      setup: "Four kids were put in charge of 36 others with no training.", kid: "A couple of loud kids love drama and start fights for fun.",
+      life: { icon: "📱", t: "You and your friend aren't talking because of a text you sent.", k: "trouble" } },
     { id: "homesick", img: "img/homesick.jpg", at: "about 25:45", cap: "One of the youngest kids sits outside crying. He misses home.",
-      options: ["Kids as young as 8 were cut off from every parent for 40 days.", "He is just more sensitive than the other kids and needs to toughen up.", "Everybody gets sad sometimes, so it has nothing to do with how the town works."] }
+      setup: "Kids as young as 8 were cut off from every parent for 40 days.", kid: "He's just more sensitive than the other kids and needs to toughen up.",
+      life: { icon: "🌙", t: "Lots of kids at your school are home alone at night because their parents work night shifts.", k: "issue" } }
   ];
-  const RIGHT_WHY = "That one <b>zooms out</b>: it connects one kid's problem to how the whole town was set up. That's the <b>sociological imagination</b>.";
-  const WRONG_WHY = "That one blames a person (or says it means nothing). A sociologist <b>zooms out</b>: what about the town's setup caused this for lots of kids?";
+  const LIFE_WHY = {
+    trouble: "That came from <b>one person's own choice</b>. It's a <b>personal trouble</b>.",
+    issue: "<b>Lots of people</b> have this problem because of how things are set up. It's a <b>public issue</b>."
+  };
+  const BON_RIGHT = "Yes. That <b>zooms out</b> to how the town was set up.";
+  const BON_WRONG = "That blames one kid. Zoom out: almost <b>any</b> kid would have this problem in Bonanza. Look at the setup.";
 
-  // Words that show the writing is about a real moment from tonight's episode.
-  const MOMENT_WORDS = ["pasta", "dinner", "cook", "cooking", "cooked", "cooks", "food", "hungry", "eat", "ate", "kitchen", "wagon", "wagons", "cart", "carts", "handcart", "handcarts", "haul", "hauled", "hauling", "pull", "pulled", "desert", "walk", "bunk", "bunks", "bunkhouse", "bed", "beds", "mattress", "mattresses", "sleep", "slept", "homesick", "home", "miss", "missed", "misses", "crying", "cried", "cry", "parents", "parent", "mom", "dad", "family", "council", "leader", "leaders", "lead", "meeting", "argue", "argued", "arguing", "yell", "yelled", "yelling", "fight", "pancake", "pancakes", "breakfast", "forty", "40", "adults", "adult", "jimmy", "mike", "anjay", "laurel", "taylor", "dust", "dusty"];
-
-  const STEPS = ["Start", "Pick a side", "Watch", "Pick again", "Zoom Out", "Write it", "Turn in"];
+  const STEPS = ["Start", "Pick a side", "Watch", "Pick again", "Bonanza vs. You", "Your turn", "Turn in"];
   const S = { START: 0, PICK: 1, WATCH: 2, REPICK: 3, ZOOM: 4, WRITE: 5, DONE: 6 };
   // Screens where leaving the page locks it.
   const LOCKED_SCREENS = [S.PICK, S.REPICK, S.ZOOM, S.WRITE, S.DONE];
 
   // ---------------- Saved state ----------------
   function fresh() {
-    return { step: 0, name: "", side1: "", side1At: 0, side2: "", switchWhy: "", order: shuffle(MOMENTS.map(m => m.id)), pos: 0,
+    return { step: 0, name: "", side1: "", side1At: 0, side2: "", switchWhy: "", order: shuffle(ROUNDS.map(m => m.id)), pos: 0, pick: {}, ytK: "",
       right: [], misses: [], firstTry: {}, opts: {}, reteach: false, stuck: 0, stuckOpen: false, writing: "",
       locks: [], lockOpen: false, partTwoBy: "", turnedIn: false, bursts: 0 };
   }
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (!st || typeof st !== "object" || !Array.isArray(st.order)) st = fresh();
+  if (!st || typeof st !== "object" || !Array.isArray(st.order) || !st.pick) st = fresh();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
   // ---------------- Full screen + lock ----------------
@@ -155,7 +167,7 @@
       <figure class="shot"><img src="img/bonanza-town.jpg" alt="Bonanza City from the air: old wooden buildings on a dirt street in the New Mexico desert."><figcaption>Bonanza City, New Mexico. Kid Nation, Episode 1.</figcaption></figure>
       <div><p class="kicker">Kid Nation · Episode 1</p><h1>Bonanza City: Night One</h1>
         <p class="hook">40 kids. No parents. One ghost town. What could go wrong?</p>
-        <ul class="plan"><li><b>1.</b> Pick a side (1 minute)</li><li><b>2.</b> Watch the episode</li><li><b>3.</b> Zoom out like a sociologist (about 12 minutes)</li></ul>
+        <ul class="plan"><li><b>1.</b> Pick a side</li><li><b>2.</b> Watch the episode</li><li><b>3.</b> Bonanza vs. Your Life: 4 quick rounds</li></ul>
         <p><b>Heads up:</b> this page goes full screen. If you leave it, it locks until your teacher unlocks it.</p>
         <div class="namebox"><label for="studentName"><b>Your name:</b></label><input id="studentName" data-student-name="1" placeholder="First name + last initial (Jordan M.)" autocomplete="off" value="${esc(st.name)}"></div>
         <p class="msg bad" id="startMsg"></p>
@@ -230,58 +242,72 @@
     };
   }
 
-  // Zoom Out
-  const mom = id => MOMENTS.find(m => m.id === id);
-  function currentMoment() {
-    // Next moment in this student's own order that they haven't gotten right or missed. If all used, recycle missed ones.
+  // Bonanza vs. Your Life
+  const rnd = id => ROUNDS.find(m => m.id === id);
+  function currentRound() {
     const used = new Set(st.right.concat(st.misses));
     let id = st.order.find(x => !used.has(x));
     if (!id) id = st.misses.find(x => !st.right.includes(x)) || st.order[0];
-    return mom(id);
+    return rnd(id);
   }
-  let zoomLocked = false;
+  const WORD_HELP = () => `<p>${VOCAB.trouble}</p><p>${VOCAB.issue}</p>`;
+  let roundLocked = false;
   function zoomScreen() {
     if (st.stuckOpen && !isTest()) return stuckScreen();
     if (st.right.length >= NEED_RIGHT) return next(S.WRITE);
-    const m = currentMoment();
-    if (!st.opts[m.id]) { st.opts[m.id] = shuffle([0, 1, 2]); save(); }
+    const m = currentRound();
+    if (!st.opts[m.id]) { st.opts[m.id] = shuffle(["setup", "kid"]); save(); }
+    const pk = st.pick[m.id] || (st.pick[m.id] = {});
     const meter = Array.from({ length: NEED_RIGHT }, (_, i) => `<span class="${i < st.right.length ? "on" : ""}"></span>`).join("");
-    app().innerHTML = `<div class="card">
-      <p class="kicker">Zoom Out · ${st.right.length} of ${NEED_RIGHT}</p><div class="meter" aria-label="${st.right.length} of ${NEED_RIGHT} right">${meter}</div>
-      ${st.reteach ? `<details class="teach vocab"><summary><b>Remember: zoom out</b></summary><p>${VOCAB.trouble}</p><p>${VOCAB.issue}</p><p>${VOCAB.imag}</p></details>` : ""}
-      <div class="row" style="margin-top:8px">
-        <figure class="shot"><img src="${esc(m.img)}" alt="${esc(m.cap)}"><figcaption>Episode 1, ${esc(m.at)}</figcaption></figure>
-        <div><h2>${esc(m.cap)}</h2>
-          <p class="q">A sociologist zooms out. Which explanation zooms out?</p>
-          <div class="opts">${st.opts[m.id].map(i => `<button class="opt" type="button" data-i="${i}">${esc(m.options[i])}</button>`).join("")}</div>
-          <div id="why"></div><button class="big" id="zNext" type="button" hidden>Next ▶</button></div></div></div>`;
-    zoomLocked = false;
-    app().querySelectorAll(".opt").forEach(b => b.onclick = () => {
-      if (zoomLocked) return; zoomLocked = true;
-      app().querySelectorAll(".opt").forEach(x => x.disabled = true);
-      const right = b.dataset.i === "0";
-      if (right) {
+    app().innerHTML = `<div class="card vs">
+      <div class="vsHead"><p class="kicker">Round ${Math.min(st.right.length + 1, NEED_RIGHT)} of ${NEED_RIGHT}</p><div class="meter" aria-label="${st.right.length} of ${NEED_RIGHT} done">${meter}</div>
+        <details class="wordhelp"${st.reteach ? " open" : ""}><summary>Word help</summary>${WORD_HELP()}</details></div>
+      <div class="vsRow">
+        <section class="vsCard bon"><p class="tag">🏜️ Bonanza City</p>
+          <img src="${esc(m.img)}" alt="${esc(m.cap)}"><p class="cap">${esc(m.cap)} <span class="muted">(Ep. 1, ${esc(m.at)})</span></p>
+          <p class="q">Why did this happen?</p>
+          <div class="opts" id="bonOpts">${st.opts[m.id].map(k => `<button class="opt" type="button" data-k="${k}">${esc(m[k])}</button>`).join("")}</div></section>
+        <div class="vsMid">VS</div>
+        <section class="vsCard you"><p class="tag">🙋 Your life</p>
+          <div class="icon" aria-hidden="true">${m.life.icon}</div><p class="lifeT">${esc(m.life.t)}</p>
+          <p class="q">Personal trouble or public issue?</p>
+          <div class="opts two" id="lifeOpts"><button class="opt" type="button" data-k="trouble">Personal trouble</button><button class="opt" type="button" data-k="issue">Public issue</button></div></section>
+      </div>
+      <div id="why"></div><button class="big" id="zNext" type="button" hidden>Next round ▶</button></div>`;
+    roundLocked = false;
+    const paint = () => {
+      app().querySelectorAll("#bonOpts .opt").forEach(x => x.classList.toggle("sel", x.dataset.k === pk.bon));
+      app().querySelectorAll("#lifeOpts .opt").forEach(x => x.classList.toggle("sel", x.dataset.k === pk.life));
+    };
+    const check = () => {
+      if (roundLocked || !pk.bon || !pk.life) return; roundLocked = true;
+      app().querySelectorAll(".vs .opt").forEach(x => x.disabled = true);
+      const bonOk = pk.bon === "setup", lifeOk = pk.life === m.life.k;
+      const lines = `<p>${bonOk ? "✓" : "✗"} <b>Bonanza:</b> ${bonOk ? BON_RIGHT : BON_WRONG}</p><p>${lifeOk ? "✓" : "✗"} <b>Your life:</b> ${LIFE_WHY[m.life.k]}</p>`;
+      if (bonOk && lifeOk) {
         const first = !st.misses.includes(m.id);
         st.right.push(m.id); st.firstTry[m.id] = first; save();
         try { if (window.classFirstTry) window.classFirstTry.right(m.id); } catch (e) {}
-        b.style.background = "var(--green2)";
-        $("why").innerHTML = `<p class="why good">✓ ${RIGHT_WHY}</p>`;
+        $("why").innerHTML = `<div class="why good">${lines}</div>`;
       } else {
-        st.misses.push(m.id); delete st.opts[m.id]; save();   // if this moment comes back later, its choices are reshuffled
+        st.misses.push(m.id); delete st.opts[m.id]; delete st.pick[m.id]; save();
         try { if (window.classFirstTry) window.classFirstTry.wrong(); } catch (e) {}
         const n = st.misses.length;
         if (n >= STUCK_AT && st.stuck < Math.floor(n / STUCK_AT)) { st.stuck++; st.stuckOpen = true; save(); }
         if (n >= RETEACH_AT && !st.reteach) { st.reteach = true; save(); }
-        $("why").innerHTML = `<p class="why bad">Not that one. ${WRONG_WHY} You'll get a new moment.</p>`;
+        $("why").innerHTML = `<div class="why bad">${lines}<p>You need both right. New round coming.</p></div>`;
       }
       $("zNext").hidden = false; $("zNext").focus();
-    });
+    };
+    app().querySelectorAll("#bonOpts .opt").forEach(b => b.onclick = () => { if (roundLocked) return; pk.bon = b.dataset.k; save(); paint(); check(); });
+    app().querySelectorAll("#lifeOpts .opt").forEach(b => b.onclick = () => { if (roundLocked) return; pk.life = b.dataset.k; save(); paint(); check(); });
+    paint();
     $("zNext").onclick = () => render();
   }
   function stuckScreen() {
-    app().innerHTML = `<div class="card"><p class="kicker">Zoom Out</p><h2>✋ See your teacher</h2>
+    app().innerHTML = `<div class="card"><p class="kicker">Bonanza vs. Your Life</p><h2>✋ See your teacher</h2>
       <p>Let's go over this together. Raise your hand. Your teacher will help you, then type the code so you can keep going.</p>
-      <div class="teach vocab"><p>${VOCAB.trouble}</p><p>${VOCAB.issue}</p><p>${VOCAB.imag}</p><p><b>Ask yourself:</b> would almost ANY kid have this problem in Bonanza? If yes, zoom out to how the town was set up.</p></div>
+      <div class="teach vocab">${WORD_HELP()}<p><b>Ask yourself:</b> would almost ANY kid have this problem? If yes, it's about the setup: a public issue.</p></div>
       <div class="codebox"><input id="stCode" inputmode="numeric" autocomplete="off" aria-label="Teacher code" placeholder="Teacher code"><button type="button" id="stGo">Keep going</button></div><p class="msg bad" id="stMsg"></p></div>`;
     const go = async () => {
       if (await sha(($("stCode").value || "").trim()) === TEACHER_CODE_HASH) { st.stuckOpen = false; save(); render(); }
@@ -290,17 +316,25 @@
     $("stGo").onclick = go; $("stCode").onkeydown = e => { if (e.key === "Enter") go(); };
   }
 
-  // Write it
-  const WRITE_PROMPT = "Pick ONE problem from tonight's episode. Is it just a personal trouble, or a public issue? Zoom out.";
-  const STARTER = "On the first night, ___. That looks like a personal trouble, but it's really a public issue because ___.";
+  // Your turn
+  const WRITE_PROMPT = "Pick ONE problem, from Bonanza or your own life. Is it a personal trouble or a public issue? Why?";
+  const starterFor = k => k === "trouble" ? "___ is a personal trouble because ___." : "___ is a public issue because ___.";
   function writeScreen() {
-    app().innerHTML = `<div class="card"><p class="kicker">Write it</p><h2>Zoom out in your own words</h2>
-      <div class="teach vocab" style="margin:6px 0 10px"><p>${VOCAB.trouble}</p><p>${VOCAB.issue}</p></div>
-      <label for="w_write"><b>${esc(WRITE_PROMPT)}</b></label>
-      <p class="starter">Starter: ${esc(STARTER)}</p>
-      <textarea id="w_write" placeholder="On the first night, ...">${esc(st.writing)}</textarea>
-      <p class="msg bad" id="wMsg"></p>
-      <button class="big" id="wGo" type="button">Check my answer ▶</button></div>`;
+    app().innerHTML = `<div class="card"><p class="kicker">Your turn</p><h2>Your call</h2>
+      <p class="q">${esc(WRITE_PROMPT)}</p>
+      <div class="opts two" id="ytOpts"><button class="opt" type="button" data-k="trouble">Personal trouble</button><button class="opt" type="button" data-k="issue">Public issue</button></div>
+      <div id="ytWrite" hidden>
+        <p class="starter" id="ytStarter"></p>
+        <textarea id="w_write" placeholder="Fill in the blanks with your own words.">${esc(st.writing)}</textarea>
+        <p class="msg bad" id="wMsg"></p>
+        <button class="big" id="wGo" type="button">Check my answer ▶</button></div></div>`;
+    const sync = () => {
+      app().querySelectorAll("#ytOpts .opt").forEach(x => x.classList.toggle("sel", x.dataset.k === st.ytK));
+      $("ytWrite").hidden = !st.ytK;
+      if (st.ytK) $("ytStarter").textContent = "Starter: " + starterFor(st.ytK);
+    };
+    app().querySelectorAll("#ytOpts .opt").forEach(b => b.onclick = () => { st.ytK = b.dataset.k; save(); sync(); if ($("w_write")) $("w_write").focus(); });
+    sync();
     $("w_write").oninput = () => { st.writing = $("w_write").value; save(); };
     $("wGo").onclick = () => {
       const v = ($("w_write").value || "").trim(); st.writing = v; save();
@@ -311,17 +345,15 @@
       next(S.DONE);
     };
   }
-  // Level 2 gate for the writing: a real sentence, about a real moment, with a real "because".
+  // Level 2 gate: a real sentence, a real problem, a real "because".
   function writeProblem(v) {
-    if (window.classJunkStop) { const m = window.classJunkStop($("w_write"), { prompt: WRITE_PROMPT, starter: STARTER }); if (m) return m; }
+    if (window.classJunkStop) { const m = window.classJunkStop($("w_write"), { prompt: WRITE_PROMPT, starter: starterFor(st.ytK) }); if (m) return " "; }
     const low = v.toLowerCase();
-    if (v.replace(/_+/g, "").split(/\s+/).filter(Boolean).length < 12) return "Finish the starter. Fill in both blanks with your own words.";
     if (/_{2,}/.test(v)) return "Fill in the blanks (the ___ parts) with your own words.";
-    const toks = low.match(/[a-z0-9']+/g) || [];
-    if (!toks.some(w => MOMENT_WORDS.includes(w))) return "Name a real moment from tonight's episode (like the pasta dinner, the handcarts, the bunks, the council, or the kid who missed home).";
+    if (v.split(/\s+/).filter(Boolean).length < 9) return "Finish the starter. Name the problem, then say why.";
     const after = low.split(/\bbecause\b/).slice(1).join(" ");
-    const ownAfter = (after.match(/[a-z']{3,}/g) || []).filter(w => !["the", "and", "that", "was", "were", "they", "it's", "its", "town"].includes(w));
-    if (!after || ownAfter.length < 4) return "After \"because,\" say how the town was set up (no parents, 40 kids, no plan...).";
+    const ownAfter = (after.match(/[a-z']{3,}/g) || []).filter(w => !["the", "and", "that", "was", "were", "they", "it's", "its"].includes(w));
+    if (!after || ownAfter.length < 3) return st.ytK === "trouble" ? "After \"because,\" say what choice the person made." : "After \"because,\" say how things are set up for lots of people.";
     return "";
   }
 
@@ -330,7 +362,7 @@
     app().innerHTML = `<div class="card"><p class="kicker">Last step</p><h2>Turn it in</h2>
       <ul class="summary">
         <li>Before: <b>${esc((SIDES[st.side1] || {}).t || "")}</b> · After: <b>${esc((SIDES[st.side2] || {}).t || "")}</b>${flips ? " (you switched)" : ""}</li>
-        <li>Zoom Out: <b>${st.right.length} of ${NEED_RIGHT}</b> ✓</li>
+        <li>Bonanza vs. Your Life: <b>${st.right.length} of ${NEED_RIGHT}</b> ✓</li>
         <li>Your writing: “${esc(st.writing)}”</li></ul>
       <p>This is page 1 of your <b>case file</b>. You'll get it printed on the last day of the unit.</p>
       <button class="big" id="sendBtn" type="button"${st.turnedIn ? " disabled" : ""}>${st.turnedIn ? "✓ Turned in" : "Turn in"}</button>
@@ -341,7 +373,7 @@
   async function turnIn() {
     const msg = $("sendMsg");
     if (!window.classTurnIn) { msg.textContent = "Preview only: turning in is off here."; return; }
-    if (st.right.length < NEED_RIGHT && !isTest()) { msg.textContent = "Finish Zoom Out first."; msg.className = "msg bad"; return; }
+    if (st.right.length < NEED_RIGHT && !isTest()) { msg.textContent = "Finish Bonanza vs. Your Life first."; msg.className = "msg bad"; return; }
     $("sendBtn").disabled = true; msg.textContent = "Sending your work…"; msg.className = "msg";
     try {
       const res = await window.classTurnIn(OLD_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentName: st.name, assignmentId: ASSIGNMENT_ID, assignmentTitle: TITLE, answers: buildAnswers() }) });
@@ -361,8 +393,9 @@
     a["Side after the episode"] = (SIDES[st.side2] || {}).t || "";
     a["Switched?"] = st.side2 && st.side2 !== st.side1 ? "Yes" : "No";
     if (st.side2 && st.side2 !== st.side1) a["Writing: What changed your mind?"] = (st.switchWhy || "").trim();
-    a["Zoom Out"] = st.right.length + " right, " + st.misses.length + " missed" + (st.misses.length ? " (" + st.misses.join(", ") + ")" : "");
-    a["Re-teach card shown"] = st.reteach ? "Yes" : "No";
+    a["Bonanza vs. Your Life"] = st.right.length + " rounds right, " + st.misses.length + " missed" + (st.misses.length ? " (" + st.misses.join(", ") + ")" : "");
+    a["Their pick for Your turn"] = st.ytK === "trouble" ? "Personal trouble" : st.ytK === "issue" ? "Public issue" : "";
+    a["Word help opened after 2 misses"] = st.reteach ? "Yes" : "No";
     if (st.stuck) a["See your teacher"] = "Got stuck " + st.stuck + " time" + (st.stuck === 1 ? "" : "s") + " (3 misses); teacher unlocked";
     a["Part 2 opened by"] = st.partTwoBy || "";
     a["Left the page (locked)"] = st.locks.length ? st.locks.length + ": " + st.locks.join(", ") : "Never";
@@ -397,17 +430,19 @@
         if (!st.name) st.name = "Test T.";
         if (i > S.PICK && !st.side1) { st.side1 = "kids"; st.side1At = Date.now(); }
         if (i > S.REPICK && !st.side2) st.side2 = "setup";
-        if (i > S.ZOOM) while (st.right.length < NEED_RIGHT) { const m = currentMoment(); st.right.push(m.id); st.firstTry[m.id] = true; }
+        if (i > S.ZOOM) while (st.right.length < NEED_RIGHT) { const m = currentRound(); st.right.push(m.id); st.firstTry[m.id] = true; }
+        if (i > S.WRITE && !st.ytK) st.ytK = "issue";
         st.lockOpen = false; st.stuckOpen = false; st.step = i; save(); render(); window.scrollTo(0, 0);
       },
       solve: () => {
         if (st.step === S.PICK && !st.side1) { st.side1 = "kids"; st.side1At = Date.now(); st.step = S.WATCH; }
         else if (st.step === S.REPICK && !st.side2) st.side2 = "setup";
-        else if (st.step === S.ZOOM) { const m = currentMoment(); st.right.push(m.id); st.firstTry[m.id] = true; st.stuckOpen = false; }
+        else if (st.step === S.ZOOM) { const m = currentRound(); st.right.push(m.id); st.firstTry[m.id] = true; st.stuckOpen = false; }
+        else if (st.step === S.WRITE && !st.ytK) st.ytK = "issue";
         save(); render();
       }
     });
     if (window.classTestSkip) window.classTestSkip.refresh();
   } catch (e) {}
-  window.__nightOne = { state: () => JSON.parse(JSON.stringify(st)), moments: MOMENTS };
+  window.__nightOne = { state: () => JSON.parse(JSON.stringify(st)), rounds: ROUNDS };
 })();
