@@ -11,6 +11,12 @@ window.CLASS_COURSES = {
   "civics":        "Civics"
 };
 
+// Teacher-only classes (Fynn, 12-10: "just add another tab that says next semester sociology where we build there").
+// They show as a tab on the TEACHER dashboard only. Students never see them on the home page (they aren't in CLASS_COURSES).
+window.CLASS_COURSES_TEACHER_ONLY = {
+  "sociology-next": "Next Semester Sociology"
+};
+
 // Unit names for each class (same order and numbers as the Schoology unit pages).
 window.CLASS_UNITS = {
   "us-history": {
@@ -25,6 +31,9 @@ window.CLASS_UNITS = {
     1: "Imperialism & the World Wars (1800–1945)",
     2: "Cold War & Decolonization",
     3: "The World Since 1991"
+  },
+  "sociology-next": {
+    1: "Foundations: Kid Nation & Three Identical Strangers"   // next quarter (plan: "Next Quarter Plan" Google Doc, 12-10)
   },
   "sociology": {
     1: "Foundations, Perspectives & Methods",
@@ -292,6 +301,8 @@ window.CLASS_ASSIGNMENTS = {
   "wwii-graphic-reading-day5":   { course: "us-history", unit: 2, day: 5, title: "Day 5 · Japanese American Incarceration Comics (Reading)", path: "wwii-graphic-reading/#day5", std: ["SS.9-12.US.31", "SS.9-12.US.33"] },
 
   // ---- Sociology · Unit 1 ----
+  // Next Semester Sociology (teacher-only tab while it's being built, Fynn 12-10). One online page per day; Day 9 is in person.
+  "socnext-u1-d1-night-one": { course: "sociology-next", unit: 1, day: 1, title: "Day 1 · Bonanza City: Night One (Kid Nation Ep. 1)", path: "sociology/next/u1-d1-night-one/", std: ["SS.9-12.Soc.2"] },
   "sociology-day-1-reading":                  { course: "sociology", unit: 1, day: 1, title: "Day 1 · What Is Sociology? (Reading)", path: "sociology/day-1-reading/", std: ["SS.9-12.Soc.2"] },
   "sociology-day-2-sociological-imagination": { course: "sociology", unit: 1, day: 2, title: "Day 2 · The Sociological Imagination (Reading + Writing Prompt)", path: "sociology/u1-d2-imagination-day/", std: ["SS.9-12.Soc.2"] },  // Fynn 12-01: one site per day (past day, keeps both grade columns): sociology/u1-d2-imagination-day/
   "sociology-day-3-founders":                 { course: "sociology", unit: 1, day: 3, title: "Day 3 · Origins and Founders (Reading)", path: "sociology/day-3-founders/", std: ["SS.9-12.Soc.4"] },

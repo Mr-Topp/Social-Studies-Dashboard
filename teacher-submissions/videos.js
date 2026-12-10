@@ -6,6 +6,8 @@
 Object.assign(window.CLASS_ASSIGNMENTS, {
 
   // ---- U.S. History · Part 1 · Unit 5 Imperialism & WWI (How WWI Changed America; moved from U4 on 2026-11-29, they sit on the U5 slides) ----
+  // Next Semester Sociology (Fynn 12-10): the day's episode chunk, played in class during work time.
+  "socnext-u1-d1-video-kidnation-ep1": { course: "sociology-next", unit: 1, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · Kid Nation, Episode 1 (play 0:00–27:00, stop at the \"Day 3\" title card)", path: "https://archive.org/details/01.-im-trying-to-be-a-leader-here_202108" },
   "ush-p1u5-d4-video-6UmERSpTtJc": { course: "us-history", part: 1, unit: 5, day: 4, turnIn: false, video: true, std: [], title: "Day 4 · How WWI Changed America: Women in WWI", path: "https://www.youtube.com/watch?v=6UmERSpTtJc" },
   "ush-p1u5-d3-video-YIiPRfjIzdE": { course: "us-history", part: 1, unit: 5, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · How WWI Changed America: African Americans in WWI (7 min – pause halfway)", path: "https://www.youtube.com/watch?v=YIiPRfjIzdE" },
   "ush-p1u5-d4-video-s_CKhzqamEo": { course: "us-history", part: 1, unit: 5, day: 4, turnIn: false, video: true, std: [], title: "Day 4 · How WWI Changed America: Immigrants and WWI", path: "https://www.youtube.com/watch?v=s_CKhzqamEo" },

@@ -369,7 +369,7 @@ async function tools(action, data) {
 }
 const SETUP_LINK = `<a href="setup-teacher-tools.html" target="_blank" rel="noopener">one-time setup</a>`;
 
-const COURSES = window.CLASS_COURSES, REG = window.CLASS_ASSIGNMENTS;
+const COURSES = Object.assign({}, window.CLASS_COURSES, window.CLASS_COURSES_TEACHER_ONLY || {}), REG = window.CLASS_ASSIGNMENTS;   // + teacher-only tabs (Fynn 12-10: Next Semester Sociology)
 const $ = id => document.getElementById(id);
 // Lessons | Grades switch (remembered per browser tab). Lessons = unit/day links, Grades = turn-ins.
 let mode = sessionStorage.getItem("dash-mode") === "lessons" ? "lessons" : "grades";
@@ -1365,7 +1365,7 @@ function renderTabs() {
   if (tab === "todo" && !loaded) tab = Object.keys(COURSES)[0];  // locked: no To-do tab (Fynn, 2026-11-16)
   const todoN = loaded ? collectTodos().filter(t => t.group < 3).length : 0;
   // Tabs go in the order Fynn teaches them (Fynn, 2026-11-29): U.S. History, Sociology, World History, Government, Civics.
-  const TAB_ORDER = ["us-history", "sociology", "world-history", "government", "civics"];
+  const TAB_ORDER = ["us-history", "sociology", "world-history", "government", "civics", "sociology-next"];
   const tabKeys = TAB_ORDER.filter(k => COURSES[k]).concat(Object.keys(COURSES).filter(k => !TAB_ORDER.includes(k)));
   $("tabs").innerHTML = tabKeys.map(k =>
     `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${COURSES[k]}</button>`).join("") +
