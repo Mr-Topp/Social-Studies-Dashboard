@@ -340,13 +340,29 @@
   // Your turn
   const WRITE_PROMPT = "Pick ONE problem, from Bonanza or your own life. Is it a personal trouble or a public issue? Why?";
   const starterFor = k => k === "trouble" ? "___ is a personal trouble because ___." : "___ is a public issue because ___.";
+  // Examples on the screen (Fynn, 12-10: "give them examples when it gets to your call"). Copying one is blocked below.
+  const EXAMPLES = {
+    trouble: ["My phone dying at work is a personal trouble because I forgot to charge it.",
+              "Getting a speeding ticket is a personal trouble because I chose to drive too fast."],
+    issue: ["Kids going hungry in Bonanza is a public issue because nobody in town was taught to cook for 40 people.",
+            "Teens not finding jobs is a public issue because lots of stores in town closed and stopped hiring."]
+  };
+  const exBox = () => `<div class="examples"><div><p class="exH">Personal trouble examples</p>${EXAMPLES.trouble.map(e => `<p class="ex">"${esc(e)}"</p>`).join("")}</div>
+    <div><p class="exH">Public issue examples</p>${EXAMPLES.issue.map(e => `<p class="ex">"${esc(e)}"</p>`).join("")}</div></div>`;
+  const wordsOf = t => (t.toLowerCase().match(/[a-z0-9']+/g) || []);
+  function copiesExample(v) {
+    const mine = new Set(wordsOf(v));
+    return EXAMPLES.trouble.concat(EXAMPLES.issue).some(e => { const w = wordsOf(e).filter(x => x.length > 3); return w.length && w.filter(x => mine.has(x)).length / w.length >= 0.6; });
+  }
   function writeScreen() {
     app().innerHTML = `<div class="card"><p class="kicker">Your turn</p><h2>Your call</h2>
       <p class="q">${esc(WRITE_PROMPT)}</p>
+      ${exBox()}
+      <p class="q" style="margin-top:10px">Your problem is a...</p>
       <div class="opts two" id="ytOpts"><button class="opt" type="button" data-k="trouble">Personal trouble</button><button class="opt" type="button" data-k="issue">Public issue</button></div>
       <div id="ytWrite" hidden>
         <p class="starter" id="ytStarter"></p>
-        <textarea id="w_write" placeholder="Fill in the blanks with your own words.">${esc(st.writing)}</textarea>
+        <textarea id="w_write" placeholder="Use your own problem, not one of the examples." style="min-height:80px">${esc(st.writing)}</textarea>
         <p class="msg bad" id="wMsg"></p>
         <button class="big" id="wGo" type="button">Check my answer ▶</button></div></div>`;
     const sync = () => {
@@ -372,6 +388,7 @@
     const low = v.toLowerCase();
     if (/_{2,}/.test(v)) return "Fill in the blanks (the ___ parts) with your own words.";
     if (v.split(/\s+/).filter(Boolean).length < 9) return "Finish the starter. Name the problem, then say why.";
+    if (copiesExample(v)) return "That's too close to an example. Pick your own problem and use your own words.";
     const after = low.split(/\bbecause\b/).slice(1).join(" ");
     const ownAfter = (after.match(/[a-z']{3,}/g) || []).filter(w => !["the", "and", "that", "was", "were", "they", "it's", "its"].includes(w));
     if (!after || ownAfter.length < 3) return st.ytK === "trouble" ? "After \"because,\" say what choice the person made." : "After \"because,\" say how things are set up for lots of people.";
