@@ -4,8 +4,8 @@
 //
 //  Flow (strict order, saves on this Chromebook):
 //    1. Pick a side BEFORE the episode (locks in).
-//    2. Watch screen. Part 2 opens by itself 27 minutes after locking in (the episode chunk). No student code word (Fynn, 12-10).
-//       Fynn can open it early with his teacher code (small "Teacher" link).
+//    2. Watch screen. No codes (Fynn, 12-10): Part 2 opens at 10:20 AM on the day the student picks a side, and stays open after
+//       that, so kids who miss class can make it up any time (picking after 10:20 opens it right away).
 //    3. Pick again (did you switch?).
 //    4. Zoom Out: real moments from the episode. Pick the explanation that zooms out (sociological imagination).
 //       Need 5 right. A miss swaps in a NEW moment. 2 misses = re-teach card. 3 misses = "See your teacher"
@@ -24,9 +24,9 @@
   const TITLE = "Next Sociology · Unit 1 · Day 1 · Bonanza City: Night One";
   const STANDARD = "SS.9-12.Soc.2";
   const OLD_API = "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit";
-  // SHA-256 of Fynn's teacher code (unlocks locked pages, opens Part 2 early). Not the code itself. Changed 12-10.
+  // SHA-256 of Fynn's teacher code (unlocks a page that locked when the student left it). Not the code itself. Changed 12-10.
   const TEACHER_CODE_HASH = "a5f643933b06668a9f74e6a6d378d41da76b4a7048fbabfd493c005eb2547a2e";
-  const WAIT_MIN = 27;          // Part 2 opens by itself this many minutes after locking in a side
+  const OPEN_H = 10, OPEN_M = 20; // Part 2 opens at 10:20 AM (Chromebook time) on the day the side was picked, then stays open
   const NEED_RIGHT = 5;         // Zoom Out: right answers needed
   const RETEACH_AT = 2, STUCK_AT = 3;
   const EPISODE_URL = "https://archive.org/details/01.-im-trying-to-be-a-leader-here_202108";
@@ -183,30 +183,23 @@
 
   let waitTick = 0;
   function watchScreen() {
-    const openAt = st.side1At + WAIT_MIN * 60000;
+    const d = new Date(st.side1At || Date.now()); d.setHours(OPEN_H, OPEN_M, 0, 0); const openAt = d.getTime();
     app().innerHTML = `<div class="card"><div class="row">
       <figure class="shot"><img src="img/host-rules.jpg" alt="The Kid Nation host talking to a group of kids in the desert, wagons behind them."><figcaption>Kid Nation, Episode 1.</figcaption></figure>
       <div><p class="kicker">Locked in</p><h2>Now watch</h2>
         <p class="lockedin">Your pick: <b>${esc((SIDES[st.side1] || {}).t || "")}</b> 🔒</p>
         <p>Watch <b>Kid Nation, Episode 1</b>. You can close your Chromebook.</p>
-        <p id="waitLine"><b>Part 2 opens</b> when the episode is over, in <span class="timer" id="waitLeft"></span>.</p>
+        <p id="waitLine"><b>Part 2 opens at 10:20</b>, when the episode is over. <span class="timer" id="waitLeft"></span></p>
         <details><summary>Missed class?</summary><p>Watch Episode 1 from the start to the "Day 3" title card (0:00 to 27:00): <a href="${EPISODE_URL}" target="_blank" rel="noopener">Kid Nation, Episode 1</a>. Then come back here.</p></details>
-        <button class="big" id="openBtn" type="button" hidden>Open Part 2 ▶</button>
-        <details class="early"><summary>Teacher</summary><div class="codebox"><input id="earlyCode" inputmode="numeric" autocomplete="off" aria-label="Teacher code" placeholder="Teacher code"><button type="button" id="earlyGo">Open Part 2 now</button></div><p class="msg" id="earlyMsg"></p></details></div></div></div>`;
+        <button class="big" id="openBtn" type="button" hidden>Open Part 2 ▶</button></div></div></div>`;
     const paint = () => {
       const left = openAt - Date.now();
       if (left <= 0 || isTest()) { clearInterval(waitTick); $("waitLine").innerHTML = "<b>Part 2 is open.</b> Tap the button below."; $("openBtn").hidden = false; return; }
       const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
-      $("waitLeft").textContent = m + ":" + String(s).padStart(2, "0");
+      $("waitLeft").textContent = "(" + (m >= 60 ? Math.floor(m / 60) + " hr " + (m % 60) + " min" : m + ":" + String(s).padStart(2, "0")) + " left)";
     };
     clearInterval(waitTick); paint(); waitTick = setInterval(paint, 1000);
-    const go = async () => {
-      const v = ($("earlyCode").value || "").trim();
-      if (await sha(v) === TEACHER_CODE_HASH) { st.partTwoBy = "teacher opened early"; clearInterval(waitTick); goFull(); next(S.REPICK); }
-      else { $("earlyMsg").textContent = "That's not the code."; $("earlyMsg").className = "msg bad"; $("earlyCode").value = ""; }
-    };
-    $("earlyGo").onclick = go; $("earlyCode").onkeydown = e => { if (e.key === "Enter") go(); };
-    $("openBtn").onclick = () => { st.partTwoBy = st.partTwoBy || (isTest() ? "Test T." : "timer"); clearInterval(waitTick); goFull(); next(S.REPICK); };
+    $("openBtn").onclick = () => { st.partTwoBy = st.partTwoBy || (isTest() ? "Test T." : (Date.now() - openAt > 60 * 60000 ? "after 10:20 (later in the day or a make-up day)" : "10:20 opening")); clearInterval(waitTick); goFull(); next(S.REPICK); };
   }
 
   function repickScreen() {
@@ -402,13 +395,13 @@
       label: i => STEPS[i],
       go: i => {
         if (!st.name) st.name = "Test T.";
-        if (i > S.PICK && !st.side1) { st.side1 = "kids"; st.side1At = Date.now() - WAIT_MIN * 60000; }
+        if (i > S.PICK && !st.side1) { st.side1 = "kids"; st.side1At = Date.now(); }
         if (i > S.REPICK && !st.side2) st.side2 = "setup";
         if (i > S.ZOOM) while (st.right.length < NEED_RIGHT) { const m = currentMoment(); st.right.push(m.id); st.firstTry[m.id] = true; }
         st.lockOpen = false; st.stuckOpen = false; st.step = i; save(); render(); window.scrollTo(0, 0);
       },
       solve: () => {
-        if (st.step === S.PICK && !st.side1) { st.side1 = "kids"; st.side1At = Date.now() - WAIT_MIN * 60000; st.step = S.WATCH; }
+        if (st.step === S.PICK && !st.side1) { st.side1 = "kids"; st.side1At = Date.now(); st.step = S.WATCH; }
         else if (st.step === S.REPICK && !st.side2) st.side2 = "setup";
         else if (st.step === S.ZOOM) { const m = currentMoment(); st.right.push(m.id); st.firstTry[m.id] = true; st.stuckOpen = false; }
         save(); render();
