@@ -13,20 +13,21 @@ window.CATCHUP = {
   stops: [
     {
       std: "SS.9-12.US.43", short: "US.43 · Government actions", title: "When the Government Acted",
-      brief: `<p>In 1954 the Supreme Court said schools could not split up Black and white kids. The case was called <b>Brown v. Board of Education</b>.</p>
+      brief: `<p>In 1954 the <b>Supreme Court</b> (the highest court in the U.S.) said schools could not split up Black and white kids. The case was called <b>Brown v. Board of Education</b>.</p>
         <p>Some leaders in the South said no. In 1957, a crowd tried to stop nine Black students from going to Central High School in Little Rock, Arkansas. President Eisenhower sent <b>Army soldiers</b> to keep them safe.</p>
-        <p>In 1963, TV showed police spraying kids with fire hoses. Many Americans were shocked. Congress passed the <b>Civil Rights Act</b> in 1964. It made segregation in places like restaurants against the law.</p>
-        <p>In 1965, TV showed police beating marchers in Selma, Alabama. Congress passed the <b>Voting Rights Act</b>. It helped Black Americans sign up to vote.</p>`,
+        <p>In 1963, TV showed police spraying kids with fire hoses. Many Americans were shocked. <b>Congress</b> (the people who make our laws) passed the <b>Civil Rights Act</b> in 1964. It made segregation in places like restaurants against the law.</p>
+        <p>In 1965, TV showed police beating marchers in Selma, Alabama. Congress passed the <b>Voting Rights Act</b>. It helped Black Americans sign up to vote.</p>
+        <p><b>How did people feel?</b> Many Black Americans felt more <b>hope and trust</b>. The government was finally protecting their rights. But many white Southerners got <b>angry</b>. They felt the government was bossing them around.</p>`,
       src: { file: "littlerock-escort-1957.jpg", alt: "Soldiers in helmets and army jeeps on a street outside a school, with a student walking by", cap: "U.S. Army soldiers at Central High School in Little Rock, Arkansas, 1957." },
       qs: [
         { id: "cr43a", prompt: "Look at the photo. Why were soldiers at this school?",
           options: ["To keep the Black students safe", "To keep the Black students out", "To train for a war overseas", "To arrest kids who skipped class"],
           hint: "Read the second part. Who sent the Army, and why?" },
-        { id: "cr43b", prompt: "What happened after Americans saw the attacks on TV?",
-          options: ["Congress passed civil rights laws", "People stopped watching the news", "The Court said segregation was okay", "Nothing changed for a long time"],
-          hint: "What did Congress do in 1964 and 1965?" }
+        { id: "cr43b", prompt: "After these new laws, how did many Black Americans feel about the government?",
+          options: ["More hope that it would protect them", "Sure it would never help them again", "Glad it stayed out of the South", "Mad that it ended the bus boycott"],
+          hint: "Read the \"How did people feel?\" part." }
       ],
-      write: { stem: "One thing the government did to help civil rights was", must: ["brown", "court", "school", "troop", "army", "soldier", "little rock", "eisenhower", "civil rights act", "voting", "vote", "congress", "law", "1964", "1965"], mustMsg: "Name something real from this stop, like Brown v. Board, the soldiers in Little Rock, or a new law." }
+      write: { stem: "When the government stepped in to protect civil rights, people felt", must: ["hope", "trust", "safe", "angry", "mad", "upset", "happy", "glad", "proud", "protect", "bossed", "bossing", "scared", "believe", "fair"], mustMsg: "Say how people felt about the government (like hope, trust, or anger) and why." }
     },
     {
       std: "SS.9-12.US.42", short: "US.42 · Movements & pushback", title: "Movements and Pushback",
@@ -34,7 +35,7 @@ window.CATCHUP = {
         <p>In Montgomery, Alabama, Black people stopped riding the city buses for over a year. This was the <b>bus boycott</b>. It worked. Buses could not be segregated anymore.</p>
         <p>In 1960, four college students sat at a "whites only" lunch counter. They would not leave. This was a <b>sit-in</b>. Sit-ins spread all over.</p>
         <p>Other groups used the same ideas. Farmworkers stopped buying grapes to win better pay. People with disabilities held a sit-in to win the right to get into buildings.</p>
-        <p>Some groups fought <i>against</i> change. Phyllis Schlafly led a group called <b>STOP ERA</b>. It worked to block a change to the Constitution that would give women equal rights.</p>`,
+        <p>Some groups fought <i>against</i> change. Phyllis Schlafly led a group called <b>STOP ERA</b>. It worked to block a change to the <b>Constitution</b> (the country's main rule book) that would give women equal rights.</p>`,
       src: { file: "greensboro-four-1960.jpg", alt: "Four young Black men in coats and hats walking out of a store together", cap: "These four students started the sit-ins in Greensboro, North Carolina, in 1960." },
       qs: [
         { id: "cr42a", prompt: "What kind of protest did these four students start?",

@@ -9,13 +9,14 @@ window.CATCHUP = {
   minutes: "35–45",
   oldApi: "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
   img: "../catchup-shared/img/",
-  hook: "After World War II, the U.S. and the Soviet Union became enemies. They never fought each other face to face. That's why it's called the <b>Cold</b> War.",
+  hook: "After World War II, the U.S. and the Soviet Union became enemies. They never fought each other face to face. That's why it's called the <b>Cold</b> War. The big fight was about <b>communism</b>.",
   stops: [
     {
       std: "SS.9-12.US.37", short: "US.37 · Containment", title: "Stop the Spread",
-      brief: `<p>The <b>Soviet Union</b> was a big communist country. It took control of countries in Eastern Europe.</p>
+      brief: `<p><b>Communism</b> is a kind of government. The government owns the farms and factories, and one group runs everything. People can't vote them out.</p>
+        <p>The <b>Soviet Union</b> was a big communist country. It took control of countries in Eastern Europe.</p>
         <p>The U.S. had a plan called <b>containment</b>. It means: stop communism from spreading to new countries.</p>
-        <p>The U.S. gave money to help Europe rebuild after the war. This was the <b>Marshall Plan</b>. Poor, hungry countries were more likely to turn communist.</p>
+        <p>The U.S. gave money to help Europe rebuild after the war. This was the <b>Marshall Plan</b>. Why? Poor, hungry countries were more likely to turn communist.</p>
         <p>In 1948 the Soviets blocked the roads into the city of West Berlin. U.S. planes flew in food for almost a year. This was the <b>Berlin Airlift</b>.</p>
         <p>In 1962, U.S. spy planes found Soviet nuclear missiles in Cuba. Cuba is only 90 miles from Florida! The Soviets finally took the missiles out. This was the <b>Cuban Missile Crisis</b>.</p>`,
       src: { file: "cuba-u2-1962.jpg", alt: "Black-and-white spy photo taken from the sky, with labels added by the U.S. military", cap: "A U.S. spy plane took this photo of a Soviet missile site in Cuba in 1962." },
@@ -33,14 +34,14 @@ window.CATCHUP = {
       std: "SS.9-12.US.36", short: "US.36 · The Red Scare", title: "Fear at Home",
       brief: `<p>In 1949 two scary things happened. The Soviet Union made its own <b>atomic bomb</b>. And <b>China</b> became communist.</p>
         <p>Some real spies gave U.S. secrets to the Soviets. Two of them, <b>Julius and Ethel Rosenberg</b>, were caught and put to death in 1953.</p>
-        <p>Many Americans got scared that communists were hiding everywhere. This fear was called the <b>Red Scare</b>.</p>
-        <p>Congress questioned people, even movie stars. People called communists were put on a <b>blacklist</b>. That means no one would hire them.</p>
+        <p>A few Americans really were communists. But many Americans got scared that communists were hiding everywhere. This fear was called the <b>Red Scare</b>.</p>
+        <p><b>Congress</b> (the people who make our laws) questioned people, even movie stars. People called communists were put on a <b>blacklist</b>. That means no one would hire them.</p>
         <p>Senator <b>Joseph McCarthy</b> called people communists with no proof. Today, <b>McCarthyism</b> means blaming people without proof.</p>`,
-      src: { file: "is-this-tomorrow-1947.jpg", alt: "Inside cover of a 1947 comic book with a red banner that says To Make You THINK", cap: "A page from a 1947 comic book called <i>Is This Tomorrow?</i> Look at the line that ends with \"YOUR GOVERNMENT!\"", tall: true },
+      src: { file: "is-this-tomorrow-1947.jpg", alt: "Inside cover of a 1947 comic book with a red banner that says To Make You THINK", cap: "A page from a 1947 comic book called <i>Is This Tomorrow?</i> Look at the line that ends with \"YOUR GOVERNMENT!\"", tall: true, plain: "Communists are hiding in American jobs. They are working day and night to take over YOUR government. Don't think it can't happen here!" },
       qs: [
         { id: "cw36a", prompt: "Look at the comic page. What did it want Americans to think?",
           options: ["Hidden communists were trying to take over", "Communism was a good idea to try", "The Soviet Union was a good friend", "All the communists had left the U.S."],
-          hint: "Find the line that ends with YOUR GOVERNMENT!" },
+          hint: "Read the \"In plain words\" box under the comic page." },
         { id: "cw36b", prompt: "What does McCarthyism mean?",
           options: ["Blaming people without proof", "Giving money to fix Europe", "Building shelters for bombs", "Fighting a war in Korea"],
           hint: "Read the last part of this stop." }
@@ -52,7 +53,7 @@ window.CATCHUP = {
       brief: `<p>The U.S. and the Soviets raced to build bigger bombs. This was the <b>arms race</b>.</p>
         <p>In 1952 the U.S. tested a <b>hydrogen bomb</b>. It was hundreds of times stronger than the bomb used on Japan in World War II.</p>
         <p>People got ready for an attack. Kids practiced <b>"duck and cover"</b>: hide under your desk and cover your head.</p>
-        <p>In 1957 the Soviets sent <b>Sputnik</b> into space. It was the first satellite ever. Americans felt like they were losing. So the U.S. started <b>NASA</b> and paid for more science in schools. In 1969, Americans walked on the Moon.</p>
+        <p>In 1957 the Soviets sent <b>Sputnik</b> into space. It was the first satellite ever (a machine that circles the Earth). Americans felt like they were losing. So the U.S. started <b>NASA</b> and paid for more science in schools. In 1969, Americans walked on the Moon.</p>
         <p><b>TV</b> changed life too. Families watched the Vietnam War on the news every night.</p>`,
       src: { file: "duck-and-cover-1951.jpg", alt: "Cover of a pink government booklet with a cartoon turtle in a helmet. It says Bert the Turtle says Duck and Cover", cap: "A booklet the U.S. government made for kids in 1951." },
       qs: [
@@ -63,12 +64,13 @@ window.CATCHUP = {
           options: ["Started NASA and paid for more science", "Stopped making bombs and made peace", "Stopped the TV news from showing space", "Sent ships to Cuba to block the missiles"],
           hint: "Sputnik made Americans feel like they were losing." }
       ],
-      write: { stem: "One new invention that changed American life was", must: ["bomb", "hydrogen", "atomic", "nuclear", "sputnik", "nasa", "tv", "television", "rocket", "satellite", "moon", "shelter", "space"], mustMsg: "Name a real invention from this stop, like the hydrogen bomb, Sputnik, or TV." }
+      write: { stem: "One invention that changed life in America was", must: ["bomb", "hydrogen", "atomic", "nuclear", "sputnik", "nasa", "tv", "television", "rocket", "satellite", "moon", "shelter", "space"], mustMsg: "Name a real invention from this stop, like the hydrogen bomb, Sputnik, or TV." }
     },
     {
       std: "SS.9-12.US.39", short: "US.39 · Government & the economy", title: "Highways and New Towns",
-      brief: `<p>After the war, the <b>GI Bill</b> helped soldiers coming home. It helped pay for college. It also gave them cheap loans to buy houses.</p>
+      brief: `<p>After the war, the <b>GI Bill</b> helped soldiers coming home. It helped pay for college. It also gave them cheap loans to buy houses. (A <b>loan</b> is money you borrow and pay back over time.)</p>
         <p>Builders made whole towns of houses that looked the same, like <b>Levittown</b>. Lots of families moved out of big cities to these towns. Towns like this are called <b>suburbs</b>.</p>
+        <p>Workers joined <b>unions</b> (groups of workers who bargain together). Unions won higher pay, so many factory workers could buy a house and a car.</p>
         <p>In 1956 the government started building big <b>highways</b> across the country. More highways meant more cars and more suburbs.</p>
         <p>Not everyone got to move. Banks would not give loans in Black neighborhoods. This was called <b>redlining</b>. Levittown would not sell houses to Black families at first.</p>`,
       src: { file: "levittown.jpg", alt: "Black-and-white photo of new houses with lawns and small trees along a curving street", cap: "New houses in Levittown, New York. Photo: Library of Congress." },
@@ -109,7 +111,7 @@ window.CATCHUP = {
       brief: `<p>A <b>primary source</b> is something people said or wrote back then. Both of these people talked about freedom. But they meant different things.</p>`,
       quotes: [
         { who: "President Harry Truman, 1947", text: "…support free peoples who are resisting…outside pressures.", plain: "The U.S. will help free countries fight off communists who want to take over." },
-        { who: "Senator Margaret Chase Smith, 1950 (speaking up while Senator McCarthy was blaming people with no proof)", text: "The right to criticize; the right to hold unpopular beliefs; the right to protest…", plain: "Americans must keep the right to disagree, even when people are scared." }
+        { who: "Senator Margaret Chase Smith, 1950 (she was in the Senate, part of Congress, and spoke up while Senator McCarthy was blaming people with no proof)", text: "The right to criticize; the right to hold unpopular beliefs; the right to protest…", plain: "Americans must keep the right to disagree, even when people are scared." }
       ],
       qs: [
         { id: "cw40a", prompt: "Read Truman's words. What did he want to protect?",
@@ -127,7 +129,7 @@ window.CATCHUP = {
       cards: [
         ["Margaret Chase Smith", "The only woman in the Senate in 1950. She spoke up against McCarthy when others were too scared."],
         ["Joseph Welch", "A lawyer on live TV in 1954. He stood up to McCarthy for attacking a young man with no proof. After that, people stopped trusting McCarthy."],
-        ["Mary Beth Tinker · Des Moines, Iowa", "At 13, she wore a black armband to school to protest the Vietnam War. She got in trouble. The Supreme Court said students have free speech at school. The case is called <b>Tinker v. Des Moines</b> (1969)."],
+        ["Mary Beth Tinker · Des Moines, Iowa", "At 13, she wore a black armband to school to protest the Vietnam War. She got in trouble. The <b>Supreme Court</b> (the highest court in the U.S.) said students have free speech at school. The case is called <b>Tinker v. Des Moines</b> (1969)."],
         ["Robert Ray · Iowa governor", "In 1975 he invited families running from war in Asia to come live safely in Iowa."]
       ],
       qs: [

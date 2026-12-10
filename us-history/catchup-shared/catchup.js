@@ -100,7 +100,7 @@
     if (s.table) h += `<table class="cmp"><thead><tr>${s.table.head.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
     if (s.quotes) h += s.quotes.map(q => `<figure class="quote"><blockquote>“${esc(q.text)}”</blockquote><figcaption>— ${esc(q.who)}</figcaption><p class="plain"><b>In plain words:</b> ${q.plain}</p></figure>`).join("");
     if (s.cards) h += `<div class="cards">${s.cards.map(c => `<div class="pcard"><b>${esc(c[0])}</b><p>${c[1]}</p></div>`).join("")}</div>`;
-    if (s.src) h += `<figure class="photo${s.src.tall ? " tall" : ""}${s.src.small ? " mini" : ""}"><button type="button" class="zoom" data-src="${C.img}${s.src.file}" aria-label="Make the picture bigger"><img src="${C.img}${s.src.file}" alt="${esc(s.src.alt)}" loading="eager"></button><figcaption>${s.src.cap} <span class="zhint">Tap the picture to zoom.</span></figcaption></figure>`;
+    if (s.src) h += `<figure class="photo${s.src.tall ? " tall" : ""}${s.src.small ? " mini" : ""}"><button type="button" class="zoom" data-src="${C.img}${s.src.file}" aria-label="Make the picture bigger"><img src="${C.img}${s.src.file}" alt="${esc(s.src.alt)}" loading="eager"></button><figcaption>${s.src.cap} <span class="zhint">Tap the picture to zoom.</span></figcaption>${s.src.plain ? `<p class="plain"><b>In plain words, this page says:</b> ${s.src.plain}</p>` : ""}</figure>`;
     return h;
   }
 
