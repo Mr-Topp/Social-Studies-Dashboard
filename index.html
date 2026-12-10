@@ -653,6 +653,10 @@ function previewFeedback(course) {
 const openUnits = {};
 function homeBody(course, work) {
   let items = studentItems(course);
+  // Catch-ups for ONE student (Fynn, 12-10: "make it so these are the only things on his dashboard"): an activity with
+  // catch: true shows only for a student Fynn set to Review focus / Review ONLY for that unit (CLASS_UNIT_REVIEW). Nobody else sees it.
+  { const mk = new Set(work.markedMissing || []), R = (window.CLASS_UNIT_REVIEW || {})[course] || {};
+    items = items.filter(a => !a.catchup || Object.keys(R).some(u => R[u].includes(a.id) && window.classFocusId && (mk.has(window.classFocusId(u)) || mk.has(window.classFocusOnlyId(u))))); }
   if (!items.length) return `<div class="box"><h2>Nothing posted yet</h2><p class="muted">Your teacher hasn't put any ${esc(COURSES[course])} activities here yet. Check back soon.</p></div>`;
   const { mine, classDone } = work;
   let keys = [...new Set(items.map(unitKey))].sort((a, b) => unitOrder(a) - unitOrder(b));
@@ -943,6 +947,8 @@ else { pill = `<span class="pill p-wait">Coming up</span>`; btn = "Look ahead"; 
     return goalCard + `<section class="status done" aria-label="Today's work"><div class="shead"><h2>Today's work</h2></div><p>Right now, just work on today's work. Your other work shows up here after class.</p>${todayRow0 || `<p class="muted">Nothing online today. Follow along with your teacher.</p>`}</section>`;
   }
   // Review focus (Fynn, 12-02): just the plan, the review and this unit's missing work. Everything else comes back once the review is done.
+  const rvPlan = ((window.CLASS_UNIT_REVIEW_PLAN || {})[course] || {})[FOCUS && FOCUS.unit];   // custom wording (Fynn 12-10 catch-ups)
+  if (focusOn && FOCUS.only && rvPlan) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>${esc(rvPlan)}</p></section>` + status;
   if (focusOn && FOCUS.only) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review. The rest of your page comes back when the review is done.</p></section>` + status;
   if (focusOn) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review first, then your missing ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} work. The rest of your page comes back when the review is done.</p></section>` + status + testLine + retakeLine;
   return goalCard + (testCard ? testCard + status : status + testLine) + retakeLine + `<details class="allwork"${allOpen[course] ? " open" : ""}><summary>📋 All my ${esc(COURSES[course])} work</summary><div class="allinner">${units}</div></details>`;

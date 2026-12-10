@@ -690,11 +690,15 @@ window.CLASS_ASSIGNMENTS = {
   "ush-u3-summative-key": { course: "us-history", unit: 3, day: 5, turnIn: false, std: [], title: "Day 5 · Summative Form A Teacher Key", path: "https://docs.google.com/document/d/175ni3ANwZ6JdCSf1A0sdnrBKxNqNxSrL9gU8z445Eto/edit" },
   "ush-u3-summative-b": { course: "us-history", unit: 3, day: 5, turnIn: false, std: [], title: "Day 5 · Summative (Form B · retake)", path: "https://docs.google.com/document/d/1u0m8wkzWUzuSis0Vncbzy6rS-G3TCL9ARXh_G2Bb_fY/edit" },  // fixed copy 11-21: Go for a 4 lines removed
   "ush-u3-summative-b-key": { course: "us-history", unit: 3, day: 5, turnIn: false, std: [], title: "Day 5 · Summative Form B Teacher Key", path: "https://docs.google.com/document/d/1-RA5eX22Bq66ALc7_pe7hjis_pAty0AZDDRYD93JdVM/edit" },  // key updated 11-21 to match (private doc)
+  // Catch-up for ONE student (Fynn, 12-10: "bare minimum for these standards so we can pass him"). catchup: true = never on anyone's
+  // student page unless Fynn turns on "Review ONLY" for that student (CLASS_UNIT_REVIEW below), and never counted in the 2/3 rule.
+  "ush-u3-catchup": { catchup: true, course: "us-history", unit: 3, day: 5, title: "Day 5 · Cold War Catch-Up", path: "us-history/catchup-cold-war/", std: ["SS.9-12.US.35", "SS.9-12.US.36", "SS.9-12.US.37", "SS.9-12.US.38", "SS.9-12.US.39", "SS.9-12.US.40", "SS.9-12.US.41"] },
   "ush-u4-d1-montgomery-story": { course: "us-history", unit: 4, day: 1, title: "Day 1 · Walk to Freedom: The Montgomery Bus Boycott (Reading)", path: "us-history/u4-d1-montgomery-story/", std: ["SS.9-12.US.42", "SS.9-12.US.43", "SS.9-12.US.44"] },
   // Unlinked 11-16: Fynn chose the March comic reading to replace this game on Day 2 (files kept): "ush-u4-d2-nonviolence": { course: "us-history", unit: 4, day: 2, title: "Day 2 · The Nonviolence Strategy File", path: "us-history/u4-d2-nonviolence/", std: ["SS.9-12.US.42", "SS.9-12.US.43", "SS.9-12.US.44"] },
   "ush-u4-d2-march-comic": { course: "us-history", unit: 4, day: 2, title: "Day 2 · March: Predict, Then See (Comic Reading)", path: "us-history/u4-d2-march-comic/", std: ["SS.9-12.US.42", "SS.9-12.US.43", "SS.9-12.US.44"] },  // March: Book Two pages from Fynn's copy (Fynn, 11-16)
   // Unlinked 11-29: Fynn chose Borrowed Playbook to replace this game on Day 3 (files kept): "ush-u4-d3-who-else": { course: "us-history", unit: 4, day: 3, title: "Day 3 · Build the Exhibit: Who Else Fought?", path: "us-history/u4-d3-who-else/", std: ["SS.9-12.US.42", "SS.9-12.US.44"] },
   "ush-u4-d3-playbook": { course: "us-history", unit: 4, day: 3, title: "Day 3 · Borrowed Playbook: Who Else Fought?", path: "us-history/u4-d3-playbook/", std: ["SS.9-12.US.42", "SS.9-12.US.43", "SS.9-12.US.44", "SS.9-12.US.45"] },  // Fynn 12-08: rebuilt to cover all of Unit 4 (Days 1–3) + Black Power, second-wave feminism, disability rights
+  "ush-u4-catchup": { catchup: true, course: "us-history", unit: 4, day: 4, title: "Day 4 · Civil Rights Catch-Up", path: "us-history/catchup-civil-rights/", std: ["SS.9-12.US.42", "SS.9-12.US.43", "SS.9-12.US.44", "SS.9-12.US.45"] },  // see ush-u3-catchup
   "ush-u4-summative-review": { course: "us-history", unit: 4, day: 4, turnIn: false, std: [], title: "Day 4 · Summative Review (Blooket)", path: "https://dashboard.blooket.com/set/6b038d557f0f6326a0e213eb" },  // Fynn 11-22: 29-question review built from the Form A test, with a few questions from earlier units
   "ush-u4-summative": { course: "us-history", unit: 4, day: 4, turnIn: false, std: [], title: "Day 4 · Summative (Form A)", path: "https://docs.google.com/document/d/1OGjPPA72G9ovCJY9hPwSodtee0regznYRwxZ0a7v0LA/edit" },
   "ush-u4-summative-key": { course: "us-history", unit: 4, day: 4, turnIn: false, std: [], title: "Day 4 · Summative Form A Teacher Key", path: "https://docs.google.com/document/d/1O9f1PWpjABFdAH14SHE1l6uun4Yl7XKYscpEWyWEHmg/edit" },  // new key 11-17 (private doc)
@@ -987,7 +991,12 @@ window.classKeepMId = function (unit) { return "keepm-u" + (+unit); };
 // their page goes back to normal and their other M's in that review's unit are forgiven (gray box, M kept).
 // Saved privately in Teacher Tools as an M mark on the pretend activity "focus-u<unit>" (no names in this public file).
 window.CLASS_UNIT_REVIEW = {
-  "world-history": { 1: ["wh-u1-d12-showdown", "wh-u1-d13-showdown"] }   // Unit Showdown, both halves
+  "world-history": { 1: ["wh-u1-d12-showdown", "wh-u1-d13-showdown"] },   // Unit Showdown, both halves
+  "us-history": { 3: ["ush-u3-catchup", "ush-u4-catchup"] }   // Fynn 12-10: Cold War + Civil Rights catch-ups for one student (use "Review ONLY")
+};
+// Custom "Your plan" line for Review ONLY (otherwise it says "Finish the Unit N review").
+window.CLASS_UNIT_REVIEW_PLAN = {
+  "us-history": { 3: "Finish your Cold War catch-up, then your Civil Rights catch-up. That's all you need to do right now." }
 };
 window.classFocusId = function (unit) { return "focus-u" + (+unit); };
 // Fynn 12-03: "Review ONLY" version — the page shows just the review (no current-unit missing work, no test lines).
@@ -1023,7 +1032,7 @@ window.classUnitCounted = function (course, unit) {
   const out = [], picks = {};
   Object.entries(window.CLASS_ASSIGNMENTS).forEach(([id, a]) => {
     if (a.course !== course || a.part === 1 || +a.unit !== +unit || !a.path || a.turnIn === false || /^https?:/.test(a.path)) return;
-    if (a.alt || a.paper || a.teacherOnly || a.video || /-presentation$|-key$/.test(id) || /\(Slides\)/.test(a.title || "")) return;
+    if (a.alt || a.paper || a.teacherOnly || a.catchup || a.video || /-presentation$|-key$/.test(id) || /\(Slides\)/.test(a.title || "")) return;
     if (/summative/i.test(a.title || "") && !/review/i.test(a.title || "")) return;
     if (a.pick) { if (!picks[a.pick]) out.push(picks[a.pick] = [id]); else picks[a.pick].push(id); }
     else out.push([id]);
