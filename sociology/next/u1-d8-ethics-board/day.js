@@ -4,28 +4,28 @@ window.DAY = {
  "slug": "u1-d8-ethics-board",
  "std": "SS.9-12.Soc.3",
  "pageTitle": "The Ethics Board",
- "title": "Next Sociology · Unit 1 · Day 8 · The Ethics Board (Three Identical Strangers, Part 3)",
- "kicker": "Three Identical Strangers · Part 3",
+ "title": "Next Sociology · Unit 1 · Day 8 · The Ethics Board (Tuskegee, Milgram, Stanford Prison, Little Albert, Henrietta Lacks, Facebook + the triplets)",
+ "kicker": "The Classics · Part 3",
  "icon": "⚖️",
- "hook": "The study is over. Now you're the ethics board. What rules did it break?",
+ "hook": "Some of the most famous studies ever broke the rules. Today you're the ethics board.",
  "open": [
   10,
   20
  ],
  "roundsName": "Rules vs. Your Life",
- "showTag": "🎬 The triplet study",
- "showShort": "Triplet study",
- "watchLine": "Watch the rest of <b>Three Identical Strangers</b> with the class.",
- "missed": "Ask your teacher which part of <b>Three Identical Strangers</b> (Netflix) you missed. Watch it with your teacher's help, then come back here.",
- "hotQ": "Should the study's records be opened now, instead of waiting until 2066?",
+ "showTag": "📚 Classic study",
+ "showShort": "Classic",
+ "watchLine": "Watch today's clip of <b>Three Identical Strangers</b> with the class.",
+ "missed": "Ask your teacher for today's clip of <b>Three Identical Strangers</b> (Netflix). Watch it with your teacher's help, then come back here.",
+ "hotQ": "Is it ever OK to lie to people in a study, if you tell them the truth after?",
  "sides": {
-  "open": {
-   "t": "Open them now",
-   "d": "The brothers deserve to know."
+  "yes": {
+   "t": "Yes, sometimes",
+   "d": "Some studies only work if people don't know."
   },
-  "sealed": {
-   "t": "Keep them sealed until 2066",
-   "d": "Other people in the study want privacy."
+  "no": {
+   "t": "No, never",
+   "d": "People deserve the truth before they agree."
   }
  },
  "vocab": {
@@ -59,15 +59,15 @@ window.DAY = {
  },
  "rounds": [
   {
-   "id": "routine",
+   "id": "tuskegee",
    "theme": "🗣️ Telling the truth",
-   "icon": "📋",
+   "icon": "🩺",
    "k": "broke",
-   "cap": "The parents were told it was a routine study of adopted children. Nobody told them the boys were triplets.",
+   "cap": "From 1932 to 1972, government doctors in Alabama studied 600 Black men. The men were told they were being treated for \"bad blood.\" They were never told they had syphilis, and they were never offered the cure.",
    "clue": [
-    "Nobody told them",
-    "The parents",
-    "a routine study of adopted children"
+    "never told they had syphilis",
+    "From 1932 to 1972",
+    "600 Black men"
    ],
    "life": {
     "icon": "📝",
@@ -76,42 +76,20 @@ window.DAY = {
     "clue": [
      "asks if you want to take part",
      "the teacher",
-     "survey"
+     "a class survey"
     ]
    }
   },
   {
-   "id": "sealed",
-   "theme": "🔒 Private records",
-   "icon": "🔒",
+   "id": "milgram",
+   "theme": "⚡ Feeling awful",
+   "icon": "⚡",
    "k": "broke",
-   "cap": "The study's records are sealed at Yale until 2066, so the brothers can't see most of their own files.",
+   "cap": "In 1961, Stanley Milgram told volunteers to shock a man in the next room. The shocks were fake, but the volunteers believed they were real, and many shook and sweated.",
    "clue": [
-    "can't see most of their own files",
-    "The study's records are sealed at Yale",
-    "2066"
-   ],
-   "life": {
-    "icon": "🙈",
-    "t": "A school survey about dating keeps your name off your answers.",
-    "k": "ok",
-    "clue": [
-     "keeps your name off",
-     "about dating",
-     "your answers"
-    ]
-   }
-  },
-  {
-   "id": "labrats",
-   "theme": "💔 Getting hurt",
-   "icon": "🐀",
-   "k": "broke",
-   "cap": "After they found out about the study, the brothers said they felt like lab rats.",
-   "clue": [
-    "felt like lab rats",
-    "the study",
-    "the brothers"
+    "believed they were real, and many shook and sweated",
+    "In 1961",
+    "the next room"
    ],
    "life": {
     "icon": "🛑",
@@ -125,15 +103,15 @@ window.DAY = {
    }
   },
   {
-   "id": "split",
-   "theme": "👶 Splitting families",
-   "icon": "👶",
+   "id": "spe",
+   "theme": "🔒 Locked in",
+   "icon": "🔒",
    "k": "broke",
-   "cap": "The babies were placed with three families who were never told why.",
+   "cap": "In 1971, college students played guards and prisoners in a fake prison at Stanford. The guards got cruel, and it was stopped after 6 of the 14 planned days.",
    "clue": [
-    "were never told why",
-    "The babies were placed",
-    "three families"
+    "The guards got cruel",
+    "In 1971",
+    "14 planned days"
    ],
    "life": {
     "icon": "📹",
@@ -142,20 +120,20 @@ window.DAY = {
     "clue": [
      "secretly records players",
      "A coach",
-     "in the locker room to study"
+     "how they talk"
     ]
    }
   },
   {
-   "id": "others",
-   "theme": "👥 Not knowing",
-   "icon": "👥",
+   "id": "albert",
+   "theme": "👶 Scaring a baby",
+   "icon": "🐀",
    "k": "broke",
-   "cap": "The study may have included 5 to 21 sets of twins and triplets, and they didn't know they were in it.",
+   "cap": "In 1920, researchers made a loud bang every time a baby touched a white rat, until he feared furry things. They never helped him get over the fear.",
    "clue": [
-    "didn't know they were in it",
-    "may have included 5 to 21 sets",
-    "twins and triplets"
+    "They never helped him get over the fear",
+    "In 1920",
+    "a white rat"
    ],
    "life": {
     "icon": "✍️",
@@ -164,24 +142,46 @@ window.DAY = {
     "clue": [
      "asks parents to sign a form",
      "Your school",
-     "before students join a research study"
+     "a research study"
     ]
    }
   },
   {
-   "id": "film",
-   "theme": "🎥 Telling their story",
-   "icon": "🎥",
-   "k": "ok",
-   "cap": "Years later, the brothers agreed to tell their story on camera for the documentary.",
+   "id": "lacks",
+   "theme": "🧬 Taking without asking",
+   "icon": "🧬",
+   "k": "broke",
+   "cap": "In 1951, doctors took Henrietta Lacks's cancer cells without asking her. Her cells helped make the polio vaccine, but her family didn't find out for over 20 years.",
    "clue": [
-    "agreed to tell their story",
-    "Years later",
-    "on camera for the documentary"
+    "without asking her",
+    "In 1951",
+    "the polio vaccine"
    ],
    "life": {
-    "icon": "📱",
-    "t": "A YouTuber with a big channel films strangers at the mall and posts it without asking them.",
+    "icon": "🙈",
+    "t": "A school survey about dating keeps your name off your answers.",
+    "k": "ok",
+    "clue": [
+     "keeps your name off",
+     "about dating",
+     "your answers"
+    ]
+   }
+  },
+  {
+   "id": "facebook",
+   "theme": "📱 Your feed",
+   "icon": "📱",
+   "k": "broke",
+   "cap": "In 2012, Facebook changed what 689,003 people saw in their feeds for a week to see if it changed their moods. The users weren't told.",
+   "clue": [
+    "The users weren't told",
+    "In 2012",
+    "689,003 people"
+   ],
+   "life": {
+    "icon": "📸",
+    "t": "A YouTuber films strangers at the mall and posts it without asking them.",
     "k": "broke",
     "clue": [
      "posts it without asking them",
@@ -189,36 +189,80 @@ window.DAY = {
      "at the mall"
     ]
    }
+  },
+  {
+   "id": "irb",
+   "theme": "✅ New rules",
+   "icon": "✅",
+   "k": "ok",
+   "cap": "After Tuskegee, a 1974 law made many studies get approved by an ethics board first, and people must agree after hearing the truth.",
+   "clue": [
+    "people must agree after hearing the truth",
+    "After Tuskegee",
+    "a 1974 law"
+   ],
+   "life": {
+    "icon": "🔐",
+    "t": "A health app sells your step count and location to other companies without telling you.",
+    "k": "broke",
+    "clue": [
+     "without telling you",
+     "A health app",
+     "your step count"
+    ]
+   }
+  },
+  {
+   "id": "sealed",
+   "theme": "🔒 Private records",
+   "icon": "📁",
+   "k": "broke",
+   "cap": "The triplets: the study's records are sealed at Yale until 2066, so the brothers can't see most of their own files.",
+   "clue": [
+    "can't see most of their own files",
+    "The triplets",
+    "until 2066"
+   ],
+   "life": {
+    "icon": "🗣️",
+    "t": "Before an interview for a class project, you tell your grandma what it's for and she says yes.",
+    "k": "ok",
+    "clue": [
+     "tell your grandma what it's for and she says yes",
+     "a class project",
+     "an interview"
+    ]
+   }
   }
  ],
  "write": {
-  "prompt": "You're the ethics board. Which rule did the triplet study break the worst? Why?",
-  "choiceQ": "The worst rule they broke:",
+  "prompt": "You're the ethics board. Pick the study that broke the rules the worst. Which rule did it break, and why?",
+  "choiceQ": "The rule it broke:",
   "choices": {
    "consent": {
     "t": "Informed consent",
-    "starter": "The worst rule they broke was informed consent because ___."
+    "starter": "The worst was ___. It broke informed consent because ___."
    },
    "harm": {
     "t": "Do no harm",
-    "starter": "The worst rule they broke was do no harm because ___."
+    "starter": "The worst was ___. It broke do no harm because ___."
    },
    "privacy": {
     "t": "Confidentiality",
-    "starter": "The worst rule they broke was confidentiality because ___."
+    "starter": "The worst was ___. It broke confidentiality because ___."
    }
   },
   "examples": [
    {
     "h": "Examples (other cases)",
     "items": [
-     "The worst rule the app broke was confidentiality because it shared people's messages without asking.",
-     "The worst rule the coach broke was informed consent because the players never agreed to be recorded."
+     "The worst was the health app. It broke confidentiality because it sold people's location without telling them.",
+     "The worst was the coach. It broke informed consent because the players never agreed to be recorded."
     ]
    }
   ],
   "minWords": 12,
-  "shortMsg": "Finish the starter. Name the rule, then say why.",
+  "shortMsg": "Finish the starter. Name the study and the rule, then say why.",
   "need": [
    {
     "word": "because",

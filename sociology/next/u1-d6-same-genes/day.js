@@ -3,29 +3,29 @@ window.DAY = {
  "day": 6,
  "slug": "u1-d6-same-genes",
  "std": "SS.9-12.Soc.1",
- "pageTitle": "Same Genes, Different Homes",
- "title": "Next Sociology · Unit 1 · Day 6 · Same Genes, Different Homes (Three Identical Strangers, Part 1)",
- "kicker": "Three Identical Strangers · Part 1",
- "icon": "👥👥👥",
- "hook": "Three brothers. Same face. Same DNA. Three different families. What makes them who they are?",
+ "pageTitle": "The Classic Experiments",
+ "title": "Next Sociology · Unit 1 · Day 6 · The Classic Experiments (Hawthorne, Asch, Bobo Doll, Brown Eyes/Blue Eyes + the triplets)",
+ "kicker": "The Classics · Part 1",
+ "icon": "🧪",
+ "hook": "Famous experiments changed one thing to see what would happen. Can you spot what they changed, and what they counted?",
  "open": [
   10,
   20
  ],
- "roundsName": "Triplets vs. Your Life",
- "showTag": "🎬 About the triplets",
- "showShort": "Triplets",
- "watchLine": "Watch <b>Three Identical Strangers</b> (Part 1) with the class.",
- "missed": "Ask your teacher which part of <b>Three Identical Strangers</b> (Netflix) you missed. Watch it with your teacher's help, then come back here.",
- "hotQ": "The triplets act weirdly alike. Is that because of their genes, or how they were raised?",
+ "roundsName": "Classics vs. Your Life",
+ "showTag": "📚 Classic study",
+ "showShort": "Classic",
+ "watchLine": "Watch today's clip of <b>Three Identical Strangers</b> with the class.",
+ "missed": "Ask your teacher for today's clip of <b>Three Identical Strangers</b> (Netflix). Watch it with your teacher's help, then come back here.",
+ "hotQ": "If everyone in class said the same wrong answer out loud, would you go along with them?",
  "sides": {
-  "nature": {
-   "t": "It's their genes (nature)",
-   "d": "They were born that way."
+  "yes": {
+   "t": "Yes, I'd go along",
+   "d": "Nobody wants to be the odd one out."
   },
-  "nurture": {
-   "t": "It's how they were raised (nurture)",
-   "d": "Their families shaped them."
+  "no": {
+   "t": "No, I'd say the right answer",
+   "d": "Wrong is wrong, even if everyone says it."
   }
  },
  "vocab": {
@@ -58,16 +58,112 @@ window.DAY = {
  },
  "rounds": [
   {
+   "id": "hawthorne",
+   "theme": "🏭 Factory work",
+   "icon": "🏭",
+   "k": "iv",
+   "cap": "Hawthorne Works, near Chicago, 1924: if the lights in the factory are brighter, then workers will build more parts.",
+   "who": "Look at: \"the lights in the factory are brighter\"",
+   "clue": [
+    "workers will build more parts",
+    "Hawthorne Works",
+    "near Chicago"
+   ],
+   "life": {
+    "icon": "🧾",
+    "t": "If a fast-food shift has more workers, then customers will wait less at lunchtime.",
+    "who": "Look at: \"customers will wait less\"",
+    "k": "dv",
+    "clue": [
+     "has more workers",
+     "a fast-food shift",
+     "at lunchtime"
+    ]
+   }
+  },
+  {
+   "id": "asch",
+   "theme": "👥 Going along",
+   "icon": "📏",
+   "k": "dv",
+   "cap": "Solomon Asch, 1951: if every actor in the room says the same wrong answer, then college students will give more wrong answers about which lines match.",
+   "who": "Look at: \"give more wrong answers\"",
+   "clue": [
+    "every actor in the room says the same wrong answer",
+    "college students",
+    "which lines match"
+   ],
+   "life": {
+    "icon": "🎧",
+    "t": "If all your friends say a new song is fire, then you will rate that song higher.",
+    "who": "Look at: \"all your friends say a new song is fire\"",
+    "k": "iv",
+    "clue": [
+     "rate that song higher",
+     "your friends",
+     "a new song"
+    ]
+   }
+  },
+  {
+   "id": "bobo",
+   "theme": "👀 Copying what you see",
+   "icon": "🤡",
+   "k": "iv",
+   "cap": "Albert Bandura, 1961: if preschool kids watch an adult hit a blow-up clown doll, then they will hit the doll more when they play.",
+   "who": "Look at: \"watch an adult hit a blow-up clown doll\"",
+   "clue": [
+    "hit the doll more when they play",
+    "preschool kids",
+    "Albert Bandura"
+   ],
+   "life": {
+    "icon": "🎮",
+    "t": "If teens play video games before bed, then they will fall asleep later on school nights.",
+    "who": "Look at: \"fall asleep later\"",
+    "k": "dv",
+    "clue": [
+     "play video games before bed",
+     "teens",
+     "on school nights"
+    ]
+   }
+  },
+  {
+   "id": "elliott",
+   "theme": "🏷️ Labels",
+   "icon": "👁️",
+   "k": "dv",
+   "cap": "Jane Elliott, Riceville, Iowa, 1968: if third graders are told their eye color makes them the bottom group, then they will do worse on their schoolwork that day.",
+   "who": "Look at: \"do worse on their schoolwork\"",
+   "clue": [
+    "told their eye color makes them the bottom group",
+    "third graders",
+    "Riceville, Iowa"
+   ],
+   "life": {
+    "icon": "🏀",
+    "t": "If a coach calls one player the weak link, then that player will try less at practice.",
+    "who": "Look at: \"calls one player the weak link\"",
+    "k": "iv",
+    "clue": [
+     "try less at practice",
+     "a coach",
+     "that player"
+    ]
+   }
+  },
+  {
    "id": "apart",
    "theme": "🏠 Growing up apart",
    "icon": "👥",
    "k": "iv",
-   "cap": "If identical brothers grow up in different families, then they will still act alike as teens.",
+   "cap": "The triplets: if identical brothers grow up in different families, then they will still act alike as teens.",
    "who": "Look at: \"grow up in different families\"",
    "clue": [
-    "act alike",
+    "still act alike as teens",
     "identical brothers",
-    "as teens"
+    "The triplets"
    ],
    "life": {
     "icon": "😴",
@@ -86,12 +182,12 @@ window.DAY = {
    "theme": "💵 Money at home",
    "icon": "💵",
    "k": "dv",
-   "cap": "If one triplet is raised in a richer family, then he will get better grades all through high school.",
+   "cap": "The triplets: if one brother is raised in a richer family, then he will get better grades in high school.",
    "who": "Look at: \"get better grades\"",
    "clue": [
-    "a richer family",
-    "one triplet",
-    "all through high school"
+    "raised in a richer family",
+    "one brother",
+    "in high school"
    ],
    "life": {
     "icon": "🍔",
@@ -104,106 +200,10 @@ window.DAY = {
      "by the end of the year"
     ]
    }
-  },
-  {
-   "id": "strict",
-   "theme": "👨 Strict parents",
-   "icon": "👨‍👦",
-   "k": "iv",
-   "cap": "If a boy has a strict father, then he will have more trouble during his teenage years.",
-   "who": "Look at: \"has a strict father\"",
-   "clue": [
-    "have more trouble",
-    "a boy",
-    "during his teenage years"
-   ],
-   "life": {
-    "icon": "📱",
-    "t": "If kids at your school use their phones in class, then they will remember less of the lesson by Friday.",
-    "who": "Look at: \"remember less of the lesson\"",
-    "k": "dv",
-    "clue": [
-     "use their phones",
-     "kids at your school",
-     "by Friday"
-    ]
-   }
-  },
-  {
-   "id": "fame",
-   "theme": "📺 Getting famous",
-   "icon": "📺",
-   "k": "dv",
-   "cap": "If the triplets go on TV talk shows, then strangers will recognize them walking down the street.",
-   "who": "Look at: \"strangers will recognize them\"",
-   "clue": [
-    "go on TV talk shows",
-    "the triplets",
-    "walking down the street"
-   ],
-   "life": {
-    "icon": "🏀",
-    "t": "If players on a team practice every day, then they will win more games this season.",
-    "who": "Look at: \"practice every day\"",
-    "k": "iv",
-    "clue": [
-     "win more games",
-     "players",
-     "this season"
-    ]
-   }
-  },
-  {
-   "id": "habits",
-   "theme": "🔁 Same habits",
-   "icon": "🧬",
-   "k": "iv",
-   "cap": "If brothers share the same genes, then they will pick the same habits, like the same brand of cigarettes.",
-   "who": "Look at: \"share the same genes\"",
-   "clue": [
-    "they will pick the same habits",
-    "brothers",
-    "cigarettes"
-   ],
-   "life": {
-    "icon": "🎮",
-    "t": "If teens play video games before bed, then they will fall asleep later on school nights.",
-    "who": "Look at: \"fall asleep later\"",
-    "k": "dv",
-    "clue": [
-     "video games",
-     "teens",
-     "on school nights"
-    ]
-   }
-  },
-  {
-   "id": "work",
-   "theme": "🍽️ Working together",
-   "icon": "🍽️",
-   "k": "iv",
-   "cap": "If the triplets work together at their restaurant, then they will argue more after a few years.",
-   "who": "Look at: \"work together at their restaurant\"",
-   "clue": [
-    "argue more",
-    "the triplets",
-    "after a few years"
-   ],
-   "life": {
-    "icon": "🧾",
-    "t": "If a fast-food shift has more workers, then customers will wait less at lunchtime.",
-    "who": "Look at: \"customers will wait less\"",
-    "k": "dv",
-    "clue": [
-     "has more workers",
-     "a fast-food shift",
-     "at lunchtime"
-    ]
-   }
   }
  ],
  "write": {
-  "prompt": "Write your own hypothesis about the triplets or your own life. Then name your IV and DV.",
+  "prompt": "Write your own hypothesis, about one of today's studies or your own life. Then name your IV and DV.",
   "starter": "If ___, then ___. My IV is ___ and my DV is ___.",
   "examples": [
    {

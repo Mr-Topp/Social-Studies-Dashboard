@@ -3,36 +3,37 @@ window.DAY = {
  "day": 7,
  "slug": "u1-d7-secret-study",
  "std": "SS.9-12.Soc.3",
- "pageTitle": "The Secret Study",
- "title": "Next Sociology · Unit 1 · Day 7 · The Secret Study (Three Identical Strangers, Part 2)",
- "kicker": "Three Identical Strangers · Part 2",
+ "pageTitle": "How Do We Know?",
+ "title": "Next Sociology · Unit 1 · Day 7 · How Do We Know? (Literary Digest, Du Bois, Rosenhan, the smoke room + the triplets)",
+ "kicker": "The Classics · Part 2",
  "icon": "🔬",
- "hook": "Someone was watching the triplets their whole childhood. Who, and how?",
+ "hook": "A magazine asked over 2 million people who would win the election, and still got it wrong. How?",
  "open": [
   10,
   20
  ],
  "roundsName": "Methods vs. Your Life",
- "showTag": "🎬 The triplet study",
- "showShort": "Triplet study",
- "watchLine": "Watch <b>Three Identical Strangers</b> (Part 2) with the class.",
- "missed": "Ask your teacher which part of <b>Three Identical Strangers</b> (Netflix) you missed. Watch it with your teacher's help, then come back here.",
- "hotQ": "Was secretly watching kids a good way to study them?",
+ "showTag": "📚 Classic study",
+ "showShort": "Classic",
+ "watchLine": "Watch today's clip of <b>Three Identical Strangers</b> with the class.",
+ "missed": "Ask your teacher for today's clip of <b>Three Identical Strangers</b> (Netflix). Watch it with your teacher's help, then come back here.",
+ "hotQ": "Which poll would you trust more: 2 million people who mailed back a postcard, or 50,000 people picked to match the whole country?",
  "sides": {
-  "yes": {
-   "t": "Yes, it was good science",
-   "d": "They learned a lot by watching."
+  "big": {
+   "t": "The 2 million",
+   "d": "More people means a better answer."
   },
-  "no": {
-   "t": "No, it was wrong",
-   "d": "Kids shouldn't be studied in secret."
+  "picked": {
+   "t": "The 50,000",
+   "d": "Who you ask matters more than how many."
   }
  },
  "vocab": {
   "survey": "<b>Survey</b> = asking lots of people the same questions. <b>Interview</b> = asking one person questions face to face.",
   "exp": "<b>Experiment</b> = changing one thing on purpose to see what it causes.",
   "obs": "<b>Observation</b> = watching people and writing down what they do.",
-  "content": "<b>Content analysis</b> = studying things people made, like videos, posts, or records."
+  "content": "<b>Content analysis</b> = studying things people made, like videos, posts, or records.",
+  "sample": "<b>Sample</b> = the group of people a study picks to stand for everyone."
  },
  "wordHelp": [
   "survey",
@@ -71,37 +72,15 @@ window.DAY = {
  },
  "rounds": [
   {
-   "id": "homevisit",
-   "theme": "👀 Watching",
-   "icon": "🎥",
-   "k": "obs",
-   "cap": "Researchers came to each boy's home and filmed him while he played.",
-   "clue": [
-    "filmed him",
-    "Researchers",
-    "each boy's home"
-   ],
-   "life": {
-    "icon": "🛒",
-    "t": "A student sits in the Hy-Vee parking lot for an hour and writes down how many people return their carts.",
-    "k": "obs",
-    "clue": [
-     "writes down how many",
-     "A student",
-     "in the Hy-Vee parking lot"
-    ]
-   }
-  },
-  {
-   "id": "interviews",
-   "theme": "🎤 Asking questions",
-   "icon": "🎤",
+   "id": "digest",
+   "theme": "📮 Asking millions",
+   "icon": "📮",
    "k": "survey",
-   "cap": "Researchers interviewed the boys and their parents again and again as the boys grew up.",
+   "cap": "In 1936, the Literary Digest magazine mailed 10 million postcards asking people who they would vote for. About 2.4 million came back.",
    "clue": [
-    "interviewed",
-    "Researchers",
-    "as the boys grew up"
+    "asking people who they would vote for",
+    "In 1936",
+    "About 2.4 million came back"
    ],
    "life": {
     "icon": "📧",
@@ -110,29 +89,95 @@ window.DAY = {
     "clue": [
      "the same 10 questions",
      "Your school",
-     "every student"
+     "how much they sleep"
     ]
    }
   },
   {
-   "id": "placed",
-   "theme": "🔀 Changing one thing",
-   "icon": "👶",
-   "k": "exp",
-   "cap": "Researchers placed each baby in a different kind of family on purpose: working class, middle class, and upper class.",
+   "id": "dubois",
+   "theme": "🚪 Door to door",
+   "icon": "🚪",
+   "k": "survey",
+   "cap": "In 1896 and 1897, W.E.B. Du Bois went door to door in Philadelphia and asked thousands of Black families about their jobs and homes.",
    "clue": [
-    "a different kind of family on purpose",
-    "each baby",
-    "working class"
+    "asked thousands of Black families",
+    "In 1896 and 1897",
+    "in Philadelphia"
+   ],
+   "life": {
+    "icon": "🎤",
+    "t": "A reporter asks five Casey's workers, one at a time, how they feel about the night shift.",
+    "k": "survey",
+    "clue": [
+     "asks five Casey's workers, one at a time",
+     "A reporter",
+     "the night shift"
+    ]
+   }
+  },
+  {
+   "id": "rosenhan",
+   "theme": "🕵️ Going undercover",
+   "icon": "🏥",
+   "k": "obs",
+   "cap": "In 1973, David Rosenhan said he and 7 other healthy people got into mental hospitals and secretly took notes on how the staff treated them.",
+   "clue": [
+    "secretly took notes on how the staff treated them",
+    "In 1973",
+    "7 other healthy people"
+   ],
+   "life": {
+    "icon": "🛒",
+    "t": "A student sits in the Hy-Vee parking lot for an hour and writes down how many people return their carts.",
+    "k": "obs",
+    "clue": [
+     "writes down how many people return their carts",
+     "A student",
+     "for an hour"
+    ]
+   }
+  },
+  {
+   "id": "smoke",
+   "theme": "💨 Changing one thing",
+   "icon": "💨",
+   "k": "exp",
+   "cap": "In 1968, researchers filled a room with smoke. Some students sat alone, and some sat with two actors who ignored it. Then they compared who reported the smoke.",
+   "clue": [
+    "Some students sat alone, and some sat with two actors",
+    "In 1968",
+    "filled a room with smoke"
    ],
    "life": {
     "icon": "📵",
     "t": "A teacher takes phones away from one class for a month but not the other, then compares their grades.",
     "k": "exp",
     "clue": [
-     "takes phones away",
+     "takes phones away from one class",
      "A teacher",
-     "compares their grades"
+     "for a month"
+    ]
+   }
+  },
+  {
+   "id": "homevisit",
+   "theme": "👀 Watching",
+   "icon": "🎥",
+   "k": "obs",
+   "cap": "The triplets: researchers came to each boy's home and filmed him while he played.",
+   "clue": [
+    "filmed him while he played",
+    "The triplets",
+    "each boy's home"
+   ],
+   "life": {
+    "icon": "🍽️",
+    "t": "A student stands in the lunchroom and writes down where each group sits.",
+    "k": "obs",
+    "clue": [
+     "writes down where each group sits",
+     "A student",
+     "in the lunchroom"
     ]
    }
   },
@@ -141,10 +186,10 @@ window.DAY = {
    "theme": "📁 Old records",
    "icon": "📁",
    "k": "content",
-   "cap": "Someday, researchers could study the films and notes the study left behind. They are sealed at Yale until 2066.",
+   "cap": "The triplets: someday, researchers could study the films and notes the study left behind. They are sealed at Yale until 2066.",
    "clue": [
-    "study the films",
-    "Someday",
+    "study the films and notes",
+    "The triplets",
     "until 2066"
    ],
    "life": {
@@ -154,49 +199,27 @@ window.DAY = {
     "clue": [
      "counts how many TikToks",
      "A student",
-     "this week"
+     "a new energy drink"
     ]
    }
   },
   {
-   "id": "family",
-   "theme": "👀 Watching families",
-   "icon": "🏡",
-   "k": "obs",
-   "cap": "On home visits, researchers watched how each boy acted with his family and took notes.",
-   "clue": [
-    "watched how each boy acted",
-    "On home visits, researchers",
-    "with his family"
-   ],
-   "life": {
-    "icon": "🍽️",
-    "t": "A student stands in the lunchroom and writes down where each group sits.",
-    "k": "obs",
-    "clue": [
-     "writes down where",
-     "A student",
-     "stands in the lunchroom"
-    ]
-   }
-  },
-  {
-   "id": "news",
-   "theme": "📰 Old news stories",
+   "id": "genovese",
+   "theme": "📰 Old news",
    "icon": "📰",
    "k": "content",
-   "cap": "In 1980, newspapers and TV shows covered the triplets. A sociologist could study those old stories.",
+   "cap": "In 1964, a newspaper said 38 people saw a murder in New York and did nothing. Years later, researchers studied the old court records and found that story was wrong.",
    "clue": [
-    "study those old stories",
-    "In 1980",
-    "newspapers and TV shows covered the triplets"
+    "studied the old court records",
+    "In 1964",
+    "38 people saw a murder"
    ],
    "life": {
     "icon": "📚",
     "t": "A student reads 50 years of old yearbooks to see how school clubs changed.",
     "k": "content",
     "clue": [
-     "old yearbooks",
+     "reads 50 years of old yearbooks",
      "A student",
      "how school clubs changed"
     ]
@@ -204,28 +227,28 @@ window.DAY = {
   }
  ],
  "write": {
-  "prompt": "Pick ONE method the researchers used on the triplets. Give one strength and one weakness.",
+  "prompt": "Pick ONE method from today's classic studies. Give one strength and one weakness.",
   "choiceQ": "Your method:",
   "choices": {
+   "survey": {
+    "t": "Survey (Literary Digest, Du Bois)",
+    "starter": "One strength of a survey is ___. One weakness is ___."
+   },
    "obs": {
-    "t": "Observation",
+    "t": "Observation (Rosenhan, the triplets)",
     "starter": "One strength of observation is ___. One weakness is ___."
    },
-   "survey": {
-    "t": "Interviews",
-    "starter": "One strength of interviews is ___. One weakness is ___."
-   },
    "exp": {
-    "t": "Experiment",
+    "t": "Experiment (the smoke room)",
     "starter": "One strength of an experiment is ___. One weakness is ___."
    }
   },
   "examples": [
    {
-    "h": "Examples (other studies)",
+    "h": "Examples (other methods)",
     "items": [
-     "One strength of a survey is you can ask lots of people fast. One weakness is people might lie.",
-     "One strength of content analysis is the posts are already there to study. One weakness is you can't ask anyone why they posted it."
+     "One strength of content analysis is the posts are already there to study. One weakness is you can't ask anyone why they posted it.",
+     "One strength of an interview is you hear the whole story. One weakness is it takes a long time, so you can't talk to many people."
     ]
    }
   ],
