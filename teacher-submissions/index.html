@@ -331,6 +331,7 @@ button.colmenu:hover{background:#e7e0d1}
     <button class="light" id="masteryView" aria-pressed="false">Standards</button>
     <button class="light" id="listView" aria-pressed="false">Answers</button>
     <button class="light" id="csvBtn" disabled>⬇ CSV</button>
+    <button class="light" id="caseBtn" hidden title="One page per student with their own Day 1-8 answers, for the unit project">🖨 Case files</button>
     <button id="paperBtn" hidden>＋ Paper grades</button>
     <span class="savechip" id="saveChip" role="status" aria-live="polite"></span>
   </div>
@@ -1676,6 +1677,7 @@ function render() {
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : "all";
   const shown = visible();
   $("csvBtn").disabled = view === "mastery" ? !list.length : !shown.length;
+  $("caseBtn").hidden = tab !== "sociology-next";
   if (!list.length && !rosterOf(tab).length) { $("out").innerHTML = `<div class="empty">${rows.length ? "No turn-ins for " + COURSES[tab] + " yet." : "Enter your code above to see grades."}</div>`; return; }
   view === "grid" ? renderGrid(list) : view === "mastery" ? renderMastery(list) : renderList(shown);
 
@@ -1998,6 +2000,42 @@ function renderGrid(list) {
   wireGridExtras(list);
 }
 
+// ================= Case files (Fynn, 12-11) =================
+// The Unit 1 project builds on each kid's own Day 1-8 work: one printed page per student with the side they picked and
+// their "Your call" writing for every day (best try). Printed from the teacher view only; nothing is saved anywhere.
+function printCaseFiles() {
+  const unit = 1, course = tab;
+  const ids = sortIds(Object.keys(REG).filter(id => REG[id].course === course && +REG[id].unit === unit && REG[id].turnIn !== false && !REG[id].video && /^socnext-u1-d[1-8]-/.test(id)));
+  const list = tabRows(course).filter(r => ids.includes(r.assignmentId) && r.kind !== "mark");
+  const names = [...new Set(rosterOf(course).concat(list.map(r => r.studentName)))].filter(n => n && !isTestStudent(n)).sort((a, b) => a.localeCompare(b));
+  if (!names.length) { alertChip("No Unit 1 turn-ins or class list yet."); return; }
+  const dayOf = id => +((id.match(/-d(\d+)-/) || [])[1] || 0);
+  const pages = names.map(n => {
+    const blocks = ids.map(id => {
+      const hits = list.filter(r => r.studentName === n && r.assignmentId === id), r = bestTry(hits), a = (r && r.answers) || {};
+      const wKey = Object.keys(a).find(k => /^Writing: /.test(k) && !/What changed your mind/.test(k));
+      const pick = a["Their pick for Your call"] || a["Their pick for Your turn"] || "";
+      const before = a["Side before"] || a["Side before the episode"] || "", after = a["Side after"] || a["Side after the episode"] || "";
+      return `<div class="cf-day"><div class="cf-h">Day ${dayOf(id)} · ${safe((REG[id].title || "").replace(/^Day \d+ · /, ""))}</div>` +
+        (r ? `<div class="cf-row"><b>Your side:</b> ${safe(before)}${after && after !== before ? " → switched to " + safe(after) : ""}</div>` +
+             (wKey ? `<div class="cf-row"><b>You were asked:</b> ${safe(wKey.replace(/^Writing: /, ""))}${pick ? " <i>(you picked " + safe(pick) + ")</i>" : ""}</div><div class="cf-ans">${safe(a[wKey] || "")}</div>` : "")
+           : `<div class="cf-miss">Missed this day. Use the slides and your Classic Card instead.</div>`) + `</div>`;
+    }).join("");
+    return `<section class="cf-page"><div class="cf-top"><b>📂 CASE FILE</b> · ${safe(n)} · Sociology Unit 1<span>Use this for your Remake a Classic project.</span></div>${blocks}</section>`;
+  }).join("");
+  const w = window.open("", "_blank");
+  if (!w) { alertChip("Pop-up blocked. Allow pop-ups for this page, then try again."); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Case files · Sociology Unit 1</title><style>
+    body{font-family:Arial,sans-serif;margin:0;color:#000} .cf-page{page-break-after:always;padding:.35in .45in}
+    .cf-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #000;padding-bottom:4px;margin-bottom:6px;font-size:14pt}
+    .cf-top span{font-size:9pt} .cf-day{border:1.5px solid #000;padding:4px 8px;margin:0 0 5px;break-inside:avoid}
+    .cf-h{font-weight:bold;font-size:10.5pt;background:#000;color:#fff;margin:-4px -8px 3px;padding:2px 8px} .cf-row{font-size:9.5pt;margin:2px 0}
+    .cf-ans{font-size:10.5pt;border-left:3px solid #000;padding-left:6px;margin:2px 0 1px;min-height:14px} .cf-miss{font-size:9.5pt;font-style:italic}
+    @page{size:letter;margin:0}</style></head><body>${pages}<script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+function alertChip(msg) { const c = $("saveChip"); if (c) { c.textContent = msg; setTimeout(() => { if (c.textContent === msg) c.textContent = ""; }, 6000); } }
+
 function showValue(v, depth = 0) {
   if (v === null || v === undefined || v === "") return "<span>—</span>";
   if (typeof v !== "object" || depth > 3) return `<span>${safe(typeof v === "object" ? JSON.stringify(v) : v)}</span>`;
@@ -2079,6 +2117,7 @@ $("listView").onclick = () => { view = "list"; render(); };
 $("masteryView").onclick = () => { view = "mastery"; render(); };
 $("search").oninput = render; $("assignment").onchange = render;
 $("csvBtn").onclick = downloadCsv; $("importBtn").onclick = copyOld;
+$("caseBtn").onclick = printCaseFiles;
 $("paperBtn").onclick = () => { const b = $("paperBox"); if (!b.hidden) { b.hidden = true; return; } b.dataset.tab = tab; openPaperBox(); };
 if (!$("teacherCode").value) { LINKS = cachedVideos(); applyLinks(); }
 render();
