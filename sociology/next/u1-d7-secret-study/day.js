@@ -78,8 +78,8 @@ window.DAY = {
    "k": "survey",
    "cap": "In 1936, the Literary Digest magazine mailed 10 million postcards asking people who they would vote for. About 2.4 million came back.",
    "clue": [
-    "asking people who they would vote for",
-    "In 1936",
+    "asking people",
+    "In 1936, the Literary Digest magazine",
     "About 2.4 million came back"
    ],
    "life": {
@@ -88,8 +88,8 @@ window.DAY = {
     "k": "survey",
     "clue": [
      "the same 10 questions",
-     "Your school",
-     "how much they sleep"
+     "about how much they sleep",
+     "Your school"
     ]
    }
   },
@@ -100,18 +100,18 @@ window.DAY = {
    "k": "survey",
    "cap": "In 1896 and 1897, W.E.B. Du Bois went door to door in Philadelphia and asked thousands of Black families about their jobs and homes.",
    "clue": [
-    "asked thousands of Black families",
+    "asked thousands",
     "In 1896 and 1897",
-    "in Philadelphia"
+    "about their jobs and homes"
    ],
    "life": {
     "icon": "🎤",
     "t": "A reporter asks five Casey's workers, one at a time, how they feel about the night shift.",
     "k": "survey",
     "clue": [
-     "asks five Casey's workers, one at a time",
-     "A reporter",
-     "the night shift"
+     "asks five Casey's workers",
+     "how they feel about the night shift",
+     "A reporter"
     ]
    }
   },
@@ -122,18 +122,18 @@ window.DAY = {
    "k": "obs",
    "cap": "In 1973, David Rosenhan said he and 7 other healthy people got into mental hospitals and secretly took notes on how the staff treated them.",
    "clue": [
-    "secretly took notes on how the staff treated them",
-    "In 1973",
-    "7 other healthy people"
+    "secretly took notes",
+    "he and 7 other healthy people",
+    "In 1973, David Rosenhan said"
    ],
    "life": {
     "icon": "🛒",
     "t": "A student sits in the Hy-Vee parking lot for an hour and writes down how many people return their carts.",
     "k": "obs",
     "clue": [
-     "writes down how many people return their carts",
-     "A student",
-     "for an hour"
+     "writes down how many",
+     "people return their carts",
+     "A student"
     ]
    }
   },
@@ -144,16 +144,16 @@ window.DAY = {
    "k": "exp",
    "cap": "In 1968, researchers filled a room with smoke. Some students sat alone, and some sat with two actors who ignored it. Then they compared who reported the smoke.",
    "clue": [
-    "Some students sat alone, and some sat with two actors",
-    "In 1968",
-    "filled a room with smoke"
+    "sat with two actors",
+    "who reported the smoke",
+    "In 1968"
    ],
    "life": {
     "icon": "📵",
     "t": "A teacher takes phones away from one class for a month but not the other, then compares their grades.",
     "k": "exp",
     "clue": [
-     "takes phones away from one class",
+     "takes phones away",
      "A teacher",
      "for a month"
     ]
@@ -166,8 +166,8 @@ window.DAY = {
    "k": "obs",
    "cap": "The triplets: researchers came to each boy's home and filmed him while he played.",
    "clue": [
-    "filmed him while he played",
-    "The triplets",
+    "filmed him",
+    "The triplets: researchers came",
     "each boy's home"
    ],
    "life": {
@@ -175,9 +175,9 @@ window.DAY = {
     "t": "A student stands in the lunchroom and writes down where each group sits.",
     "k": "obs",
     "clue": [
-     "writes down where each group sits",
+     "writes down where",
      "A student",
-     "in the lunchroom"
+     "each group sits"
     ]
    }
   },
@@ -188,9 +188,9 @@ window.DAY = {
    "k": "content",
    "cap": "The triplets: someday, researchers could study the films and notes the study left behind. They are sealed at Yale until 2066.",
    "clue": [
-    "study the films and notes",
-    "The triplets",
-    "until 2066"
+    "study the films",
+    "sealed at Yale until 2066",
+    "The triplets"
    ],
    "life": {
     "icon": "🎬",
@@ -198,8 +198,8 @@ window.DAY = {
     "k": "content",
     "clue": [
      "counts how many TikToks",
-     "A student",
-     "a new energy drink"
+     "mention a new energy drink",
+     "A student"
     ]
    }
   },
@@ -211,17 +211,17 @@ window.DAY = {
    "cap": "In 1964, a newspaper said 38 people saw a murder in New York and did nothing. Years later, researchers studied the old court records and found that story was wrong.",
    "clue": [
     "studied the old court records",
-    "In 1964",
-    "38 people saw a murder"
+    "38 people saw a murder in New York",
+    "found that story was wrong"
    ],
    "life": {
     "icon": "📚",
     "t": "A student reads 50 years of old yearbooks to see how school clubs changed.",
     "k": "content",
     "clue": [
-     "reads 50 years of old yearbooks",
-     "A student",
-     "how school clubs changed"
+     "old yearbooks",
+     "how school clubs changed",
+     "A student"
     ]
    }
   }

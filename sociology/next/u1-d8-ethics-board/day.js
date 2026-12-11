@@ -66,7 +66,7 @@ window.DAY = {
    "cap": "From 1932 to 1972, government doctors in Alabama studied 600 Black men. The men were told they were being treated for \"bad blood.\" They were never told they had syphilis, and they were never offered the cure.",
    "clue": [
     "never told they had syphilis",
-    "From 1932 to 1972",
+    "government doctors in Alabama",
     "600 Black men"
    ],
    "life": {
@@ -74,9 +74,9 @@ window.DAY = {
     "t": "Before a class survey, the teacher explains what it's for and asks if you want to take part.",
     "k": "ok",
     "clue": [
-     "asks if you want to take part",
-     "the teacher",
-     "a class survey"
+     "asks if you want",
+     "Before a class survey",
+     "the teacher"
     ]
    }
   },
@@ -87,8 +87,8 @@ window.DAY = {
    "k": "broke",
    "cap": "In 1961, Stanley Milgram told volunteers to shock a man in the next room. The shocks were fake, but the volunteers believed they were real, and many shook and sweated.",
    "clue": [
-    "believed they were real, and many shook and sweated",
-    "In 1961",
+    "many shook and sweated",
+    "Stanley Milgram told volunteers",
     "the next room"
    ],
    "life": {
@@ -110,17 +110,17 @@ window.DAY = {
    "cap": "In 1971, college students played guards and prisoners in a fake prison at Stanford. The guards got cruel, and it was stopped after 6 of the 14 planned days.",
    "clue": [
     "The guards got cruel",
-    "In 1971",
-    "14 planned days"
+    "college students played guards",
+    "In 1971"
    ],
    "life": {
     "icon": "📹",
     "t": "A coach secretly records players in the locker room to study how they talk.",
     "k": "broke",
     "clue": [
-     "secretly records players",
-     "A coach",
-     "how they talk"
+     "secretly records",
+     "to study how they talk",
+     "A coach"
     ]
    }
   },
@@ -131,18 +131,18 @@ window.DAY = {
    "k": "broke",
    "cap": "In 1920, researchers made a loud bang every time a baby touched a white rat, until he feared furry things. They never helped him get over the fear.",
    "clue": [
-    "They never helped him get over the fear",
-    "In 1920",
-    "a white rat"
+    "never helped him",
+    "a baby touched a white rat",
+    "In 1920"
    ],
    "life": {
     "icon": "✍️",
     "t": "Your school asks parents to sign a form before students join a research study.",
     "k": "ok",
     "clue": [
-     "asks parents to sign a form",
-     "Your school",
-     "a research study"
+     "sign a form",
+     "before students join a research study",
+     "Your school"
     ]
    }
   },
@@ -154,8 +154,8 @@ window.DAY = {
    "cap": "In 1951, doctors took Henrietta Lacks's cancer cells without asking her. Her cells helped make the polio vaccine, but her family didn't find out for over 20 years.",
    "clue": [
     "without asking her",
-    "In 1951",
-    "the polio vaccine"
+    "helped make the polio vaccine",
+    "In 1951"
    ],
    "life": {
     "icon": "🙈",
@@ -163,7 +163,7 @@ window.DAY = {
     "k": "ok",
     "clue": [
      "keeps your name off",
-     "about dating",
+     "A school survey about dating",
      "your answers"
     ]
    }
@@ -175,18 +175,18 @@ window.DAY = {
    "k": "broke",
    "cap": "In 2012, Facebook changed what 689,003 people saw in their feeds for a week to see if it changed their moods. The users weren't told.",
    "clue": [
-    "The users weren't told",
-    "In 2012",
-    "689,003 people"
+    "weren't told",
+    "In 2012, Facebook",
+    "for a week"
    ],
    "life": {
     "icon": "📸",
     "t": "A YouTuber films strangers at the mall and posts it without asking them.",
     "k": "broke",
     "clue": [
-     "posts it without asking them",
-     "A YouTuber",
-     "at the mall"
+     "without asking them",
+     "films strangers at the mall",
+     "A YouTuber"
     ]
    }
   },
@@ -197,9 +197,9 @@ window.DAY = {
    "k": "ok",
    "cap": "After Tuskegee, a 1974 law made many studies get approved by an ethics board first, and people must agree after hearing the truth.",
    "clue": [
-    "people must agree after hearing the truth",
-    "After Tuskegee",
-    "a 1974 law"
+    "hearing the truth",
+    "After Tuskegee, a 1974 law",
+    "many studies"
    ],
    "life": {
     "icon": "🔐",
@@ -207,8 +207,8 @@ window.DAY = {
     "k": "broke",
     "clue": [
      "without telling you",
-     "A health app",
-     "your step count"
+     "your step count and location",
+     "A health app"
     ]
    }
   },
@@ -220,7 +220,7 @@ window.DAY = {
    "cap": "The triplets: the study's records are sealed at Yale until 2066, so the brothers can't see most of their own files.",
    "clue": [
     "can't see most of their own files",
-    "The triplets",
+    "The triplets: the study's records are",
     "until 2066"
    ],
    "life": {
@@ -228,9 +228,9 @@ window.DAY = {
     "t": "Before an interview for a class project, you tell your grandma what it's for and she says yes.",
     "k": "ok",
     "clue": [
-     "tell your grandma what it's for and she says yes",
-     "a class project",
-     "an interview"
+     "she says yes",
+     "Before an interview for a class project",
+     "your grandma"
     ]
    }
   }

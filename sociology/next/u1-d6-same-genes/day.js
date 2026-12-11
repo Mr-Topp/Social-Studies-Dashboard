@@ -65,9 +65,9 @@ window.DAY = {
    "cap": "Hawthorne Works, near Chicago, 1924: if the lights in the factory are brighter, then workers will build more parts.",
    "who": "Look at: \"the lights in the factory are brighter\"",
    "clue": [
-    "workers will build more parts",
-    "Hawthorne Works",
-    "near Chicago"
+    "build more parts",
+    "Hawthorne Works, near Chicago, 1924",
+    "in the factory"
    ],
    "life": {
     "icon": "🧾",
@@ -89,9 +89,9 @@ window.DAY = {
    "cap": "Solomon Asch, 1951: if every actor in the room says the same wrong answer, then college students will give more wrong answers about which lines match.",
    "who": "Look at: \"give more wrong answers\"",
    "clue": [
-    "every actor in the room says the same wrong answer",
-    "college students",
-    "which lines match"
+    "the same wrong answer",
+    "Solomon Asch, 1951",
+    "about which lines match"
    ],
    "life": {
     "icon": "🎧",
@@ -100,8 +100,8 @@ window.DAY = {
     "k": "iv",
     "clue": [
      "rate that song higher",
-     "your friends",
-     "a new song"
+     "If all your friends say",
+     "a new song is fire"
     ]
    }
   },
@@ -113,9 +113,9 @@ window.DAY = {
    "cap": "Albert Bandura, 1961: if preschool kids watch an adult hit a blow-up clown doll, then they will hit the doll more when they play.",
    "who": "Look at: \"watch an adult hit a blow-up clown doll\"",
    "clue": [
-    "hit the doll more when they play",
-    "preschool kids",
-    "Albert Bandura"
+    "hit the doll more",
+    "Albert Bandura, 1961",
+    "preschool kids"
    ],
    "life": {
     "icon": "🎮",
@@ -123,9 +123,9 @@ window.DAY = {
     "who": "Look at: \"fall asleep later\"",
     "k": "dv",
     "clue": [
-     "play video games before bed",
-     "teens",
-     "on school nights"
+     "play video games",
+     "later on school nights",
+     "teens"
     ]
    }
   },
@@ -137,9 +137,9 @@ window.DAY = {
    "cap": "Jane Elliott, Riceville, Iowa, 1968: if third graders are told their eye color makes them the bottom group, then they will do worse on their schoolwork that day.",
    "who": "Look at: \"do worse on their schoolwork\"",
    "clue": [
-    "told their eye color makes them the bottom group",
-    "third graders",
-    "Riceville, Iowa"
+    "the bottom group",
+    "Jane Elliott, Riceville, Iowa, 1968",
+    "third graders"
    ],
    "life": {
     "icon": "🏀",
@@ -148,7 +148,7 @@ window.DAY = {
     "k": "iv",
     "clue": [
      "try less at practice",
-     "a coach",
+     "If a coach calls one player",
      "that player"
     ]
    }
@@ -161,9 +161,9 @@ window.DAY = {
    "cap": "The triplets: if identical brothers grow up in different families, then they will still act alike as teens.",
    "who": "Look at: \"grow up in different families\"",
    "clue": [
-    "still act alike as teens",
-    "identical brothers",
-    "The triplets"
+    "act alike",
+    "The triplets",
+    "identical brothers"
    ],
    "life": {
     "icon": "😴",
@@ -172,7 +172,7 @@ window.DAY = {
     "k": "dv",
     "clue": [
      "sleep 8 hours",
-     "students",
+     "students at your school",
      "on Mondays"
     ]
    }
@@ -185,8 +185,8 @@ window.DAY = {
    "cap": "The triplets: if one brother is raised in a richer family, then he will get better grades in high school.",
    "who": "Look at: \"get better grades\"",
    "clue": [
-    "raised in a richer family",
-    "one brother",
+    "a richer family",
+    "The triplets: if one brother",
     "in high school"
    ],
    "life": {
