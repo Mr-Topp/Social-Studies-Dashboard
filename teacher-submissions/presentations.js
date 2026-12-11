@@ -113,7 +113,7 @@
 
     // ---- sociology-next (Next Semester Sociology, teacher-only build tab; Fynn, 2026-12-10) ----
     // New deck made for next quarter so Pear Deck can be added (Pear Deck plans are in the speaker notes). No "pub" link yet.
-    // Full unit deck (Days 1-10), built 12-10 night. Replaces the Day-1-only deck 1s0wYCv... (kept in Drive). Pear Deck plans are in the speaker notes.
+    // Full unit deck (Days 1-10), built 12-10 night. Replaced the Day-1-only deck (trashed 12-11, Fynn said yes). Pear Deck plans are in the speaker notes.
     { course: "sociology-next", unit: 1, title: "Foundations: Kid Nation & Three Identical Strangers", url: g("18huiFL7OCr_r0xeRZvsJSD8kMutQJmanrG29kVfN23E"),
       days: [{ day: 1, title: "Bonanza City: Night One", std: "SOC.2", slide: "p2" },
              { day: 2, title: "Pay Day", std: "SOC.2", slide: "p14" },
