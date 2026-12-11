@@ -123,8 +123,8 @@
              { day: 6, title: "Same Genes, Different Homes", std: "SOC.1", slide: "p58" },
              { day: 7, title: "The Secret Study", std: "SOC.3", slide: "p69" },
              { day: 8, title: "The Ethics Board", std: "SOC.3", slide: "p80" },
-             { day: 9, title: "Final Ruling (in person)", std: "SOC.1-4", slide: "p91" },
-             { day: 10, title: "Unit 1 Test", std: "SOC.1-4", slide: "p95" }] },
+             { day: 9, title: "Unit Project: Storyboard Your Season Trailer", std: "SOC.1-4", slide: "p91" },
+             { day: 10, title: "Finish + Trailer Premiere (unit project)", std: "SOC.1-4", slide: "p95" }] },
 
     // ---- government ----
     { course: "government", unit: 1, title: "Foundations", url: g("16kOZNiGGwIK4CfQXlpSoumBXYRtuYIaL1zjc3IiWJus"), pub: "2PACX-1vRD0AQT47rhk_tccJw-EKPnNBUusxbD76uAgohgkFyfzRP_A-MZGsP5YIUWyAcUIcG0DDK0LklGrDL6", summativeSlide: "g1d1s01summ",
