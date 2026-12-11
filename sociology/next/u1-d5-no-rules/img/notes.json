@@ -1,0 +1,41 @@
+{
+  "source": "/home/claude/ep13.mp4 (Kid Nation S1E13 'We've All Decided to Go Mad!', CBS, aired Dec 12, 2007). Times are mm:ss in this file. Stills are cropped from the letterboxed 16:9 picture to 4:3, 640x480.",
+  "moments": [
+    {"id": "m01-board-burning", "t": "03:39", "what": "At dusk on Day 38, a tall wooden board with name planks on it is on fire in the middle of town. Kids with lanterns run toward it.", "quote": null, "who": [], "fits": "The 'change' (independent variable): the job board that assigned everyone's work is destroyed."},
+    {"id": "m02-bucket-brigade", "t": "05:20", "what": "Kids run with buckets and cups to throw water on the fire. A kid in a red hat and red jacket carries a small blue tin cup.", "quote": "Help in any way you can. Even if you have to use a freakin' tin cup.", "who": [], "fits": "Baseline behavior: even before anyone is told the rules are gone, kids work together in an emergency."},
+    {"id": "m03-morning-ashes", "t": "06:41", "what": "Next morning, seen from above: the host stands by two burnt posts and a pile of ash while all the kids gather in a line beside it.", "quote": null, "who": [], "fits": "Confirms the IV: the job board is gone. The host then talks to the kids about it (exact words not confirmed)."},
+    {"id": "m04-free-candy", "t": "08:23", "what": "A kid runs across the dirt street toward the store.", "quote": "Free candy!", "who": [], "fits": "First measured change in behavior (DV) once jobs and rules are gone."},
+    {"id": "m05-store-raid", "t": "08:29", "what": "Inside the store, a boy holds a giant swirl lollipop with candy necklaces on his arm while other kids grab from candy jars.", "quote": null, "who": [], "fits": "DV data point: kids take as much as they want when nobody is in charge of the store."},
+    {"id": "m06-give-them-candy", "t": "08:45", "what": "A girl in a straw hat sits at the store counter with candy and soda bottles. The next shot shows two boys at a candy jar.", "quote": "Give them what they want... and they want candy.", "who": [], "fits": "A kid's explanation for the behavior; good for 'one opinion is not proof'."},
+    {"id": "m07-hauling-goods", "t": "09:25", "what": "A kid hurries down the street carrying a crate full of soda bottles out of the store. Other kids pull wagons.", "quote": null, "who": [], "fits": "More DV evidence: taking store goods, not just eating candy."},
+    {"id": "m08-day39-mess", "t": "11:44", "what": "Day 39 morning: candy is scattered all over the floor in front of an open barn door. Nearby shots show litter in the street and soda bottles and candy among sleeping bags.", "quote": null, "who": [], "fits": "The result of no rules: a measurable mess (could count wrappers or bottles as data)."},
+    {"id": "m09-cleanup", "t": "12:07", "what": "Two boys share a broom inside a building, and other kids gather bottles and stack chairs.", "quote": null, "who": [], "fits": "Behavior changes again: kids clean up even without a job board telling them to."},
+    {"id": "m10-three-stars", "t": "21:28", "what": "Three gold stars sit on a table in front of the whole town. These are the $50,000 stars offered if the town finishes one last group task.", "quote": null, "who": [], "fits": "A second variable (a big reward) is added. This is a confounding variable: if kids work hard now, is it the lack of rules or the prize?"},
+    {"id": "m11-picnic-tables", "t": "25:29", "what": "With the timer at 29:57, a group of kids builds a wooden picnic table together.", "quote": "Come on, guys. One side at a time...", "who": [], "fits": "DV under the new condition: organized teamwork without a job board."},
+    {"id": "m12-trust-dig", "t": "27:07", "what": "Kids dig holes together in a field to bury the town's trash. A voiceover plays over the digging. It comes right after Laurel's interview shot, but the voice is not confirmed as hers.", "quote": "We're on the fortieth day now. And I have enough trust in everyone here... that they can get all the jobs done successfully.", "who": [], "fits": "A prediction (hypothesis) that the town will finish the jobs without being assigned them; students can test it against what happens."}
+  ],
+  "name_cards": [
+    {"file": "name-mike.jpg", "t": "05:48", "card": "Mike ★ 11, Washington"},
+    {"file": "name-anjay.jpg", "t": "07:24", "card": "Anjay ★ 12, Texas"},
+    {"file": "name-michael.jpg", "t": "07:52", "card": "Michael ★ 15, Town Council"},
+    {"file": "name-zach.jpg", "t": "09:44", "card": "Zach ★ 10, Florida"},
+    {"file": "name-guylan.jpg", "t": "11:18", "card": "Guylan ★ (age partly cut off, looks like 11), Massachusetts"},
+    {"file": "name-laurel.jpg", "t": "27:06", "card": "Laurel ★ 12, Massachusetts"},
+    {"file": "name-dk.jpg", "t": "27:56", "card": "DK ★ 14, Town Council"}
+  ],
+  "facts": [
+    {"fact": "Episode is Kid Nation S1E13, 'We've All Decided to Go Mad!', the series finale, aired Dec 12, 2007.", "how": "Title card on screen at 03:03; Wikipedia episode list and pogdesign.co.uk."},
+    {"fact": "The JOB BOARD burns at dusk on Day 38 (03:09-06:05).", "how": "Frames show a tall burning board with name planks and a sign starting 'BO...'. The morning shot (06:38) shows two burnt posts and ash. Wikipedia: 'the job board was found burned and destroyed'. AV Club: the board listing the kids' classes and jobs was burned."},
+    {"fact": "Who burned it: the AV Club recap says the producers did. The show itself does not name anyone in the frames I checked.", "how": "AV Club recap. Not confirmed on screen."},
+    {"fact": "Kids raid the store, taking candy and soda (08:00-09:40).", "how": "Frames, captions 'Free candy!' and 'Give them what they want... and they want candy.', and the AV Club recap ('cleaned out all of the candy')."},
+    {"fact": "Mess on Day 39 morning, then cleanup (11:32-12:30).", "how": "'Day 39' card at 11:32; frames of candy and litter; frames of sweeping and bottle gathering."},
+    {"fact": "At a field meeting (12:36-16:51) the town council picks a $20,000 gold star winner. Zach (10) wins and cries.", "how": "Frames of the host hugging a crying boy who matches Zach's name card; Wikipedia and AV Club."},
+    {"fact": "Final town task (23:08-28:00): the whole town has 60 minutes to cook pasta, build picnic tables, and haul out and bury the trash, for three $50,000 gold stars.", "how": "On-screen timer 60:00/59:59 to 01:58, frames of sauce, dough, tables, digging; Wikipedia."},
+    {"fact": "14:40-20:40 is mostly the bunk argument (caption 'Taylor.' at ~17:21) and was not used.", "how": "Frames; AV Club (Emilie vs. the 'cool girls'). Skimmed only."}
+  ],
+  "not_confirmed": [
+    "The host's exact words at the ashes (06:59-07:45). Rough speech recognition suggests he says the fire was no accident and there are no more jobs, but the wording is unreliable.",
+    "Wikipedia says the host later burned 'the journal' after Mallory suggested it. I did NOT see a journal burning in 03:00-28:00 or in a quick 20-second scan of 28:00-43:31. The fire in this chunk is the job board.",
+    "Who is speaking in the captioned voiceovers (m02, m04, m06, m11, m12)."
+  ]
+}

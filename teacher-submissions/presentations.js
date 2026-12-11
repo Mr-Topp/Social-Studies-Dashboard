@@ -113,8 +113,18 @@
 
     // ---- sociology-next (Next Semester Sociology, teacher-only build tab; Fynn, 2026-12-10) ----
     // New deck made for next quarter so Pear Deck can be added (Pear Deck plans are in the speaker notes). No "pub" link yet.
-    { course: "sociology-next", unit: 1, title: "Foundations: Kid Nation & Three Identical Strangers", url: g("1s0wYCv_N0_XXgCdW9rFWM92oe21Yo5OTe-9dLXYMd6Q"),
-      days: [{ day: 1, title: "Bonanza City: Night One (Kid Nation Ep. 1)", std: "SOC.2", slide: "p1" }] },
+    // Full unit deck (Days 1-10), built 12-10 night. Replaces the Day-1-only deck 1s0wYCv... (kept in Drive). Pear Deck plans are in the speaker notes.
+    { course: "sociology-next", unit: 1, title: "Foundations: Kid Nation & Three Identical Strangers", url: g("18huiFL7OCr_r0xeRZvsJSD8kMutQJmanrG29kVfN23E"),
+      days: [{ day: 1, title: "Bonanza City: Night One", std: "SOC.2", slide: "p2" },
+             { day: 2, title: "Pay Day", std: "SOC.2", slide: "p14" },
+             { day: 3, title: "Trash Town", std: "SOC.4", slide: "p26" },
+             { day: 4, title: "The Gold District", std: "SOC.4", slide: "p36" },
+             { day: 5, title: "No More Rules", std: "SOC.1", slide: "p47" },
+             { day: 6, title: "Same Genes, Different Homes", std: "SOC.1", slide: "p58" },
+             { day: 7, title: "The Secret Study", std: "SOC.3", slide: "p69" },
+             { day: 8, title: "The Ethics Board", std: "SOC.3", slide: "p80" },
+             { day: 9, title: "Final Ruling (in person)", std: "SOC.1-4", slide: "p91" },
+             { day: 10, title: "Unit 1 Test", std: "SOC.1-4", slide: "p95" }] },
 
     // ---- government ----
     { course: "government", unit: 1, title: "Foundations", url: g("16kOZNiGGwIK4CfQXlpSoumBXYRtuYIaL1zjc3IiWJus"), pub: "2PACX-1vRD0AQT47rhk_tccJw-EKPnNBUusxbD76uAgohgkFyfzRP_A-MZGsP5YIUWyAcUIcG0DDK0LklGrDL6", summativeSlide: "g1d1s01summ",

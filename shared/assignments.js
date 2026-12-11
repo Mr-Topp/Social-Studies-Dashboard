@@ -303,6 +303,14 @@ window.CLASS_ASSIGNMENTS = {
   // ---- Sociology · Unit 1 ----
   // Next Semester Sociology (teacher-only tab while it's being built, Fynn 12-10). One online page per day; Day 9 is in person.
   "socnext-u1-d1-night-one": { course: "sociology-next", unit: 1, day: 1, title: "Day 1 · Bonanza City: Night One (Kid Nation Ep. 1)", path: "sociology/next/u1-d1-night-one/", std: ["SS.9-12.Soc.2"] },
+  // Next Semester Sociology Unit 1 Days 2-8 (Fynn, 12-10: "make the rest for this unit"). Shared engine: sociology/next/shared/vs-day.js
+  "socnext-u1-d2-pay-day": { course: "sociology-next", unit: 1, day: 2, title: "Day 2 · Pay Day (Kid Nation Ep. 1, Part 2)", path: "sociology/next/u1-d2-pay-day/", std: ["SS.9-12.Soc.2"] },
+  "socnext-u1-d3-trash-town": { course: "sociology-next", unit: 1, day: 3, title: "Day 3 · Trash Town (Kid Nation Ep. 6)", path: "sociology/next/u1-d3-trash-town/", std: ["SS.9-12.Soc.4"] },
+  "socnext-u1-d4-gold-stars": { course: "sociology-next", unit: 1, day: 4, title: "Day 4 · The Gold District (Kid Nation Ep. 9)", path: "sociology/next/u1-d4-gold-stars/", std: ["SS.9-12.Soc.4"] },
+  "socnext-u1-d5-no-rules": { course: "sociology-next", unit: 1, day: 5, title: "Day 5 · No More Rules (Kid Nation Ep. 13)", path: "sociology/next/u1-d5-no-rules/", std: ["SS.9-12.Soc.1"] },
+  "socnext-u1-d6-same-genes": { course: "sociology-next", unit: 1, day: 6, title: "Day 6 · Same Genes, Different Homes (Three Identical Strangers, Part 1)", path: "sociology/next/u1-d6-same-genes/", std: ["SS.9-12.Soc.1"] },
+  "socnext-u1-d7-secret-study": { course: "sociology-next", unit: 1, day: 7, title: "Day 7 · The Secret Study (Three Identical Strangers, Part 2)", path: "sociology/next/u1-d7-secret-study/", std: ["SS.9-12.Soc.3"] },
+  "socnext-u1-d8-ethics-board": { course: "sociology-next", unit: 1, day: 8, title: "Day 8 · The Ethics Board (Three Identical Strangers, Part 3)", path: "sociology/next/u1-d8-ethics-board/", std: ["SS.9-12.Soc.3"] },
   "sociology-day-1-reading":                  { course: "sociology", unit: 1, day: 1, title: "Day 1 · What Is Sociology? (Reading)", path: "sociology/day-1-reading/", std: ["SS.9-12.Soc.2"] },
   "sociology-day-2-sociological-imagination": { course: "sociology", unit: 1, day: 2, title: "Day 2 · The Sociological Imagination (Reading + Writing Prompt)", path: "sociology/u1-d2-imagination-day/", std: ["SS.9-12.Soc.2"] },  // Fynn 12-01: one site per day (past day, keeps both grade columns): sociology/u1-d2-imagination-day/
   "sociology-day-3-founders":                 { course: "sociology", unit: 1, day: 3, title: "Day 3 · Origins and Founders (Reading)", path: "sociology/day-3-founders/", std: ["SS.9-12.Soc.4"] },

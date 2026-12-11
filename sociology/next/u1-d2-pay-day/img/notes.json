@@ -1,0 +1,158 @@
+{
+  "source": "/home/claude/ep01.mp4 (Kid Nation Ep. 1, CBS 2007), chunk 27:00-55:20. Times are file times from single-frame ffmpeg seeks (about +/- 1 s).",
+  "moments": [
+    {
+      "id": "job-board",
+      "t": "29:25",
+      "what": "The 'BONANZA JOBS' board in the street. The top two signs read 'UPPER CLASS $1.00' and 'MERCHANTS 50¢'.",
+      "quote": null,
+      "who": [],
+      "fits": "Social construction: 'upper class' is just a painted sign until everyone agrees it means more pay."
+    },
+    {
+      "id": "low-pay",
+      "t": "30:04",
+      "what": "Lower on the same board: 'COOKS 25¢' and 'LABORERS 10¢', with smaller job signs (Council, Kitchen, Milk & Eggs) under each class.",
+      "quote": null,
+      "who": [],
+      "fits": "Shows the pay gap (laborers earn one tenth of upper class) that the town made up and then has to live with."
+    },
+    {
+      "id": "showdown",
+      "t": "33:04",
+      "what": "The showdown starts with a 60:00 clock on screen. Kids in light-blue district shirts push a wheeled wooden frame across a field; tall oil-rig towers and bottle racks are set up nearby.",
+      "quote": null,
+      "who": [],
+      "fits": "A race, not anything about the kids themselves, decides which group becomes which class."
+    },
+    {
+      "id": "laborers-green",
+      "t": "37:15",
+      "what": "Right after the showdown a sign reads 'LABORERS' with a green board reading 'GREEN' under it.",
+      "quote": null,
+      "who": [],
+      "fits": "A whole group gets the lowest-paid label from one race. Sociology question: how does a label change how a group is treated?"
+    },
+    {
+      "id": "reward-choice",
+      "t": "38:46",
+      "what": "The host stands between a tall wooden crate opened to show an outhouse and a second crate. The second crate is opened a few seconds later to show an old-fashioned TV (about 38:56).",
+      "quote": null,
+      "who": [],
+      "fits": "The town has to choose between something it needs (toilets) and something it wants (entertainment). That's an economics and group-values question."
+    },
+    {
+      "id": "council-decides",
+      "t": "39:25",
+      "what": "Four town council members, each wrapped in a blanket of their district's color (yellow, green, red, blue), stand together and argue about the choice. A few seconds later (39:37-39:40) the open caption reads 'people are desperate for something to do!' while the four are shown in a wide shot, so the speaker isn't clear.",
+      "quote": "people are desperate for something to do!",
+      "who": ["Taylor", "Laurel", "Mike", "Anjay"],
+      "fits": "A small group decides for the whole town. Sociology: who gets power? Psychology: why would one kid want the TV?"
+    },
+    {
+      "id": "class-board",
+      "t": "43:26",
+      "what": "Close-up of the jobs board after the showdown: under 'UPPER CLASS $1.00' a red sign reads 'RED', then 'COUNCIL' and 'MIKE K.', then rows of name tags. 'MERCHANTS 50¢' is at the bottom edge.",
+      "quote": null,
+      "who": ["Mike"],
+      "fits": "The made-up class system is now posted with real kids' names. It shows class turning into everyday reality."
+    },
+    {
+      "id": "candy-store",
+      "t": "42:44",
+      "what": "Inside the town store: jars of candy, gumballs and lollipops on a counter, with a hand-lettered price sign reading '2 for 5¢'.",
+      "quote": null,
+      "who": [],
+      "fits": "Pay only matters because coins can buy things. Economics question: what is a 10¢ day worth here?"
+    },
+    {
+      "id": "dance-coins",
+      "t": "45:00",
+      "what": "In the street, a gloved hand holds out a glass jar and another hand drops a coin into it. Around it (44:44-45:24) a curly-haired girl in a denim jacket dances in the street, kids watch, and she later rides a bicycle. Sophia (14) is interviewed in between these shots.",
+      "quote": null,
+      "who": [],
+      "fits": "A kid finds her own way to earn money outside the job board. Psychology: what motivates her? Sociology: how do others respond?"
+    },
+    {
+      "id": "sophia-complaint",
+      "t": "48:49",
+      "what": "At the town hall meeting, the council member in the red bandana and glasses whispers to Taylor at the council table while Sophia, who has just spoken, stands in front of the crowd. Open captions show what he says.",
+      "quote": "Sophia's just mad... like, so, like don't care 'bout nobody but herself... because she didn't get in the kitchen.",
+      "who": ["Mike", "Taylor", "Sophia"],
+      "fits": "A great pair: a psychology question (what's going on inside Sophia, or Mike?) vs. a sociology question (how do jobs and status create conflict?)."
+    },
+    {
+      "id": "jimmy-hand",
+      "t": "51:02",
+      "what": "At the town hall meeting Jimmy, in a red jacket and green bandana, raises his hand from the crowd. By 51:50 he is standing up front beside the host.",
+      "quote": null,
+      "who": ["Jimmy"],
+      "fits": "Jimmy decides to go home. Psychology (homesickness, one person's feelings) vs. sociology (how the group reacts when someone leaves)."
+    },
+    {
+      "id": "gold-star",
+      "t": "54:01",
+      "what": "At the end of the town hall, Sophia, in a green bandana, stands next to the host holding the gold star she has just been given. Earlier, at 52:28, the host holds up the gold star.",
+      "quote": null,
+      "who": ["Sophia"],
+      "fits": "Social construction again: a gold star means status (and, per recaps, $20,000) only because the town and the show agree it does."
+    }
+  ],
+  "name_stills": {
+    "name-alex.jpg": "Alex ★ 9, Nevada (27:36)",
+    "name-guylan.jpg": "Guylan ★ 11, Massachusetts (28:13)",
+    "name-cody.jpg": "Cody ★ 9, Ohio (28:25)",
+    "name-greg.jpg": "Greg ★ 15, Nevada (30:48)",
+    "name-taylor.jpg": "Taylor ★ 10, Town Council (33:29)",
+    "name-zach.jpg": "Zach ★ 10, Florida (36:01)",
+    "name-laurel.jpg": "Laurel ★ 12, Town Council (36:13)",
+    "name-mike.jpg": "Mike ★ 11, Town Council (39:44)",
+    "name-dk.jpg": "DK ★ 14, Illinois (39:52)",
+    "name-jared.jpg": "Jared ★ 11, Georgia (40:12)",
+    "name-leila.jpg": "Leila ★ 9, North Carolina (40:59)",
+    "name-nathan.jpg": "Nathan ★ 11, Illinois (43:03)",
+    "name-anjay.jpg": "Anjay ★ 12, Town Council (43:15)",
+    "name-sophia.jpg": "Sophia ★ 14, Florida (44:40)",
+    "name-michael.jpg": "Michael ★ 14, Washington (47:03; a different kid from Mike, 11)",
+    "name-jimmy.jpg": "Jimmy ★ 8, New Hampshire (51:38)"
+  },
+  "facts": [
+    {
+      "fact": "Job board pay: Upper Class $1.00, Merchants 50¢, Cooks 25¢, Laborers 10¢.",
+      "how": "Read from the board in frames at 29:22-29:25 and 30:04 (all four signs legible)."
+    },
+    {
+      "fact": "After the showdown: Red = Upper Class, Blue = Merchants, Yellow = Cooks, Green = Laborers.",
+      "how": "The full board at 40:51 shows colored signs RED / BLUE / YELLOW / GREEN under Upper Class / Merchants / Cooks / Laborers. Close-ups confirm 'UPPER CLASS $1.00 / RED' (43:26), 'COOKS 25¢ / YELLOW' (40:53) and the 'LABORERS / GREEN' sign (37:15). 'MERCHANTS 50¢ / BLUE' is seen at about 42:20."
+    },
+    {
+      "fact": "Showdown: each district raced to fill bottles of its own color using the oil-rig towers. The clock started at 60:00 (one hour).",
+      "how": "Frames: 60:00 clock at 33:04, blue/yellow/green/red bottles at 36:37, towers being pushed 33-37 min. Wikipedia's episode list says each district had one hour to fill three bottles and all four finished."
+    },
+    {
+      "fact": "Reward choice: an outhouse vs. an old-fashioned TV. The outhouses won.",
+      "how": "Frames show the outhouse crate and TV crate (38:13-38:56), the four council members deciding (39:25-39:40), and new outhouses standing in town at 40:33. Wikipedia: 'seven more outhouses or an old-fashioned television. The Council chose the outhouses.' The AV Club recap agrees the town picked the outhouses."
+    },
+    {
+      "fact": "The four town council members are Taylor (yellow), Laurel (green), Mike (red) and Anjay (blue).",
+      "how": "Each has a 'Town Council' name caption. District colors come from their shirts and blankets (Taylor's and Anjay's shirts have their names on them) and from 'MIKE K.' under RED / COUNCIL on the board at 43:26."
+    },
+    {
+      "fact": "Jimmy (8) tells the town hall he wants to go home.",
+      "how": "Frames: he raises his hand at 51:02 and stands beside the host at 51:50. A rough speech-recognition pass on 51:00-52:15 picks up 'why you wanna go home now', 'go back home' and 'my family'. Wikipedia says Jimmy, the youngest, left because he was homesick."
+    },
+    {
+      "fact": "Sophia (14) wins the first gold star.",
+      "how": "Frames 52:28-54:50 show the star and Sophia called up next to the host. Wikipedia: Gold Star (worth $20,000) went to Sophia 'for her work ethic in the kitchen.'"
+    }
+  ],
+  "not_confirmed": [
+    "Which district finished the showdown first, and whether finishing order decided the classes. Only the resulting class board was verified.",
+    "The bicycle price: a 'BICYCLES' sign appears around 44:33, but the price is too blurry to read with confidence (it may be $3).",
+    "Who the dancing girl is (it looks like Sophia, but her face is partly hidden) and exactly what the coins were for.",
+    "Who said 'people are desperate for something to do!' (a wide shot of all four council members).",
+    "That the red-bandana boy at the council table (48:49) is Mike: this is inferred from his red council seat and his look in the 'Mike ★ 11' caption, not from a caption on that shot.",
+    "Jimmy actually leaving town on screen. That may happen after 55:20.",
+    "Jared's 'colon' quote (AV Club). Open captions at 40:28-40:31 read 'Yeah. That would like...' and 'hurt your colon...', but the speaker isn't on screen."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "source": "/home/claude/ep06.mp4 (Kid Nation ep. 6, CBS broadcast as aired on WJZ CBS 13), chunk 00:00-16:15. Times are file times checked with exact ffmpeg seeks (accurate to about 1 s). Quotes are the show's own burned-in on-screen captions, copied word for word; who is speaking is NOT confirmed unless 'who' says so.",
+  "facts": [
+    {
+      "fact": "Episode title is 'Bonanza Is Disgusting!' (episode 6, aired Oct 24, 2007, covers Days 17-19).",
+      "how": "Title card on screen at 00:51; on-screen text 'Day 17' at 00:54; Wikipedia 'List of Kid Nation episodes' (title and Days 17-19); Wikipedia 'Kid Nation' (episode 6, Oct 24). The station's lottery ticker in the first minute shows 10/24/07."
+    },
+    {
+      "fact": "Town Council in this chunk: Zach (10), Guylan (11), Laurel (12), plus a fourth member. Wikipedia lists the council for Days 16-29 as Anjay, Laurel, Guylan and Zach, so the fourth is almost certainly Anjay, but no Anjay name card appears in this chunk.",
+      "how": "Name cards on screen: 'Zach * 10 TOWN COUNCIL' (01:12, 03:30, 13:07), 'Guylan * 11 TOWN COUNCIL' (01:06, 05:32, 07:56, 10:45), 'Laurel * 12 TOWN COUNCIL' (04:30, 14:47). Council list from the Wikipedia 'Kid Nation' cast table. The AV Club review says Zach replaced Taylor on the council."
+    },
+    {
+      "fact": "The trash problem: garbage is piling up around town, including empty cans, rotting food and a junk pile under a hand-painted 'TRASH' sign. There is also standing water in the street.",
+      "how": "Frames 02:15-02:57 and 05:52-06:00. Caption at 02:51: 'Our new council leaders have a problem.' Episode summaries (pogdesign, AV Club) also mention rats and flies, but no rat could be clearly made out in the frames checked."
+    },
+    {
+      "fact": "The council meets at a long table and reads the town journal. Its advice page is only partly readable: 'my advice: Take the...', '...assigned to...', '...duty, and have 'em...', '...Bonanza City...', 'All of it. They should...', '...town and...'.",
+      "how": "Frames 03:30-04:28 (journal close-ups 03:36 and 03:55-03:58). The full advice sentence never shows in one frame, so its exact wording is not confirmed."
+    },
+    {
+      "fact": "What gets done about the trash: kids shovel garbage into wooden carts, push the carts out of town, dig a pit in the open ground and dump the trash into it.",
+      "how": "Frames 07:18-10:05. The AV Club review says Zach led the kids in hauling the trash out of town and burying it."
+    },
+    {
+      "fact": "Taylor (10, Georgia), who had been voted off the council, does not pitch in. She leaves the work with another girl and sits in a shed. Later the council members stand over her. She then carries two water buckets, which end up tipped over on the ground.",
+      "how": "Frames 06:52-07:06, 11:30-12:45. Name card 'Taylor * 10 Georgia' at 01:36 and 06:46. The Wikipedia episode summary and the AV Club review cover Taylor refusing and the council pressuring her. Pogdesign says 'the town council issues its first punishment to a citizen', but which punishment it was is not clearly shown in this chunk."
+    },
+    {
+      "fact": "The water tank runs low while dishes pile up. A kid calls everyone to stop and fill the tank, and the town hauls buckets from the pump.",
+      "how": "Frames 13:48-15:05. Captions 14:05-14:16: 'This water's like, black.' / 'Everyone could get sick.' / 'The tank is almost empty.' / 'We just need everybody to like stop what they're doing right now...' / '...and just like put water in the water tank.'"
+    },
+    {
+      "fact": "The chunk ends with kids pulling on Bonanza City sweatshirts (yellow and red) before the challenge. According to Wikipedia, the challenge has kids digging for colored cans in beans in a pen with 30 pigs. DK later wins the Gold Star.",
+      "how": "Frames 15:45-16:12. The challenge and Gold Star come from the Wikipedia episode list and happen after this chunk; the pigs themselves are not seen before 16:15."
+    }
+  ],
+  "moments": [
+    {
+      "id": "trash-pile",
+      "t": "02:21",
+      "what": "A hand-painted 'TRASH' sign stands over a big heap of garbage and junk next to a building.",
+      "quote": null,
+      "who": [],
+      "fits": "Dysfunction: nobody's job is taking the trash away, so it just piles up."
+    },
+    {
+      "id": "rotting-garbage",
+      "t": "02:52",
+      "what": "Close-up of empty cans, food scraps and rags dumped on the ground behind a wooden building.",
+      "quote": "Our new council leaders have a problem.",
+      "who": [],
+      "fits": "Dysfunction: the missing 'trash job' causes a mess that makes the whole town dirty. (The quote is an on-screen caption at 02:51; the speaker is off camera.)"
+    },
+    {
+      "id": "council-journal",
+      "t": "04:15",
+      "what": "The four Town Council members sit at a long table with the town journal open in front of them. On a journal page shown at 03:36 you can read 'new leaders, new jobs, and a whole new set of problems'.",
+      "quote": "What we could do is, maybe we could get some gun powder.",
+      "who": ["Laurel", "Guylan", "Zach"],
+      "fits": "Function: the council's role is to meet and solve town problems, like a body's brain. (The quote is a caption at 04:07; the speaker is not confirmed. The fourth council member, at the far left, is probably Anjay but has no name card.)"
+    },
+    {
+      "id": "journal-advice",
+      "t": "03:56",
+      "what": "Close-up of the journal's handwritten advice page. Readable pieces: 'my advice: Take the...', '...assigned to...', '...duty, and have 'em...', '...Bonanza City...', 'All of it.'",
+      "quote": null,
+      "who": [],
+      "fits": "Function: the advice is to give a duty to assigned people, which is exactly what functionalism says keeps a society running."
+    },
+    {
+      "id": "queens-hide",
+      "t": "07:05",
+      "what": "While others shovel garbage, Taylor and a blonde girl walk away from the work (06:52-06:59) and are then found sitting inside a wooden shed.",
+      "quote": "Someone let the pageant queens escape, where did they go?",
+      "who": ["Taylor"],
+      "fits": "Dysfunction: when some members skip their part, others have to carry more of the load. (Captions: 06:55 the quote; 06:58 'That is one spoiled brat.'; 07:25 'It's a good thing she's not on council, let me just say that.' Speakers are off camera. The blonde girl is not identified.)"
+    },
+    {
+      "id": "dig-pit",
+      "t": "08:35",
+      "what": "Out in the open ground past town, Guylan digs deep into a pit with a shovel while other kids stand around the hole.",
+      "quote": null,
+      "who": ["Guylan"],
+      "fits": "Function: kids each take a job (digging, hauling) so the town's trash problem gets fixed. (Caption 08:08: 'Dig right there, Bro.')"
+    },
+    {
+      "id": "dump-pit",
+      "t": "10:02",
+      "what": "A loaded wooden cart is tipped up, and a load of garbage slides out of it into the dug pit.",
+      "quote": null,
+      "who": [],
+      "fits": "Function: once the trash job is done, the town is clean again. The part is working, so the whole thing works."
+    },
+    {
+      "id": "council-taylor",
+      "t": "11:45",
+      "what": "Zach, Guylan, Laurel and a fourth council member stand in a row in front of Taylor, who sits on a porch with her knees up.",
+      "quote": null,
+      "who": ["Zach", "Guylan", "Laurel", "Taylor"],
+      "fits": "Function: leaders step in to get a member back into her role, which is social control keeping the system running."
+    },
+    {
+      "id": "spilled-water",
+      "t": "12:29",
+      "what": "Taylor carries two water buckets from the pump. Moments later both buckets are tipped over on the dirt at her feet.",
+      "quote": "Oops, my bad.",
+      "who": ["Taylor"],
+      "fits": "Dysfunction: a job done unwillingly gets undone, and the town loses water it needs. (The quote is a caption at 12:30; another caption at about 12:45 says 'Dumped over the water.' Whether she tipped them on purpose is not confirmed.)"
+    },
+    {
+      "id": "dirty-dishes",
+      "t": "14:12",
+      "what": "DK stands at a washtub behind a huge pile of dirty pots, pans and plates.",
+      "quote": "This water's like, black. Everyone could get sick. The tank is almost empty.",
+      "who": ["DK"],
+      "fits": "Dysfunction: when jobs (washing, hauling water) fall behind, problems stack up, like health risks. (Three captions at 14:05, 14:07 and 14:09; speakers not confirmed. DK is identified by the same maroon beanie he wears on his 'DK * 14 Illinois' card at 14:01.)"
+    },
+    {
+      "id": "water-brigade",
+      "t": "14:56",
+      "what": "After a kid calls for everyone to stop and fill the water tank, groups of kids walk to the pump, fill buckets and carry them back across the dirt to the tank.",
+      "quote": "We just need everybody to like stop what they're doing right now...",
+      "who": [],
+      "fits": "Function: everyone doing a part together restores something the whole town depends on. (The quote is a caption at 14:14, said by a boy in a red-striped shirt who is not identified; the next caption is '...and just like put water in the water tank.')"
+    },
+    {
+      "id": "job-board",
+      "t": "15:09",
+      "what": "A wooden board with painted signs and name tags: 'GIANNA', 'COOKS 25¢', a red 'RED' sign, 'COUNCIL', and 'GUYLAN'.",
+      "quote": null,
+      "who": [],
+      "fits": "Function: the board shows each person's assigned job and its pay, the clear division of labor functionalism describes. (Right after it, cooks peel potatoes: captions 15:20 'Can you show me how to use a peeler?' and 15:24 'I have to get used to this.')"
+    }
+  ],
+  "names": [
+    {"file": "name-zach.jpg", "t": "13:07", "card": "Zach * 10 / TOWN COUNCIL"},
+    {"file": "name-guylan.jpg", "t": "07:56", "card": "Guylan * 11 / TOWN COUNCIL"},
+    {"file": "name-laurel.jpg", "t": "14:47", "card": "Laurel * 12 / TOWN COUNCIL"},
+    {"file": "name-taylor.jpg", "t": "06:46", "card": "Taylor * 10 / Georgia"},
+    {"file": "name-dk.jpg", "t": "14:01", "card": "DK * 14 / Illinois"},
+    {"file": "name-leila.jpg", "t": "09:28", "card": "Leila * 9 / North Carolina"},
+    {"file": "name-sophia.jpg", "t": "15:16", "card": "Sophia * 14 / Florida"},
+    {"file": "name-mike.jpg", "t": "15:28", "card": "Mike * 11 / Washington"}
+  ],
+  "not_confirmed": [
+    "Who says most of the captioned lines (the captions show the words, not the speaker).",
+    "Anjay as the fourth council member: no name card in this chunk.",
+    "Which punishment the council gave Taylor, and whether she spilled the water on purpose.",
+    "Who the blonde 'pageant queen' with Taylor is.",
+    "A rat on screen (reviews mention rats and flies; not clearly seen in the frames checked).",
+    "The full wording of the journal's advice.",
+    "Who says 'We don't have to do nothin'.' (caption at 04:47, said in the saloon while two girls drink from bottles). Left out as a moment for that reason."
+  ]
+}
