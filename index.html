@@ -160,8 +160,8 @@ footer a{color:var(--muted)}
 </style>
 <script src="shared/theme.js?v=20261111dark1"></script>
 <script>window.HUB_PAGE = true;   // student home page: feedback card pops up here, name boxes are not auto-filled</script>
-<script src="shared/assignments.js?v=20261208to1"></script>
-<script src="shared/recaps.js?v=20261115soc89"></script>
+<script src="shared/assignments.js?v=20261211exam"></script>
+<script src="shared/recaps.js?v=20261211exam"></script>
 <script src="shared/targets.js?v=20261129aud4"></script>
 <script src="teacher-submissions/presentations.js?v=20261129sl2"></script>
 <script src="shared/must-watch.js?v=20261204days1"></script>
@@ -333,7 +333,7 @@ const bellFirst = a => /Bell Ringer/i.test(a.title || "") ? 0 : 1;
 // Printed iCivics packets are teacher only (Fynn, 2026-11-19): students do the online activity pages instead.
 const isPrintedICivics = a => a.teacherOnly || /icivics/i.test((a.title || "") + " " + (a.path || "")) && /printed/i.test(a.title || "");  // teacherOnly: a printed handout with an online version (Fynn, 11-19)
 function studentItems(course) {
-  return Object.entries(REG).filter(([id, a]) => a.course === course && (a.path || a.paperCol) && !a.alt && !isKey(id, a) && !isTest(a)
+  return Object.entries(REG).filter(([id, a]) => a.course === course && (a.path || a.paperCol) && !a.alt && !isKey(id, a) && (!isTest(a) || a.studentShow)
     && !isPrintedICivics(a) && !/dashboard\.blooket\.com/.test(a.path)).map(([id, a]) => ({ id, ...a })).sort((a, b) => bellFirst(a) - bellFirst(b));
 }
 const unitKey = a => (a.part === 1 ? "p1|" : "") + (a.unit || 0);
@@ -756,7 +756,9 @@ const missing = sortItems(online.filter(isMissing));
   const todaysPaper = sortItems(items.filter(a => isHandout(a) && unitKey(a) === nowKey && isToday(a)));
   // Games students play on another site (iCivics etc.) show in today's work with a Play button (Fynn, 11-10). Never missing.
   const todaysGames = sortItems(items.filter(a => isGame(a) && unitKey(a) === nowKey && isToday(a)));
-  const hasToday = todays.length || todaysPaper.length || todaysGames.length;
+  // Fynn 12-11: a test he wants students to open from here (studentShow, e.g. the Iowa Civics Exam form) shows in today's work.
+  const todaysTests = sortItems(items.filter(a => a.studentShow && unitKey(a) === nowKey && isToday(a)));
+  const hasToday = todays.length || todaysPaper.length || todaysGames.length || todaysTests.length;
   const aheadTodo = sortItems(online.filter(a => isAhead(a) && !mine[a.id]));
   const href = a => esc(a.path);
   const ext = a => /^https?:/.test(a.path) ? ` target="_blank" rel="noopener"` : "";
@@ -785,7 +787,7 @@ const missing = sortItems(online.filter(isMissing));
   const welcome = away >= 3 && !testMode;
   const gameQuick = (a, kind) => `<div class="qrow"><div>${kind === "today" ? `<span class="qday">${esc(shortWhere(a))}</span>` : ""}<span class="qtitle">🎮 ${esc(gameTitle(a))}</span><span class="qkind">${kind === "today" ? "Game · play it on " + esc(gameSite(a)) : "Game · you can play it here"}</span></div><a class="btn qgo${kind === "today" ? "" : " soft"}" href="${href(a)}"${ext(a)}>Play ↗</a></div>`;
   const aheadRow = () => !aheadTodo.length ? "" : `<div class="qlabel">🚀 Work ahead · ${esc([...aheadKeys].map(k => unitLabel(course, k)).join(", "))}</div>${aheadTodo.map(a => quick(a, "Start")).join("")}`;
-  const todayRow0 = hasToday ? `<div class="qlabel">${classToday ? "Today's work" : "Next class · " + esc(longDate(nextClassIso))}</div>${todays.map(a => quick(a, "Start")).join("")}${todaysGames.map(a => gameQuick(a, "today")).join("")}${todaysPaper.map(a => paperQuick(a, "today")).join("")}` : "";
+  const todayRow0 = hasToday ? `<div class="qlabel">${classToday ? "Today's work" : "Next class · " + esc(longDate(nextClassIso))}</div>${todaysTests.map(a => quick(a, "Open the test")).join("")}${todays.map(a => quick(a, "Start")).join("")}${todaysGames.map(a => gameQuick(a, "today")).join("")}${todaysPaper.map(a => paperQuick(a, "today")).join("")}` : "";
   const todayRow = focusOn ? "" : todayRow0 + aheadRow();   // review focus: no next-class work until the review is done (12-02)
   // Learning goals in Fynn's own kid-friendly words, from his scale docs (shared/targets.js): the day's "I can"
   // targets plus what a 3 (Proficient) looks like. Shown for today and for each day a student missed.

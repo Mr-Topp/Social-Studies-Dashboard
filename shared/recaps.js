@@ -102,10 +102,9 @@ window.CIVICS_TARGETS = {
              "I can identify major historical figures, like Abraham Lincoln, Susan B. Anthony, and Martin Luther King Jr., and their contributions.",
              "I can analyze how wars and movements like civil rights changed the United States."],
          g3: "I can analyze important concepts about American government, citizenship, and history." },
-  "6": { t: ["I can identify important states, capitals, and geographic regions.",
-             "I can explain the meaning of important American symbols and traditions.",
-             "I can analyze how federalism divides power between state and national governments."],
-         g3: "I can analyze important concepts about American government, citizenship, and history." },
+  // Fynn 12-04 moved the exam up to Friday 6 (old Friday 6, Symbols & Holidays, was deleted), so Friday 6 gets the exam goals (12-11).
+  "6": { test: 1, t: [],   // no "I can" list: on a test day it would show as "First, a short lesson"
+         g3: "I can analyze civics questions and identify correct answers using evidence and reasoning." },
   "7": { test: 1, t: ["I can apply civics knowledge independently during the assessment.",
              "I can demonstrate understanding of government, history, and citizenship concepts."],
          g3: "I can analyze civics questions and identify correct answers using evidence and reasoning." }

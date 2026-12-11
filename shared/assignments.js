@@ -467,7 +467,8 @@ window.CLASS_ASSIGNMENTS = {
   // Fynn 12-04: Friday 6 (Symbols & Holidays) deleted from the dashboard; Friday 7's exam is now Friday 6. Pages kept, unlinked.
   // "civics-f6-presentation": { course: "civics", hideLink: true, unit: 6, title: "Symbols & Holidays (Slides)", path: "civics/friday6-geography-symbols-presentation/", std: ["SS.9-12.Gov.16"] },
   // "civics-f6-smithsonian-symbols": { course: "civics", unit: 6, turnIn: false, std: [], title: "Smithsonian: Preparing for the Oath · Symbols & Holidays", path: "https://americanhistory.si.edu/education/resources/preparing-oath-symbols-holidays" },
-  "civics-f7-exam": { course: "civics", unit: 6, turnIn: false, std: [], title: "Iowa Civics Exam (Summative)", path: "https://docs.google.com/forms/d/1joEmHjcHzjwr7SpNKqNYyS8fifEKlgE61OfEEUMRV8g/viewform" },
+  // Fynn 12-11: studentShow = this test link shows on the students' Civics page (every other test stays hidden from students).
+  "civics-f7-exam": { course: "civics", unit: 6, turnIn: false, studentShow: true, std: [], title: "Iowa Civics Exam (Summative)", path: "https://docs.google.com/forms/d/1joEmHjcHzjwr7SpNKqNYyS8fifEKlgE61OfEEUMRV8g/viewform" },
   // Added 2026-11-01: past Drive assignments rated Strong by Fynn's student panel + teacher review, linked on their lesson days
   "gov-u1-d1-drive1": { course: "government", unit: 1, day: 1, title: "Day 1 · Foundations of Government Packet, Why Government? section (Page 1)", path: "https://drive.google.com/open?id=1PcQjjqcDXeLLRwC-ly-qZzidjIfQhanFafBKWr9r4TA", turnIn: false, alt: true, std: ["SS.9-12.Gov.1", "SS.9-12.Gov.5"] },
   "gov-u1-d2-drive1": { course: "government", unit: 1, day: 2, title: "Day 2 · The Social Contract: Why We Give Up Power (Reading)", path: "https://drive.google.com/open?id=1oohpyMr1OzbXdJOKfxJ2cCwjCsiBXNASs0uYD3dhNTQ", turnIn: false, alt: true, std: ["SS.9-12.Gov.2", "SS.9-12.Gov.4"] },
