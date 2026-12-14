@@ -29,6 +29,9 @@
 //     first-try scores added together. See "ONE SITE, MANY PARTS" in shared/turnin.js.
 //   - Each part keeps its own saved progress on the Chromebook, so a student can leave and come back.
 //   - ?redo=1 on this page starts every part fresh.
+//  DAY_BUNDLE.startOver: true (Fynn 12-14, Gov U5 D1: "started all the way over"): a "↻ Start over" button in the top bar
+//    erases EVERY part on this Chromebook (even after turn-in) by reloading with ?redo=1, and the parts' own smaller
+//    Start over buttons are hidden so there's only one. Old turn-ins stay in the Sheet; the dashboard counts the best try.
 // =====================================================================
 (function () {
   "use strict";
@@ -153,6 +156,10 @@
     .db-step.open{cursor:pointer}
     .db-step:focus-visible{outline:3px solid #ffd166}
     .db-arrow{color:#ffffff66;font-weight:900;align-self:center}
+    .db-restart{margin-left:auto;border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:5px 13px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+    .db-restart:hover{background:#ffffff1f}.db-restart:focus-visible{outline:3px solid #ffd166}
+    .db-card .db-no{background:#fff;color:#19364b;border:2px solid #cfd8de;border-radius:999px;padding:10px 20px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer;margin:0 6px}
+    .db-card .db-yes{background:#8e2a20;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer;margin:0 6px}
     .db-sent{font-weight:900;background:#2f7d4a;border-radius:999px;padding:5px 12px;font-size:14px}
     .db-stage{position:relative;flex:1;min-height:0}
     .db-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
@@ -224,10 +231,31 @@
         "Part " + n + " · " + esc(p.name) + "</button>";
     }).join("");
     bar.innerHTML = '<span class="db-title">' + esc(D.heading || D.title) + '</span><span class="db-steps">' + steps + "</span>" +
-      (rec.sent ? '<span class="db-sent">✓ Turned in</span>' : "");
+      (rec.sent ? '<span class="db-sent">✓ Turned in</span>' : "") +
+      (D.startOver ? '<button type="button" class="db-restart" id="dbRestart">↻ Start over</button>' : "");
     bar.querySelectorAll(".db-step").forEach(b => b.onclick = () => { const n = +b.dataset.n; if (n !== current && canOpen(n)) open(n); });
+    const rs = bar.querySelector("#dbRestart"); if (rs) rs.onclick = askStartOver;
   }
 
+  // Whole-day Start over: erase every part on this Chromebook and go back to the very beginning.
+  function askStartOver() {
+    if (stage.querySelector(".db-cover.db-ask")) return;
+    const c = document.createElement("div"); c.className = "db-cover db-ask"; c.setAttribute("role", "alertdialog"); c.setAttribute("aria-label", "Start over");
+    c.innerHTML = '<div class="db-card"><div class="big">↻</div><h2>Start the whole day over?</h2><p>This erases ' + (OF > 1 ? "every part (Part 1 to Part " + OF + ")" : "your work") +
+      ' on this Chromebook and takes you back to the beginning.</p><p><button type="button" class="db-no">Keep my work</button><button type="button" class="db-yes">Yes, start over</button></p></div>';
+    stage.appendChild(c);
+    c.querySelector(".db-no").onclick = () => c.remove();
+    c.querySelector(".db-yes").onclick = () => { location.href = location.pathname + "?redo=1"; };
+    c.querySelector(".db-no").focus();
+  }
+  // With the whole-day button on, hide each part's own smaller Start over so there's only one.
+  function hidePartRestart(fr) {
+    if (!D.startOver) return;
+    const go = () => { try { const d = fr.contentDocument; if (!d || d.getElementById("dbHideRestart")) return; const st = d.createElement("style"); st.id = "dbHideRestart";
+      st.textContent = "#restart,#restartBtn,[data-start-over-zone]{display:none!important}"; (d.head || d.documentElement).appendChild(st);
+      const f = d.getElementById("restart"); if (f && f.previousSibling && /·\s*$/.test(f.previousSibling.textContent || "")) f.previousSibling.textContent = f.previousSibling.textContent.replace(/\s*·\s*$/, ""); } catch (e) {} };
+    fr.addEventListener("load", go);
+  }
   function frameSrc(n) {
     const u = new URL(P(n).path, location.href);
     u.searchParams.set("bundle", "1"); u.searchParams.set("part", n); u.searchParams.set("of", lastWork || OF);
@@ -242,7 +270,7 @@
       let v;
       if (isLive(n)) v = livePanel(n);
       else if (isOutside(n)) v = outsidePanel(n);
-      else { v = document.createElement("iframe"); v.title = "Part " + n + ": " + P(n).name; v.src = frameSrc(n); }
+      else { v = document.createElement("iframe"); v.title = "Part " + n + ": " + P(n).name; hidePartRestart(v); v.src = frameSrc(n); }
       stage.appendChild(v); views[n] = v;
     }
     drawBar();
