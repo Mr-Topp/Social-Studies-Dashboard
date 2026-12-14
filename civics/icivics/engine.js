@@ -346,12 +346,16 @@ function renderEnd(){
 }
 
 /* ---------------- router ---------------- */
-function render(){ header(); if(!S) return renderStart(); if(S.part==="END") return renderEnd(); renderPart(); }
+function render(){ header(); const rs=document.getElementById("restart"); if(rs) rs.style.visibility = S ? "" : "hidden";   // Fynn 12-14: nothing to erase on the name screen, so don't show a dead link
+  if(!S) return renderStart(); if(S.part==="END") return renderEnd(); renderPart(); }
 document.getElementById("restart").onclick=e=>{
   e.preventDefault(); if(!S) return;
-  if(S.turnedIn && !(window.classIsTestT && window.classIsTestT())) return;   // stays locked after turn-in (Fynn, 11-22)
-  const box=$(`<div class="modal"><div class="box" style="max-width:380px;text-align:center"><p style="font-weight:800;font-size:17px;margin:0 0 12px">Erase your answers and start over?</p><button class="btn ghost" id="no">Keep my work</button> <button class="btn" id="yes" style="background:var(--accent2)">Yes, erase it</button></div></div>`);
-  document.body.appendChild(box);
+  const pop=html=>{ const b=$(`<div class="modal"><div class="box" style="max-width:400px;text-align:center">${html}</div></div>`); document.body.appendChild(b); return b; };
+  if(S.turnedIn && !(window.classIsTestT && window.classIsTestT())){   // stays locked after turn-in (Fynn, 11-22); 12-14: say so instead of doing nothing
+    const b=pop(`<p style="font-weight:800;font-size:17px;margin:0 0 8px">You already turned this in.</p><p style="margin:0 0 12px">To do it again, tap <b>↻ Redo</b> next to it on your home page.</p><button class="btn" id="ok">OK</button>`);
+    b.querySelector("#ok").onclick=()=>b.remove(); return;
+  }
+  const box=pop(`<p style="font-weight:800;font-size:17px;margin:0 0 12px">Erase your answers and start over?</p><button class="btn ghost" id="no">Keep my work</button> <button class="btn" id="yes" style="background:var(--accent2)">Yes, erase it</button>`);
   box.querySelector("#no").onclick=()=>box.remove();
   box.querySelector("#yes").onclick=()=>{ try{ localStorage.removeItem(KEY+S.name.toLowerCase()); }catch(x){} S=null; box.remove(); render(); };
 };
