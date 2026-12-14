@@ -206,3 +206,8 @@ body:has(.game) #readAloudBtn{top:calc(var(--rt,0px) + 9px)!important;bottom:aut
 .pick .msg{margin-top:3px;min-height:0}
 .lh{margin-top:3px}
 @media (max-height:620px) and (min-width:1061px){.pick .what,.lh{font-size:.8rem}.pick h3{font-size:.98rem}}
+
+/* Fynn 12-14: Part 1 end screen, What you found out */
+.foundh{margin:10px 0 0;font-size:1rem}
+.log.found li{display:flex;gap:8px;align-items:flex-start;padding:6px 9px;line-height:1.35}
+.log.found li>span:first-child{font-size:1.1rem}

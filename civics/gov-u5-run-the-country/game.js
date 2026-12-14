@@ -122,7 +122,7 @@
   const PARTS = {
     1: { year: "Year 1", name: "Year 1: Take Charge", day: 1, aid: "gov-u5-d1-run-the-country", title: "Government · Unit 5 · Day 1 · Run the Country: Year 1",
       hook: "You just won the election. Fix the country your way, and keep voters on your side.",
-      goal: "Today: learn the president's big jobs, and who can stop you.",
+      goal: "Your mission: find out what a president can do ALONE, and what needs Congress.",   // Fynn 12-14: kids need to know WHY they are playing
       turns: [
         { id: "gas", month: "Jan", kind: "hot", tag: "Breaking", title: "Gas hits $5 a gallon",
           text: "Truckers, farmers, and workers are getting hit hard. Do something about it.", hot: ["gas", "e15"],
@@ -168,7 +168,7 @@
           ] }
       ],
       prompt: { short: "One move and why it worked or got blocked",
-        label: "Pick ONE move you made. Which power did you use? Why did it work, or why was it blocked?",
+        label: "Pick ONE thing you found out. Which power did you use? Why did it work, or why was it blocked?",
         stem: "I tried to ___ by using ___. It ___ because ___.",
         words: ["order", "orders", "executive", "congress", "law", "laws", "veto", "vetoed", "sign", "signed", "navy", "military", "commander", "speech", "judge", "court", "courts", "war", "treaty", "senate"],
         mustMsg: "Name the power you used AND say why it worked or got blocked (use “because”)." },
@@ -301,7 +301,7 @@
     pt.screen = 0; pt.pow = POWER;
     pt.base = JSON.parse(JSON.stringify({ v: st.v, done: st.done, spoke: st.spoke, blocked: st.blocked, failed: st.failed, seen: st.seen, sec: st.sec }));
     pt.news = { hl: pt.missed ? "📋 You missed a day. Your Vice President kept things steady. Here's your country." : (PART > 1 ? "📅 " + P.year + " begins. Your country picks up where you left off." : "📺 Pick an idea on the right. Then pick HOW to do it."),
-      tone: "", lesson: "Each turn you get <b>3 ⚡ power</b>. Spend it, then press <b>End " + esc(P.turns[0].month) + "</b>." };
+      tone: "", lesson: (PART === 1 ? "🎯 <b>Mission:</b> find out what you can do ALONE, and what needs Congress. " : "") + "Each turn you get <b>3 ⚡ power</b>. Spend it, then press <b>End " + esc(P.turns[0].month) + "</b>." };
   }
 
   function apply(fx) {
@@ -644,6 +644,27 @@
     if (a >= 44) return ["A Bumpy Ride", "Voters are split on the president. Pike: “I'm just getting started.”"];
     return ["Trouble in the White House", "Most voters are not happy with the president. Pike: “I'm just getting started.”"];
   }
+
+  // Fynn 12-14: Part 1 ends with "What you found out", built from the student's own moves, so the game has a point.
+  function findings() {
+    const L = pt.log.map(l => l.replace(/^[^:]+: /, ""));
+    const name = re => { const m = L.find(l => re.test(l)); return m ? m.replace(/^(Order|Asked Congress): /, "").replace(/ \([^)]*\)$/, "") : null; };
+    const out = [];
+    const alone = name(/^Order: .*\(worked\)/);
+    out.push(alone ? ["✒️", "<b>Alone:</b> you signed an order for “" + esc(alone) + "” with no vote. Presidents can give orders to the executive branch. That's the <b>chief executive</b> job."]
+                   : ["✒️", "<b>Alone:</b> a president can sign orders for things the executive branch runs, with no vote. That's the <b>chief executive</b> job."]);
+    const blk = name(/^Order: .*BLOCKED/), pass = name(/^Asked Congress: .*PASSED/), down = name(/^Asked Congress: .*voted down/);
+    out.push(blk ? ["⚖️", "<b>Needs Congress:</b> a judge blocked your order on “" + esc(blk) + ".” Taxes and new laws are Congress's job, not the president's."]
+      : pass ? ["📜", "<b>Needs Congress:</b> “" + esc(pass) + "” needed a vote. Congress passed it, so now it's a law."]
+      : down ? ["📜", "<b>Needs Congress:</b> “" + esc(down) + "” needed a vote, and Congress said no. The president can't make laws alone."]
+      : ["📜", "<b>Needs Congress:</b> taxes, spending, and new laws need a vote. If a president tries to skip Congress, a judge blocks it."]);
+    const ev = pt.ev.pirates && pt.ev.pirates.log || "";
+    out.push(/Navy/.test(ev) ? ["⚓", "<b>Alone:</b> you sent the Navy with no vote. Leading the military is the <b>commander in chief</b> job."]
+      : /declare war/.test(ev) ? ["⚓", "<b>Mixed:</b> only Congress can declare war, so the captain waited. But a rescue needs no vote. Leading the military is the <b>commander in chief</b> job."]
+      : !ev ? ["⚓", "<b>Alone:</b> a president can send the military with no vote. That's the <b>commander in chief</b> job."]
+      : ["⚓", "<b>Alone:</b> a speech didn't free the captain. As <b>commander in chief</b>, you could have sent the Navy with no vote."]);
+    return out;
+  }
   function report() {
     const [h, deck, vote] = headline();
     const laws = IDEAS.filter(i => st.done[i.id] === "law").length, orders = IDEAS.filter(i => st.done[i.id] === "order").length;
@@ -653,8 +674,10 @@
       <div class="paper"><p class="mast">The Morning Paper · ${esc(P.year)}</p><h2>${esc(h)}</h2><p>${esc(deck)}</p></div>
       <div>
         <div class="mini"><div><b>${PART === 3 ? vote + "%" : approval() + "%"}</b>${PART === 3 ? "of the vote" : "voters like you"}</div><div><b>${laws}</b>law${laws === 1 ? "" : "s"} passed</div><div><b>${orders}</b>order${orders === 1 ? "" : "s"} signed</div></div>
-        <ul class="log">${pt.log.slice(-7).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
-        ${blocked ? `<p class="tiny">⚖️ Judges blocked you ${blocked} time${blocked > 1 ? "s" : ""} so far.</p>` : ""}
+        ${PART === 1 ? `<h3 class="foundh">🔎 What you found out</h3><ul class="log found">${findings().map(f => `<li><span>${f[0]}</span><span>${f[1]}</span></li>`).join("")}</ul>
+        ${/[?&]bundle=1/.test(location.search) ? `<p class="tiny"><b>👉 Next, in Part 2: match these jobs to what the Constitution says.</b></p>` : ""}`
+        : `<ul class="log">${pt.log.slice(-7).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+        ${blocked ? `<p class="tiny">⚖️ Judges blocked you ${blocked} time${blocked > 1 ? "s" : ""} so far.</p>` : ""}`}
         ${P.next ? `<p class="tiny"><b>${esc(P.next)}</b></p>` : ""}
       </div>
       <div class="write">
