@@ -10,6 +10,7 @@
 //    Part 3 · Day 3 · Years 3-4: Run the Machine    cabinet, departments, agencies, election night
 //  Each day folder (civics/gov-u5-d1/d2/d3-run-the-country/) sets window.RTC_PART and loads
 //  this file. Each part = 4 turns (about 12-15 minutes) + one written sentence + turn-in.
+//  (Fynn 12-14: Part 1 is now 2 turns, Jan + Jul, about 8 minutes.)
 //
 //  Each turn: 3 ⚡ power. Pick an idea, then pick HOW to do it:
 //    ✒️ Sign an order (1⚡)   works only for things the executive branch controls
@@ -127,7 +128,7 @@
           text: "Truckers, farmers, and workers are getting hit hard. Do something about it.", hot: ["gas", "e15"],
           pike: "Day one, and gas is $5. Let's see what you've got.",
           ignore: { fx: { workers: -4, farmers: -4, eco: -2 }, log: "Did nothing about $5 gas", note: "Gas is still $5, and people noticed." } },
-        { id: "dst", month: "Apr", kind: "bill", tag: "Bill from Congress", title: "The Sunshine Protection Act",
+        { id: "dst", cut: true, month: "Apr", kind: "bill", tag: "Bill from Congress", title: "The Sunshine Protection Act",
           text: "No more changing the clocks. Light later every evening, all year. But winter mornings stay dark until 8:30 at the bus stop.",
           made: "Game event, based on a real bill.", pike: "Even a bill about clocks is a fight in this town.",
           opts: [
@@ -152,7 +153,7 @@
             { t: "📜 Ask Congress to declare war", d: "Congress votes first.", go: () => ({ fx: Object.assign(everyone(-2), { world: -4 }), hl: "📜 Congress argues for days and won't declare war on pirates. The captain waits.", tone: "bad", lesson: "Only <b>Congress</b> can declare war. It hasn't since World War II.", log: "Asked Congress to declare war (captain waited)" }) },
             { t: "🎤 Demand his release on TV", d: "Talk, no action.", go: () => ({ fx: { world: -3, parents: -1, seniors: -1 }, hl: "🎤 Tough words. The pirates don't care.", tone: "bad", lesson: "Speeches move <b>people</b>, not pirates.", log: "Gave a speech about the pirates" }) }
           ] },
-        { id: "wildfire", month: "Oct", kind: "deal", tag: "World leader", title: "Canada offers a wildfire deal",
+        { id: "wildfire", cut: true, month: "Oct", kind: "deal", tag: "World leader", title: "Canada offers a wildfire deal",
           text: "Smoke from Canada's fires keeps canceling games across the Midwest. Canada's prime minister offers to share firefighters and planes.",
           made: "Game event.", pike: "Treaties go through my Senate. Good luck getting 67 votes.",
           opts: [
@@ -171,6 +172,7 @@
         stem: "I tried to ___ by using ___. It ___ because ___.",
         words: ["order", "orders", "executive", "congress", "law", "laws", "veto", "vetoed", "sign", "signed", "navy", "military", "commander", "speech", "judge", "court", "courts", "war", "treaty", "senate"],
         mustMsg: "Name the power you used AND say why it worked or got blocked (use “because”)." },
+      mins: 8,   // Fynn 12-14: Year 1 cut to 2 turns (Jan + Jul). The Apr and Oct turns are marked cut: true and skipped.
       next: "Next class: Year 2. How far can a president push?" },
 
     2: { year: "Year 2", name: "Year 2: How Far Can You Push?", day: 2, aid: "gov-u5-d2-run-the-country", title: "Government · Unit 5 · Day 2 · Run the Country: Year 2",
@@ -268,6 +270,7 @@
       next: "" }
   };
   const P = PARTS[PART];
+  P.turns = P.turns.filter(t => !t.cut);
   const TURNS = P.turns.length;
 
   // ---------------- State: one presidency, shared by all three days ----------------
@@ -608,7 +611,7 @@
         <p class="sub2">${esc(P.name)}</p>
         <p class="hook">${esc(P.hook)}</p>
         <ul class="how"><li><span>1</span>Pick an idea</li><li><span>2</span>Pick HOW: order, Congress, or speech</li><li><span>3</span>Handle the big event, then end the turn</li></ul>
-        <p class="chips"><span>⏱️ About 15 min</span><span>📅 4 turns</span><span>✏️ 1 sentence at the end</span></p>
+        <p class="chips"><span>⏱️ About ${P.mins || 15} min</span><span>📅 ${TURNS} turns</span><span>✏️ 1 sentence at the end</span></p>
         <p class="goal">🎯 ${esc(P.goal)}</p>
         ${PART > 1 ? `<p class="tiny" style="margin-top:0">${prevDone ? "Your country from last time is saved on this Chromebook." : "Missed a day, or on a different Chromebook? No problem. You'll start from a steady country."}</p>` : ""}
         <label for="nameBox">Your name (first name + last initial)</label>

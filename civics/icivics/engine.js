@@ -75,7 +75,10 @@ function arrange(part,i,qi,q){
 function fresh(name){ const s={name, part:PARTS[0], ans:{}, lock:{}, first:{}, cur:{}, done:{}, turnedIn:false};
   W.parts.forEach(p=>{ s.ans[p.key]={}; s.lock[p.key]={}; s.first[p.key]={}; s.cur[p.key]=0; }); return s; }
 function save(){ try{ localStorage.setItem(KEY+S.name.toLowerCase(), JSON.stringify(S)); }catch(e){} }
-function load(name){ try{ const v=JSON.parse(localStorage.getItem(KEY+name.toLowerCase())); return v&&v.ans?v:null; }catch(e){ return null; } }
+function load(name){ try{ const v=JSON.parse(localStorage.getItem(KEY+name.toLowerCase())); if(!v||!v.ans) return null;
+  W.parts.forEach(p=>{ ["ans","lock","first","done"].forEach(k=>{ if(k!=="done") v[k][p.key]=v[k][p.key]||{}; }); if(v.cur[p.key]==null) v.cur[p.key]=0; });
+  if(!PARTS.includes(v.part)) v.part=PARTS[PARTS.length-1];   // a part was removed after this was saved (e.g. For the President Part C, 12-14)
+  return v; }catch(e){ return null; } }
 const A=(pk,i,qi)=> (S.ans[pk][i]||{})[qi];
 const L=(pk,i,qi)=> !!(S.lock[pk][i]||{})[qi];
 function setA(pk,i,qi,v){ (S.ans[pk][i]=S.ans[pk][i]||{})[qi]=v; }

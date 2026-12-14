@@ -1,4 +1,5 @@
-// iCivics "For the President: All in a Day’s Work" — activity pages online: A. I’ve Got the Power!, B. So Many Laws, So Little Time!, C. Executive Thinking!
+// iCivics "For the President: All in a Day’s Work" — activity pages online: A. I’ve Got the Power!, B. So Many Laws, So Little Time!
+// Fynn 12-14: Part C (Executive Thinking!, 3 written questions) removed to shorten Day 1. Kept below, commented out.
 window.WS = {
   id: "gov-u5-d1-for-the-president-online",
   title: "Day 1 · For the President: All in a Day’s Work: Activity Pages (Online)",
@@ -7,7 +8,7 @@ window.WS = {
   source: "iCivics, “For the President, All in a Day’s Work” (© 2023 iCivics, Inc.)",
   hook: ["🇺🇸 The Coolest Job in the Country?", "Troops, treaties, pardons, vetoes — match what the president actually does to what the Constitution says."],
   paper: "Use your printed reading pages if you need help.",
-  minutes: 25,
+  minutes: 15,
   parts: [
     { key:"A", name:"I’ve Got the Power!", plan:"Match 14 jobs to the Constitution",
       dir:"<b>I’ve Got the Power!</b> Match each responsibility of the president and vice president with the correct power or duty found in the Constitution.",
@@ -58,7 +59,8 @@ window.WS = {
         {text:"6. Works to protect the health of all Americans and offers medical and basic services to people in need.", ans:"HHS"},
         {text:"7. Builds and maintains federal highways and railroads, makes rules for air travel, and promotes transportation safety.", ans:"Transportation"},
         {text:"8. Provides funding to public schools and helps students pay for college.", ans:"Education"}
-      ] },
+      ] }
+    /* Fynn 12-14: removed.
     { key:"C", name:"Executive Thinking!", plan:"Answer 3 big questions",
       dir:"<b>Executive Thinking!</b> It takes a lot of work to keep the executive branch running smoothly. Think about the questions below. Write down some main points, then discuss them with a partner.",
       navLabel:"Question", ic:"💭", q:{type:"write"},
@@ -67,5 +69,6 @@ window.WS = {
         {text:"2. What is the vice president’s role in Congress?", style:"long"},
         {text:"3. Do you think limits on the president’s term are important? Explain.", style:"long", qs:[{full:true}]}   // full:true = this box asks to explain or say why, so it needs a whole sentence (the short-answer rule would let two words through)
       ] }
+    */
   ]
 };
