@@ -16,7 +16,7 @@ window.WS = {
   source: "iCivics, “Second Branch: The Executive” (© 2023 iCivics, Inc.)",
   hook: ["🦅 Powerful — But Not a King", "The president has huge powers, and the Constitution puts a leash on every one of them. Find the limits."],
   paper: "Use your printed reading pages if you need help (especially for Parts D and F).",
-  minutes: 40,
+  minutes: 20,   // Fynn 12-15: all click questions now, about 20–25 min (was 40)
   parts: [
     { key:"A", name:"Presidential Lingo", plan:"Fill 8 blanks from the word box",
       dir:"<b>Presidential Lingo.</b> Complete each sentence using the words in the box.",
