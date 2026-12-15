@@ -19,7 +19,7 @@ If you think the calendar doesn't fit, tell Fynn and ask with multiple-choice op
   - Government Unit 6 = 1 day (Mon 1/4). **Changed by Fynn 12-04 ("Jan 4, replace the test"):** quick teach + "Who Do I Call?" as the
     warm-up + the Break the Balance poster project (`civics/gov-u6-d1-break-the-balance/`), which IS the unit test (like USH's museum).
     The Form A/B tests stay as backups only. Kids who need more time finish by Wed 1/6.
-  - Sociology Unit 4 = 5 days, nothing cut: Day 2 = Titanic + Hunger Games (`sociology/u4-d2-layers/`), Day 3 = Katrina only
+  - Sociology Unit 4 = 5 days, nothing cut: Day 2 = Titanic (`sociology/u4-d2-layers/`; **changed by Fynn 12-15: "take out the hunger games thing"** — its topics moved into the Titanic page's "Your Ticket" part; the Hunger Games page is kept, unlinked), Day 3 = Katrina only
     (`sociology/u4-d4-i-survived-katrina/`; **changed by Fynn 12-07: "just katrina"** — the Katrina + Four Stories page
     `sociology/u4-d3-institutions-conflict/` is kept, unlinked), Day 4 Run, Day 5 test (Mon 1/4).
     **Changed by Fynn 12-07 ("Replace the test"):** Day 5 is the Gap Report project (`sociology/u4-d5-gap-report/`), which IS the unit test.

@@ -135,7 +135,7 @@ window.CLASS_DONE_FOR_ALL = {
 //   U.S. History U6 = 1 day (quick teach + Modern America Museum project = the summative; kids who need more time finish by Wed 1/6).
 //   Government U6 = 1 day: checks & balances cut (Gov.4/Gov.9 are taught in Unit 1; a review slide is in the Unit 5 deck);
 //   Iowa government (Gov.18–20) + a short test on 1/4. Sociology U4 and World History U3 = 5 days, nothing cut: two pairs of
-//   days each are now one site (Soc 2 = Titanic + Hunger Games, 3 = Katrina only since 12-07; WH 2 = Rules + Pushing Back,
+//   days each are now one site (Soc 2 = Titanic only since 12-15, 3 = Katrina only since 12-07; WH 2 = Rules + Pushing Back,
 //   4 = 9/11 + Safety or Freedom). Test day 1/4.
 window.CLASS_CALENDAR = {
   "us-history":    { 1: { days: 6,  summative: "2026-11-05" }, 2: { days: 8,  summative: "2026-11-19" }, 3: { days: 5, summative: "2026-12-03" },
@@ -624,7 +624,7 @@ window.CLASS_ASSIGNMENTS = {
   "soc-u3-d6-case-file": { course: "sociology", unit: 3, day: 6, title: "Day 6 · Sociology Case File (Review Project)", path: "sociology/u3-d6-case-file/", noVideo: true, std: ["SS.9-12.Soc.4", "SS.9-12.Soc.9", "SS.9-12.Soc.10", "SS.9-12.Soc.11"] },  // Fynn 11-14: review project for the U3 test (step-by-step case file on a real person, ends in an infographic); no video needed
   // 11-21 (Fynn): story readings that match the Unit 4 story slides, built like the Mean Girls reading (real photos, prove-it taps).
   "soc-u4-d1-wake-family": { course: "sociology", unit: 4, day: 1, title: "Day 1 · One Family, Four Generations (Reading)", path: "sociology/u4-d1-wake-family/", std: ["SS.9-12.Soc.12"] },  // Fynn 11-29: Wake Ch. 6 (his own copy) MAIN Day 1 reading; Titanic moved to Day 2 main, Charlie to Day 2 alternate
-  "soc-u4-d1-titanic": { course: "sociology", unit: 4, day: 2, title: "Day 2 · Titanic: A Ship Built in Layers + The Hunger Games: The Capitol and the Districts (Reading)", path: "sociology/u4-d2-layers/", std: ["SS.9-12.Soc.12"] },  // Fynn 12-04: one site with the Hunger Games (old Day 3); Titanic page is Part 1
+  "soc-u4-d1-titanic": { course: "sociology", unit: 4, day: 2, title: "Day 2 · Titanic: A Ship Built in Layers (Reading)", path: "sociology/u4-d2-layers/", std: ["SS.9-12.Soc.12"] },  // Fynn 12-04: one site with the Hunger Games (old Day 3). Fynn 12-15: Hunger Games taken out; Titanic got "Your Ticket" (real passenger, your night) with the HG topics, 35 min, no writing
   "soc-u4-d2-charlie": { alt: true, course: "sociology", unit: 4, day: 2, title: "Day 2 · Alternate: Charlie and the Chocolate Factory: No Cushion (Reading)", path: "sociology/u4-d2-charlie/", std: ["SS.9-12.Soc.12", "SS.9-12.Soc.13"] },
   // Fynn 12-04: combined into soc-u4-d1-titanic (sociology/u4-d2-layers/); page kept, unlinked: "soc-u4-d3-hunger-games": { course: "sociology", unit: 4, day: 3, title: "Day 3 · The Hunger Games: The Capitol and the Districts (Reading)", path: "sociology/u4-d3-hunger-games/", std: ["SS.9-12.Soc.12"] },
   "soc-u4-d4-i-survived-katrina": { course: "sociology", unit: 4, day: 3, title: "Day 3 · I Survived: Hurricane Katrina, 2005 (Reading)", path: "sociology/u4-d4-i-survived-katrina/", std: ["SS.9-12.Soc.14"] },  // Fynn 12-07: "just katrina" — Day 3 is Katrina only again; the Katrina + Four Stories page (sociology/u4-d3-institutions-conflict/) is kept, unlinked  // Fynn 11-28/11-29: MAIN Day 4 reading from his own scan (pages in his Linn-Mar-only Drive folder); Remember the Titans moved to alternate
