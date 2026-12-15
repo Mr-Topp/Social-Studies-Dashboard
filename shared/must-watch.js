@@ -163,7 +163,20 @@ window.MUST_WATCH = (function () {
     "3a59dcfef369": 3,   // Fynn 12-15: The Taliban, Explained → Day 3 (9/11 day)
     "041340d77d18": 4, "e681655d0220": 4
   };
+  // Fynn 12-15 ("fix both"): USH Unit 5's Farm Crisis and Farm Aid slides moved from Day 3 to Day 2 (Day 3 is now
+  // Iran-Contra + the end of the Cold War). Their saved video rows (and any star/hide rows for them) move by link, not row id.
+  var MOVED_BY_LINK = [{ course: "us-history", unit: 5, from: 3, to: 2,
+    links: ["Ri5BQSFgO9c", "iowapbs.org/shows/farmcrisis/clip/5259"] }];
+  var moveByLink = function (l) {
+    if (!l || l.movedLink) return;
+    MOVED_BY_LINK.forEach(function (m) {
+      if (l.course !== m.course || +l.part === 1 || +l.unit !== m.unit || +l.day !== m.from) return;
+      var url = String(l.url || "");
+      if (m.links.some(function (k) { return ytId(url) === k || url.indexOf(k) >= 0; })) { l.day = m.to; l.movedLink = true; }
+    });
+  };
   var fixRow = function (l) {
+    moveByLink(l);
     if (!l || l.moved1204 || !Object.prototype.hasOwnProperty.call(MOVED, l.id)) return;
     l.moved1204 = true;
     if (MOVED[l.id]) l.day = MOVED[l.id]; else l.removed = true;   // in this page only; nothing is written back

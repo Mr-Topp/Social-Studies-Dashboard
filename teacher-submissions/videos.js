@@ -90,7 +90,7 @@ Object.assign(window.CLASS_ASSIGNMENTS, {
   "ush-u6-d1-video-_tcUogFo9yE": { course: "us-history", unit: 6, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · Iraq War 2003 Explained (teacher-shown – 9 min, British view)", path: "https://www.youtube.com/watch?v=_tcUogFo9yE" },
   "ush-u6-d2-video-yM0uonkloXY": { course: "us-history", unit: 6, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · Here's What Caused the Great Recession", path: "https://www.youtube.com/watch?v=yM0uonkloXY" },
   "ush-u6-d1-video-KP9VklrXPZs": { course: "us-history", unit: 6, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · Here's Why the Patriot Act Is So Controversial", path: "https://www.youtube.com/watch?v=KP9VklrXPZs" },
-  "ush-u5-d3-video-UpvMVTNSV6I": { course: "us-history", unit: 5, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · AP Explains: What is NAFTA? (2017 – NAFTA replaced by USMCA in 2020; fact-check immigration claim)", path: "https://www.youtube.com/watch?v=UpvMVTNSV6I" },
+  // Fynn 12-15: NAFTA taken off Day 3 (Day 3 is now Reagan's World; NAFTA belongs to Unit 6's US.54): "ush-u5-d3-video-UpvMVTNSV6I": { course: "us-history", unit: 5, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · AP Explains: What is NAFTA? (2017 – NAFTA replaced by USMCA in 2020; fact-check immigration claim)", path: "https://www.youtube.com/watch?v=UpvMVTNSV6I" },
   // Fynn 12-04: technology day cut (saved for later): "ush-u6-d2-video-EqcogBeAsuw": { course: "us-history", unit: 6, day: 2, turnIn: false, video: true, std: [], title: "Day 2 · A Brief History Of Facebook (fast; stops at 2012)", path: "https://www.youtube.com/watch?v=EqcogBeAsuw" },
 
   // ---- World History · Unit 1 ----
