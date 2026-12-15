@@ -78,6 +78,12 @@ function save(){ try{ localStorage.setItem(KEY+S.name.toLowerCase(), JSON.string
 function load(name){ try{ const v=JSON.parse(localStorage.getItem(KEY+name.toLowerCase())); if(!v||!v.ans) return null;
   W.parts.forEach(p=>{ ["ans","lock","first","done"].forEach(k=>{ if(k!=="done") v[k][p.key]=v[k][p.key]||{}; }); if(v.cur[p.key]==null) v.cur[p.key]=0; });
   if(!PARTS.includes(v.part)) v.part=PARTS[PARTS.length-1];   // a part was removed after this was saved (e.g. For the President Part C, 12-14)
+  // 12-15: a writing box was changed to multiple choice after this was saved (Second Branch C/E/F): drop saved
+  // answers that aren't one of the choices so that question opens fresh instead of looking already done.
+  W.parts.forEach(p=>{ const pk=p.key; if(v.cur[pk]>=p.items.length) v.cur[pk]=0;
+    p.items.forEach((it,i)=>qsOf(p,it).forEach((q,qi)=>{ if(!(!q.type||q.type==="choice") || !q.opts) return;
+      const a=(v.ans[pk][i]||{})[qi]; if(a==null || q.opts.map(opt).some(o=>o.v===a)) return;
+      delete v.ans[pk][i][qi]; if(v.lock[pk][i]) delete v.lock[pk][i][qi]; delete v.first[pk][i+"."+qi]; })); });
   return v; }catch(e){ return null; } }
 const A=(pk,i,qi)=> (S.ans[pk][i]||{})[qi];
 const L=(pk,i,qi)=> !!(S.lock[pk][i]||{})[qi];
