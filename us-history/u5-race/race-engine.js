@@ -24,7 +24,14 @@
   const first = s => String(s).split(",")[0];
 
   // ---------- steps ----------
-  const STEPS = [{ type: "pick", short: "Pick your person" }];
+  // Optional "Before you play" reading (Fynn, 12-15): C.intro = { cards: [...], check: {...} }.
+  // Cards come before "Pick your person"; the last intro step is one graded quick check on the reading.
+  const IN = C.intro || null, INC = IN ? IN.cards : [];
+  const STEPS = [];
+  INC.forEach((c, i) => STEPS.push({ type: "intro", c: i, short: "Before you play · " + (i + 1) + " of " + INC.length }));
+  if (IN && IN.check) STEPS.push({ type: "icheck", short: "Before you play · Quick check" });
+  const PICK = STEPS.length;
+  STEPS.push({ type: "pick", short: "Pick your person" });
   R.forEach((r, i) => {
     STEPS.push({ type: "news", r: i, short: r.yr + " · News + guess" });
     STEPS.push({ type: "move", r: i, short: r.yr + " · Your move" });
@@ -38,10 +45,10 @@
   STEPS.push({ type: "finalboard", short: "Final board" });
   C.prompts.forEach((p, k) => STEPS.push({ type: "write", k, short: "Write " + (k + 1) + (C.prompts.length > 1 ? " of " + C.prompts.length : "") }));
   const TOTAL = STEPS.length;
-  const CHECKS = R.map((r, i) => Object.assign({ id: "r" + i }, r.check)).concat(E.map((e, i) => Object.assign({ id: "e" + i }, e.check)));
+  const CHECKS = (IN && IN.check ? [Object.assign({ id: "intro" }, IN.check)] : []).concat(R.map((r, i) => Object.assign({ id: "r" + i }, r.check))).concat(E.map((e, i) => Object.assign({ id: "e" + i }, e.check)));
 
   // ---------- state ----------
-  const fresh = () => ({ name: "", step: -1, me: null, guesses: {}, moves: {}, votes: {}, wrong: {}, done: {}, writing: {}, turnedIn: false });
+  const fresh = () => ({ name: "", step: -1, me: null, guesses: {}, moves: {}, votes: {}, wrong: {}, done: {}, writing: {}, flips: {}, iv: 1, turnedIn: false });
   let st;
   try { st = JSON.parse(localStorage.getItem(C.key)); } catch (e) {}
   if (!st || typeof st !== "object" || !st.moves) st = fresh();
@@ -52,6 +59,12 @@
     if (st.name && now && now !== mine) { st = fresh(); localStorage.removeItem(C.key); }
   } catch (e) {}
   const save = () => { try { localStorage.setItem(C.key, JSON.stringify(st)); } catch (e) {} };
+  // Kids who started before the reading was added keep their place (steps shift by PICK); their reading check is skipped.
+  if (PICK && !st.iv) {
+    if (st.step > 0) { st.step += PICK; st.done.intro = true; st.introSkipped = true; }
+    st.iv = 1; save();
+  }
+  if (!st.flips) st.flips = {};
   const meP = () => P.find(p => p.id === st.me) || P[0];
 
   // Levels after rounds 0..n-1 (deterministic from the student's moves).
@@ -100,7 +113,7 @@
   const app = () => $("app");
   const show = h => { app().innerHTML = h; };
   function chrome(s) {
-    $("yr").textContent = s && s.r != null ? R[s.r].yr : s && s.e != null ? E[s.e].yr : s && s.type === "cwintro" ? C.credit.years : s && (s.type === "finalboard" || s.type === "write") ? C.endYear : C.startYear;
+    $("yr").textContent = s && s.type === "intro" ? (INC[s.c].yr || C.startYear) : s && s.r != null ? R[s.r].yr : s && s.e != null ? E[s.e].yr : s && s.type === "cwintro" ? C.credit.years : s && (s.type === "finalboard" || s.type === "write") ? C.endYear : C.startYear;
     $("stepn").textContent = st.step >= 0 ? "Step " + (st.step + 1) + " of " + TOTAL : "";
   }
   const next = (label) => `<button type="button" class="go" id="nextBtn">${label || "Next →"}</button>`;
@@ -149,6 +162,30 @@
       st = fresh(); st.name = fixed; st.step = 0; save(); render(); window.scrollTo(0, 0);
     };
   }
+  // ---------- "Before you play" reading cards ----------
+  function intro(s) {
+    hideBoard();
+    const c = INC[s.c], last = s.c === INC.length - 1;
+    const fl = c.flips || [], got = st.flips[s.c] || {};
+    const allFlipped = fl.every((f, k) => got[k]);
+    show(`<div class="card icard"><span class="news">📖 BEFORE YOU PLAY · ${s.c + 1} OF ${INC.length}</span>
+      <div class="irow${c.img ? "" : " noimg"}">
+        ${c.img ? `<figure class="ifig"><img src="${esc(c.img)}" alt="${esc(c.alt || "")}"><figcaption>${c.cap || ""}<span class="cred">${esc(c.credit || "")}</span></figcaption></figure>` : ""}
+        <div class="itext"><h2>${esc(c.head)}</h2>${c.body || ""}
+          ${c.quote ? `<blockquote class="iq">“${esc(c.quote.t)}”<cite>${esc(c.quote.who)}</cite><span class="plain"><b>In plain words:</b> ${esc(c.quote.plain)}</span></blockquote>` : ""}
+          ${fl.length ? `<p class="ask" style="margin:6px 0 4px">${esc(c.flipAsk || "Tap each one:")}</p><div class="flips">${fl.map((f, k) => `<button type="button" class="flip${got[k] ? " open" : ""}" data-k="${k}"><b>${f.t}</b><span>${got[k] ? esc(f.s) : "Tap to see"}</span></button>`).join("")}</div>` : ""}
+          ${c.sides ? `<div class="sides">${c.sides.map(x => `<div><b>${esc(x.h)}</b><ul>${x.list.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
+          ${c.after ? `<div class="idea" style="margin-top:8px">${c.after}</div>` : ""}
+        </div></div>
+      <div id="iAfter">${fl.length && !allFlipped && !TT() ? `<p class="note">Tap all ${fl.length} to keep going.</p>` : next(last ? (IN.check ? "Quick check →" : "Pick your person →") : "Next →")}</div></div>`);
+    app().querySelectorAll(".flip").forEach(b => b.onclick = () => { st.flips[s.c] = Object.assign({}, st.flips[s.c], { [b.dataset.k]: true }); save(); intro(s); });
+    bindNext();
+  }
+  function icheck() {
+    hideBoard();
+    show(`<div class="card"><span class="news">📖 BEFORE YOU PLAY · QUICK CHECK</span><h2>${esc(IN.checkHead || "Did you get the plan?")}</h2><div id="chkBox"></div><div id="after"></div></div>`);
+    check(CHECKS.find(c => c.id === "intro"), "chkBox", () => { if (!$("nextBtn")) { $("after").innerHTML = next("Pick your person →"); bindNext(); } });
+  }
   function pick() {
     board(levels(0));
     show(`<div class="card"><h2>${esc(C.pickHead)}</h2><p class="ask">Pick your person:</p>
@@ -162,6 +199,7 @@
   function news(s) {
     const r = R[s.r]; board(levels(s.r));
     show(`<div class="card"><span class="news">NEWS · ${esc(r.yr)}</span><h2>${esc(r.head)}</h2><p class="sub">${esc(r.sub)}</p>
+      ${r.link ? `<p class="rlink">📖 <b>From the reading:</b> ${r.link}</p>` : ""}
       <p class="ask">Guess: ${esc(r.ask)} <span class="note">(no wrong answer yet)</span></p>
       <div class="btns">${P.map(p => `<button type="button" class="pick${st.guesses[s.r] === p.id ? " sel" : ""}" data-id="${p.id}">${av(p)}<div><b>${esc(first(p.n))}</b><span>${esc(p.j)}</span></div></button>`).join("")}</div></div>`);
     app().querySelectorAll(".pick").forEach(b => b.onclick = () => { st.guesses[s.r] = b.dataset.id; st.step++; save(); render(); });
@@ -274,7 +312,7 @@
     CHECKS.forEach(c => { byStd[c.std] = byStd[c.std] || [0, 0]; byStd[c.std][1]++; if (!st.wrong[c.id]) byStd[c.std][0]++; });
     answers["First-try by standard"] = Object.keys(byStd).sort().map(k => k + ": " + byStd[k][0] + " of " + byStd[k][1]).join(" · ");
     C.prompts.forEach(p => { const box = $("w_" + p.id); answers[(p.std ? p.std + " · " : "") + "Writing: " + p.short] = ((box ? box.value : st.writing[p.id]) || "").trim(); });
-    CHECKS.forEach(c => { const w = st.wrong[c.id]; answers[c.std + " · " + c.short] = c.right + (w ? " (after " + w + " wrong " + (w === 1 ? "try" : "tries") + ")" : " (first try)"); });
+    CHECKS.forEach(c => { const w = st.wrong[c.id]; answers[c.std + " · " + c.short] = c.id === "intro" && st.introSkipped ? "Skipped (started before the reading was added)" : c.right + (w ? " (after " + w + " wrong " + (w === 1 ? "try" : "tries") + ")" : " (first try)"); });
     answers["Played as"] = first(me.n) + " (" + me.j + ")";
     answers["Guesses (not graded)"] = R.filter((r, i) => st.guesses[i] === r.best).length + " of " + R.length + " right · " + R.map((r, i) => r.yr + ": " + (P.find(p => p.id === st.guesses[i]) ? first(P.find(p => p.id === st.guesses[i]).n) : "-")).join(" | ");
     answers["Moves"] = R.map((r, i) => r.yr + ": " + (st.moves[i] != null ? r.moves[me.id][st.moves[i]].t : "-")).join(" | ");
@@ -297,9 +335,11 @@
     if (!firstRender && $("welcome")) $("welcome").hidden = true;
     firstRender = false; clearInterval(lockT);
     if (st.step < 0) { chrome(null); return title(); }
-    if (st.step > 0 && !st.me) st.step = 0;
+    if (st.step > PICK && !st.me) st.step = PICK;
     const s = STEPS[Math.min(st.step, TOTAL - 1)];
     chrome(s);
+    if (s.type === "intro") return intro(s);
+    if (s.type === "icheck") return icheck();
     if (s.type === "pick") return pick();
     if (s.type === "news") return news(s);
     if (s.type === "move") return move(s);
@@ -339,7 +379,9 @@
       },
       solve: () => {
         const s = STEPS[Math.min(st.step, TOTAL - 1)]; if (!s) return;
-        if (s.type === "pick" && !st.me) { st.me = P[0].id; st.step++; }
+        if (s.type === "intro") { const f = (INC[s.c].flips || []); st.flips[s.c] = {}; f.forEach((x, k) => st.flips[s.c][k] = true); }
+        else if (s.type === "icheck") st.done.intro = true;
+        else if (s.type === "pick" && !st.me) { st.me = P[0].id; st.step++; }
         else if (s.type === "news" && st.guesses[s.r] == null) { st.guesses[s.r] = R[s.r].best; st.step++; }
         else if (s.type === "move" && st.moves[s.r] == null) { st.moves[s.r] = 0; st.step++; }
         else if (s.type === "rcheck") st.done["r" + s.r] = true;
