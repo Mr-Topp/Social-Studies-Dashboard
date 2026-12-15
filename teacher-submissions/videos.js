@@ -80,6 +80,10 @@ Object.assign(window.CLASS_ASSIGNMENTS, {
   "ush-u5-d1-video-E-WgNf6mn2k": { course: "us-history", unit: 5, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · What Was the Iran Hostage Crisis?", path: "https://www.youtube.com/watch?v=E-WgNf6mn2k" },
   "ush-u5-d2-video-KzmrxK3BOSA": { course: "us-history", unit: 5, day: 2, turnIn: false, video: true, std: [], title: "Day 2 · Ronald Reagan", path: "https://www.youtube.com/watch?v=KzmrxK3BOSA" },
   "ush-u5-d2-video-EeyGdy_SdhQ": { course: "us-history", unit: 5, day: 2, turnIn: false, video: true, std: [], title: "Day 2 · Here's Why Reaganomics is so Controversial", path: "https://www.youtube.com/watch?v=EeyGdy_SdhQ" },
+  // Fynn 12-15: Day 3 redone as "Reagan's World" (Iran-Contra + end of the Cold War, bridge to 9/11); HISTORY videos on the matching slides.
+  "ush-u5-d3-video-ccZkcFEyUyc": { course: "us-history", unit: 5, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · What Was the Iran-Contra Affair?", path: "https://www.youtube.com/watch?v=ccZkcFEyUyc" },
+  "ush-u5-d3-video-xl_lctDXHuQ": { course: "us-history", unit: 5, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · What Happened in the Persian Gulf War?", path: "https://www.youtube.com/watch?v=xl_lctDXHuQ" },
+  "ush-u5-d3-video-t8JQUmTtwoM": { course: "us-history", unit: 5, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · How Decades of Instability Gave Rise to Al-Qaeda and the 9/11 Attacks", path: "https://www.youtube.com/watch?v=t8JQUmTtwoM" },
 
   // ---- U.S. History · Unit 6 (Schoology page isn't split into days — best topic matches only) ----
   // Fynn 12-04: Gulf War not taught now (saved for later): "ush-u6-d1-video-xl_lctDXHuQ": { course: "us-history", unit: 6, day: 1, turnIn: false, video: true, std: [], title: "Day 1 · What Happened in the Persian Gulf War?", path: "https://www.youtube.com/watch?v=xl_lctDXHuQ" },

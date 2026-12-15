@@ -88,6 +88,7 @@ window.CLASS_MUST_WATCH = {
     "4|3": [["LbetS9Lk-I8","Betty Friedan, The Feminine Mystique"],["tFh4OloaJMo","The Life of Malcolm X"]],
     "5|1": [["MX_HYL6-0Co","History vs. Richard Nixon"],["E-WgNf6mn2k","What Was the Iran Hostage Crisis?"]],
     "5|2": [["KzmrxK3BOSA","Ronald Reagan"],["EeyGdy_SdhQ","Here's Why Reaganomics is so Controversial"]],
+    "5|3": [["ccZkcFEyUyc","What Was the Iran-Contra Affair?"],["A9fQPzZ1-hg","The Rise and Fall of the Berlin Wall"]],
     // Fynn 12-04: Unit 6 is one day (quick teach + museum). Gulf War and the technology day were cut.
     "6|1": [["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"],["yM0uonkloXY","Here's What Caused the Great Recession"]],
     "p1|5|1": [["C2bjjwv4134","The Dark History of the Overthrow of Hawaii"],["5oZ104tr8gM","How the Media Started the Spanish-American War"]],
