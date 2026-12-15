@@ -805,16 +805,14 @@ window.CLASS_TARGETS = {
   },
   "3|3": {
    "t": [
-    "I can explain how popular culture like music, movies, and food spreads around the world today.",
-    "I can analyze how different regions adopt global pop culture and mix it with their own traditions.",
-    "I can explain how two regions have shaped, or been shaped by, global pop culture since the 1990s."
+    "I can explain what terrorism is and how terrorist groups like al-Qaeda form, gain members, and spread fear.",
+    "I can explain what happened on 9/11 and how terrorism hurts everyday people around the world."
    ],
-   "g3": "I can analyze how regions adapt to global culture."
+   "g3": "I can analyze terrorism and efforts to address it."
   },
   "3|4": {
    "t": [
-    "I can explain what terrorism is and how terrorist groups form, gain members, and spread fear.",
-    "I can explain how terrorism affects everyday people and how countries and global groups fight it.",
+    "I can explain how the U.S. and the world fought terrorism after 9/11, like the wars in Afghanistan and Iraq and the Patriot Act.",
     "I can analyze the trade-off between keeping people safe and protecting their freedom and privacy."
    ],
    "g3": "I can analyze terrorism and efforts to address it."

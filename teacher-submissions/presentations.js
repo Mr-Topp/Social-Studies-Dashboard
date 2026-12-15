@@ -80,8 +80,10 @@
       plan: [
         { day: 1, title: "Globalization: How Far Did Your Stuff Travel, and Who Wins and Loses?", std: "WH.39, 42", slides: [{ day: 1 }, { day: 2, label: "winners and losers" }] },
         { day: 2, title: "Global Rules: Who Should Make Them, and Who Pushes Back?", std: "WH.41, 42", slides: [{ day: 3 }, { day: 4, label: "pushing back" }] },
-        { day: 3, title: "Pop Culture: Where Did Your Playlist Come From?", std: "WH.40", slides: [{ day: 5 }] },
-        { day: 4, title: "Terrorism: Why Do Some Groups Use Fear, and Is Safety Worth Freedom?", std: "WH.43, 41", slides: [{ day: 6 }, { day: 7, label: "safety or freedom" }] }
+        // 2026-12-15 (Fynn: "take out pop culture, day 3 9/11, day 4 the effects afterward"). Pop Culture slides hidden (not deleted);
+        // deck relabeled: old "DAY 4" = DAY 3, old "DAY 4, PART 2" = DAY 4.
+        { day: 3, title: "Terrorism: Why Do Some Groups Use Fear?", std: "WH.43", slides: [{ day: 6 }] },
+        { day: 4, title: "After 9/11: Is Safety Worth Freedom?", std: "WH.43, 41", slides: [{ day: 7 }] }
       ],
       days: [{ day: 1, title: "Globalization: How Far Did Your Stuff Travel?", std: "WH.39", slide: "w3d01s01" }, { day: 2, title: "Globalization: Who Wins, Who Loses?", std: "WH.39, 42", slide: "w3d02s01" }, { day: 3, title: "Global Rules: Who Should Make Them?", std: "WH.41", slide: "w3d03s01" }, { day: 4, title: "Pushing Back: Would You Pay More for Local?", std: "WH.42", slide: "w3d04s01" }, { day: 5, title: "Pop Culture: Where Did Your Playlist Come From?", std: "WH.40", slide: "w3d05s01" }, { day: 6, title: "Terrorism: Why Do Some Groups Use Fear?", std: "WH.43", slide: "w3d06s01" }, { day: 7, title: "Fighting Terror: Safety or Freedom?", std: "WH.43, 41", slide: "w3d07s01" }] },
 

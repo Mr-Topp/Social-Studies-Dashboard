@@ -2,6 +2,7 @@
 // Fynn: WH Unit 3 needs a project like Gov + USH because winter break sits between the last lesson and the test.
 // He chose "Replace the test": on Mon 1/4 this project IS the Unit 3 summative (Form A/B stay as backups).
 // Runs on shared/exhibit-project.js (same engine as Break the Balance and the Modern America Museum).
+// Fynn 12-15: pop culture (WH.40) taken out of the unit, so its card, two exhibits (K-pop, Glocalization) and Explain-It question are gone too.
 // Every fact is from Fynn's deck "World_History_Unit3_The_World_Since_1991" (Days 1–4) and the Iowa standards WH.39–WH.43.
 // q: first option is the right one (choices shuffle). backup = only shows after a miss (effort time, not scored).
 (function () {
@@ -9,16 +10,13 @@
   window.EXHIBIT = {
     id: "wh-u3-d5-world-expo",
     title: "Day 5 · Connected World Expo (Project · Unit 3 Summative)",
-    standard: "SS.9-12.WH.39, SS.9-12.WH.40, SS.9-12.WH.41, SS.9-12.WH.42, SS.9-12.WH.43",
+    standard: "SS.9-12.WH.39, SS.9-12.WH.41, SS.9-12.WH.42, SS.9-12.WH.43",
     key: "whexpo1",
     games: ["wh-u3-expo-a", "wh-u3-expo-b", "wh-u3-expo-c"],
     know: [
       { std: "SS.9-12.WH.39", title: "Globalization since the 1990s", ican: "evaluate who won and who lost as the world got connected.",
         points: ["Globalization = goods, money, jobs, people, and ideas crossing borders faster. It sped up after the Cold War ended in 1991.", "Shipping containers (1956) and the internet (1990s) made distance matter less.", "Winners: about 800 million people in China escaped extreme poverty; extreme poverty worldwide fell to about 1 in 10.", "Losers: U.S. factory towns (Maytag in Newton, Iowa, 2007) and garment workers (Rana Plaza, 2013)."],
         q: { t: "Which is the best example of globalization?", o: ["A Cedar Rapids mill buying oats from Canada", "A Marion family growing vegetables in its yard", "A Linn County crew repaving a county road", "A Marion school hiring a teacher from Iowa City"], why: "Goods crossing a border = globalization." } },
-      { std: "SS.9-12.WH.40", title: "Pop culture goes global", ican: "compare how regions adopt and adapt pop culture.",
-        points: ["Adopt = take a culture as it is. Adapt = change it to fit local life.", "Glocalization = mixing global and local, like McDonald's India's potato burger.", "K-pop, anime, Nollywood, and Bad Bunny show culture now flows in every direction, not just from the U.S.", "Worry: cultural homogenization, every place starting to look the same (France's 40% radio quota pushes back)."],
-        q: { t: "K-pop, anime, Nollywood, and Bad Bunny all became hits around the world. What does that show about pop culture today?", o: ["It now spreads from many countries, not just the U.S.", "It still comes almost only from the United States", "It only spreads between countries that share a language", "It mostly stays inside the region where it was made"], why: "Culture now flows in every direction, not just out of the U.S." } },
       { std: "SS.9-12.WH.41", title: "Global institutions", ican: "explain how global groups change the way countries deal with each other.",
         points: ["UN (1945): 193 members, one vote each in the General Assembly; 5 Security Council members have a veto.", "World Bank and IMF (set up in 1944 at a meeting in Bretton Woods, New Hampshire): loans for building and for money crises.", "WTO (1995): writes trade rules and settles trade fights like a referee.", "EU (1993): 27 members, open trade and travel; NATO grew from 16 to 32; the ICC tries people for genocide and war crimes."],
         q: { t: "Which global group settles trade fights between countries?", o: ["The World Trade Organization", "The North Atlantic alliance, NATO", "The International Criminal Court", "The United Nations General Assembly"], why: "The WTO is the trade referee." } },
@@ -32,8 +30,8 @@
     days: [
       { day: 1, name: "The world gets connected", places: ["container", "chinashock", "ranaplaza"] },
       { day: 2, name: "Who makes the rules + pushback", places: ["un", "euexit", "tradewar"] },
-      { day: 3, name: "Pop culture on the move", places: ["kpop", "glocal"] },
-      { day: 4, name: "Terror and the fight back", places: ["rise", "fight"] }
+      { day: 3, name: "Terror groups and 9/11", places: ["rise"] },
+      { day: 4, name: "After 9/11: the fight back", places: ["fight"] }
     ],
     fields: [
       { k: "what", head: "What happened, and why", std: "your exhibit's standard", min: 14, hits: 3,
@@ -55,14 +53,14 @@
     ],
     text: {
       thing: "exhibit", things: "exhibits", Thing: "Exhibit", room: "Hall",
-      samples: ["ranaplaza", "kpop", "fight", "tradewar"],
+      samples: ["ranaplaza", "un", "fight", "tradewar"],
       startH2: "The Connected World Expo opens today. You're building one of its exhibits.",
-      startP: "Since 1991, the whole world got wired together: cheap shipping, global rules, and K-pop. Terror crossed borders too. You build one exhibit that explains what happened, <b>judges who won and who paid</b>, and answers the other side. Then you walk the Expo. <b>This project is your Unit 3 test.</b>",
-      three: [["1. Know it", "5 cards: what each standard says you need to know. One quick check each.", "10 min"],
+      startP: "Since 1991, the whole world got wired together: cheap shipping, global rules, and pushback. Terror crossed borders too. You build one exhibit that explains what happened, <b>judges who won and who paid</b>, and answers the other side. Then you walk the Expo. <b>This project is your Unit 3 test.</b>",
+      three: [["1. Know it", "4 cards: what each standard says you need to know. One quick check each.", "10 min"],
               ["2. Choose + research", "Pick a topic. Read its notes. Answer 2 \"why\" questions.", "8 min"],
               ["3. Build your exhibit", "Photos, layout, and 3 short boxes: what happened, winners + losers, the other side.", "17 min"],
-              ["4. Walk the Expo + explain", "9 more exhibits, 2 questions each. Then a 3–4 sentence answer.", "25 min"]],
-      startBtn: "Open the Expo", time: "About 60–75 minutes · finish by Wed 1/6",
+              ["4. Walk the Expo + explain", "7 more exhibits, 2 questions each. Then a 3–4 sentence answer.", "20 min"]],
+      startBtn: "Open the Expo", time: "About 55–70 minutes · finish by Wed 1/6",
       chooseH2: "Choose your exhibit",
       chooseP: "Which part of the connected world do you want to teach the class? You'll get its case file to research it.",
       studioP: "Your exhibit has to <b>take a stand</b>: what happened and why, who won and who paid (with a grade), and what the other side would say. Classmates see a number, not your name, and they answer questions from it.",
@@ -76,8 +74,6 @@
     explain: [
       { id: "e1", std: "SS.9-12.WH.39, SS.9-12.WH.42", q: "Has globalization been mostly good or mostly bad for a town like Marion? Use one winner and one loser from the Expo.",
         starter: "For a town like Marion, globalization has been mostly ____ because ____. One winner was ____. One loser was ____.", four: "Go for a 4: explain one way people pushed back, and whether it worked." },
-      { id: "e2", std: "SS.9-12.WH.40", q: "Compare two regions from the Expo. How did each one adopt or adapt global pop culture?",
-        starter: "____ adapted global culture by ____, while ____ adapted it by ____.", four: "Go for a 4: explain whether this is cultural homogenization or the opposite." },
       { id: "e3", std: "SS.9-12.WH.41, SS.9-12.WH.43", q: "Since 1991, has the world become more connected or more divided? Use one fact about a global institution and one about terrorism.",
         starter: "Since 1991, the world has become more ____ because ____. For example, ____. But ____.", four: "Go for a 4: explain how terrorism and the fight against it changed a global institution (like NATO or the UN)." }
     ],
@@ -106,14 +102,6 @@
         what: "In 2018 the U.S. put tariffs on Chinese goods, and China hit back with a 25% tariff on U.S. soybeans. China had bought 57% of them.",
         judge: "I give the trade war a D for Iowa farmers. They lost their biggest buyer, and the government had to send aid like $1.65 a bushel.",
         other: "Supporters say tariffs protect U.S. jobs and push better deals. Critics say shoppers pay more and farmers lose sales." } },
-      kpop: { l: "split", c: "plum", f: "comic", t: "Seoul to the Whole World", ph: [0, 1], fx: {
-        what: "In 2012 Gangnam Style became the first YouTube video to hit 1 billion views. K-pop mixes hip-hop with Korean lyrics.",
-        judge: "K-pop gets a B+. Korea won soft power and fans worldwide. But local singers in other countries now fight global hits for airtime.",
-        other: "Some worry global pop makes every place the same. But K-pop shows a small country shaping world culture." } },
-      glocal: { l: "split", c: "mint", f: "round", t: "Adapt, Don't Copy", ph: [0, 1], fx: {
-        what: "When McDonald's opened in India in 1996, it dropped beef and pork and sold the McAloo Tikki potato burger. That's glocalization.",
-        judge: "Glocalization gets a B. Nollywood won African audiences with 872 films in 2006. But local artists can lose airtime, so France set a 40% radio quota.",
-        other: "Some worry about cultural homogenization, so France makes radio play 40% French songs. Others say listeners should choose." } },
       rise: { l: "split", c: "black", f: "stencil", t: "How Terror Groups Grew", ph: [0, 1], fx: {
         what: "Bin Laden fought the Soviets in Afghanistan, then built al-Qaeda; the Taliban gave it a safe home. Later, ISIS used social media to pull in 25,000+ fighters.",
         judge: "I give the world's early response a D. Al-Qaeda bombed two U.S. embassies in 1998, killing 224, and was still able to plan 9/11.",
@@ -143,7 +131,7 @@
         extraWords: "globalization trade shipping container internet cheap goods",
         q: [
           { std: "SS.9-12.WH.39", kind: "Cause and effect", t: "Containers cut loading costs from $5.83 a ton to under 16 cents. What did that do for goods made far away?", o: ["Let them be shipped across the world and still sell", "Made them cost more, since cargo ships had to get bigger", "Kept them inside the country where they were made", "Changed their prices only inside the United States"], why: "Cheaper shipping = goods from anywhere can compete everywhere." },
-          { std: "SS.9-12.WH.39", kind: "Apply it", t: "The Quaker plant in Cedar Rapids buys oats from Canada while Iowa farms grow corn and soybeans. Which idea explains that?", o: ["Comparative advantage: make your best, trade for the rest", "A tariff: Iowa puts a tax on the oats it grows itself", "Glocalization: oats get changed to fit Iowa tastes", "Reshoring: oat mills get moved back home to Iowa farm towns"], why: "Iowa earns more from corn and soybeans; Canada's weather suits oats." } ],
+          { std: "SS.9-12.WH.39", kind: "Apply it", t: "The Quaker plant in Cedar Rapids buys oats from Canada while Iowa farms grow corn and soybeans. Which idea explains that?", o: ["Comparative advantage: make your best, trade for the rest", "A tariff: Iowa puts a tax on the oats it grows itself", "Fair trade: paying more so oat farmers earn more", "Reshoring: oat mills get moved back home to Iowa farm towns"], why: "Iowa earns more from corn and soybeans; Canada's weather suits oats." } ],
         backup: { std: "SS.9-12.WH.39", kind: "Cause and effect", t: "When the Ever Given blocked the Suez Canal in 2021, why did shelves empty far away?", o: ["Supply chains cross many countries, so one jam slows all", "The ship was carrying nearly every product in the world", "Stores everywhere stopped ordering while it was on the news", "The canal is the only sea route between any two ports"] },
         help: {
           what: { know: ["1956: Malcom McLean, 58 boxes, the Ideal-X", "Loading cost: $5.83 a ton by hand → under 16 cents with containers", "1990s: the internet spreads; 2025: about 6 billion online, 2.2 billion offline", "Comparative advantage: make what you're best at, trade for the rest"], ask: ["Why did a cheaper box change what's in YOUR closet?", "What can the internet move that a ship can't?"] },
@@ -282,60 +270,8 @@
           other: { know: ["Supporters: tariffs protect U.S. jobs and push better deals, like the Jan. 2020 “Phase One” deal (China promised to buy $200 billion more in U.S. goods, including farm products, over two years)", "Critics: shoppers pay higher prices; farmers lose sales", "Some push back by buying local (Choose Iowa) or fair trade", "France protects its culture with a radio quota"], ask: ["Would you pay more for something made in Iowa? How much more?", "How would you answer someone who disagrees with your grade?"] }
         }
       },
-      kpop: {
-        name: "K-Pop and Anime", day: 3, years: "2012 · 2024", icon: "🎤",
-        pitch: "Korean pop and Japanese anime took over the world's screens.",
-        photos: [
-          { src: F("Psy_performing_Gangnam_Style_at_the_Future_Music_Festival_2013.jpg"), cap: "PSY performs Gangnam Style at a music festival in Australia, 2013" },
-          { src: F("Psy_Gangnam_Style_performs_at_Marquee,_The_Star,_Sydney,_Australia_(2).jpg"), cap: "Fans watch PSY perform Gangnam Style in Sydney, Australia" }
-        ],
-        facts: [
-          "December 2012: “Gangnam Style” by PSY became the first YouTube video to reach 1 billion views. Fans worldwide sang along in Korean.",
-          "K-pop mixes global sounds like hip-hop with Korean lyrics. That's adapting: changing a global style to fit local life. In 2021, “Squid Game” became Netflix's most-watched show at the time.",
-          "Hits like these give Korea soft power: a way to win friends without force.",
-          "In 2024, Japan's anime industry earned a record 3.84 trillion yen (about $25 billion). More than half came from fans outside Japan, thanks to streaming.",
-          "2018: RM of BTS spoke at the UN for a UNICEF youth program: “No matter who you are… speak yourself.”"
-        ],
-        wait: ["Hip-hop, which K-pop borrows from, began at a teen's back-to-school party in the Bronx on August 11, 1973."],
-        extraWords: "kpop k-pop korea korean anime japan music pop culture soft power streaming bts",
-        q: [
-          { std: "SS.9-12.WH.40", kind: "Adopt or adapt?", t: "K-pop mixes hip-hop beats with Korean lyrics. Is that adopting or adapting?", o: ["Adapting: reshaping a global style for Korea", "Adopting: copying American hip-hop exactly", "Inventing: Korea created hip-hop on its own", "Banning: Korea keeping all American music out"], why: "Changing a style to fit local life = adapting." },
-          { std: "SS.9-12.WH.40", kind: "Why?", t: "BTS spoke at the UN in 2018. What does that show about Korea's soft power?", o: ["A Korean group can now reach world leaders", "Korea now controls how the UN spends money", "Korean music is now required in UN countries", "BTS was elected to lead a UN music committee"], why: "Soft power = winning friends without force." } ],
-        backup: { std: "SS.9-12.WH.40", kind: "Cause and effect", t: "In 2024, more than half of anime money came from fans outside Japan. What made that possible?", o: ["Streaming lets fans abroad watch right away", "Japan stopped selling anime to its own fans", "Anime is now made only in the English language", "Every country began making its own anime"] },
-        help: {
-          what: { know: ["Dec. 2012: Gangnam Style = first YouTube video to 1 billion views", "K-pop = global sounds (like hip-hop) + Korean lyrics", "2021: Squid Game, Netflix's most-watched show at the time", "2024: anime earned 3.84 trillion yen (~$25 billion); over half from fans abroad"], ask: ["What made it possible for a Korean song to reach Marion in seconds?", "Is K-pop adopting or adapting? How do you know?"] },
-          judge: { know: ["Soft power = winning friends without force", "2018: BTS's RM spoke at the UN for a UNICEF youth program", "Culture now flows in every direction, not just out of the U.S.", "Streaming + subtitles = fans abroad watch almost right away"], ask: ["Grade K-pop's effect on the world. What's your evidence?", "Why would a government care about a pop group?"] },
-          other: { know: ["Worry: cultural homogenization, everything blending into one", "France makes radio play 40% French-language songs", "Others say local artists can now reach fans they never could", "Hip-hop itself started in the Bronx in 1973 and spread worldwide"], ask: ["Does global pop help local culture or crowd it out?", "How would you answer someone on the other side?"] }
-        }
-      },
-      glocal: {
-        name: "Glocalization", day: 3, years: "1996 · 2006 · 2026", icon: "🍔",
-        pitch: "A potato burger in India. 872 films in Nigeria. Spanish at the Super Bowl.",
-        photos: [
-          { src: F("McAloo_Tikki.jpg"), cap: "A McAloo Tikki, McDonald's India's spiced potato and pea burger" },
-          { src: F("McDonald's_in_Worli,_Mumbai,_India.jpg"), cap: "A McDonald's in Mumbai, India" }
-        ],
-        facts: [
-          "Adopt = take a culture as it is. Adapt = change it to fit local life. Mixing global and local is called glocalization.",
-          "McDonald's opened in India in 1996. Many people there don't eat beef or pork, so the menu has neither. A top seller is the McAloo Tikki, a spiced potato and pea burger.",
-          "In 2006, a UN count found India made 1,091 films, Nigeria made 872, and the U.S. made 485. Nollywood films were shot on video, cheaply and fast, for African audiences.",
-          "Bad Bunny sings mostly in Spanish. On Feb. 8, 2026, he headlined the first Super Bowl halftime show performed mostly in a language other than English.",
-          "Since 1996, French radio must give 40% of music airtime to French-language songs, a quota to protect French culture."
-        ],
-        wait: ["In 2024, breaking (breakdancing), born from hip-hop in the Bronx, became an Olympic sport."],
-        extraWords: "glocalization adapt adopt mcdonalds india nollywood bollywood culture local global france",
-        q: [
-          { std: "SS.9-12.WH.40", kind: "Name it", t: "McDonald's India sells a potato burger and no beef. What is that an example of?", o: ["Glocalization: a global brand fitting local life", "Homogenization: every place becoming the same", "A tariff: India taxing burgers from abroad", "Reshoring: bringing restaurant jobs back to the U.S."], why: "Global brand + local tastes = glocalization." },
-          { std: "SS.9-12.WH.40", kind: "Why?", t: "France makes radio stations play 40% French-language songs. What worry is France responding to?", o: ["Global hits crowding out French culture", "French songs getting too popular abroad", "French radio stations losing ad money", "U.S. radio refusing to play French songs"], why: "That worry is called cultural homogenization." } ],
-        backup: { std: "SS.9-12.WH.40", kind: "How?", t: "Nigeria made 872 films in 2006, more than the U.S. How did Nollywood adapt filmmaking?", o: ["Shot films fast and cheap for African audiences", "Copied Hollywood movies scene for scene", "Made films only in English, for American viewers", "Paid Hollywood studios to make its films for it"] },
-        help: {
-          what: { know: ["Adopt = take it as is · Adapt = change it to fit · Glocalization = global + local", "McDonald's India (1996): no beef or pork; McAloo Tikki potato burger", "2006: India 1,091 films, Nigeria 872, U.S. 485", "Bad Bunny: first Super Bowl halftime mostly in another language (Feb. 8, 2026)"], ask: ["Why would McDonald's change its menu instead of selling the same burger?", "What does Nollywood show about who gets to tell stories?"] },
-          judge: { know: ["Nollywood = cheap, fast, on video, for African audiences who wanted their own stories", "Bad Bunny: Spotify's most-streamed artist in 2020, 2021, 2022, 2025", "France's 40% quota = protecting local culture by law", "Hip-hop: Bronx 1973 → Olympics 2024"], ask: ["Grade glocalization: does it keep local culture alive or water it down?", "Which example best shows a region adapting, not just adopting?"] },
-          other: { know: ["Worry: cultural homogenization, every place starting to look the same", "Supporters of quotas: protect local artists", "Critics of quotas: listeners should pick their own music", "Streaming lets local artists reach fans everywhere"], ask: ["Should governments protect local culture? Why or why not?", "How would you answer someone on the other side?"] }
-        }
-      },
       rise: {
-        name: "How Terror Groups Grew", day: 4, years: "1979 · 1998 · 2014", icon: "⚠️",
+        name: "How Terror Groups Grew", day: 3, years: "1979 · 1998 · 2014", icon: "⚠️",
         pitch: "From a Cold War fight in Afghanistan to al-Qaeda and ISIS.",
         photos: [
           { src: "https://commons.wikimedia.org/wiki/Special:FilePath/The_U.S._Embassy_in_Dar_es_Salaam%2C_Tanzania%2C_in_the_aftermath_of_the_August_7%2C_1998%2C_al-Qaida_suicide_bombing.jpg", cap: "The U.S. Embassy in Dar es Salaam, Tanzania, after al-Qaeda's bombing, Aug. 7, 1998" },
@@ -397,8 +333,6 @@
     ranaplaza: [["Garment_factory_in_Bangladesh_Women_working.jpg", "Women sewing in a garment factory in Bangladesh"], ["Bangladeshi_women_sewing_clothes.jpg", "Bangladeshi women sewing clothes"]],
     euexit: [["European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg", "The European Parliament in Strasbourg, France"], ["United_Kingdom_EU_referendum_2016_area_results_2-tone.svg", "Map of the 2016 Brexit vote by area: Leave vs. Remain"]],
     tradewar: [["Container_ship_NYK_Themis_at_the_Port_of_Los_Angeles.jpg", "A container ship bringing imports into the Port of Los Angeles"]],
-    kpop: [["180524_BTS_at_a_press_conference_for_Love_Yourself_Tear_(1).png", "BTS at a press conference, May 2018"], ["Cosplayers_of_Hatsune_Miku_and_Kaito_at_Anime_Expo_20110702.jpg", "Fans in costume at Anime Expo in Los Angeles, 2011"]],
-    glocal: [["Bad_Bunny_concierto_Ecuador.jpg", "Bad Bunny performing in Ecuador"], ["Shooting_a_nollywood_movie_in_Awka.jpg", "Shooting a Nollywood movie in Awka, Nigeria"]],
     rise: [["RIAN_archive_58833_Withdrawal_of_Soviet_troops_from_Afghanistan.jpg", "Soviet troops pull out of Afghanistan (1988–89)"], ["Afghan_mujahideen.jpg", "Afghan mujahideen, the fighters who battled the Soviets"]],
     fight: [["TSA_Security_Checkpoint_at_Airport.jpg", "A TSA security checkpoint at a U.S. airport"]]
   };

@@ -25,7 +25,10 @@ If you think the calendar doesn't fit, tell Fynn and ask with multiple-choice op
     **Changed by Fynn 12-07 ("Replace the test"):** Day 5 is the Gap Report project (`sociology/u4-d5-gap-report/`), which IS the unit test.
     Form A/B stay as backups only; the review Blooket is unlinked. Kids who need more time finish by Wed 1/6.
   - World History Unit 3 = 5 days, nothing cut: Day 1 trade comics; Day 2 = Rules + Pushing Back (`world-history/u3-d2-rules-pushback/`);
-    Day 3 Playlist Passport; Day 4 = 9/11 + Safety or Freedom (`world-history/u3-d4-terror-freedom/`); Day 5 test (Mon 1/4).
+    Day 3 = 9/11 (`world-history/u3-d5-i-survived-911/`); Day 4 = the effects after 9/11, Safety or Freedom (`world-history/u3-d6-reluctant-reading/`);
+    Day 5 test (Mon 1/4). **Changed by Fynn 12-15: "take out pop culture and make day 3 9/11 and day 4 the effects afterward."**
+    Playlist Passport and the 9/11 + Safety bundle (`world-history/u3-d4-terror-freedom/`) are kept, unlinked; the deck's Pop Culture
+    slides are hidden (not deleted) and old "DAY 4" / "DAY 4, PART 2" relabeled DAY 3 / DAY 4. WH.40 was taken out of the Expo too.
     **Changed by Fynn 12-07 ("Replace the test"):** Day 5 is the Connected World Expo project (`world-history/u3-d5-world-expo/`), which IS the
     unit test. Form A/B stay as backups only; the review Blooket is unlinked. Kids who need more time finish by Wed 1/6.
 - The six slide decks for those units are labeled to match ("DAY 1, PART 2", "Day 1 Exit Ticket (Part 2)", etc.).

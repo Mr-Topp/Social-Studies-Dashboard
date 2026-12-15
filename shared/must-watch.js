@@ -118,8 +118,9 @@ window.CLASS_MUST_WATCH = {
     "3|1": [["DESE8x3p8Z0","Understanding Globalisation with a Smartphone"]],
     // Fynn 12-04: Unit 3 is 5 days (old Days 2+3 are Day 2, old 4 is Day 3, old 5+6 are Day 4).
     "3|2": [["FnQESSTouNU","The United Nations Is Created"],["ywJS7swbqeE","EU: All you need to know in under 2 minutes"],["BSdEiOYvKpE","What are tariffs, and how do they work?"]],
-    "3|3": [["nEkm96eHpoQ","How K-pop became a global phenomenon"]],
-    "3|4": [["kPfzwLbzVYs","9/11: The Day the World Stood Still"],["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"]],
+    // Fynn 12-15: pop culture day taken out. Day 3 = 9/11, Day 4 = the effects afterward.
+    "3|3": [["qIDkZAOjx9w","The Taliban, Explained"],["nlsnnhn3VWE","Terrorism, War, and Bush 43"]],
+    "3|4": [["KP9VklrXPZs","Here's Why the Patriot Act Is So Controversial"],["BpUBqau0tVo","How Airports Have Changed Following 9/11"]],
   },
 };
 
@@ -158,7 +159,8 @@ window.MUST_WATCH = (function () {
     "df0fa54f4371": 2, "dfeb00747aca": 3, "55be826e2af3": 3, "3e12314d20d2": 3, "4ead2591b81f": 4,
     // World History Unit 3
     "116c1620354d": 3, "94390f2ad7fc": 3, "ea49e2af30cb": 4, "aba4488505f3": 4, "a14c0979b864": 4, "0aed30ed6fe0": 5,
-    "3a59dcfef369": 4, "041340d77d18": 4, "e681655d0220": 4
+    "3a59dcfef369": 3,   // Fynn 12-15: The Taliban, Explained → Day 3 (9/11 day)
+    "041340d77d18": 4, "e681655d0220": 4
   };
   var fixRow = function (l) {
     if (!l || l.moved1204 || !Object.prototype.hasOwnProperty.call(MOVED, l.id)) return;
