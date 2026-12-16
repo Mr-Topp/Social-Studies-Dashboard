@@ -5,7 +5,7 @@
 // To change a label: move the video id to another line. To stop labeling one: move it to the "" line.
 window.VIDEO_CHANNELS = (function () {
   const BY_LABEL = {
-  "ABC News": "PNojm8f6Seo",
+  "ABC News": "PNojm8f6Seo EMY2M_6rwFg",
   "AJ+": "GJwxa4rxjxM hZZmMrFQzVs",
   "American Battlefield Trust": "3-gsVVa9bJ0 CRUqhh1tDm4",
   "AP Archive": "UpvMVTNSV6I",
@@ -29,7 +29,7 @@ window.VIDEO_CHANNELS = (function () {
   "Imperial War Museums": "_tcUogFo9yE",
   "Infographics Show": "gxVsVA72wRU jA9neyKI62k",
   "Iowa History": "lw7eDkAL0lo",
-  "Iowa PBS": "Cmv6KMsi36g SepPz7ODnKg gN6xojGcH0Y vVNUlOUlMeo",
+  "Iowa PBS": "pQ4Qlg5UhgU Cmv6KMsi36g SepPz7ODnKg gN6xojGcH0Y vVNUlOUlMeo",
   "IU Center on Rep. Government": "G7O9ZpJ-aiU S4ymux9l-Qo u5jKL6hFNdk",
   "Ken Burns": "-p9GGIJdWXc",
   "Khan Academy": "L72h7bk6HZs PF7m1fFr2eQ",
@@ -41,6 +41,7 @@ window.VIDEO_CHANNELS = (function () {
   "NPR Planet Money": "2NSjbsWfmNM",
   "OER Project": "JsZlsXLBNC4 OdlwmkqMpL4 tfyEGBJ1INA uykwq3El_fI",
   "Open University": "3kvFy_VUwfI 4TcdAkQJpQE UvtJja2ihYQ zjlR0Rqw104",
+  "The New York Times": "YhyN0ve1PYI",
   "PBS": "7BUrlNU9m6U KzmrxK3BOSA OZUTq0noooU hF284J0mczQ hMqEnmDp2m8",
   "PBS American Experience": "-FcVBWIuR1U 5oZ104tr8gM KRCs9Bo1nMo OuukM9OY-is mPqBJHhP0MQ",
   "PBS Frontline": "HQvetA1P4Yg WTbo4gb_c3o",
