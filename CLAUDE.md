@@ -20,7 +20,7 @@ If you think the calendar doesn't fit, tell Fynn and ask with multiple-choice op
     warm-up + the Break the Balance poster project (`civics/gov-u6-d1-break-the-balance/`), which IS the unit test (like USH's museum).
     The Form A/B tests stay as backups only. Kids who need more time finish by Wed 1/6.
   - Sociology Unit 4 = 5 days, nothing cut: Day 2 = Titanic (`sociology/u4-d2-layers/`; **changed by Fynn 12-15: "take out the hunger games thing"** — its topics moved into the Titanic page's "Your Ticket" part; the Hunger Games page is kept, unlinked), Day 3 = Katrina only
-    (`sociology/u4-d4-i-survived-katrina/`; **changed by Fynn 12-07: "just katrina"** — the Katrina + Four Stories page
+    (`sociology/u4-d4-i-survived-katrina/`; **changed by Fynn 12-07: "just katrina"** — the Katrina + Four Stories page **Fynn 12-16: Katrina reading got a "Who Got Hit Hardest" ending** — 5 real-history html pages (race, age, gender, school, population; Commons photos hotlinked via Special:FilePath), parts 6–8 with 5 new checks, writing moved to part 8 (intersectionality); 19 pages, 14 checks, ~35 min; same in easy.html; Day 3 deck slides st44k_b + act_u4d4 updated to match (Pear Deck removed from st44k_b).
     `sociology/u4-d3-institutions-conflict/` is kept, unlinked), Day 4 Run, Day 5 test (Mon 1/4).
     **Changed by Fynn 12-07 ("Replace the test"):** Day 5 is the Gap Report project (`sociology/u4-d5-gap-report/`), which IS the unit test.
     Form A/B stay as backups only; the review Blooket is unlinked. Kids who need more time finish by Wed 1/6.
