@@ -7,7 +7,7 @@
 <title>Teacher Dashboard · All Classes</title>
 <script src="../shared/assignments.js?v=20261215wh3"></script>
    <script src="part1-schoology.js?v=20261129aud5"></script>
-<script src="videos.js?v=20261216hv"></script>
+<script src="videos.js?v=20261216aq"></script>
 <script src="video-channels.js?v=20261216hv"></script>
 <script src="presentations.js?v=20261215wh3"></script>
 <script src="../shared/must-watch.js?v=20261216hv"></script>
@@ -2127,6 +2127,6 @@ if ($("teacherCode").value) load(); else loadPublicVideos();
 if (TOOLS_URL) fetch(TOOLS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "version" }) })
   .then(r => r.json()).then(d => { $("toolsUpdate").hidden = !!(d && d.ok && (d.can || []).includes("videos")); }).catch(() => {});
 </script>
-   <script src="video-order.js?v=20261216hv"></script>
+   <script src="video-order.js?v=20261216aq"></script>
 </body>
 </html>
