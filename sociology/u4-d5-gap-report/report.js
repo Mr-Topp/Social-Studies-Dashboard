@@ -16,6 +16,8 @@
     formats: true,
     formatEdition: "Unit 4 special issue",
     formatTag: "#Sociology",
+    formatBoxes: "the gap, the proof, the fix",
+    formatSerious: ["katrina"],
     formatRelease: "in theaters January 4",
     formatTags: { layers: "#Titanic #ClassMatters", lifechances: "#LifeChances #HealthGap", global: "#GlobalGap #Cobalt", schools: "#SchoolMoney #FairFunding",
       katrina: "#Katrina #NewOrleans", wealthgap: "#WealthGap #Redlining", paygap: "#PayGap #EqualPay", conflict: "#DeereStrike #Iowa",
@@ -126,7 +128,7 @@
         gap: "The gap is between Deere workers and the company over how to split record profits. Conflict theory says groups compete for scarce resources.",
         proof: "In 2021 about 10,000 Deere workers went on strike. They voted down two offers before approving a third, ending a five-week strike.",
         fix: "One response is organizing, like a union strike. But striking means losing paychecks, and workers even argued among themselves." } },
-      movements: { fm: "insta", mh: 0, l: "split", c: "sky", f: "headline", t: "Power Concedes Nothing", ph: [0, 1], fx: {
+      movements: { fm: "insta", mh: 0, l: "split", c: "sky", f: "headline", t: "People Pushed, Rules Changed", ph: [0, 1], fx: {
         gap: "The gap was between Black and white riders in Montgomery, who were treated unequally on city buses.",
         proof: "Black riders boycotted the buses for 381 days until they were desegregated (no longer split by race) in 1956. In 1948 Edna Griffin helped organize sit-ins in Des Moines.",
         fix: "One response is a social movement, which worked in Montgomery. But it took over a year of walking and carpools, and many people risked their jobs." } },

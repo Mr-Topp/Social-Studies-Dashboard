@@ -15,6 +15,33 @@
     standard: "SS.9-12.Gov.4, SS.9-12.Gov.6, SS.9-12.Gov.7, SS.9-12.Gov.8, SS.9-12.Gov.9, SS.9-12.Gov.18",
     key: "govbalance1",
     games: ["gov-u6-balance-a", "gov-u6-balance-b", "gov-u6-balance-c"],
+    // Pick Your Format (Fynn 12-16: "fix the others" after the Gap Report pilot). Same boxes, checks, and grading.
+    formats: true,
+    formatEdition: "Unit 6 special issue",
+    formatRelease: "in theaters January 4",
+    formatTag: "#Government",
+    formatBoxes: "what breaks, your real case, the other side",
+    formatNames: {
+      mag: ["CHECKS", "THE BALANCE", "POWER WATCH", "CAPITOL"],
+      news: ["The Daily Balance", "The Capitol Record", "The Power Watch", "The Checks Times"],
+      insta: ["@check.the.power", "@balance.watch", "@three.branches", "@power.check"],
+      movie: ["Three Branch Pictures", "Capitol Films", "Balance Studios", "Gavel Pictures"]
+    },
+    formatLabels: {
+      mag: ["Cover story", "The real case", "The debate"], protest: ["Without this check", "The proof", "They say / we say"],
+      insta: ["🧵 What breaks", "📊 Receipts", "💬 The other side"], movie: ["The plot", "Based on a true case", "The twist"],
+      news: ["The story", "The case", "Opinion"]
+    },
+    formatHints: {
+      mag: ["Cover line: what goes wrong if this check disappears?", "Inside story: the real case that proves it.", "The debate page: what the other side says, and your answer."],
+      protest: ["Warn the crowd: who gets too much power, and what could they do?", "Give the crowd your proof: the real case from class.", "Some people want this check gone. Answer them like you're on the mic."],
+      insta: ["Explain it like you're telling a friend: what breaks?", "Drop the receipts: the case from class and what happened.", "Answer the comment that says the check should go."],
+      movie: ["The plot: one branch gets power nobody can stop. What happens?", "Based on a true case: which one, and what happened?", "The twist: someone wants the check gone. Answer them."],
+      news: ["Breaking news: what happens the day this check disappears?", "Report the real case like a reporter.", "Opinion column: answer the other side."]
+    },
+    formatTitlePh: { mag: "Like: No One Can Stop the President", protest: "Like: Keep the Override!", insta: "Like: Imagine a president nobody can stop", movie: "Like: The Last Word", news: "Like: Veto Can't Be Beaten" },
+    formatTags: { override: "#VetoOverride #Congress", purse: "#PowerOfThePurse #Shutdown", impeach: "#Impeachment #Congress", confirm: "#Senate #SupremeCourt",
+      nixon: "#Watergate #USvNixon", review: "#JudicialReview #Courts", retention: "#IowaCourts #RetentionVote", itemveto: "#ItemVeto #IowaGov", supremacy: "#Federalism #SupremacyClause" },
     // Case bank (Fynn 12-04: "give them the option to pick their own case we learned about that fits").
     // Every case is from Fynn's Government decks. fits = the checks this case really shows. Picking one that doesn't fit = "Not a fit, try again".
     cases: {
@@ -199,7 +226,7 @@
       startP: "All semester you learned how each branch can block the others. Today you break one of those checks on purpose and make a poster that proves why the framers built it. Then you walk the wall and judge everyone else's broken check. <b>This project is your Unit 6 test.</b>",
       three: [["1. Know it", "6 cards: what each standard says you need to know. One quick check each.", "10 min"],
               ["2. Pick + research", "Pick a check. Read its case file. Answer 2 \"what would happen\" questions.", "8 min"],
-              ["3. Make the poster", "Photos, layout, and 3 short boxes: what breaks, a real case YOU pick, the other side.", "17 min"],
+              ["3. Make the poster", "Pick what you make (poster, magazine, sign, post, movie poster, or front page). Then 3 short boxes: what breaks, a real case YOU pick, the other side.", "17 min"],
               ["4. Walk the wall + explain", "8 more posters, 2 questions each. Then one 3–4 sentence answer.", "25 min"]],
       startBtn: "Pick my check", time: "About 60 minutes · finish by Wed 1/6",
       chooseH2: "Pick the check you'll break",
@@ -224,39 +251,39 @@
         four: "Go for a 4: explain one way this check could go too far, too." }
     ],
     curator: {
-      override: { l: "split", c: "navy", f: "bold", t: "The President Gets the Last Word", ph: [0, 1], cs: "vetoes", fx: {
+      override: { fm: "movie", mh: 0, l: "split", c: "navy", f: "bold", t: "The President Gets the Last Word", ph: [0, 1], cs: "vetoes", fx: {
         brk: "Without the override, a veto would be final. A President could kill any bill, even one almost all of Congress wanted, and become a one-person lawmaker.",
         proof: "Of about 2,600 vetoes, only 112 were overridden. Overrides are rare, but they let two-thirds of Congress beat one President.",
         other: "Some say overrides are pointless since they almost never happen. But even the threat of one makes Presidents bargain." } },
-      purse: { l: "hero", c: "forest", f: "serif", t: "A President With a Blank Check", ph: [0], cs: "shut25", fx: {
+      purse: { fm: "protest", mh: 1, l: "hero", c: "forest", f: "serif", t: "A President With a Blank Check", ph: [0], cs: "shut25", fx: {
         brk: "Without the power of the purse, a President could spend tax money on anything with no vote. Congress would lose its strongest weapon.",
         proof: "In the 43-day shutdown of 2025, Congress and the President fought over money. Only Congress can approve spending, so it had a real say.",
         other: "Some say shutdowns hurt workers, so Congress should lose this power. But a blank check would hurt the country more." } },
-      impeach: { l: "split", c: "oxblood", f: "type", t: "No One Can Fire a President", ph: [0, 1], cs: "johnson", fx: {
+      impeach: { fm: "news", mh: 2, l: "split", c: "oxblood", f: "type", t: "No One Can Fire a President", ph: [0, 1], cs: "johnson", fx: {
         brk: "Without impeachment, a President who broke the law could stay in office until the next election, no matter what.",
         proof: "In 1868, Andrew Johnson stayed in office by one Senate vote. The House can charge, but removal needs two-thirds of the Senate.",
         other: "Some say impeachment is just politics since no President was ever removed. But the trial still makes the facts public." } },
-      confirm: { l: "split", c: "charcoal", f: "serif", t: "Judges Picked by One Person", ph: [0, 1], cs: "bork", fx: {
+      confirm: { fm: "mag", mh: 3, l: "split", c: "charcoal", f: "serif", t: "Judges Picked by One Person", ph: [0, 1], cs: "bork", fx: {
         brk: "Without Senate confirmation, a President could put anyone on the Supreme Court for life, with no one able to say no.",
         proof: "In 1987, the Senate voted 58–42 to reject Robert Bork, Reagan's pick. Then the Senate confirmed Anthony Kennedy 97–0.",
         other: "Some say confirmation fights are too political and slow. But judges serve for life, so a check before they start matters." } },
-      nixon: { l: "split", c: "navy", f: "type", t: "The Tapes That Stayed Hidden", ph: [0, 1], cs: "nixon", fx: {
+      nixon: { fm: "news", mh: 0, l: "split", c: "navy", f: "type", t: "The Tapes That Stayed Hidden", ph: [0, 1], cs: "nixon", fx: {
         brk: "If courts couldn't give orders to a President, a President could hide evidence of a crime and nobody could make him hand it over.",
         proof: "In 1974, the Supreme Court ruled 8–0 that Nixon had to give up the Watergate tapes. One tape showed the cover-up. He resigned.",
         other: "Some say the President needs secrets to do the job. The Court agreed some privacy is real, but not in a criminal case." } },
-      review: { l: "split", c: "paper", f: "serif", t: "Laws Nobody Can Stop", ph: [0, 1], cs: "lopez", fx: {
+      review: { fm: "insta", mh: 1, l: "split", c: "paper", f: "serif", t: "Laws Nobody Can Stop", ph: [0, 1], cs: "lopez", fx: {
         brk: "Without judicial review, Congress could pass laws that break the Constitution and no court could throw them out.",
         proof: "In Lopez (1995), the Court ruled 5–4 that a gun at school isn't trade, so Congress's law went too far. Marbury (1803) started this power.",
         other: "Some say unelected judges shouldn't overrule elected lawmakers. But someone has to make sure laws follow the Constitution." } },
-      retention: { l: "split", c: "forest", f: "bold", t: "Judges Voters Can't Touch", ph: [0, 1], cs: "varnum", fx: {
+      retention: { fm: "mag", mh: 2, l: "split", c: "forest", f: "bold", t: "Judges Voters Can't Touch", ph: [0, 1], cs: "varnum", fx: {
         brk: "Without retention votes, Iowa voters would have no direct way to remove an Iowa Supreme Court justice they think went too far.",
         proof: "After Varnum v. Brien (2009), about 54% of Iowa voters said no in 2010, and three justices lost their seats.",
         other: "Some say judges shouldn't lose jobs over one ruling, or they'll rule by what's popular. But voters say judges must answer to someone." } },
-      itemveto: { l: "hero", c: "oxblood", f: "bold", t: "All or Nothing at the Statehouse", ph: [0], cs: "iowaveto", fx: {
+      itemveto: { fm: "protest", mh: 3, l: "hero", c: "oxblood", f: "bold", t: "All or Nothing at the Statehouse", ph: [0], cs: "iowaveto", fx: {
         brk: "Without the item veto, Iowa's governor would have to sign a whole spending bill or veto all of it, even to stop one bad item.",
         proof: "Iowans added the item veto in 1968. The President doesn't have one: the Supreme Court struck down the line-item veto in 1998.",
         other: "Lawmakers worry the item veto gives the governor too much power over their budget. But they can still override with two-thirds." } },
-      supremacy: { l: "split", c: "charcoal", f: "serif", t: "Fifty Countries, Not One", ph: [0, 1], cs: "iowaimm", fx: {
+      supremacy: { fm: "classic", mh: 0, l: "split", c: "charcoal", f: "serif", t: "Fifty Countries, Not One", ph: [0, 1], cs: "iowaimm", fx: {
         brk: "Without the Supremacy Clause, when Iowa and federal laws clash, no law would win. Every state could make its own rules on national issues.",
         proof: "In 2024, Iowa made its own immigration crime. Federal courts blocked it because immigration is a national power.",
         other: "Some say states know their own people best. They still run schools, licenses, and elections. But national issues need one rule." } }

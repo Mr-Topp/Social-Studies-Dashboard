@@ -13,6 +13,28 @@
     standard: "SS.9-12.WH.39, SS.9-12.WH.41, SS.9-12.WH.42, SS.9-12.WH.43",
     key: "whexpo1",
     games: ["wh-u3-expo-a", "wh-u3-expo-b", "wh-u3-expo-c"],
+    // Pick Your Format (Fynn 12-16: "fix the others" after the Gap Report pilot). Same boxes, checks, and grading.
+    formats: true,
+    formatEdition: "Unit 3 special issue",
+    formatRelease: "in theaters January 4",
+    formatTag: "#WorldHistory",
+    formatBoxes: "what happened, winners + losers, the other side",
+    formatSerious: ["ranaplaza", "rise", "fight"],
+    formatNames: {"mag": ["GLOBAL", "ONE WORLD", "CONNECTED", "THE MAP"], "news": ["The World Desk", "The Global Daily", "The Connected Times", "The Morning World"], "insta": ["@world.connected", "@global.desk", "@one.small.world", "@map.it.out"], "movie": ["Globe Pictures", "Border Films", "Container Studios", "World Desk Films"]},
+    formatLabels: {
+      mag: ["Cover story", "The report card", "The debate"], protest: ["What happened", "Our grade", "They say / we say"],
+      insta: ["🧵 What happened", "📊 My grade", "💬 The other side"], movie: ["The story", "The verdict", "The twist"],
+      news: ["The story", "Report card", "Opinion"]
+    },
+    formatHints: {
+      mag: ["Cover line: what happened, and what caused it?", "Grade it like a magazine review: A–F, with one fact.", "The debate page: someone disagrees with your grade. Answer them."],
+      protest: ["Tell the crowd what happened and what caused it.", "Give it a grade the crowd can see, A–F, with one fact.", "Someone disagrees. Answer them like you're on the mic."],
+      insta: ["Explain what happened like you're telling a friend.", "Rate it A–F and drop one fact as proof.", "Answer the comment that disagrees with your grade."],
+      movie: ["Pitch the true story: what happened, and why?", "The verdict: grade it A–F, with one fact.", "The twist: what would someone who disagrees say? Answer them."],
+      news: ["Write the first line of the news story: what happened and why.", "The report card: A–F, backed by one fact.", "Opinion column: answer the other side."]
+    },
+    formatTitlePh: {"mag": "Like: The Box That Shrank the World", "protest": "Like: Our Lives Are Not Cheap", "insta": "Like: Your shoes traveled farther than you", "movie": "Like: The Box", "news": "Like: Factory Closes; Jobs Move Overseas"},
+    formatTags: {"container": "#ShippingContainer #Globalization", "chinashock": "#MadeInChina #Maytag", "ranaplaza": "#RanaPlaza #WhoMadeMyClothes", "un": "#UnitedNations #UN", "euexit": "#Brexit #EU", "tradewar": "#TradeWar #IowaSoybeans", "rise": "#AlQaeda #ISIS", "fight": "#NATO #WarOnTerror"},
     know: [
       { std: "SS.9-12.WH.39", title: "Globalization since the 1990s", ican: "evaluate who won and who lost as the world got connected.",
         points: ["Globalization = goods, money, jobs, people, and ideas crossing borders faster. It sped up after the Cold War ended in 1991.", "Shipping containers (1956) and the internet (1990s) made distance matter less.", "Winners: about 800 million people in China escaped extreme poverty; extreme poverty worldwide fell to about 1 in 10.", "Losers: U.S. factory towns (Maytag in Newton, Iowa, 2007) and garment workers (Rana Plaza, 2013)."],
@@ -58,7 +80,7 @@
       startP: "Since 1991, the whole world got wired together: cheap shipping, global rules, and pushback. Terror crossed borders too. You build one exhibit that explains what happened, <b>judges who won and who paid</b>, and answers the other side. Then you walk the Expo. <b>This project is your Unit 3 test.</b>",
       three: [["1. Know it", "4 cards: what each standard says you need to know. One quick check each.", "10 min"],
               ["2. Choose + research", "Pick a topic. Read its notes. Answer 2 \"why\" questions.", "8 min"],
-              ["3. Build your exhibit", "Photos, layout, and 3 short boxes: what happened, winners + losers, the other side.", "17 min"],
+              ["3. Build your exhibit", "Pick what you make (poster, magazine, sign, post, movie poster, or front page). Then 3 short boxes: what happened, winners + losers, the other side.", "17 min"],
               ["4. Walk the Expo + explain", "7 more exhibits, 2 questions each. Then a 3–4 sentence answer.", "20 min"]],
       startBtn: "Open the Expo", time: "About 55–70 minutes · finish by Wed 1/6",
       chooseH2: "Choose your exhibit",
@@ -78,35 +100,35 @@
         starter: "Since 1991, the world has become more ____ because ____. For example, ____. But ____.", four: "Go for a 4: explain how terrorism and the fight against it changed a global institution (like NATO or the UN)." }
     ],
     curator: {
-      container: { l: "split", c: "teal", f: "headline", t: "The Box That Shrank the World", ph: [0, 1], fx: {
+      container: { fm: "movie", mh: 0, l: "split", c: "teal", f: "headline", t: "The Box That Shrank the World", ph: [0, 1], fx: {
         what: "In 1956 Malcom McLean shipped 58 metal boxes on the Ideal-X. Containers cut loading costs from $5.83 a ton to under 16 cents, so trade exploded.",
         judge: "Shipping containers get an A-. Shoppers won cheap goods from everywhere, but one blocked ship like the Ever Given can empty shelves worldwide.",
         other: "Some say cheap shipping sent factory jobs overseas. But it also lets Iowa sell $16.2 billion in goods to the world." } },
-      chinashock: { l: "split", c: "brick", f: "block", t: "The World's Factory", ph: [0, 1], fx: {
+      chinashock: { fm: "news", mh: 1, l: "split", c: "brick", f: "block", t: "The World's Factory", ph: [0, 1], fx: {
         what: "China opened up in 1978 and joined the WTO in 2001. Companies moved factories there, and by 2023 it made about 29% of the world's manufacturing.",
         judge: "I give the China shock a C. About 800 million people escaped extreme poverty, but the U.S. lost 2 to 2.4 million jobs and Newton lost Maytag.",
         other: "Some say cheap imports help every shopper. But a town like Newton paid the price when 1,800 jobs left in 2007." } },
-      ranaplaza: { l: "split", c: "charcoal", f: "news", t: "The Cost of Cheap Clothes", ph: [0, 1], fx: {
+      ranaplaza: { fm: "protest", mh: 2, l: "split", c: "charcoal", f: "news", t: "The Cost of Cheap Clothes", ph: [0, 1], fx: {
         what: "On April 24, 2013, the Rana Plaza building in Bangladesh collapsed. It held five clothing factories, and 1,134 people died.",
         judge: "I give global clothing makers an F. Workers saw cracks the day before but were told to come back. After, 200+ brands signed a safety accord.",
         other: "Some say factory jobs still help poor countries grow. But workers should not die so clothes can be cheap." } },
-      un: { l: "split", c: "sky", f: "serif", t: "One Country, One Vote?", ph: [0, 1], fx: {
+      un: { fm: "mag", mh: 3, l: "split", c: "sky", f: "serif", t: "One Country, One Vote?", ph: [0, 1], fx: {
         what: "The UN began in 1945 to stop another world war. Today 193 countries each get one vote, but 5 Security Council members can veto anything.",
         judge: "I give the UN a C+. It got 193 countries to agree on Global Goals, but fewer than 1 in 5 targets were on track in 2024.",
         other: "Some say the veto keeps big powers in the UN. But one veto can freeze the UN when it's needed most." } },
-      euexit: { l: "split", c: "navy", f: "elegant", t: "Take Back Control", ph: [0, 1], fx: {
+      euexit: { fm: "insta", mh: 0, l: "split", c: "navy", f: "elegant", t: "Take Back Control", ph: [0, 1], fx: {
         what: "The EU formed in 1993: 27 countries, no tariffs, live and work anywhere. In 2016 Britain voted 51.9% to leave, and it left in 2020.",
         judge: "I give Brexit a C. Leave voters got control of their own laws and borders, but lost open trade and the right to work in Europe.",
         other: "Remain voters said leaving would hurt trade and jobs. Leave voters said control mattered more than easy trade." } },
-      tradewar: { l: "hero", c: "gold", f: "poster", t: "Iowa Soybeans in the Crossfire", ph: [1], fx: {
+      tradewar: { fm: "news", mh: 1, l: "hero", c: "gold", f: "poster", t: "Iowa Soybeans in the Crossfire", ph: [1], fx: {
         what: "In 2018 the U.S. put tariffs on Chinese goods, and China hit back with a 25% tariff on U.S. soybeans. China had bought 57% of them.",
         judge: "I give the trade war a D for Iowa farmers. They lost their biggest buyer, and the government had to send aid like $1.65 a bushel.",
         other: "Supporters say tariffs protect U.S. jobs and push better deals. Critics say shoppers pay more and farmers lose sales." } },
-      rise: { l: "split", c: "black", f: "stencil", t: "How Terror Groups Grew", ph: [0, 1], fx: {
+      rise: { fm: "classic", mh: 2, l: "split", c: "black", f: "stencil", t: "How Terror Groups Grew", ph: [0, 1], fx: {
         what: "Bin Laden fought the Soviets in Afghanistan, then built al-Qaeda; the Taliban gave it a safe home. Later, ISIS used social media to pull in 25,000+ fighters.",
         judge: "I give the world's early response a D. Al-Qaeda bombed two U.S. embassies in 1998, killing 224, and was still able to plan 9/11.",
         other: "Terrorists come from many backgrounds, like the 1995 Oklahoma City bomber. No whole religion or group is to blame." } },
-      fight: { l: "split", c: "navy", f: "headline", t: "An Attack on One Is an Attack on All", ph: [0, 1], fx: {
+      fight: { fm: "mag", mh: 3, l: "split", c: "navy", f: "headline", t: "An Attack on One Is an Attack on All", ph: [0, 1], fx: {
         what: "After 9/11 killed 2,977 people, NATO used Article 5 for the first time ever. The U.S. and allies invaded Afghanistan in 2001.",
         judge: "I give the fight a C. ISIS lost all its land by 2019, but Iraq had no WMD and the Taliban took back Afghanistan in 2021.",
         other: "Supporters say the Patriot Act helped stop plots. Critics say it invaded privacy, and in 2015 Congress ended the phone-records program." } }

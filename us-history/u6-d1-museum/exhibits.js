@@ -498,43 +498,43 @@
   Object.keys(Q).forEach(k => { PL[k].q = Q[k].q; PL[k].backup = Q[k].backup; PL[k].help = HELP[k]; });
 
   const CUR = {
-    warnings: { l: "split", c: "charcoal", f: "type", t: "The Attacks Before the Attack", ph: [0, 1], fx: {
+    warnings: { fm: "news", mh: 0, l: "split", c: "charcoal", f: "type", t: "The Attacks Before the Attack", ph: [0, 1], fx: {
       what: "In 1993 terrorists bombed the World Trade Center, and in 1998 al-Qaeda bombed two U.S. embassies. Bin Laden was angry about U.S. troops in Saudi Arabia.",
       judge: "I give the U.S. response a C. Clinton fired missiles at camps in Afghanistan, but the Taliban kept hiding bin Laden.",
       other: "Some say a bigger attack back then would have started a war too soon. But al-Qaeda struck again in 2001." } },
-    sept11: { l: "split", c: "navy", f: "serif", t: "The Morning Everything Changed", ph: [0, 1], fx: {
+    sept11: { fm: "classic", mh: 1, l: "split", c: "navy", f: "serif", t: "The Morning Everything Changed", ph: [0, 1], fx: {
       what: "On September 11, 2001, al-Qaeda terrorists took over four planes and killed nearly 3,000 people. Flight 93 passengers fought back.",
       judge: "I give the first responders an A. 343 firefighters died rushing into the towers to save others. That is civic virtue.",
       other: "Some Americans blamed all Muslims and Sikhs. But Bush said the face of terror is not the true faith of Islam." } },
-    wars: { l: "split", c: "forest", f: "bold", t: "Twenty Years of War", ph: [0, 1], fx: {
+    wars: { fm: "mag", mh: 2, l: "split", c: "forest", f: "bold", t: "Twenty Years of War", ph: [0, 1], fx: {
       what: "After 9/11 the U.S. invaded Afghanistan because the Taliban hid al-Qaeda. In 2003 it invaded Iraq over weapons of mass destruction.",
       judge: "I give the Iraq War a D. The weapons were never found in large supplies, and Americans argued it wasn't worth it.",
       other: "Supporters say removing Saddam and the Taliban made the U.S. safer. But the Taliban took over again in 2021." } },
-    patriot: { l: "split", c: "paper", f: "serif", t: "With Us or With the Terrorists", ph: [0, 1], fx: {
+    patriot: { fm: "insta", mh: 3, l: "split", c: "paper", f: "serif", t: "With Us or With the Terrorists", ph: [0, 1], fx: {
       what: "After 9/11, Bush told Congress every nation had to pick a side. Congress passed the Patriot Act to collect phone and internet records.",
       judge: "I give the Patriot Act a B-. Homeland Security helped the FBI and CIA share warnings, but records collection went far.",
       other: "Critics said it went too far into privacy and the 4th Amendment. Supporters said it helped stop attacks." } },
-    katrina: { l: "hero", c: "navy", f: "bold", t: "Waiting on the Rooftops", ph: [0], fx: {
+    katrina: { fm: "news", mh: 0, l: "hero", c: "navy", f: "bold", t: "Waiting on the Rooftops", ph: [0], fx: {
       what: "In 2005 Hurricane Katrina broke the levees and flooded about 80 percent of New Orleans. About 1,800 people died.",
       judge: "I give FEMA an F. Thousands waited days on rooftops and at the Superdome, and FEMA's leader resigned.",
       other: "Some say the city and state should have moved people out before the storm. But many poor families had no car to leave." } },
-    flood: { l: "split", c: "forest", f: "serif", t: "When the Cedar River Took Downtown", ph: [0, 1], fx: {
+    flood: { fm: "movie", mh: 1, l: "split", c: "forest", f: "serif", t: "When the Cedar River Took Downtown", ph: [0, 1], fx: {
       what: "In June 2008, after weeks of rain, the Cedar River rose to 31 feet and flooded over 5,000 Cedar Rapids homes.",
       judge: "I give the rebuild a B. The city, the state, and FEMA spent years rebuilding, and the flood walls still aren't done.",
       other: "Some say rebuilding took too long. But the river beat its record by 11 feet, so nobody had planned for it." } },
-    recession: { l: "split", c: "oxblood", f: "type", t: "The Loans That Broke the Economy", ph: [0, 1], fx: {
+    recession: { fm: "mag", mh: 2, l: "split", c: "oxblood", f: "type", t: "The Loans That Broke the Economy", ph: [0, 1], fx: {
       what: "Banks gave risky home loans. When home prices fell, people couldn't pay, banks lost huge amounts, and millions lost jobs.",
       judge: "I give the bailout a C+. Supporters say TARP stopped a second Great Depression, and Dodd-Frank added rules for banks.",
       other: "Critics said the bailout rewarded risky banks and added to the debt. Angry voters started the Tea Party." } },
-    covid: { l: "split", c: "charcoal", f: "bold", t: "The Year Everything Closed", ph: [0, 1], fx: {
+    covid: { fm: "insta", mh: 3, l: "split", c: "charcoal", f: "bold", t: "The Year Everything Closed", ph: [0, 1], fx: {
       what: "In 2020, COVID-19 became a pandemic. Schools and businesses closed, and more than 1 million Americans died.",
       judge: "I give the vaccine work a B+. The government sent relief checks and helped speed up vaccines.",
       other: "Some say closings hurt jobs, school, and freedom. Others say the rules saved lives." } },
-    ada: { l: "split", c: "paper", f: "bold", t: "Crawling Up the Capitol Steps", ph: [0, 1], fx: {
+    ada: { fm: "protest", mh: 0, l: "split", c: "paper", f: "bold", t: "Crawling Up the Capitol Steps", ph: [0, 1], fx: {
       what: "People with disabilities were shut out of buildings, buses, and jobs. In 1990 activists crawled up the Capitol steps to push for the ADA.",
       judge: "I give the activists an A. Their protests worked: Bush signed the ADA in July 1990, led in Congress by Iowa's Tom Harkin.",
       other: "Some businesses said changing buildings cost too much. But the ADA banned discrimination at work and in public places." } },
-    marriage: { l: "split", c: "navy", f: "serif", t: "Iowa Ruled First", ph: [0, 1], fx: {
+    marriage: { fm: "protest", mh: 1, l: "split", c: "navy", f: "serif", t: "Iowa Ruled First", ph: [0, 1], fx: {
       what: "In 2009 the Iowa Supreme Court ruled 7–0 in Varnum v. Brien that same-sex couples could marry. Iowa was the third state.",
       judge: "I give the Iowa court a B. It ruled first, but voters removed three justices in 2010.",
       other: "Critics said voters, not judges, should decide. In 2015, Obergefell made every state allow same-sex marriage." } }
@@ -675,6 +675,28 @@
     standard: "SS.9-12.US.51, SS.9-12.US.52, SS.9-12.US.53, SS.9-12.US.54, SS.9-12.US.55, SS.9-12.US.56",
     key: "ushmuseum2",
     games: ["ush-u6-museum2-a", "ush-u6-museum2-b", "ush-u6-museum2-c"],
+    // Pick Your Format (Fynn 12-16: "fix the others" after the Gap Report pilot). Same boxes, checks, and grading.
+    formats: true,
+    formatEdition: "Unit 6 special issue",
+    formatRelease: "in theaters January 4",
+    formatTag: "#USHistory",
+    formatBoxes: "what happened, your grade, the other side",
+    formatSerious: ["warnings", "sept11", "wars", "katrina", "covid"],
+    formatNames: {"mag": ["MODERN AMERICA", "THE DECADE", "NOW & THEN", "AMERICA TODAY"], "news": ["The Modern Record", "The Heartland Herald", "The American Desk", "The Daily Timeline"], "insta": ["@modern.america", "@history.now", "@since.2001", "@usa.timeline"], "movie": ["Heartland Pictures", "Timeline Films", "Modern Era Studios", "True Story Pictures"]},
+    formatLabels: {
+      mag: ["Cover story", "The report card", "The debate"], protest: ["What happened", "Our grade", "They say / we say"],
+      insta: ["🧵 What happened", "📊 My grade", "💬 The other side"], movie: ["The story", "The verdict", "The twist"],
+      news: ["The story", "Report card", "Opinion"]
+    },
+    formatHints: {
+      mag: ["Cover line: what happened, and what caused it?", "Grade it like a magazine review: A–F, with one fact.", "The debate page: someone disagrees with your grade. Answer them."],
+      protest: ["Tell the crowd what happened and what caused it.", "Give it a grade the crowd can see, A–F, with one fact.", "Someone disagrees. Answer them like you're on the mic."],
+      insta: ["Explain what happened like you're telling a friend.", "Rate it A–F and drop one fact as proof.", "Answer the comment that disagrees with your grade."],
+      movie: ["Pitch the true story: what happened, and why?", "The verdict: grade it A–F, with one fact.", "The twist: what would someone who disagrees say? Answer them."],
+      news: ["Write the first line of the news story: what happened and why.", "The report card: A–F, backed by one fact.", "Opinion column: answer the other side."]
+    },
+    formatTitlePh: {"mag": "Like: The Morning Everything Changed", "protest": "Like: Rebuild Cedar Rapids Now", "insta": "Like: The day the Cedar River won", "movie": "Like: Waiting on the Rooftops", "news": "Like: River Floods Downtown Cedar Rapids"},
+    formatTags: {"warnings": "#WarningSigns #911", "sept11": "#NeverForget #Flight93", "wars": "#Afghanistan #Iraq", "patriot": "#PatriotAct #CivilLiberties", "katrina": "#Katrina #NewOrleans", "flood": "#CedarRapids #Flood2008", "recession": "#GreatRecession #HousingCrash", "covid": "#COVID19 #Pandemic", "ada": "#ADA #DisabilityRights", "marriage": "#IowaFirst #MarriageEquality"},
     days: window.MUSEUM_DAYS,
     places: PL,
     links: window.MUSEUM_LINKS || {},
@@ -704,7 +726,7 @@
       startP: "Today's slides covered America from 1993 to today. You build one exhibit that explains what happened, <b>grades how it was handled</b>, and answers the other side. Then you walk the museum and figure out what every other exhibit means. <b>This project is your Unit 6 test.</b>",
       three: [["1. Know it", "6 cards: what each standard says you need to know. One quick check each.", "10 min"],
               ["2. Choose + research", "Pick an event. Read 5 facts. Answer 2 \"why\" questions.", "8 min"],
-              ["3. Build your exhibit", "Photos, layout, and 3 short boxes: what happened, your grade, the other side.", "17 min"],
+              ["3. Build your exhibit", "Pick what you make (poster, magazine, sign, post, movie poster, or front page). Then 3 short boxes: what happened, your grade, the other side.", "17 min"],
               ["4. Walk the museum + explain", "9 more exhibits, 2 questions each. Then a 3–4 sentence answer.", "25 min"]],
       startBtn: "Open the museum", time: "About 60 minutes · finish by Wed 1/6",
       chooseH2: "Choose your exhibit",

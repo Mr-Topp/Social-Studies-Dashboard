@@ -131,8 +131,8 @@ details.more-style[open]>summary::after{content:" ▴"}
 .board.fmt .fr.f-ph img{height:230px}
 .board.fmt .b-title{margin:0}
 
-/* Wall fix (format pages only): the wall's white heading color was beating the board's own text color on light themes */
-.has-fmt .hall .board .b-title{color:var(--fg)}
+/* Wall fix (all 4 projects): the wall's white heading color was beating the board's own text color on light themes */
+.hall .b-title{color:var(--fg)}
 
 /* Magazine cover */
 .fmt-mag{padding:14px 16px 14px!important}
@@ -215,3 +215,9 @@ details.more-style[open]>summary::after{content:" ▴"}
 .fmt-next{margin-top:12px}
 .fmt-was{font-weight:600;color:#5b6570;font-size:.82em}
 .fmt-hint{background:#fff6dc;border-left:4px solid #e0b84f;padding:6px 10px;border-radius:6px;color:#3d3420}
+.fmt-serious{background:#f1eee8;border-left:4px solid #6b6257;padding:6px 10px;border-radius:6px;color:#3a332b}
+/* Short Chromebook screens (Fynn's panel 12-16): slimmer progress bar and Read-to-me button so they stop covering headings */
+@media (max-height:700px){.route small{display:none}.route li{padding-top:4px;padding-bottom:4px}html #readAloudBtn{min-height:36px;padding:5px 12px;font-size:14px;right:10px;bottom:10px}}
+#app,#writeStart,.studio h2{scroll-margin-top:96px}
+.gr-main{padding-bottom:84px}
+.zoom-in{padding-bottom:70px}

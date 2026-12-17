@@ -83,6 +83,9 @@
     insta: ["Explain the gap like you're telling a friend.", "Drop the proof: one number, then why it happens.", "End with one fix and one honest \"but…\""],
     movie: ["Pitch the story: who is on each side, and what's unequal?", "Prove it's based on real life: one number and its cause.", "How does it end? Does the fix work, or only partly?"],
     news: ["Write it like the first line of a news story: who and what.", "Report the numbers and the cause, like a reporter.", "This is the opinion column: argue for one fix, then admit its limit."] };
+  Object.assign(FMT_HINTS, X.formatHints || {});
+  const FMT_TPH = X.formatTitlePh || {};
+  const SERIOUS = new Set(X.formatSerious || []);   // topics where real people died: keep every format serious
   const fmtOf = ex => (FMT_ON ? FORMATS.find(f => f.id === ex.fm) : null) || null;
   const fmtLabel = (fm, i, f) => { const L = Object.assign({}, X.formatLabels || {})[fm.id] || fm.labels; return (L && L[i]) || f.head; };
   const hexOk = h => /^#[0-9a-f]{6}$/i.test(h || "");
@@ -251,7 +254,7 @@
     const photo = ph ? `<figure class="fr f-ph${opts.edit ? " drop" : ""}" data-slot="0">${imgTag(ph.src, ph.cap)}</figure>`
       : opts.edit ? `<figure class="fr f-ph drop" data-slot="0"><div class="empty-fr">Tap a photo<br>or drag it here</div></figure>` : "";
     const capT = cap ? esc(cap) : opts.edit ? `<i>Your photo label</i>` : "";
-    const title = ex.t ? esc(ex.t) : opts.edit ? `<i>${esc(FM.titlePh || "Your title")}</i>` : "";
+    const title = ex.t ? esc(ex.t) : opts.edit ? `<i>${esc(FMT_TPH[FM.id] || FM.titlePh || "Your title")}</i>` : "";
     const sec = (i, tag) => { const f = FIELDS[i]; if (!f) return ""; const v = fx[f.k]; if (!v && !opts.edit) return "";
       const cn = f.pickCase && CASES[ex.cs] ? " · " + CASES[ex.cs].name : "";
       return `<${tag || "div"} class="b-sec f-sec s${i}"><b class="b-h">${esc(fmtLabel(FM, i, f) + cn)}</b> ${v ? esc(v) : `<i>${esc(f.ph)}</i>`}</${tag || "div"}>`; };
@@ -271,7 +274,7 @@
         <div class="i-cap"><p><b>${esc(nm)}</b> <span class="b-title">${title}</span></p>${secs}<p class="i-tags">${tags}</p><p class="f-cap">📷 ${capT}</p></div>`;
     else if (FM.id === "movie") body = `<div class="v-tag">${sec(0)}</div><div class="v-art">${photo}<h2 class="b-title">${title}</h2></div>
         <div class="v-low">${sec(1)}${sec(2)}</div><p class="f-cap">${capT}</p>
-        <p class="v-bill">${esc(nm)} presents · ${topic} · based on true events · ${esc(X.formatRelease || "in theaters soon")}</p>`;
+        <p class="v-bill">${esc(nm)} presents · ${topic} · based on true events${SERIOUS.has(ex.p) ? "" : " · " + esc(X.formatRelease || "in theaters soon")}</p>`;
     else body = `<div class="n-mast">${esc(nm)}</div><div class="n-date"><span>${esc(X.formatEdition || "Special edition")}</span><span>${topic}</span><span>Late edition</span></div>
         <h2 class="b-title">${title}</h2><div class="n-cols"><div class="n-main">${photo}<p class="f-cap">${capT}</p>${sec(0)}</div><div class="n-side">${sec(1)}${sec(2)}</div></div>`;
     return open + body + `</article>`;
@@ -434,9 +437,10 @@
     app.innerHTML = `<section class="card studio">
       <h2>🎨 Design studio: ${esc(P.name)}</h2>
       ${FMT_ON ? "" : `<p>${T.studioP}</p>`}
-      ${FMT_ON ? `<div class="tool fmt-tool"><h3>✨ What are you making?</h3><p class="hint">Pick one. You'll still write the same 3 short boxes: the gap, the proof, the fix.</p>
+      ${FMT_ON ? `<div class="tool fmt-tool"><h3>✨ What are you making?</h3><p class="hint">Pick one. You'll still write the same 3 short boxes: ${esc(X.formatBoxes || FIELDS.map(f => f.head.toLowerCase()).join(", "))}.</p>
             <div class="fmt-pick" id="fmtPick">${FORMATS.map(f => `<button type="button" data-fm="${f.id}" class="${ex.fm === f.id ? "on" : ""}"><span class="fi">${f.icon}</span><b>${esc(f.name)}</b><small>${esc(f.line)}</small></button>`).join("")}</div>
             ${fmtOf(ex) && FMT_NAMES[ex.fm] ? `<p class="hint" style="margin:10px 0 4px">${esc(fmtOf(ex).pick)}:</p><div class="seg small" id="mhSeg">${FMT_NAMES[ex.fm].map((n, i) => `<button type="button" data-mh="${i}" class="${(+ex.mh || 0) === i ? "on" : ""}">${esc(n)}</button>`).join("")}</div>` : ""}
+            ${SERIOUS.has(st.place) ? `<p class="hint fmt-serious">🕯️ Real people died in this event. Whatever you make, keep it serious and respectful.</p>` : ""}
             ${fmtOf(ex) ? `<button type="button" class="btn gold fmt-next" id="fmtNext">Next: write your 3 boxes ↓</button>` : ""}</div>` : ""}
       ${FMT_ON ? `<p>${T.studioP}</p>` : ""}
       <p class="muted"><a href="#" id="toWriting">✍️ Jump to the writing boxes ↓</a> · Style it first or after. Your call.</p>
@@ -462,9 +466,9 @@
               return !ph ? `<p class="lbl-empty">Frame ${n + 1}: empty</p>` : `<div class="lbl"><div class="lbl-top">${imgTag(ph.src, "")}<span><b>Frame ${n + 1} label</b><small>What it shows: ${esc(ph.cap)}</small></span><button type="button" class="x" data-x="${n}" aria-label="Empty frame ${n + 1}">✕</button></div>
                 <input class="txt cp" data-n="${n}" maxlength="${LIM.c}" value="${esc(ex.cp[n] || "")}" placeholder="In your words: what is this, and why does it matter?"><button type="button" class="starter lblStarter" data-n="${n}">Use a starter</button></div>`; }).join("")}</div></div>
           <div class="tool"><h3>3 · ${fmtOf(ex) && fmtOf(ex).labels ? esc({ mag: "Cover headline", protest: "Slogan", insta: "First line of your post", movie: "Movie title", news: "Headline" }[ex.fm]) : "Title"}</h3><p class="hint">${esc((fmtOf(ex) && fmtOf(ex).titleHint) || T.titleHint)}</p>
-            <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc((fmtOf(ex) && fmtOf(ex).titlePh) || T.titlePh)}"></div>
+            <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc((fmtOf(ex) && (FMT_TPH[ex.fm] || fmtOf(ex).titlePh)) || T.titlePh)}"></div>
           <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
-          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? (() => { const lb = fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+\s*/, ""); return esc(lb) + (f.head.toLowerCase().startsWith(lb.toLowerCase()) ? ` <small class="fmt-was">(${esc(f.head.toLowerCase().slice(lb.length).replace(/^[:\s]+/, ""))})</small>` : ` <small class="fmt-was">(${esc(f.head.toLowerCase())})</small>`); })() : esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>${fmtOf(ex) && FMT_HINTS[ex.fm] ? `<p class="hint fmt-hint">${fmtOf(ex).icon} ${esc(FMT_HINTS[ex.fm][i] || "")}</p>` : ""}
+          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? (() => { const lb = fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+\s*/, ""); return esc(lb) + (f.head.toLowerCase().startsWith(lb.toLowerCase()) ? ((r => r ? ` <small class="fmt-was">(${esc(r)})</small>` : "")(f.head.toLowerCase().slice(lb.length).replace(/^[,:\s]+/, ""))) : ` <small class="fmt-was">(${esc(f.head.toLowerCase())})</small>`); })() : esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>${fmtOf(ex) && FMT_HINTS[ex.fm] ? `<p class="hint fmt-hint">${fmtOf(ex).icon} ${esc(FMT_HINTS[ex.fm][i] || "")}</p>` : ""}
             ${f.pickCase ? casePicker() : ""}
             ${f.pickCase && CASES[ex.cs] ? notesHTML("📒 Research notes: " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")", CASES[ex.cs].notes ? { know: CASES[ex.cs].notes, ask: CASES[ex.cs].ask } : CASES[ex.cs].sum)
               : f.pickCase ? `<div class="usethis"><p class="ut-h">📒 Research notes</p><p>Pick a case above. Its notes will show up here.</p></div>`
