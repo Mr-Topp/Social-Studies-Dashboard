@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🌀 In New Orleans",
  "showShort": "New Orleans",
  "watchLine": "Read <b>I Survived Hurricane Katrina, 2005</b> with the class.",
- "missed": "Ask your teacher for the I Survived Hurricane Katrina reading, or look at the photos on the <a href=\"https://www.weather.gov/lix/katrina\" target=\"_blank\" rel=\"noopener\">National Weather Service Katrina page</a>. Then come back here.",
+ "missed": "Read it yourself: <a href=\"../u4-alt-katrina/\">I Survived Hurricane Katrina, 2005</a>. Then come back here.",
  "hotQ": "Was Katrina a natural disaster or a social disaster?",
  "sides": {
   "a": {

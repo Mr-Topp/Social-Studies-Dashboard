@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🏝️ On the island",
  "showShort": "The island",
  "watchLine": "Watch <b>Lord of the Flies</b> with the class.",
- "missed": "Read Chapters 4–6 of Lord of the Flies, or watch the 1963 film from about 23:00 to 46:00. Ask your teacher. Then come back here.",
+ "missed": "Read <a href=\"../u3-alt-lord-of-the-flies/\">Lord of the Flies, Retold</a> (the whole story as an illustrated reading). Then come back here.",
  "hotQ": "Is the \"real\" Jack the choir leader from home, or the painted hunter on the island?",
  "sides": {
   "a": {

@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 Review Run | Next Semester Sociology</title>
+<style>
+:root{--ink:#1c2b2e;--muted:#55636c;--paper:#fffaf0;--line:#e3d9bf;--accent:#b5532a;--gold:#f2c58c;--green:#23774a;--bad:#b23a2c;--bg:#3b2a1a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:17px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg)}
+header{background:#f7f0e1;border-bottom:5px solid var(--ink);padding:12px max(16px,calc((100vw - 900px)/2))}
+.k{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{margin:0 0 4px;font-size:clamp(1.7rem,3.4vw,2.3rem)}.std{margin:1px 0;font-size:.82rem;color:#3c3a2a}
+.hud{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--ink);padding:7px max(16px,calc((100vw - 900px)/2));display:flex;gap:10px;align-items:center;font-weight:800;font-size:.9rem}
+.hud .bar{flex:1;height:12px;background:#ece5d0;border-radius:9px;overflow:hidden;border:2px solid var(--ink)}.hud .bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+main{max-width:900px;margin:auto;padding:16px 16px 70px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:6px 7px 0 #000}
+.kicker{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+h2{margin:2px 0 10px;font-size:1.5rem}
+.block{margin:14px 0;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.block.current{border:3px solid var(--ink);box-shadow:0 0 0 5px #f2c58c99}
+.block h3{margin:0 0 10px;font-size:1.08rem;line-height:1.35;font-weight:700}
+.note p{margin:4px 0}.pic{margin:0 0 10px}.pic img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;border:2px solid var(--ink)}
+.pic figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}.credit{display:block;font-size:.72rem;opacity:.75}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.facts span{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 10px;font-weight:800;font-size:.9rem}
+.src{font-size:.9rem;color:var(--muted)}
+.picked{margin:10px 0 4px;color:var(--muted)}.result{background:#f6f1e3;border-radius:10px;padding:10px 12px}
+.qlabel{font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.choices{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:600px){.choices{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border-radius:12px;min-height:48px}
+.choice{text-align:left;background:#fff;color:var(--ink);border:3px solid var(--ink);padding:10px 12px;font-weight:800;line-height:1.3;box-shadow:0 4px 0 var(--ink)}
+.choice:hover:not(:disabled){background:#fffbe9}.choice:disabled{opacity:.45;cursor:not-allowed}
+.go{margin-top:12px;background:var(--accent);color:#fff;border:3px solid var(--ink);padding:10px 20px;font-weight:900;box-shadow:0 4px 0 var(--ink)}
+.intro .go{font-size:1.2rem;padding:13px 30px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2f7dbd;outline-offset:2px}
+.answered{font-weight:800;color:var(--green);margin:4px 0}.why{margin:2px 0;color:var(--muted)}
+.msg{min-height:1.3em;font-weight:750;margin:8px 0 0}.msg.bad{color:var(--bad)}.msg.good{color:var(--green)}
+label{display:block;font-weight:850;margin:14px 0 4px}.stem{margin:0 0 4px;color:var(--muted);font-size:.92rem}
+input,textarea{width:100%;font:inherit;border:3px solid var(--ink);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.light{background:#fff;border:2px solid var(--ink);padding:6px 12px}
+</style>
+<script src="../../../shared/assignments.js?v=20261217a1"></script>
+<script src="../../../shared/turnin.js?v=20261217a1"></script>
+<script src="../../../shared/unit-game.js?v=20261217a1"></script>
+</head><body>
+<header><p class="k">Next Semester Sociology · Unit 3 · Project day</p><h1>Unit 3 Review Run</h1><p class="std"><b>SS.9-12.Soc.9</b> Describe the process of socialization across the life course.</p><p class="std"><b>SS.9-12.Soc.10</b> Explain the process of the social construction of the self.</p><p class="std"><b>SS.9-12.Soc.11</b> Explain the social construction of groups and their impact on the life chances of individuals.</p></header>
+<div class="hud"><span id="progressText">0 checks done</span><div class="bar" aria-hidden="true"><span id="progressFill"></span></div></div>
+<main id="app"></main>
+<script>
+UnitGame.start({
+ "lockSeconds": 4,
+ "key": "socnext-u3-review-v1",
+ "assignmentId": "socnext-u3-review",
+ "title": "Sociology · Unit 3 · Review Run",
+ "standard": "SS.9-12.Soc.9, SS.9-12.Soc.10, SS.9-12.Soc.11",
+ "oldApi": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
+ "startLabel": "Start the review",
+ "introHtml": "<p class=\"kicker\">Before the project · Unit 3</p><h2>Review Run: Who Taught You That?</h2><p>One stop for each day of the unit. Every word comes back once. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 6 days</span><span>✅ 33 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 15 min</span></div><p class=\"src\">Then you build the unit project: <b>Lord of the Flies, Remade Today</b>.</p>",
+ "scenes": [
+  {
+   "kicker": "Day 1 · In Yookland",
+   "title": "Butter Side Up",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=900\" alt=\"Duck and Cover (1951), the government film shown in schools.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Duck and Cover (1951), the government film shown in schools. <span class=\"credit\">Image: U.S. Federal Civil Defense Administration (public domain)</span></figcaption></figure><p class=\"kicker\">Remember Day 1?</p><p><b>Nobody is born hating the other side of the Wall. So who teaches them?</b></p><p>Dr. Seuss wrote The Butter Battle Book in <b>1984</b>, during the <b>Cold War</b>. The U.S. and the Soviet Union each built more and more nuclear weapons to scare the other side.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w1",
+     "std": "Soc.9",
+     "short": "Socialization",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>You learned to say &quot;please,&quot; to drive, and what to wear to a job interview. All _____.</i>",
+     "options": [
+      "Socialization",
+      "Agent of socialization",
+      "School",
+      "Social group"
+     ],
+     "hint": "It means: the lifelong process of learning how to think and act from the people and groups around you.",
+     "why": "The boy isn't born hating Zooks. Grandpa teaches him, one story at a time."
+    },
+    {
+     "type": "q",
+     "id": "w2",
+     "std": "Soc.9",
+     "short": "Agent of socialization",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a person, group, or institution that teaches you how to think and act, like family, school, friends, media, or religion.</i>",
+     "options": [
+      "Agent of socialization",
+      "Family",
+      "Mass media",
+      "Peer group"
+     ],
+     "hint": "Think back: Grandpa is the boy's biggest agent of socialization. The government's films and parades are another.",
+     "why": "Grandpa is the boy's biggest agent of socialization. The government's films and parades are another."
+    },
+    {
+     "type": "q",
+     "id": "w3",
+     "std": "Soc.9",
+     "short": "Family",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your _____ taught you your first words, your first rules, and maybe which team to cheer for.</i>",
+     "options": [
+      "Family",
+      "School",
+      "Social group",
+      "In-group"
+     ],
+     "hint": "It means: the first and usually strongest agent of socialization: the people who raise you.",
+     "why": "Grandpa takes the boy to the Wall and teaches him that Zooks are dangerous because they butter their bread down."
+    },
+    {
+     "type": "q",
+     "id": "w4",
+     "std": "Soc.9",
+     "short": "School",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>_____ teaches you to raise your hand, show up on time, and wait your turn.</i>",
+     "options": [
+      "School",
+      "Mass media",
+      "Peer group",
+      "Out-group"
+     ],
+     "hint": "It means: an agent of socialization that teaches skills, rules, and how to act in a group.",
+     "why": "In Duck and Cover, teachers drilled kids to dive under their desks. School taught them to fear an attack."
+    },
+    {
+     "type": "q",
+     "id": "w5",
+     "std": "Soc.9",
+     "short": "Mass media",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>TV, movies, the internet, and social media that reach huge numbers of people at once.</i>",
+     "options": [
+      "Mass media",
+      "Social group",
+      "In-group",
+      "Conformity"
+     ],
+     "hint": "Think back: Duck and Cover was a movie with a cartoon turtle and a catchy song. Millions of kids saw it.",
+     "why": "Duck and Cover was a movie with a cartoon turtle and a catchy song. Millions of kids saw it."
+    },
+    {
+     "type": "q",
+     "id": "r6",
+     "std": "Soc.9",
+     "short": "Day 1 card: Family",
+     "label": "🧈 In the story",
+     "prompt": "Grandpa walks the boy to the Wall and tells him Zooks are dangerous because they butter their bread down.<br><br><b>Which agent of socialization is teaching here?</b>",
+     "options": [
+      "Family",
+      "School",
+      "Peers",
+      "Mass media"
+     ],
+     "hint": "Who's doing the teaching? The people who raise you = family. Teachers and classes = school. Friends your age = peers. TV, movies, and the internet = mass media.",
+     "why": "It shows the people who raise you doing the teaching."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 2 · In Yookland",
+   "title": "The Wall",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=900\" alt=\"A new wall goes up at the Brandenburg Gate, November 1961.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>A new wall goes up at the Brandenburg Gate, November 1961. <span class=\"credit\">Photo: CIA (public domain)</span></figcaption></figure><p class=\"kicker\">Remember Day 2?</p><p><b>One Wall. Two groups. Bigger and bigger weapons. Over butter.</b></p><p>In <b>1961</b>, East Germany built the <b>Berlin Wall</b> right through the middle of a city. Overnight, neighbors and families were on different sides.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w7",
+     "std": "Soc.11",
+     "short": "Social group",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your team, your friend group, and your work crew are all _____.</i>",
+     "options": [
+      "Social group",
+      "Peer group",
+      "Out-group",
+      "Deviance"
+     ],
+     "hint": "It means: two or more people who interact, share something, and see themselves as a group.",
+     "why": "The Yooks are a group. So are the Zooks. The Wall made it obvious who's in which."
+    },
+    {
+     "type": "q",
+     "id": "w8",
+     "std": "Soc.11",
+     "short": "Peer group",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your friends decide what&#x27;s cool to wear, say, and listen to. That&#x27;s your _____.</i>",
+     "options": [
+      "Peer group",
+      "In-group",
+      "Conformity",
+      "Sanction"
+     ],
+     "hint": "It means: people around your own age and status who influence you. It's an agent of socialization too.",
+     "why": "The boy has no friends his age in the story. Everything he learns comes from adults, so nobody pushes back."
+    },
+    {
+     "type": "q",
+     "id": "w9",
+     "std": "Soc.11",
+     "short": "In-group",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your school&#x27;s student section at a game is your _____.</i>",
+     "options": [
+      "In-group",
+      "Out-group",
+      "Deviance",
+      "Social control"
+     ],
+     "hint": "It means: a group you belong to and feel loyal to. \"Us.\"",
+     "why": "For the boy, the Yooks are the in-group. They're the \"right\" side."
+    },
+    {
+     "type": "q",
+     "id": "w10",
+     "std": "Soc.11",
+     "short": "Out-group",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>The rival school&#x27;s fans are the _____ on game night.</i>",
+     "options": [
+      "Out-group",
+      "Conformity",
+      "Sanction",
+      "Self"
+     ],
+     "hint": "It means: a group you don't belong to and may compete with or look down on. \"Them.\"",
+     "why": "For the boy, the Zooks are the out-group, even though he's never met one."
+    },
+    {
+     "type": "q",
+     "id": "r11",
+     "std": "Soc.11",
+     "short": "Day 2 card: In-group",
+     "label": "🧈 In the story",
+     "prompt": "The Right-Side-Up Song Girls cheer for Grandpa and sing about how great the Yooks are.<br><br><b>From the Yooks&#x27; point of view, is it the in-group or the out-group?</b>",
+     "options": [
+      "In-group",
+      "Out-group"
+     ],
+     "hint": "Is it \"us,\" the group someone belongs to and is loyal to? In-group. Is it \"them,\" the other side? Out-group. In the Your Life card, think about YOUR side.",
+     "why": "It shows \"us,\" the group they're loyal to."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 3 · On the island",
+   "title": "The Conch",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=900\" alt=\"A real conch shell, the kind Ralph blows.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>A real conch shell, the kind Ralph blows. <span class=\"credit\">Photo: Daniel Neal, Wikimedia Commons (CC BY)</span></figcaption></figure><p class=\"kicker\">Remember Day 3?</p><p><b>No adults. One shell. Whoever holds it gets to talk. For now.</b></p><p>In <b>1965</b>, six teenage boys from Tonga got stranded on a rocky island called <b>ʻAta</b>. They were there for <b>15 months</b> before a fisherman found them.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w12",
+     "std": "Soc.9",
+     "short": "Conformity",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>following the norms and rules of your group.</i>",
+     "options": [
+      "Conformity",
+      "Deviance",
+      "Social control",
+      "Looking-glass self"
+     ],
+     "hint": "Think back: When Ralph blows the conch, the boys come running and sit for the meeting.",
+     "why": "When Ralph blows the conch, the boys come running and sit for the meeting."
+    },
+    {
+     "type": "q",
+     "id": "w13",
+     "std": "Soc.9",
+     "short": "Deviance",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>breaking a group&#x27;s norms or rules. It can be small or serious.</i>",
+     "options": [
+      "Deviance",
+      "Sanction",
+      "Self",
+      "Role-taking"
+     ],
+     "hint": "Think back: Jack's hunters leave the hut-building to go hunting, even though they agreed to help.",
+     "why": "Jack's hunters leave the hut-building to go hunting, even though they agreed to help."
+    },
+    {
+     "type": "q",
+     "id": "w14",
+     "std": "Soc.9",
+     "short": "Sanction",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>A raise for working hard is a positive _____. A speeding ticket is a negative one.</i>",
+     "options": [
+      "Sanction",
+      "Social control",
+      "Looking-glass self",
+      "Generalized other"
+     ],
+     "hint": "It means: a reward or punishment for following or breaking a norm.",
+     "why": "When Ralph tells everyone Piggy's nickname, the boys laugh at him. Laughter is a negative sanction for being different."
+    },
+    {
+     "type": "q",
+     "id": "w15",
+     "std": "Soc.9",
+     "short": "Social control",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Cameras in a store, dress codes, and a parent&#x27;s &quot;look&quot; are all _____.</i>",
+     "options": [
+      "Social control",
+      "Self",
+      "Role-taking",
+      "The I and the Me"
+     ],
+     "hint": "It means: all the ways a group keeps people following the rules, from rules and laws to stares and gossip.",
+     "why": "The conch is social control: only the person holding it gets to talk."
+    },
+    {
+     "type": "q",
+     "id": "r16",
+     "std": "Soc.9",
+     "short": "Day 3 card: Conformity",
+     "label": "🏝️ On the island",
+     "prompt": "Ralph blows the conch, and boys come out of the jungle and sit down for a meeting.<br><br><b>Is it conformity or deviance?</b>",
+     "options": [
+      "Conformity",
+      "Deviance"
+     ],
+     "hint": "Are they following the group's rules? Conformity. Are they breaking the group's rules? Deviance.",
+     "why": "It shows someone following the group's rules."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 4 · On the island",
+   "title": "The Mask",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Face_painting.jpg?width=900\" alt=\"Face paint changes who you look like.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Face paint changes who you look like. <span class=\"credit\">Photo: Megan Fitzgerald, Wikimedia Commons (CC BY)</span></figcaption></figure><p class=\"kicker\">Remember Day 4?</p><p><b>Jack paints his face. Behind the mask, he&#x27;s not embarrassed anymore.</b></p><p>On Halloween in <b>1976</b>, researchers set up bowls of candy in Seattle homes with a sign: <b>take only one.</b> Then they left the room.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w17",
+     "std": "Soc.10",
+     "short": "Self",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>your sense of who you are. Sociologists say it&#x27;s built through contact with other people.</i>",
+     "options": [
+      "Self",
+      "Looking-glass self",
+      "Generalized other",
+      "Primary group"
+     ],
+     "hint": "Think back: Piggy's self is shaped by being laughed at. Jack's self changes once he's a hunter instead of a choir boy.",
+     "why": "Piggy's self is shaped by being laughed at. Jack's self changes once he's a hunter instead of a choir boy."
+    },
+    {
+     "type": "q",
+     "id": "w18",
+     "std": "Soc.10",
+     "short": "Looking-glass self",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>you see yourself the way you think other people see you. (Charles Horton Cooley, 1902)</i>",
+     "options": [
+      "Looking-glass self",
+      "Role-taking",
+      "The I and the Me",
+      "Secondary group"
+     ],
+     "hint": "Think back: Everyone calls him Piggy and laughs. He starts to see himself as the kid nobody listens to.",
+     "why": "Everyone calls him Piggy and laughs. He starts to see himself as the kid nobody listens to."
+    },
+    {
+     "type": "q",
+     "id": "w19",
+     "std": "Soc.10",
+     "short": "Role-taking",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>imagining yourself in someone else&#x27;s shoes to figure out how they see things. (George Herbert Mead)</i>",
+     "options": [
+      "Role-taking",
+      "Generalized other",
+      "Primary group",
+      "Reference group"
+     ],
+     "hint": "Think back: Ralph tries to think like a grown-up: \"What would a grown-up do?\"",
+     "why": "Ralph tries to think like a grown-up: \"What would a grown-up do?\""
+    },
+    {
+     "type": "q",
+     "id": "w20",
+     "std": "Soc.10",
+     "short": "Generalized other",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>your sense of what society as a whole expects of you. (Mead)</i>",
+     "options": [
+      "Generalized other",
+      "The I and the Me",
+      "Secondary group",
+      "Groupthink"
+     ],
+     "hint": "Think back: When Roger throws stones at a little kid, he aims to miss. The rules from \"parents and school and policemen\" still hold him back.",
+     "why": "When Roger throws stones at a little kid, he aims to miss. The rules from \"parents and school and policemen\" still hold him back."
+    },
+    {
+     "type": "q",
+     "id": "w21",
+     "std": "Soc.10",
+     "short": "The I and the Me",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>the I is the part of you that acts on impulse. The Me is the part that thinks about what others expect. (Mead)</i>",
+     "options": [
+      "The I and the Me",
+      "Primary group",
+      "Reference group",
+      "Life chances"
+     ],
+     "hint": "Think back: Behind his mask, Jack's I takes over. Ralph and Piggy keep listening to their Me.",
+     "why": "Behind his mask, Jack's I takes over. Ralph and Piggy keep listening to their Me."
+    },
+    {
+     "type": "q",
+     "id": "r22",
+     "std": "Soc.10",
+     "short": "Day 4 card: The I",
+     "label": "🏝️ On the island",
+     "prompt": "Jack paints his face with clay and charcoal. Behind the mask, he stops feeling embarrassed and does whatever he wants.<br><br><b>Is the I or the Me in charge?</b>",
+     "options": [
+      "The I",
+      "The Me"
+     ],
+     "hint": "Acting on impulse, doing whatever they want right now? The I. Thinking about what others expect or what the rules say? The Me.",
+     "why": "It shows someone acting on impulse."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 5 · On the island",
+   "title": "Jack's Tribe",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=900\" alt=\"A jungle coastline on a Pacific island.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>A jungle coastline on a Pacific island. <span class=\"credit\">Photo: NOAA (public domain)</span></figcaption></figure><p class=\"kicker\">Remember Day 5?</p><p><b>The group splits. Meat or rules? And the group that wins decides who&#x27;s safe.</b></p><p>William Golding fought in <b>World War II</b> in the British navy, including on <b>D-Day</b>. Then he became a <b>teacher at a boys' school</b>.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w23",
+     "std": "Soc.11",
+     "short": "Primary group",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your family and your two best friends are your _____.</i>",
+     "options": [
+      "Primary group",
+      "Secondary group",
+      "Groupthink",
+      "Life course"
+     ],
+     "hint": "It means: a small, close group with deep, long-lasting relationships, like family or best friends.",
+     "why": "Sam and Eric, the twins, do everything together and look out for each other."
+    },
+    {
+     "type": "q",
+     "id": "w24",
+     "std": "Soc.11",
+     "short": "Secondary group",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your class, your job, and a sports league are _____.</i>",
+     "options": [
+      "Secondary group",
+      "Reference group",
+      "Life chances",
+      "Resocialization"
+     ],
+     "hint": "It means: a bigger, less personal group that forms to get a job or goal done.",
+     "why": "Jack's hunters are a secondary group: they come together to hunt, and they take orders."
+    },
+    {
+     "type": "q",
+     "id": "w25",
+     "std": "Soc.11",
+     "short": "Reference group",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Influencers, the varsity team, or older kids you look up to can be _____.</i>",
+     "options": [
+      "Reference group",
+      "Groupthink",
+      "Life course",
+      "Total institution"
+     ],
+     "hint": "It means: a group you compare yourself to, even if you're not in it.",
+     "why": "The littluns watch the hunters with their paint and spears and want to be like them."
+    },
+    {
+     "type": "q",
+     "id": "w26",
+     "std": "Soc.11",
+     "short": "Groupthink",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>when a group cares so much about agreeing that nobody stops to question a bad idea.</i>",
+     "options": [
+      "Groupthink",
+      "Life chances",
+      "Resocialization",
+      "Rite of passage"
+     ],
+     "hint": "Think back: During the storm, the boys dance and chant together. Nobody stops to think, and they attack Simon.",
+     "why": "During the storm, the boys dance and chant together. Nobody stops to think, and they attack Simon."
+    },
+    {
+     "type": "q",
+     "id": "w27",
+     "std": "Soc.11",
+     "short": "Life chances",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>your odds of getting good things in life (safety, health, money, school) based on the groups you&#x27;re part of.</i>",
+     "options": [
+      "Life chances",
+      "Life course",
+      "Total institution",
+      "Socialization"
+     ],
+     "hint": "Think back: Once Piggy is outside the strongest group, his life chances drop. Nobody protects him.",
+     "why": "Once Piggy is outside the strongest group, his life chances drop. Nobody protects him."
+    },
+    {
+     "type": "q",
+     "id": "r28",
+     "std": "Soc.11",
+     "short": "Day 5 card: Primary group",
+     "label": "🏝️ On the island",
+     "prompt": "Sam and Eric do everything together, finish each other&#x27;s sentences, and always look out for each other.<br><br><b>Is it a primary group or a secondary group?</b>",
+     "options": [
+      "Primary group",
+      "Secondary group"
+     ],
+     "hint": "Small, close, and personal, the kind of people you'd call in an emergency? Primary. Bigger, formed to get a job done, less personal? Secondary.",
+     "why": "It shows a small, close, personal bond."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 6 · On the island",
+   "title": "Rescue",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=900\" alt=\"Marine Corps boot camp, Parris Island: total resocialization.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Marine Corps boot camp, Parris Island: total resocialization. <span class=\"credit\">Photo: U.S. Marine Corps (public domain)</span></figcaption></figure><p class=\"kicker\">Remember Day 6?</p><p><b>A ship finally comes. Can these boys ever go back to being schoolboys?</b></p><p>Remember the six Tongan boys stranded on ʻAta? In <b>1966</b> an Australian fisherman, <b>Peter Warner</b>, spotted their fire and rescued them.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w29",
+     "std": "Soc.9",
+     "short": "Life course",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>the stages of life (childhood, teen years, adulthood, old age), and the way socialization keeps going in each one.</i>",
+     "options": [
+      "Life course",
+      "Resocialization",
+      "Rite of passage",
+      "Agent of socialization"
+     ],
+     "hint": "Think back: The boys are only around 6 to 12. The island cut their childhood short.",
+     "why": "The boys are only around 6 to 12. The island cut their childhood short."
+    },
+    {
+     "type": "q",
+     "id": "w30",
+     "std": "Soc.9",
+     "short": "Resocialization",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Army boot camp, starting at a new country&#x27;s school, or coming home from prison all involve _____.</i>",
+     "options": [
+      "Resocialization",
+      "Total institution",
+      "Socialization",
+      "Family"
+     ],
+     "hint": "It means: unlearning old norms and learning new ones, often in a big, sudden way.",
+     "why": "The choir boys gave up their school manners and learned the tribe's rules: face paint, chants, and obeying the Chief."
+    },
+    {
+     "type": "q",
+     "id": "w31",
+     "std": "Soc.9",
+     "short": "Total institution",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a place that controls every part of a person&#x27;s life, cut off from the outside world, like a prison, the military, or a boarding school.</i>",
+     "options": [
+      "Total institution",
+      "Rite of passage",
+      "Agent of socialization",
+      "School"
+     ],
+     "hint": "Think back: The island became a total institution: no way out, and by the end, Jack controls everything.",
+     "why": "The island became a total institution: no way out, and by the end, Jack controls everything."
+    },
+    {
+     "type": "q",
+     "id": "w32",
+     "std": "Soc.9",
+     "short": "Rite of passage",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a ceremony or event that marks moving from one stage of life to the next.</i>",
+     "options": [
+      "Rite of passage",
+      "Socialization",
+      "Family",
+      "Mass media"
+     ],
+     "hint": "Think back: For Jack's tribe, your first kill and your first face paint mark you as a hunter.",
+     "why": "For Jack's tribe, your first kill and your first face paint mark you as a hunter."
+    },
+    {
+     "type": "q",
+     "id": "r33",
+     "std": "Soc.9",
+     "short": "Day 6 card: Socialization",
+     "label": "🏝️ On the island",
+     "prompt": "On the first day, the choir marches in two straight lines, just like their school taught them.<br><br><b>Is it socialization or resocialization?</b>",
+     "options": [
+      "Socialization",
+      "Resocialization"
+     ],
+     "hint": "Learning how to act for the first time, from family or school? Socialization. Throwing out old rules and learning brand-new ones? Resocialization.",
+     "why": "It shows rules learned the first time, from family or school."
+    }
+   ]
+  }
+ ],
+ "finale": {
+  "title": "Project Warm-Up",
+  "prompts": [
+   {
+    "id": "warm",
+    "short": "Project warm-up",
+    "min": 50,
+    "newWords": 8,
+    "label": "Pick ONE word from this unit you'll use in your Lord of the Flies, Remade Today project. What does it mean? Give an example from the movies, the readings, or your life.",
+    "stem": "The word ___ means ___. For example, ___."
+   }
+  ]
+ }
+});
+</script>
+</body></html>

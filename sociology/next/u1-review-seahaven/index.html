@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Escape from Seahaven | Sociology Game</title>
+  <meta name="description" content="A story-driven sociology review game inspired by The Truman Show.">
+  <link rel="stylesheet" href="styles.css?v=20261130a">
+<script src="../../../shared/fit-screen.js?v=1129" defer></script>
+<style id="chromebook-fit">/* Fynn 11-29: fit every screen on a Chromebook (1366x768 with browser bars) with no scrolling. Layout only, short screens only. */
+@media (max-height: 820px) and (min-width: 1000px){
+  html body #end-screen.end-screen{padding:16px 24px}
+  html body #end-screen .end-card{padding:20px 28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:28px;align-items:start;max-width:1250px}
+  html body #end-screen .end-card > *{grid-column:1}
+  html body #end-screen .end-card > #turnin-box{grid-column:2;grid-row:1 / span 6;margin:0}
+  html body #end-screen .end-card h1{font-size:56px;margin:0 0 10px}
+  html body #end-screen .end-card .final-stats{margin:16px 0}
+  html body #end-screen #turnin-box .ti-answer{margin:6px 0;padding:7px 10px}
+  html body #end-screen #turnin-box #turnInBtn{margin-top:8px}
+}
+</style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main id="app">
+    <section id="start-screen" class="screen start-screen active" aria-labelledby="game-title">
+      <div class="broadcast-tag"><span></span> LIVE FROM SEAHAVEN</div>
+      <div class="start-grid">
+        <div class="title-wrap">
+          <p class="eyebrow">A sociology story game</p>
+          <h1 id="game-title">ESCAPE<br><em>FROM</em><br>SEAHAVEN</h1>
+          <p class="intro">Everything looks perfect. Everyone is smiling. And every choice has already been made for you. Break the patterns, collect evidence, and escape before Christof takes back control.</p>
+          <div class="start-facts"><span>SOLO GAME</span><span>ABOUT 20 MINUTES</span><span>PROJECT REVIEW</span></div>
+          <p class="intro"><b>Today’s goal:</b> get ready for the Unit 1 project. 4 zones = the unit’s 4 standards. Quick clues, then a fill-in-the-blank Explain It in each zone.</p>
+          <div id="resume-box" class="resume-box" hidden>
+            <p id="resume-text" role="status"></p>
+            <button id="new-run-btn" type="button" class="link-btn">Not you? Start a new investigation</button>
+          </div>
+          <label class="name-field">Your name: first name + last initial (like Jordan M.)
+            <input id="player-name" maxlength="24" autocomplete="off" placeholder="Jordan M.">
+          </label>
+          <p id="name-msg" class="name-msg" role="alert"></p>
+          <button id="start-btn" class="primary-btn">Start the Broadcast <span>→</span></button>
+        </div>
+        <div class="tv-stage" aria-hidden="true">
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+              <div class="house h1"></div><div class="house h2"></div><div class="road"></div>
+              <div class="truman"><div class="head"></div><div class="body"></div></div>
+              <div class="scanlines"></div>
+              <div class="camera-label"><b>CAM 04</b><span>● REC</span></div>
+            </div>
+            <div class="tv-controls"><i></i><i></i><i></i></div>
+          </div>
+          <p class="hand-note">Find the pattern.<br>Question the world.<br>Reach the door.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen" aria-live="polite">
+      <header class="game-header">
+        <button id="home-btn" class="icon-btn" aria-label="Return to start">⌂</button>
+        <div class="chapter-info">
+          <span id="chapter-kicker">CHAPTER 1 OF 4</span>
+          <strong id="chapter-title">Prove It, Truman</strong>
+        </div>
+        <div class="meter-wrap escape-wrap">
+          <div class="meter-label"><span>ESCAPE METER</span><b id="meter-value">0%</b></div>
+          <div class="meter"><div id="meter-fill"></div></div>
+        </div>
+        <div class="time-box"><span>TIME</span><b id="time-value">00:00</b></div>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound">♪</button>
+      </header>
+
+      <div class="game-layout">
+        <aside class="case-file">
+          <div class="file-heading"><span>CONFIDENTIAL</span><h2>CASE FILE</h2></div>
+          <div class="stat-row"><span>Evidence</span><b id="evidence-count">0</b></div>
+          <div hidden style="display:none" class="stat-row"><span>Correct</span><b id="correct-count">0</b></div>
+          <div class="control-wrap">
+            <div class="control-label"><span>CHRISTOF'S CONTROL</span><b id="control-value">15%</b></div>
+            <div class="control-meter"><div id="control-fill"></div></div>
+          </div>
+          <div class="evidence-board" id="evidence-board">
+            <p id="empty-evidence">Clues you uncover will appear here.</p>
+          </div>
+          <div class="abilities" id="abilities"></div>
+          <button id="hint-btn" class="hint-btn hidden">⚡ Use Glitch Card (<span id="hint-count">0</span>)</button>
+        </aside>
+
+        <section class="scene-card">
+          <div class="scene-visual" id="scene-visual">
+            <div class="scene-number" id="scene-number">01</div>
+            <div class="scene-icon" id="scene-icon">☀</div>
+            <div class="scene-caption" id="scene-caption">STAGE LIGHT DOWN • 7:02 AM</div>
+          </div>
+          <div class="scene-content">
+            <div id="story-text" class="story-text"></div>
+            <div id="challenge-area" class="challenge-area"></div>
+            <div id="feedback" class="feedback" role="status"></div>
+            <button id="continue-btn" class="primary-btn continue-btn hidden">Continue <span>→</span></button>
+          </div>
+        </section>
+
+        <nav class="chapter-map" aria-label="Game chapters">
+          <h2>THE ROUTE</h2>
+          <ol id="chapter-list"></ol>
+        </nav>
+      </div>
+    </section>
+
+    <section id="end-screen" class="screen end-screen">
+      <div class="door-light"></div>
+      <div class="end-card">
+        <p class="eyebrow">Transmission ended</p>
+        <h1>YOU FOUND<br>THE EXIT.</h1>
+        <p id="end-message"></p>
+        <div class="result-stamp" id="result-stamp"></div>
+        <div class="final-stats">
+          <div hidden style="display:none"><b id="final-correct">0</b><span>Correct</span></div>
+          <div><b id="final-evidence">0</b><span>Evidence</span></div>
+          <div hidden style="display:none"><b id="final-score">0%</b><span>Mastery</span></div>
+          <div><b id="final-time">0:00</b><span>Time</span></div>
+        </div>
+        <div id="mastery-report" class="mastery-report"></div>
+        <button id="restart-btn" class="primary-btn">Play Again <span>↻</span></button>
+      </div>
+    </section>
+  </main>
+  <script src="../../../shared/assignments.js?v=20261105fb1"></script><script src="../../../shared/turnin.js?v=20261105fb1"></script><script src="../../../shared/lang.js?v=20261103c"></script><script src="game.js?v=6"></script>
+</body>
+</html>

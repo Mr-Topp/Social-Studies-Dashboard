@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🏫 At North Shore",
  "showShort": "North Shore",
  "watchLine": "Watch <b>Mean Girls</b> with the class, from the start.",
- "missed": "Watch <b>Mean Girls</b> from the start (0:00) to about 25:00, when the Plastics show Cady the Burn Book. Ask your teacher how to watch it. Then come back here.",
+ "missed": "Do the <a href=\"../u2-alt-mean-girls/\">Mean Girls: New Girl, New Rules</a> reading instead (it's on your to-do as an alternate). Then come back here.",
  "hotQ": "Is the cafeteria map just where kids sit, or is it a whole culture with rules?",
  "sides": {
   "a": {

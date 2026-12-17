@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 Review Run | Next Semester Sociology</title>
+<style>
+:root{--ink:#1c2b2e;--muted:#55636c;--paper:#fffaf0;--line:#e3d9bf;--accent:#b5532a;--gold:#f2c58c;--green:#23774a;--bad:#b23a2c;--bg:#3b2a1a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:17px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg)}
+header{background:#f7f0e1;border-bottom:5px solid var(--ink);padding:12px max(16px,calc((100vw - 900px)/2))}
+.k{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{margin:0 0 4px;font-size:clamp(1.7rem,3.4vw,2.3rem)}.std{margin:1px 0;font-size:.82rem;color:#3c3a2a}
+.hud{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--ink);padding:7px max(16px,calc((100vw - 900px)/2));display:flex;gap:10px;align-items:center;font-weight:800;font-size:.9rem}
+.hud .bar{flex:1;height:12px;background:#ece5d0;border-radius:9px;overflow:hidden;border:2px solid var(--ink)}.hud .bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+main{max-width:900px;margin:auto;padding:16px 16px 70px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:6px 7px 0 #000}
+.kicker{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+h2{margin:2px 0 10px;font-size:1.5rem}
+.block{margin:14px 0;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.block.current{border:3px solid var(--ink);box-shadow:0 0 0 5px #f2c58c99}
+.block h3{margin:0 0 10px;font-size:1.08rem;line-height:1.35;font-weight:700}
+.note p{margin:4px 0}.pic{margin:0 0 10px}.pic img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;border:2px solid var(--ink)}
+.pic figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}.credit{display:block;font-size:.72rem;opacity:.75}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.facts span{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 10px;font-weight:800;font-size:.9rem}
+.src{font-size:.9rem;color:var(--muted)}
+.picked{margin:10px 0 4px;color:var(--muted)}.result{background:#f6f1e3;border-radius:10px;padding:10px 12px}
+.qlabel{font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.choices{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:600px){.choices{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border-radius:12px;min-height:48px}
+.choice{text-align:left;background:#fff;color:var(--ink);border:3px solid var(--ink);padding:10px 12px;font-weight:800;line-height:1.3;box-shadow:0 4px 0 var(--ink)}
+.choice:hover:not(:disabled){background:#fffbe9}.choice:disabled{opacity:.45;cursor:not-allowed}
+.go{margin-top:12px;background:var(--accent);color:#fff;border:3px solid var(--ink);padding:10px 20px;font-weight:900;box-shadow:0 4px 0 var(--ink)}
+.intro .go{font-size:1.2rem;padding:13px 30px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2f7dbd;outline-offset:2px}
+.answered{font-weight:800;color:var(--green);margin:4px 0}.why{margin:2px 0;color:var(--muted)}
+.msg{min-height:1.3em;font-weight:750;margin:8px 0 0}.msg.bad{color:var(--bad)}.msg.good{color:var(--green)}
+label{display:block;font-weight:850;margin:14px 0 4px}.stem{margin:0 0 4px;color:var(--muted);font-size:.92rem}
+input,textarea{width:100%;font:inherit;border:3px solid var(--ink);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.light{background:#fff;border:2px solid var(--ink);padding:6px 12px}
+</style>
+<script src="../../../shared/assignments.js?v=20261217a1"></script>
+<script src="../../../shared/turnin.js?v=20261217a1"></script>
+<script src="../../../shared/unit-game.js?v=20261217a1"></script>
+</head><body>
+<header><p class="k">Next Semester Sociology · Unit 2 · Project day</p><h1>Unit 2 Review Run</h1><p class="std"><b>SS.9-12.Soc.5</b> Describe the components of culture.</p><p class="std"><b>SS.9-12.Soc.6</b> Analyze how culture influences individuals, including themselves.</p><p class="std"><b>SS.9-12.Soc.7</b> Evaluate important social institutions and how they respond to social needs.</p><p class="std"><b>SS.9-12.Soc.8</b> Assess how social institutions and cultures change and evolve.</p></header>
+<div class="hud"><span id="progressText">0 checks done</span><div class="bar" aria-hidden="true"><span id="progressFill"></span></div></div>
+<main id="app"></main>
+<script>
+UnitGame.start({
+ "lockSeconds": 4,
+ "key": "socnext-u2-review-v1",
+ "assignmentId": "socnext-u2-review",
+ "title": "Sociology · Unit 2 · Review Run",
+ "standard": "SS.9-12.Soc.5, SS.9-12.Soc.6, SS.9-12.Soc.7, SS.9-12.Soc.8",
+ "oldApi": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
+ "startLabel": "Start the review",
+ "introHtml": "<p class=\"kicker\">Before the project · Unit 2</p><h2>Review Run: Who Makes the Rules?</h2><p>One stop for each day of the unit. Every word comes back once. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 5 days</span><span>✅ 30 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 15 min</span></div><p class=\"src\">Then you build the unit project: <b>New in Town</b>.</p>",
+ "scenes": [
+  {
+   "kicker": "Day 1 · At North Shore",
+   "title": "New Girl, New Rules",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=900\" alt=\"A real high school cafeteria. Where you sit says a lot.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>A real high school cafeteria. Where you sit says a lot. <span class=\"credit\">Photo: David Shankbone, Wikimedia Commons (CC BY-SA)</span></figcaption></figure><p class=\"kicker\">Remember Day 1?</p><p><b>Cady has never been to a real school. Nobody hands her the rules.</b></p><p>Mean Girls (2004) was written by Tina Fey. She based it on a <b>real nonfiction book</b>: Queen Bees and Wannabes (2002) by Rosalind Wiseman.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w1",
+     "std": "Soc.5",
+     "short": "Culture",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your job, your family, and your friend group each have their own _____.</i>",
+     "options": [
+      "Culture",
+      "Norm",
+      "More",
+      "Material culture"
+     ],
+     "hint": "It means: everything a group shares: its things, ideas, rules, and ways of life.",
+     "why": "North Shore High has its own culture: the lunch tables, the clothes, the slang, and the rules about who sits where."
+    },
+    {
+     "type": "q",
+     "id": "w2",
+     "std": "Soc.5",
+     "short": "Norm",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>an unwritten rule about how people are supposed to act.</i>",
+     "options": [
+      "Norm",
+      "Folkway",
+      "Subculture",
+      "Nonmaterial culture"
+     ],
+     "hint": "Think back: Nobody tells Cady you don't eat lunch alone. She breaks the norm and ends up eating in a bathroom stall.",
+     "why": "Nobody tells Cady you don't eat lunch alone. She breaks the norm and ends up eating in a bathroom stall."
+    },
+    {
+     "type": "q",
+     "id": "w3",
+     "std": "Soc.5",
+     "short": "Folkway",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a small, everyday norm. Breaking it gets you a weird look, not real trouble.</i>",
+     "options": [
+      "Folkway",
+      "More",
+      "Material culture",
+      "Symbol"
+     ],
+     "hint": "Think back: \"On Wednesdays we wear pink.\" Wearing green on a Wednesday just gets you a look.",
+     "why": "\"On Wednesdays we wear pink.\" Wearing green on a Wednesday just gets you a look."
+    },
+    {
+     "type": "q",
+     "id": "w4",
+     "std": "Soc.5",
+     "short": "More",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a serious norm about right and wrong. Breaking it makes people really upset. (Say it &quot;MOR-ay.&quot;)</i>",
+     "options": [
+      "More",
+      "Subculture",
+      "Nonmaterial culture",
+      "Value"
+     ],
+     "hint": "Think back: The Burn Book is full of cruel lies about other girls. That breaks a more: you don't humiliate people.",
+     "why": "The Burn Book is full of cruel lies about other girls. That breaks a more: you don't humiliate people."
+    },
+    {
+     "type": "q",
+     "id": "w5",
+     "std": "Soc.5",
+     "short": "Subculture",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a smaller group inside a culture with its own style and rules, but it still fits in with the bigger culture.</i>",
+     "options": [
+      "Subculture",
+      "Material culture",
+      "Symbol",
+      "Counterculture"
+     ],
+     "hint": "Think back: The cafeteria map: the jocks, the band kids, the art kids, the Plastics. Each table is a subculture of North Shore.",
+     "why": "The cafeteria map: the jocks, the band kids, the art kids, the Plastics. Each table is a subculture of North Shore."
+    },
+    {
+     "type": "q",
+     "id": "r6",
+     "std": "Soc.5",
+     "short": "Day 1 card: Folkway",
+     "label": "🏫 At North Shore",
+     "prompt": "On her first day, Cady has nowhere to sit, so she eats her lunch in a bathroom stall.<br><br><b>Is it a folkway or a more?</b>",
+     "options": [
+      "Folkway",
+      "More"
+     ],
+     "hint": "If someone breaks it, would people just give a weird look? Folkway. Would people be really upset because it's wrong? More.",
+     "why": "It is a small everyday rule. Breaking it just gets a look."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 2 · At North Shore",
+   "title": "The Burn Book",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Letterman_jacket.jpg?width=900\" alt=\"A letterman jacket: a symbol you can wear.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>A letterman jacket: a symbol you can wear. <span class=\"credit\">Photo: Calvin Webster, Wikimedia Commons (CC BY)</span></figcaption></figure><p class=\"kicker\">Remember Day 2?</p><p><b>A notebook, a word, a rule about pink. Which parts of culture can you touch?</b></p><p>In the movie, Gretchen keeps saying \"fetch\" to mean cool. Regina tells her it's never going to catch on.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w7",
+     "std": "Soc.5",
+     "short": "Material culture",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your phone, your school&#x27;s mascot jersey, and a Stanley cup are _____.</i>",
+     "options": [
+      "Material culture",
+      "Nonmaterial culture",
+      "Value",
+      "Culture shock"
+     ],
+     "hint": "It means: the things a group makes and uses that you can touch.",
+     "why": "The Burn Book, the pink clothes, and the Spring Fling crown are all material culture at North Shore."
+    },
+    {
+     "type": "q",
+     "id": "w8",
+     "std": "Soc.5",
+     "short": "Nonmaterial culture",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Saying &quot;bless you&quot; after a sneeze and believing that family comes first are _____.</i>",
+     "options": [
+      "Nonmaterial culture",
+      "Symbol",
+      "Counterculture",
+      "Ethnocentrism"
+     ],
+     "hint": "It means: the ideas a group shares that you can't touch: beliefs, values, rules, and words.",
+     "why": "\"Fetch,\" the rule about pink on Wednesdays, and the belief that popularity matters most are nonmaterial culture."
+    },
+    {
+     "type": "q",
+     "id": "w9",
+     "std": "Soc.5",
+     "short": "Symbol",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>an object, word, or sign that stands for something bigger.</i>",
+     "options": [
+      "Symbol",
+      "Value",
+      "Culture shock",
+      "Cultural relativism"
+     ],
+     "hint": "Think back: The Burn Book stands for the Plastics' power over everyone else.",
+     "why": "The Burn Book stands for the Plastics' power over everyone else."
+    },
+    {
+     "type": "q",
+     "id": "w10",
+     "std": "Soc.5",
+     "short": "Value",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>A family that _____ hard work expects everyone to pitch in.</i>",
+     "options": [
+      "Value",
+      "Counterculture",
+      "Ethnocentrism",
+      "Assimilation"
+     ],
+     "hint": "It means: an idea a group believes is good and important.",
+     "why": "The Plastics value being popular and looking perfect. Janis values being yourself."
+    },
+    {
+     "type": "q",
+     "id": "w11",
+     "std": "Soc.5",
+     "short": "Counterculture",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>A subculture fits in with the big culture. A _____ fights against it.</i>",
+     "options": [
+      "Counterculture",
+      "Culture shock",
+      "Cultural relativism",
+      "Cultural diffusion"
+     ],
+     "hint": "It means: a group that rejects the main culture's values and pushes against them.",
+     "why": "Janis rejects everything the Plastics stand for and plans to take them down. Real examples: the hippies of the 1960s and punk rockers of the 1970s."
+    },
+    {
+     "type": "q",
+     "id": "r12",
+     "std": "Soc.5",
+     "short": "Day 2 card: Material",
+     "label": "🏫 At North Shore",
+     "prompt": "The Burn Book is a pink notebook stuffed with cut-out photos and mean notes.<br><br><b>Is it material or nonmaterial culture?</b>",
+     "options": [
+      "Material",
+      "Nonmaterial"
+     ],
+     "hint": "Can you touch it or hold it? Material. Is it an idea, a word, a belief, or a rule? Nonmaterial.",
+     "why": "It is a thing you can touch."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 3 · At North Shore",
+   "title": "Cady Goes Plastic",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=900\" alt=\"Teens on their phones. Gossip moves at the speed of a post now.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Teens on their phones. Gossip moves at the speed of a post now. <span class=\"credit\">Photo: GHCassel, Wikimedia Commons</span></figcaption></figure><p class=\"kicker\">Remember Day 3?</p><p><b>Cady came to change the Plastics. Instead, they changed her.</b></p><p>In 2004, the Burn Book was a <b>paper notebook</b>. When it spreads, kids photocopy pages and toss them in the halls.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w13",
+     "std": "Soc.6",
+     "short": "Culture shock",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>feeling lost and confused when you&#x27;re dropped into a culture you don&#x27;t know.</i>",
+     "options": [
+      "Culture shock",
+      "Ethnocentrism",
+      "Assimilation",
+      "Social institution"
+     ],
+     "hint": "Think back: Cady grew up in Africa. On her first day at North Shore, she doesn't know any of the rules and ends up eating lunch in a bathroom.",
+     "why": "Cady grew up in Africa. On her first day at North Shore, she doesn't know any of the rules and ends up eating lunch in a bathroom."
+    },
+    {
+     "type": "q",
+     "id": "w14",
+     "std": "Soc.6",
+     "short": "Ethnocentrism",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>judging other groups by your own group&#x27;s rules and deciding yours is the best.</i>",
+     "options": [
+      "Ethnocentrism",
+      "Cultural relativism",
+      "Cultural diffusion",
+      "Family"
+     ],
+     "hint": "Think back: Regina says joining the Mathletes is \"social suicide.\" She judges the Mathletes by Plastic rules and decides they're lower.",
+     "why": "Regina says joining the Mathletes is \"social suicide.\" She judges the Mathletes by Plastic rules and decides they're lower."
+    },
+    {
+     "type": "q",
+     "id": "w15",
+     "std": "Soc.6",
+     "short": "Cultural relativism",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>trying to understand a culture by ITS rules, not yours.</i>",
+     "options": [
+      "Cultural relativism",
+      "Assimilation",
+      "Social institution",
+      "Economy"
+     ],
+     "hint": "Think back: At the end, Cady stops ranking people. She sees that the jocks, the art kids, and the Mathletes each make sense on their own terms.",
+     "why": "At the end, Cady stops ranking people. She sees that the jocks, the art kids, and the Mathletes each make sense on their own terms."
+    },
+    {
+     "type": "q",
+     "id": "w16",
+     "std": "Soc.6",
+     "short": "Assimilation",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>when someone takes on the culture of a new group until they fit in, and loses some of their old ways.</i>",
+     "options": [
+      "Assimilation",
+      "Cultural diffusion",
+      "Family",
+      "Education"
+     ],
+     "hint": "Think back: Cady starts out pretending. By the end she talks, dresses, and acts just like a Plastic.",
+     "why": "Cady starts out pretending. By the end she talks, dresses, and acts just like a Plastic."
+    },
+    {
+     "type": "q",
+     "id": "w17",
+     "std": "Soc.6",
+     "short": "Cultural diffusion",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>when ideas, things, or habits spread from one culture to another.</i>",
+     "options": [
+      "Cultural diffusion",
+      "Social institution",
+      "Economy",
+      "Government"
+     ],
+     "hint": "Think back: Mean Girls began as a book about American high schools. Now people around the world quote it.",
+     "why": "Mean Girls began as a book about American high schools. Now people around the world quote it."
+    },
+    {
+     "type": "q",
+     "id": "r18",
+     "std": "Soc.6",
+     "short": "Day 3 card: Culture shock",
+     "label": "🏫 At North Shore",
+     "prompt": "On her first day, Cady doesn&#x27;t know where to go, where to sit, or how to act, so she hides in a bathroom stall.<br><br><b>Which one is it?</b>",
+     "options": [
+      "Culture shock",
+      "Ethnocentrism",
+      "Assimilation"
+     ],
+     "hint": "Lost because the rules are new? Culture shock. Judging another group as lower by your group's rules? Ethnocentrism. Slowly becoming just like the new group? Assimilation.",
+     "why": "It shows someone lost in a culture they don't know."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 4 · In Chris's story",
+   "title": "Chris Gardner's San Francisco",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_San_Francisco_From_Twin_Peaks.jpg?width=900\" alt=\"Market Street, San Francisco, from Twin Peaks.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Market Street, San Francisco, from Twin Peaks. <span class=\"credit\">Photo: Vincent Bloch, Wikimedia Commons (public domain)</span></figcaption></figure><p class=\"kicker\">Remember Day 4?</p><p><b>A dad, a son, and a 40-pound machine nobody wants to buy.</b></p><p>The Pursuit of Happyness (2006) is based on the <b>real Chris Gardner</b>. In <b>1981</b> he was selling medical scanners in San Francisco and raising his young son.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w19",
+     "std": "Soc.7",
+     "short": "Social institution",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a big system a society builds to meet people&#x27;s needs, like family, school, the economy, government, and religion.</i>",
+     "options": [
+      "Social institution",
+      "Family",
+      "Education",
+      "Religion"
+     ],
+     "hint": "Think back: Chris needs money, a home, and someone to watch his son. Each need connects to a different institution.",
+     "why": "Chris needs money, a home, and someone to watch his son. Each need connects to a different institution."
+    },
+    {
+     "type": "q",
+     "id": "w20",
+     "std": "Soc.7",
+     "short": "Family",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>the institution that raises kids, gives care, and passes on a group&#x27;s culture.</i>",
+     "options": [
+      "Family",
+      "Economy",
+      "Government",
+      "Achieved status"
+     ],
+     "hint": "Think back: Chris and Linda are raising Christopher together, until the stress of money pulls them apart.",
+     "why": "Chris and Linda are raising Christopher together, until the stress of money pulls them apart."
+    },
+    {
+     "type": "q",
+     "id": "w21",
+     "std": "Soc.7",
+     "short": "Economy",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Your job, the stores you shop at, and the price of gas are all part of the _____.</i>",
+     "options": [
+      "Economy",
+      "Education",
+      "Religion",
+      "Ascribed status"
+     ],
+     "hint": "It means: the institution that makes, sells, and pays for goods and jobs.",
+     "why": "Chris spent his savings on bone-density scanners. If he can't sell them, he can't pay rent."
+    },
+    {
+     "type": "q",
+     "id": "w22",
+     "std": "Soc.7",
+     "short": "Education",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>School, trade programs, and on-the-job training are all _____.</i>",
+     "options": [
+      "Education",
+      "Government",
+      "Achieved status",
+      "Role conflict"
+     ],
+     "hint": "It means: the institution that teaches skills and knowledge, from daycare to college to job training.",
+     "why": "Christopher goes to a cheap daycare where \"happiness\" is spelled wrong on the wall. Chris wants him to have better."
+    },
+    {
+     "type": "q",
+     "id": "w23",
+     "std": "Soc.7",
+     "short": "Government",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Police, taxes, public schools, and the roads you drive on all come from the _____.</i>",
+     "options": [
+      "Government",
+      "Religion",
+      "Ascribed status",
+      "Social change"
+     ],
+     "hint": "It means: the institution that makes and enforces laws, collects taxes, and provides public services.",
+     "why": "Chris gets arrested for unpaid parking tickets and spends a night in jail, right before his big interview."
+    },
+    {
+     "type": "q",
+     "id": "r24",
+     "std": "Soc.7",
+     "short": "Day 4 card: Economy",
+     "label": "🌉 In Chris's San Francisco",
+     "prompt": "Chris hauls a heavy bone-density scanner across San Francisco, trying to sell it to doctors.<br><br><b>Which institution is it?</b>",
+     "options": [
+      "Economy",
+      "Family",
+      "Education",
+      "Government"
+     ],
+     "hint": "Raising and caring for people? Family. Money, jobs, buying and selling? Economy. Teaching and learning? Education. Laws, police, taxes? Government.",
+     "why": "It is about money, jobs, or buying and selling."
+    }
+   ]
+  },
+  {
+   "kicker": "Day 5 · In Chris's story",
+   "title": "The Night in the Station",
+   "blocks": [
+    {
+     "type": "note",
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Glide_Memorial_Church.jpg?width=900\" alt=\"Glide Memorial Church, San Francisco. It still runs a shelter and free meals.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Glide Memorial Church, San Francisco. It still runs a shelter and free meals. <span class=\"credit\">Photo: Figlinus, Wikimedia Commons (CC BY-SA)</span></figcaption></figure><p class=\"kicker\">Remember Day 5?</p><p><b>No money. No home. One night in a subway bathroom. Who shows up for them?</b></p><p>In the movie, Chris and his son sleep at <b>Glide Memorial Church</b> in San Francisco. That's a <b>real church</b>, and it still runs a shelter and free meals today.</p>"
+    },
+    {
+     "type": "q",
+     "id": "w25",
+     "std": "Soc.7",
+     "short": "Religion",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>the institution of shared beliefs about faith and meaning, along with the groups that practice them.</i>",
+     "options": [
+      "Religion",
+      "Achieved status",
+      "Role conflict",
+      "Culture"
+     ],
+     "hint": "Think back: Glide Memorial Church gives Chris and his son a bed when no one else will.",
+     "why": "Glide Memorial Church gives Chris and his son a bed when no one else will."
+    },
+    {
+     "type": "q",
+     "id": "w26",
+     "std": "Soc.7",
+     "short": "Achieved status",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a position you earn by what you do.</i>",
+     "options": [
+      "Achieved status",
+      "Ascribed status",
+      "Social change",
+      "Norm"
+     ],
+     "hint": "Think back: \"Stockbroker\" is an achieved status. Chris earns it by beating 19 other interns.",
+     "why": "\"Stockbroker\" is an achieved status. Chris earns it by beating 19 other interns."
+    },
+    {
+     "type": "q",
+     "id": "w27",
+     "std": "Soc.7",
+     "short": "Ascribed status",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>a position you&#x27;re born with or didn&#x27;t choose.</i>",
+     "options": [
+      "Ascribed status",
+      "Role conflict",
+      "Culture",
+      "Folkway"
+     ],
+     "hint": "Think back: Christopher is Chris's son. He didn't earn that. He was born into it.",
+     "why": "Christopher is Chris's son. He didn't earn that. He was born into it."
+    },
+    {
+     "type": "q",
+     "id": "w28",
+     "std": "Soc.7",
+     "short": "Role conflict",
+     "label": "Word check",
+     "prompt": "Which word means this? <i>when two of your roles pull you in different directions at the same time.</i>",
+     "options": [
+      "Role conflict",
+      "Social change",
+      "Norm",
+      "More"
+     ],
+     "hint": "Think back: Chris has to be a top intern AND get his son to the shelter line by 5:00. He can't fully do both.",
+     "why": "Chris has to be a top intern AND get his son to the shelter line by 5:00. He can't fully do both."
+    },
+    {
+     "type": "q",
+     "id": "w29",
+     "std": "Soc.7",
+     "short": "Social change",
+     "label": "Word check",
+     "prompt": "Fill the blank: <i>Self-checkout lanes, online school, and phones in every pocket are all _____.</i>",
+     "options": [
+      "Social change",
+      "Culture",
+      "Folkway",
+      "Subculture"
+     ],
+     "hint": "It means: big shifts over time in how a society's culture and institutions work.",
+     "why": "In 1981, Chris sold stocks by phone. Today computers make most trades."
+    },
+    {
+     "type": "q",
+     "id": "r30",
+     "std": "Soc.7",
+     "short": "Day 5 card: Met the need",
+     "label": "🌉 In Chris's San Francisco",
+     "prompt": "Glide Memorial Church gives Chris and Christopher beds for the night.<br><br><b>Did the institution meet the need or fail it?</b>",
+     "options": [
+      "Met the need",
+      "Failed the need"
+     ],
+     "hint": "Did the person end up with what they needed (a bed, money, care)? Met it. Were they left without it, or did they lose it? Failed it.",
+     "why": "It shows the person got what they needed."
+    }
+   ]
+  }
+ ],
+ "finale": {
+  "title": "Project Warm-Up",
+  "prompts": [
+   {
+    "id": "warm",
+    "short": "Project warm-up",
+    "min": 50,
+    "newWords": 8,
+    "label": "Pick ONE word from this unit you'll use in your New in Town project. What does it mean? Give an example from the movies, the readings, or your life.",
+    "stem": "The word ___ means ___. For example, ___."
+   }
+  ]
+ }
+});
+</script>
+</body></html>

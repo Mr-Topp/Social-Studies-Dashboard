@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🚢 On the Titanic",
  "showShort": "The Titanic",
  "watchLine": "Watch two parts of <b>Titanic</b> with the class.",
- "missed": "Ask your teacher for the two Titanic clips, or read the \"Who Really Survived\" slide from today. Then come back here.",
+ "missed": "Do the <a href=\"../u4-alt-titanic/\">Titanic: A Ship Built in Layers</a> reading instead. Then come back here.",
  "hotQ": "Did third-class passengers die because of bad luck, or because of their class?",
  "sides": {
   "a": {

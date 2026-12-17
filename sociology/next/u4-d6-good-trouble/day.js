@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "✊ In John Lewis's life",
  "showShort": "John Lewis's life",
  "watchLine": "Watch parts of <b>John Lewis: Good Trouble</b> and read from <b>Run</b> with the class.",
- "missed": "Ask your teacher for the Good Trouble clips or the Run pages, or read today's \"Wait, That's Real?\" slides. Then come back here.",
+ "missed": "Read <a href=\"../u4-alt-run/\">Run: After the Law Passed</a> (pages from Run: Book One). Then come back here.",
  "hotQ": "What changes things more: protests in the street, or votes in Congress?",
  "sides": {
   "a": {
