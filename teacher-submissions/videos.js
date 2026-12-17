@@ -175,6 +175,7 @@ Object.assign(window.CLASS_ASSIGNMENTS, {
   "soc-u4-d4-video-HoKkasEyDOI": { course: "sociology", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · The school-to-prison pipeline, explained", path: "https://www.youtube.com/watch?v=HoKkasEyDOI" },
   "soc-u4-d5-video-tyKhRAU35nA": { course: "sociology", unit: 4, day: 3, turnIn: false, video: true, std: [], title: "Day 3 · Maternal Mortality and Black Women", path: "https://www.youtube.com/watch?v=tyKhRAU35nA" },
   "soc-u4-d6-video-zySKwvQCpXE": { course: "sociology", unit: 4, day: 4, turnIn: false, video: true, std: [], title: "Day 4 · Why Do Young People Get Involved in Social Movements?", path: "https://www.youtube.com/watch?v=zySKwvQCpXE" },
+  "soc-u4-d6-video-WHWcJiNQZEw": { course: "sociology", unit: 4, day: 4, turnIn: false, video: true, std: [], title: "Day 4 · History Channel: Disabled Activists Crawl Up the Steps of the Capitol", path: "https://www.youtube.com/watch?v=WHWcJiNQZEw" },  // Fynn 12-16: matches the Capitol Crawl slide
   "soc-u4-d6-video-TwVuQ_Llh4k": { course: "sociology", unit: 4, day: 4, turnIn: false, video: true, std: [], title: "Day 4 · Do protests actually work?", path: "https://www.youtube.com/watch?v=TwVuQ_Llh4k" },
   "soc-u4-d6-video-_gTgloPR0Aw": { course: "sociology", unit: 4, day: 4, turnIn: false, video: true, std: [], title: "Day 4 · What’s the best way to lift people out of poverty?", path: "https://www.youtube.com/watch?v=_gTgloPR0Aw" },
 
