@@ -262,7 +262,7 @@ window.CLASS_ASSIGNMENTS = {
   "wh-p1u4-d3-bell-england": { course: "world-history", unit: 4, day: 3, part: 1, title: "Day 3 · Bell Ringer: Rules for Kings", path: "world-history/bell-p1u4-d3-england/", std: ["SS.9-12.WH.16","SS.9-12.WH.19"] },
   "soc-u4-d1-bell-stratify": { course: "sociology", unit: 4, day: 1, title: "Day 1 · Bell Ringer: Who Counted in the 1780s?", path: "sociology/bell-u4-d1-stratify/", std: ["SS.9-12.Soc.12"] },
   // Fynn 12-16: "remove the bellringer for this today" — replaced by a printed Crash Course #35 follow-along; page kept, unlinked: "soc-u4-d4-bell-equal": { course: "sociology", unit: 4, day: 3, title: "Day 3 · Bell Ringer: Separate Is Not Equal", path: "sociology/bell-u4-d4-equal/", std: ["SS.9-12.Soc.14"] },
-  "soc-u4-d6-bell-movements": { course: "sociology", unit: 4, day: 4, title: "Day 4 · Bell Ringer: How Movements Change the Rules", path: "sociology/bell-u4-d6-movements/", std: ["SS.9-12.Soc.15"] },
+  // Fynn 12-16: "unlink" Day 4 bell ringer, same as Day 3; page kept, unlinked: "soc-u4-d6-bell-movements": { course: "sociology", unit: 4, day: 4, title: "Day 4 · Bell Ringer: How Movements Change the Rules", path: "sociology/bell-u4-d6-movements/", std: ["SS.9-12.Soc.15"] },
 
   // ---- World History · Unit 1 ----
   "divide-africa-day1":          { course: "world-history", unit: 1, day: 1, title: "Day 1 · Divide Africa", path: "divide-africa/", std: ["SS.9-12.WH.24"] },
