@@ -80,8 +80,8 @@ window.DAY = {
      "the bus driver"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=600",
-   "imgAlt": "Marine Corps boot camp, Parris Island: total resocialization."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Buck.palace.soldiers.arp.jpg?width=600",
+   "imgAlt": "Guards in London march in perfect step: conformity."
   },
   {
    "id": "tribe",
@@ -106,8 +106,8 @@ window.DAY = {
      "his head shaved"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
-   "imgAlt": "An empty beach on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Face_painting.jpg?width=600",
+   "imgAlt": "Face paint changes who you look like."
   },
   {
    "id": "auntie",
@@ -132,8 +132,8 @@ window.DAY = {
      "her recipe"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
-   "imgAlt": "A jungle coastline on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Family_eating_a_meal_%281%29.jpg?width=600",
+   "imgAlt": "Family: your first and strongest agent of socialization."
   },
   {
    "id": "samneric",
@@ -158,8 +158,8 @@ window.DAY = {
      "A teen"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=600",
-   "imgAlt": "Marine Corps boot camp, Parris Island: total resocialization."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   },
   {
    "id": "fair",
@@ -184,8 +184,8 @@ window.DAY = {
      "at work"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
-   "imgAlt": "An empty beach on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Show_of_hands.jpg?width=600",
+   "imgAlt": "Voting by a show of hands. The belief in voting is nonmaterial culture."
   },
   {
    "id": "officer",
@@ -210,8 +210,8 @@ window.DAY = {
      "comes home"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
-   "imgAlt": "A jungle coastline on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=600",
+   "imgAlt": "Marine Corps boot camp, Parris Island: total resocialization."
   }
  ],
  "write": {
@@ -243,10 +243,10 @@ window.DAY = {
   "credit": "Photo: U.S. Marine Corps (public domain)"
  },
  "watchImg": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=900",
-  "alt": "An empty beach on a Pacific island.",
-  "cap": "An empty beach on a Pacific island.",
-  "credit": "Photo: NOAA (public domain)"
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonfire.jpg?width=900",
+  "alt": "A bonfire.",
+  "cap": "A bonfire.",
+  "credit": "Photo: Wikimedia Commons (CC BY)"
  },
  "key": "socnext-u3-d6-rescue-v1",
  "id": "socnext-u3-d6-rescue",

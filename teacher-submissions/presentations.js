@@ -128,7 +128,7 @@
              { day: 9, title: "Unit Project: Remake a Classic", std: "SOC.1-4", slide: "p91" },
              { day: 10, title: "Finish + Remake Showdown (unit project)", std: "SOC.1-4", slide: "p95" }] },
     // Unit 2 deck (built 12-16). Pear Deck plans are in the speaker notes. No "pub" link yet.
-    { course: "sociology-next", unit: 2, title: "Culture & Institutions: Mean Girls & The Pursuit of Happyness", url: g("1bpxcoT1AqN-bXj3LdbVdZ57Qn_z-Mrl2rEHTEfM_i2I"),
+    { course: "sociology-next", unit: 2, title: "Culture & Institutions: Mean Girls & The Pursuit of Happyness", url: g("1cLrJEa3_1mdoh8uWXbcEwccdwi61DCKfHnrmjLKjeNk"),
       days: [{ day: 1, title: "New Girl, New Rules", std: "SOC.5", slide: "p2" },
              { day: 2, title: "The Burn Book", std: "SOC.5", slide: "p14" },
              { day: 3, title: "Cady Goes Plastic", std: "SOC.6, 8", slide: "p25" },
@@ -136,7 +136,7 @@
              { day: 5, title: "The Night in the Station", std: "SOC.7, 8", slide: "p49" },
              { day: 6, title: "Unit Project: New in Town", std: "SOC.5-8", slide: "p61" }] },
     // Unit 3 deck (built 12-16). Pear Deck plans are in the speaker notes. No "pub" link yet.
-    { course: "sociology-next", unit: 3, title: "Socialization, the Self & Groups: The Butter Battle Book & Lord of the Flies", url: g("1fVNw_BlmoHxidz2PwR8V4Q5Yh6Srid8abn4b2DNosYQ"),
+    { course: "sociology-next", unit: 3, title: "Socialization, the Self & Groups: The Butter Battle Book & Lord of the Flies", url: g("1rvjsc6oEn8DqPnw4_Qd2Wzo3u3QLFfeNZHQB-oePhFA"),
       days: [{ day: 1, title: "Butter Side Up", std: "SOC.9", slide: "p2" },
              { day: 2, title: "The Wall", std: "SOC.11", slide: "p15" },
              { day: 3, title: "The Conch", std: "SOC.9", slide: "p25" },

@@ -120,8 +120,8 @@ window.DAY = {
      "get to school"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chinatown%2C_Grant_Ave._San_Francisco.jpg?width=600",
-   "imgAlt": "Grant Avenue in San Francisco's Chinatown, near where Christopher's daycare was."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Women_working_at_Philips_%289717149792%29.jpg?width=600",
+   "imgAlt": "Women on a factory line in the 1970s."
   },
   {
    "id": "daycare",
@@ -146,8 +146,8 @@ window.DAY = {
      "A high school"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
-   "imgAlt": "A real stock exchange floor in the 1980s: phones, paper, and people."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chinatown%2C_Grant_Ave._San_Francisco.jpg?width=600",
+   "imgAlt": "Grant Avenue in San Francisco's Chinatown, near where Christopher's daycare was."
   },
   {
    "id": "tickets",
@@ -172,8 +172,8 @@ window.DAY = {
      "roads and schools"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_San_Francisco_From_Twin_Peaks.jpg?width=600",
-   "imgAlt": "Market Street, San Francisco, from Twin Peaks."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Parking_ticket_%2828019080047%29.jpg?width=600",
+   "imgAlt": "A parking ticket: a negative sanction."
   },
   {
    "id": "interview",
@@ -198,8 +198,8 @@ window.DAY = {
      "A 16-year-old"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chinatown%2C_Grant_Ave._San_Francisco.jpg?width=600",
-   "imgAlt": "Grant Avenue in San Francisco's Chinatown, near where Christopher's daycare was."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Job_interview.jpg?width=600",
+   "imgAlt": "A job interview: you EARN a job. That's an achieved status."
   },
   {
    "id": "promise",
@@ -224,8 +224,8 @@ window.DAY = {
      "shake their hand"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
-   "imgAlt": "A real stock exchange floor in the 1980s: phones, paper, and people."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_court.jpg?width=600",
+   "imgAlt": "A basketball court."
   }
  ],
  "write": {

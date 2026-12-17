@@ -80,8 +80,8 @@ window.DAY = {
      "chants"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cheerleaders.jpg?width=600",
+   "imgAlt": "Cheerleaders."
   },
   {
    "id": "vanitch",
@@ -132,8 +132,8 @@ window.DAY = {
      "the manager"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Workshop.jpg?width=600",
+   "imgAlt": "A workshop."
   },
   {
    "id": "down",
@@ -158,8 +158,8 @@ window.DAY = {
      "from there"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "A new wall goes up at the Brandenburg Gate, November 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bread_and_butter.jpg?width=600",
+   "imgAlt": "Bread and butter."
   },
   {
    "id": "boomeroo",
@@ -184,8 +184,8 @@ window.DAY = {
      "your base"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
+   "imgAlt": "Duck and Cover (1951), the government film shown in schools."
   },
   {
    "id": "chief",
@@ -210,8 +210,8 @@ window.DAY = {
      "your jersey"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "A new wall goes up at the Brandenburg Gate, November 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Buck.palace.soldiers.arp.jpg?width=600",
+   "imgAlt": "Guards in London march in perfect step: conformity."
   }
  ],
  "write": {
@@ -242,15 +242,15 @@ window.DAY = {
   ]
  },
  "startImg": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=900",
-  "alt": "Workers make the Berlin Wall taller, October 1961.",
-  "cap": "Workers make the Berlin Wall taller, October 1961.",
-  "credit": "Photo: CIA (public domain)"
- },
- "watchImg": {
   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=900",
   "alt": "A new wall goes up at the Brandenburg Gate, November 1961.",
   "cap": "A new wall goes up at the Brandenburg Gate, November 1961.",
+  "credit": "Photo: CIA (public domain)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=900",
+  "alt": "Workers make the Berlin Wall taller, October 1961.",
+  "cap": "Workers make the Berlin Wall taller, October 1961.",
   "credit": "Photo: CIA (public domain)"
  },
  "key": "socnext-u3-d2-the-wall-v1",

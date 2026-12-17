@@ -94,8 +94,8 @@ window.DAY = {
      "boo the Cyclones"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
-   "imgAlt": "Duck and Cover (1951), the government film shown in schools."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
   },
   {
    "id": "patrol",
@@ -120,8 +120,8 @@ window.DAY = {
      "since you were 10"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "A new wall goes up at the Brandenburg Gate, November 1961."
   },
   {
    "id": "desks",
@@ -146,8 +146,8 @@ window.DAY = {
      "where to hide"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
-   "imgAlt": "Duck and Cover (1951), the government film shown in schools."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/STUDENTS_AND_TEACHER_IN_A_CLASSROOM_AT_CATHEDRAL_HIGH_SCHOOL_IN_NEW_ULM%2C_MINNESOTA._THE_TOWN_IS_A_COUNTY_SEAT_TRADING..._-_NARA_-_558214.jpg?width=600",
+   "imgAlt": "A classroom in New Ulm, Minnesota, 1970s. School teaches rules, not just facts."
   },
   {
    "id": "walk",
@@ -172,8 +172,8 @@ window.DAY = {
      "in a group"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kindergarten.jpg?width=600",
+   "imgAlt": "Little kids on an outing with their teachers."
   },
   {
    "id": "bert",
@@ -224,8 +224,8 @@ window.DAY = {
      "the newest phone"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
-   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Family_watching_television_1958.jpg?width=600",
+   "imgAlt": "A family watches TV, 1958. Mass media reached millions at once."
   }
  ],
  "write": {

@@ -87,8 +87,8 @@ window.DAY = {
      "A student from Mexico"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=600",
-   "imgAlt": "Teens on their phones. Gossip moves at the speed of a post now."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
+   "imgAlt": "A real high school hallway in Minnesota."
   },
   {
    "id": "mathletes",
@@ -113,8 +113,8 @@ window.DAY = {
      "a classmate's lunch"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Teenager_using_mobile_phone.jpg?width=600",
-   "imgAlt": "A teenager on a phone."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chalkboard.jpg?width=600",
+   "imgAlt": "A chalkboard."
   },
   {
    "id": "plastic",
@@ -139,8 +139,8 @@ window.DAY = {
      "a new school"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
-   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pink_lockers_at_Canton_Central_Catholic_High_School.jpg?width=600",
+   "imgAlt": "Pink lockers at a real high school in Ohio."
   },
   {
    "id": "sit",
@@ -165,8 +165,8 @@ window.DAY = {
      "a big city"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
-   "imgAlt": "A real high school hallway in Minnesota."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
+   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
   },
   {
    "id": "rules",
@@ -191,8 +191,8 @@ window.DAY = {
      "a factory"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=600",
-   "imgAlt": "Teens on their phones. Gossip moves at the speed of a post now."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Lunch_in_the_cafeteria_of_the_Armstrong_Technical_High_School8d20368v.jpg?width=600",
+   "imgAlt": "Lunch at a Washington, D.C., high school, 1940s."
   },
   {
    "id": "fetch2",
@@ -217,8 +217,8 @@ window.DAY = {
      "his cousins"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Teenager_using_mobile_phone.jpg?width=600",
-   "imgAlt": "A teenager on a phone."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=600",
+   "imgAlt": "Teens on their phones. Gossip moves at the speed of a post now."
   }
  ],
  "write": {
@@ -255,10 +255,10 @@ window.DAY = {
   "credit": "Photo: GHCassel, Wikimedia Commons"
  },
  "watchImg": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Teenager_using_mobile_phone.jpg?width=900",
-  "alt": "A teenager on a phone.",
-  "cap": "A teenager on a phone.",
-  "credit": "Photo: TheEgdeLord, Wikimedia Commons (CC BY-SA)"
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=900",
+  "alt": "A real high school hallway in Minnesota.",
+  "cap": "A real high school hallway in Minnesota.",
+  "credit": "Photo: Wikimedia Commons"
  },
  "key": "socnext-u2-d3-goes-plastic-v1",
  "id": "socnext-u2-d3-goes-plastic",

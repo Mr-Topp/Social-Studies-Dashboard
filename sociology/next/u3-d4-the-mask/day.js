@@ -81,8 +81,8 @@ window.DAY = {
      "your face"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Trick_or_Treater.jpg?width=600",
-   "imgAlt": "A trick-or-treater in Michigan, 1979, three years after the Halloween study."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Face_painting.jpg?width=600",
+   "imgAlt": "Face paint changes who you look like."
   },
   {
    "id": "stones",
@@ -107,8 +107,8 @@ window.DAY = {
      "the red light"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Children_in_Halloween_costumes_at_High_Point%2C_Seattle%2C_1943.jpg?width=600",
-   "imgAlt": "Kids in Halloween masks, Seattle, 1943."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Stones_on_beach.jpg?width=600",
+   "imgAlt": "Stones on a beach."
   },
   {
    "id": "fire",
@@ -133,8 +133,8 @@ window.DAY = {
      "rent is due"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
-   "imgAlt": "A jungle coastline on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonfire.jpg?width=600",
+   "imgAlt": "A bonfire."
   },
   {
    "id": "grownup",
@@ -159,8 +159,8 @@ window.DAY = {
      "practice"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Trick_or_Treater.jpg?width=600",
-   "imgAlt": "A trick-or-treater in Michigan, 1979, three years after the Halloween study."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "chant",
@@ -185,8 +185,8 @@ window.DAY = {
      "scream"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Children_in_Halloween_costumes_at_High_Point%2C_Seattle%2C_1943.jpg?width=600",
-   "imgAlt": "Kids in Halloween masks, Seattle, 1943."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crowd.jpg?width=600",
+   "imgAlt": "A crowd caught up in the moment."
   },
   {
    "id": "piggy",
@@ -238,16 +238,16 @@ window.DAY = {
   ]
  },
  "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Face_painting.jpg?width=900",
+  "alt": "Face paint changes who you look like.",
+  "cap": "Face paint changes who you look like.",
+  "credit": "Photo: Megan Fitzgerald, Wikimedia Commons (CC BY)"
+ },
+ "watchImg": {
   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Trick_or_Treater.jpg?width=900",
   "alt": "A trick-or-treater in Michigan, 1979, three years after the Halloween study.",
   "cap": "A trick-or-treater in Michigan, 1979, three years after the Halloween study.",
   "credit": "Photo: Don Scarborough, Wikimedia Commons (CC BY-SA)"
- },
- "watchImg": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Children_in_Halloween_costumes_at_High_Point%2C_Seattle%2C_1943.jpg?width=900",
-  "alt": "Kids in Halloween masks, Seattle, 1943.",
-  "cap": "Kids in Halloween masks, Seattle, 1943.",
-  "credit": "Photo: Seattle Post-Intelligencer / IMLS (Wikimedia Commons)"
  },
  "key": "socnext-u3-d4-the-mask-v1",
  "id": "socnext-u3-d4-the-mask",

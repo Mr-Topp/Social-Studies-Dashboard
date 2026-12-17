@@ -81,8 +81,8 @@ window.DAY = {
      "you get hurt"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
-   "imgAlt": "A jungle coastline on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "hunters",
@@ -107,8 +107,8 @@ window.DAY = {
      "a manager"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
-   "imgAlt": "An empty beach on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild_boar.jpg?width=600",
+   "imgAlt": "A wild pig."
   },
   {
    "id": "friends",
@@ -133,8 +133,8 @@ window.DAY = {
      "big news"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=600",
-   "imgAlt": "A real conch shell, the kind Ralph blows."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonfire.jpg?width=600",
+   "imgAlt": "A bonfire."
   },
   {
    "id": "assembly",
@@ -159,8 +159,8 @@ window.DAY = {
      "road repairs"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
-   "imgAlt": "A jungle coastline on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Show_of_hands.jpg?width=600",
+   "imgAlt": "Voting by a show of hands. The belief in voting is nonmaterial culture."
   },
   {
    "id": "choir",
@@ -185,8 +185,8 @@ window.DAY = {
      "a director"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
-   "imgAlt": "An empty beach on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Marching_band.jpg?width=600",
+   "imgAlt": "A marching band: a social group that works together."
   },
   {
    "id": "simon",
@@ -211,8 +211,8 @@ window.DAY = {
      "every day"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=600",
-   "imgAlt": "A real conch shell, the kind Ralph blows."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahuwa_fruits_in_a_basket%2C_India%2C_2021.jpg?width=600",
+   "imgAlt": "Fruit picked from the trees."
   }
  ],
  "write": {
@@ -249,10 +249,10 @@ window.DAY = {
   "credit": "Photo: NOAA (public domain)"
  },
  "watchImg": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=900",
-  "alt": "An empty beach on a Pacific island.",
-  "cap": "An empty beach on a Pacific island.",
-  "credit": "Photo: NOAA (public domain)"
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild_boar.jpg?width=900",
+  "alt": "A wild pig.",
+  "cap": "A wild pig.",
+  "credit": "Photo: Wikimedia Commons (public domain)"
  },
  "key": "socnext-u3-d5-jacks-tribe-v1",
  "id": "socnext-u3-d5-jacks-tribe",

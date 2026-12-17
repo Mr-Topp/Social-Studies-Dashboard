@@ -106,8 +106,8 @@ window.DAY = {
      "a field trip"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
-   "imgAlt": "An empty beach on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Show_of_hands.jpg?width=600",
+   "imgAlt": "Voting by a show of hands. The belief in voting is nonmaterial culture."
   },
   {
    "id": "swim",
@@ -132,8 +132,8 @@ window.DAY = {
      "the trucks"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
-   "imgAlt": "A jungle coastline on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Lagoon.jpg?width=600",
+   "imgAlt": "A lagoon."
   },
   {
    "id": "hunt",
@@ -158,8 +158,8 @@ window.DAY = {
      "your mom"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=600",
-   "imgAlt": "A real conch shell, the kind Ralph blows."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild_boar.jpg?width=600",
+   "imgAlt": "A wild pig."
   },
   {
    "id": "shutup",
@@ -210,8 +210,8 @@ window.DAY = {
      "the team's rules"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
-   "imgAlt": "A jungle coastline on a Pacific island."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crowd.jpg?width=600",
+   "imgAlt": "A crowd caught up in the moment."
   }
  ],
  "write": {
@@ -248,10 +248,10 @@ window.DAY = {
   "credit": "Photo: Daniel Neal, Wikimedia Commons (CC BY)"
  },
  "watchImg": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=900",
-  "alt": "An empty beach on a Pacific island.",
-  "cap": "An empty beach on a Pacific island.",
-  "credit": "Photo: NOAA (public domain)"
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Stones_on_beach.jpg?width=900",
+  "alt": "Stones on a beach.",
+  "cap": "Stones on a beach.",
+  "credit": "Photo: Rosendahl, Wikimedia Commons (public domain)"
  },
  "key": "socnext-u3-d3-the-conch-v1",
  "id": "socnext-u3-d3-the-conch",

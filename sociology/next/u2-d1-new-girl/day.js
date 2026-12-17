@@ -81,8 +81,8 @@ window.DAY = {
      "faces the back wall"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
-   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
+   "imgAlt": "A real high school hallway in Minnesota."
   },
   {
    "id": "pink",
@@ -133,8 +133,8 @@ window.DAY = {
      "A freshman"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Lunch_in_the_cafeteria_of_the_Armstrong_Technical_High_School8d20368v.jpg?width=600",
-   "imgAlt": "Lunch at a Washington, D.C., high school, 1940s."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
+   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
   },
   {
    "id": "burn",
@@ -159,8 +159,8 @@ window.DAY = {
      "a classmate"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
-   "imgAlt": "A real high school hallway in Minnesota."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Notebook.jpg?width=600",
+   "imgAlt": "A notebook."
   },
   {
    "id": "ex",
@@ -185,8 +185,8 @@ window.DAY = {
      "the whole group"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
-   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Teenager_using_mobile_phone.jpg?width=600",
+   "imgAlt": "A teenager on a phone."
   },
   {
    "id": "call",
@@ -211,8 +211,8 @@ window.DAY = {
      "A coworker"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pink_lockers_at_Canton_Central_Catholic_High_School.jpg?width=600",
-   "imgAlt": "Pink lockers at a real high school in Ohio."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rotary_dial_telephone.jpg?width=600",
+   "imgAlt": "An old landline phone."
   }
  ],
  "write": {
@@ -244,10 +244,10 @@ window.DAY = {
   "credit": "Photo: David Shankbone, Wikimedia Commons (CC BY-SA)"
  },
  "watchImg": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pink_lockers_at_Canton_Central_Catholic_High_School.jpg?width=900",
-  "alt": "Pink lockers at a real high school in Ohio.",
-  "cap": "Pink lockers at a real high school in Ohio.",
-  "credit": "Photo: Jimrickshaw, Wikimedia Commons (CC BY-SA)"
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=900",
+  "alt": "A real high school hallway in Minnesota.",
+  "cap": "A real high school hallway in Minnesota.",
+  "credit": "Photo: Wikimedia Commons"
  },
  "key": "socnext-u2-d1-new-girl-v1",
  "id": "socnext-u2-d1-new-girl",

@@ -107,8 +107,8 @@ window.DAY = {
      "200 workers"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/FEMA_-_40319_-_Red_Cross_shelter_with_empty_cots_in_North_Dakota.jpg?width=600",
-   "imgAlt": "Cots in an emergency shelter. When they fill up, people get turned away."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg?width=600",
+   "imgAlt": "The economy: how a society makes, shares, and spends money."
   },
   {
    "id": "full",
@@ -133,8 +133,8 @@ window.DAY = {
      "a sick kid"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
-   "imgAlt": "A real stock exchange floor in the 1980s: phones, paper, and people."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/FEMA_-_40319_-_Red_Cross_shelter_with_empty_cots_in_North_Dakota.jpg?width=600",
+   "imgAlt": "Cots in an emergency shelter. When they fill up, people get turned away."
   },
   {
    "id": "daycare2",
@@ -159,8 +159,8 @@ window.DAY = {
      "get to work on time"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_San_Francisco_From_Twin_Peaks.jpg?width=600",
-   "imgAlt": "Market Street, San Francisco, from Twin Peaks."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kindergarten.jpg?width=600",
+   "imgAlt": "Little kids on an outing with their teachers."
   },
   {
    "id": "unpaid",
@@ -185,8 +185,8 @@ window.DAY = {
      "A worker"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Glide_Memorial_Church.jpg?width=600",
-   "imgAlt": "Glide Memorial Church, San Francisco. It still runs a shelter and free meals."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
+   "imgAlt": "A real stock exchange floor in the 1980s: phones, paper, and people."
   },
   {
    "id": "hired",
@@ -211,8 +211,8 @@ window.DAY = {
      "a 19-year-old"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/FEMA_-_40319_-_Red_Cross_shelter_with_empty_cots_in_North_Dakota.jpg?width=600",
-   "imgAlt": "Cots in an emergency shelter. When they fill up, people get turned away."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_Trading_Floor%2C_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718386525%29.jpg?width=600",
+   "imgAlt": "The New York Stock Exchange trading floor."
   }
  ],
  "write": {
