@@ -33,7 +33,8 @@ window.CLASS_UNITS = {
     3: "The World Since 1991"
   },
   "sociology-next": {
-    1: "Foundations: Kid Nation & Three Identical Strangers"   // next quarter (plan: "Next Quarter Plan" Google Doc, 12-10)
+    1: "Foundations: Kid Nation & Three Identical Strangers",   // next quarter (plan: "Next Quarter Plan" Google Doc, 12-10)
+    2: "Culture & Institutions: Mean Girls & The Pursuit of Happyness"   // built 12-16 (Fynn: "finish the rest of next semester sociology")
   },
   "sociology": {
     1: "Foundations, Perspectives & Methods",
@@ -313,6 +314,14 @@ window.CLASS_ASSIGNMENTS = {
   "socnext-u1-d8-ethics-board": { course: "sociology-next", unit: 1, day: 8, title: "Day 8 · The Ethics Board (Tuskegee, Milgram, Stanford Prison, Little Albert, Henrietta Lacks, Facebook + the triplets)", path: "sociology/next/u1-d8-ethics-board/", std: ["SS.9-12.Soc.3"] },
   // Unit 1 ends with a project, not a test (Fynn, 12-11): "Remake a Classic" poster on Days 9-10, graded 1-4 per standard. Test Forms A/B stay in Drive as backups, unlinked.
   "socnext-u1-d9-project": { course: "sociology-next", unit: 1, day: 9, turnIn: false, std: [], title: "Day 9 · Unit Project: Remake a Classic (Build Kit + Classic Cards, print)", path: "https://drive.google.com/file/d/1nT7a19EjcA8CVJ8EUaJ_eX0YJH3TRWT3/view" },
+  // Next Semester Sociology Unit 2 (built 12-16, Fynn: "finish the rest of next semester sociology ... it's a draft"). Same engine as Unit 1.
+  "socnext-u2-d1-new-girl": { course: "sociology-next", unit: 2, day: 1, title: "Day 1 · New Girl, New Rules (Mean Girls, Part 1)", path: "sociology/next/u2-d1-new-girl/", std: ["SS.9-12.Soc.5"] },
+  "socnext-u2-d2-burn-book": { course: "sociology-next", unit: 2, day: 2, title: "Day 2 · The Burn Book (Mean Girls, Part 2)", path: "sociology/next/u2-d2-burn-book/", std: ["SS.9-12.Soc.5"] },
+  "socnext-u2-d3-goes-plastic": { course: "sociology-next", unit: 2, day: 3, title: "Day 3 · Cady Goes Plastic (Mean Girls, Part 3)", path: "sociology/next/u2-d3-goes-plastic/", std: ["SS.9-12.Soc.6", "SS.9-12.Soc.8"] },
+  "socnext-u2-d4-chris-monday": { course: "sociology-next", unit: 2, day: 4, title: "Day 4 · Chris Gardner's San Francisco (The Pursuit of Happyness, Part 1)", path: "sociology/next/u2-d4-chris-monday/", std: ["SS.9-12.Soc.7"] },
+  "socnext-u2-d5-bathroom-night": { course: "sociology-next", unit: 2, day: 5, title: "Day 5 · The Night in the Station (The Pursuit of Happyness, Part 2)", path: "sociology/next/u2-d5-bathroom-night/", std: ["SS.9-12.Soc.7", "SS.9-12.Soc.8"] },
+  // Unit 2 ends with a project, not a test (same as Unit 1). Test Forms A/B + key are in Drive as backups, unlinked.
+  "socnext-u2-d6-project": { course: "sociology-next", unit: 2, day: 6, turnIn: false, std: [], title: "Day 6 · Unit Project: New in Town (Build Kit, print)", path: "https://drive.google.com/file/d/1q24QgCuKTJlhxfnfk25ZYD_khEyx3dvP/view" },
   "sociology-day-1-reading":                  { course: "sociology", unit: 1, day: 1, title: "Day 1 · What Is Sociology? (Reading)", path: "sociology/day-1-reading/", std: ["SS.9-12.Soc.2"] },
   "sociology-day-2-sociological-imagination": { course: "sociology", unit: 1, day: 2, title: "Day 2 · The Sociological Imagination (Reading + Writing Prompt)", path: "sociology/u1-d2-imagination-day/", std: ["SS.9-12.Soc.2"] },  // Fynn 12-01: one site per day (past day, keeps both grade columns): sociology/u1-d2-imagination-day/
   "sociology-day-3-founders":                 { course: "sociology", unit: 1, day: 3, title: "Day 3 · Origins and Founders (Reading)", path: "sociology/day-3-founders/", std: ["SS.9-12.Soc.4"] },

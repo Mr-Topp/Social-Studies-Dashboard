@@ -127,6 +127,14 @@
              { day: 8, title: "The Ethics Board", std: "SOC.3", slide: "p80" },
              { day: 9, title: "Unit Project: Remake a Classic", std: "SOC.1-4", slide: "p91" },
              { day: 10, title: "Finish + Remake Showdown (unit project)", std: "SOC.1-4", slide: "p95" }] },
+    // Unit 2 deck (built 12-16). Pear Deck plans are in the speaker notes. No "pub" link yet.
+    { course: "sociology-next", unit: 2, title: "Culture & Institutions: Mean Girls & The Pursuit of Happyness", url: g("1esb7GC-UcgmQn1Tmquj0zvOTEnnAoP82zloJ6yiE4cA"),
+      days: [{ day: 1, title: "New Girl, New Rules", std: "SOC.5", slide: "p2" },
+             { day: 2, title: "The Burn Book", std: "SOC.5", slide: "p14" },
+             { day: 3, title: "Cady Goes Plastic", std: "SOC.6, 8", slide: "p25" },
+             { day: 4, title: "Chris Gardner's San Francisco", std: "SOC.7", slide: "p37" },
+             { day: 5, title: "The Night in the Station", std: "SOC.7, 8", slide: "p49" },
+             { day: 6, title: "Unit Project: New in Town", std: "SOC.5-8", slide: "p61" }] },
 
     // ---- government ----
     { course: "government", unit: 1, title: "Foundations", url: g("16kOZNiGGwIK4CfQXlpSoumBXYRtuYIaL1zjc3IiWJus"), pub: "2PACX-1vRD0AQT47rhk_tccJw-EKPnNBUusxbD76uAgohgkFyfzRP_A-MZGsP5YIUWyAcUIcG0DDK0LklGrDL6", summativeSlide: "g1d1s01summ",
