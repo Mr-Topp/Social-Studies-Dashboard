@@ -222,3 +222,7 @@ details.more-style[open]>summary::after{content:" ▴"}
 .gr-main{padding-bottom:84px}
 .zoom-in{padding-bottom:70px}
 .fmt-insta .i-mem{font:700 .95rem system-ui;opacity:.85}
+.pc-board{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px;color:#f6e7c1;font-size:.9rem}
+.pc-chip{background:#e6bd64;color:#2a2110;border-radius:999px;padding:3px 10px;font-weight:800;font-size:.82rem}
+.pc-none{opacity:.85}
+.notes-fold{margin:6px 0}.notes-fold>summary{cursor:pointer;font-weight:800;color:#6b5420}

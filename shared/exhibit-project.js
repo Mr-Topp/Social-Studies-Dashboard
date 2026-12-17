@@ -87,6 +87,9 @@
   const FMT_TPH = X.formatTitlePh || {};
   const SERIOUS = new Set(X.formatSerious || []);   // topics where real people died: keep every format serious
   const fmtOf = ex => (FMT_ON ? FORMATS.find(f => f.id === ex.fm) : null) || null;
+  // PEOPLE'S CHOICE BY FORMAT (Fynn 12-16, "do those"): one vote per format (best magazine cover, best sign...). Classmates' work only.
+  const fmtIdOf = ex => (FMT_ON && FORMATS.some(f => f.id === ex.fm)) ? ex.fm : "classic";
+  const BEST = { classic: "Best Poster", mag: "Best Magazine Cover", protest: "Best Protest Sign", insta: "Best Social Post", movie: "Best Movie Poster", news: "Best Front Page" };
   const fmtLabel = (fm, i, f) => { const L = Object.assign({}, X.formatLabels || {})[fm.id] || fm.labels; return (L && L[i]) || f.head; };
   const hexOk = h => /^#[0-9a-f]{6}$/i.test(h || "");
   const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
@@ -131,12 +134,13 @@
   // ---------------- Saved state (this Chromebook) ----------------
   const blankEx = () => ({ fm: "", mh: 0, l: "hero", c: "navy", f: "serif", z: "m", bd: "frame", sk: "", pt: "plain", ts: "plain", pf: "none", bx: "line", cb: "", ca: "", t: "", cs: "", fx: {}, ph: [], cp: [] });
   const fresh = () => ({ name: "", screen: 0, place: "", research: {}, know: {}, ex: blankEx(), hung: false,
-                          visits: {}, starred: [], wrong: {}, explain: { pick: "", text: "" }, turnedIn: false });
+                          visits: {}, starred: [], votes: {}, wrong: {}, explain: { pick: "", text: "" }, turnedIn: false });
   let st;
   try { st = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { st = fresh(); }
   if (!st.ex || typeof st.ex !== "object") st.ex = blankEx();
   if (!st.ex.fx) st.ex.fx = {};
   if (!st.know) st.know = {};
+  if (!st.votes) st.votes = {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   if (!st.name) try { st.name = short(localStorage.getItem("site-student-name") || ""); } catch (e) {}
   const slots = () => { const fm = fmtOf(st.ex); if (fm && fm.id !== "classic") return 1; return (LAYOUTS.find(l => l.id === st.ex.l) || LAYOUTS[0]).n; };
@@ -184,7 +188,7 @@
   function onEvent(ev) {
     if (ev.kind !== "star" || !ev.data || !ev.data.k) return;
     starCount[ev.data.k] = (starCount[ev.data.k] || 0) + 1;
-    if (ev.data.k === keyOf(short(st.name))) toast("⭐ Someone starred your " + T.thing + "!");
+    if (ev.data.k === keyOf(short(st.name))) toast(FMT_ON ? "🏆 Someone voted for your " + T.thing + ": " + BEST[fmtIdOf(st.ex)] + "!" : "⭐ Someone starred your " + T.thing + "!");
   }
   function startWall() {
     if (W.on || !saverUrl()) return;
@@ -469,9 +473,10 @@
           <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
           ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? (() => { const lb = fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+\s*/, ""); return esc(lb) + (f.head.toLowerCase().startsWith(lb.toLowerCase()) ? ((r => r.split(/\s+/).filter(w => /[a-z]/.test(w)).length >= 2 ? ` <small class="fmt-was">(${esc(r)})</small>` : "")(f.head.toLowerCase().slice(lb.length).replace(/^[,:\s]+/, ""))) : ` <small class="fmt-was">(${esc(f.head.toLowerCase())})</small>`); })() : esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>${fmtOf(ex) && FMT_HINTS[ex.fm] ? `<p class="hint fmt-hint">${fmtOf(ex).icon} ${esc(FMT_HINTS[ex.fm][i] || "")}</p>` : ""}
             ${f.pickCase ? casePicker() : ""}
-            ${f.pickCase && CASES[ex.cs] ? notesHTML("📒 Research notes: " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")", CASES[ex.cs].notes ? { know: CASES[ex.cs].notes, ask: CASES[ex.cs].ask } : CASES[ex.cs].sum)
+            ${(() => { const nb = f.pickCase && CASES[ex.cs] ? notesHTML("📒 Research notes: " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")", CASES[ex.cs].notes ? { know: CASES[ex.cs].notes, ask: CASES[ex.cs].ask } : CASES[ex.cs].sum)
               : f.pickCase ? `<div class="usethis"><p class="ut-h">📒 Research notes</p><p>Pick a case above. Its notes will show up here.</p></div>`
-              : P.help && P.help[f.k] ? notesHTML("📒 Research notes for this box", P.help[f.k]) : ""}
+              : P.help && P.help[f.k] ? notesHTML("📒 Research notes for this box", P.help[f.k]) : ""; const done = words(ex.fx[f.k]) >= f.min;
+              return FMT_ON && nb && done ? `<details class="notes-fold"><summary>📒 Research notes (tap to open again)</summary>${nb}</details>` : nb; })()}
             <textarea class="txt fx" data-k="${f.k}" maxlength="${LIM.f}" placeholder="${esc(f.ph)}">${esc(ex.fx[f.k] || "")}</textarea>
             <div class="row" style="justify-content:space-between"><button type="button" class="starter fxStarter" data-k="${f.k}">Use a sentence starter</button><small class="cnt" id="cnt-${f.k}"></small></div></div>`).join("")}
           <div class="row"><button type="button" class="btn ghost" id="backBtn">← Case file</button>
@@ -522,6 +527,14 @@
     app.querySelectorAll("#fontSeg [data-f]").forEach(b => b.onclick = () => { ex.f = b.dataset.f; app.querySelectorAll("#fontSeg button").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
     app.querySelectorAll("input.cp").forEach(inp => inp.oninput = () => { ex.cp[+inp.dataset.n] = inp.value; redrawCanvas(); });
     app.querySelectorAll("textarea.fx").forEach(tb => tb.oninput = () => { ex.fx[tb.dataset.k] = tb.value; redrawCanvas(); });
+    // Fold a box's research notes after it's written (Kiara: less scrolling to Post). Waits a beat so a click on the next box still lands.
+    if (FMT_ON) app.querySelectorAll("textarea.fx").forEach(tb => tb.addEventListener("blur", () => setTimeout(() => {
+      const f = FIELDS.find(x => x.k === tb.dataset.k), tool = tb.closest(".tool"), nb = tool && tool.querySelector(":scope > .usethis");
+      if (!f || !nb || words(tb.value) < f.min) return;
+      const y = window.scrollY, h0 = nb.offsetHeight, d = document.createElement("details"); d.className = "notes-fold"; d.innerHTML = "<summary>📒 Research notes (tap to open again)</summary>";
+      nb.replaceWith(d); d.appendChild(nb);
+      if (tool.getBoundingClientRect().top < 0) window.scrollTo(0, y - (h0 - d.offsetHeight));
+    }, 250)));
     $("tBox").oninput = e => { ex.t = e.target.value; redrawCanvas(); };
     const blank = box => { box.focus(); const k = box.value.indexOf("____"); if (k >= 0) box.setSelectionRange(k, k + 4); };
     app.querySelectorAll(".lblStarter").forEach(b => b.onclick = () => { const n = +b.dataset.n, box = document.querySelector(`input.cp[data-n="${n}"]`); if (!box.value.trim()) { box.value = LABEL_STARTER; ex.cp[n] = LABEL_STARTER; redrawCanvas(); } blank(box); });
@@ -539,6 +552,12 @@
     $("hangBtn").onclick = hang;
   }
 
+  const GLUE = new Set("a an the is are was were be been being am because so but and or to of in on at for from it its they them their this that these those he she his her we our you your i with by had has have can could would will should not no than then if when who what why how which more less got get did do does there over up out all after before about into per one every while until since nearly just also only very much many most some any each couldn't didn't wasn't weren't don't doesn't can't won't isn't aren't they're it's that's".split(" "));
+  const sentenceOk = v => { const w = String(v).toLowerCase().match(/[a-z']+/g) || []; if (w.length < 8) return true; return w.filter(x => GLUE.has(x)).length / w.length >= 0.10; };   // real samples score 0.15+, keyword lists 0.00–0.07
+  const sourceText = () => { const P = PL[st.place] || {}, h = P.help || {}, C = CASES[st.ex.cs] || {};
+    return [].concat(P.facts || [], Object.values(h).map(helpText), C.notes || [], C.sum || []).join(" \n ").toLowerCase(); };
+  const copiedRun = v => { const src = sourceText().replace(/[^a-z0-9\n ]+/g, " ").replace(/ +/g, " "), w = String(v).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
+    for (let i = 0; i + 10 <= w.length; i++) if (src.includes(" " + w.slice(i, i + 10).join(" ") + " ")) return true; return false; };
   function hang() {
     const msg = $("buildMsg"), ex = st.ex;
     const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; const old = document.getElementById("gateNear"); if (old) old.remove(); if (el) { const near = document.createElement("p"); near.id = "gateNear"; near.className = "msg bad"; near.textContent = t; (el.closest(".tool") || el.parentNode).appendChild(near); el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } };
@@ -562,6 +581,10 @@
         if (words(v) < f.min) return bad(step + "write at least " + f.min + " words.", el);
         if (/_{2,}/.test(v)) return bad(step + "fill in the blanks (____) with your own words.", el);
         if (!plainOk(v) || COPIED.test(v)) return bad(step + "try using different words.", el);
+        // Fynn 12-16 ("do those"): stop keyword lists and copied notes. Real sentences need small glue words (the, is, because…).
+        { const key0 = v.toLowerCase().replace(/[^a-z]/g, "").slice(0, 40); if (seen.has(key0)) return bad(step + "don't repeat another box. Each box says something new.", el); }
+        if (!sentenceOk(v)) return bad(step + "write it as real sentences, not a list of words. Try the sentence starter.", el);
+        if (copiedRun(v)) return bad(step + "put it in your own words. Don't copy the notes word for word.", el);
         if (f.pickCase && !CASES[ex.cs]) return bad(step + "pick a real case from class that fits your check.", $("caseSel"));
         if (f.pickCase ? caseHits(ex.cs, v) < f.hits : topicHits(st.place, v) < f.hits) return bad(step + f.need, el);
         if (f.must && !f.must.test(v)) return bad(step + f.mustMsg, el);
@@ -596,6 +619,7 @@
           <div><p class="hall-kick">${esc(T.hallKick)}</p><h2>${esc(T.hallTitle)}</h2></div>
           <span class="livechip" id="liveChip"></span>
         </div>
+        ${FMT_ON ? `<p class="pc-board" id="pcBoard"></p>` : ""}
         <p class="hall-tip">Every topic has a finished <b>Curator's pick</b> ready now. Visit that one or a classmate's on the same topic. Either one stamps your passport. <b>The questions are new situations.</b> Read the ${esc(T.thing)} closely; the case-file facts only open after a wrong try.</p>
         <div class="passport" id="passport"></div>
         <div class="filters" id="filters"></div>
@@ -627,13 +651,17 @@
     $("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = +b.dataset.d; drawWall(); });
     const shown = all.filter(e => !filter || PL[e.ex.p].day === filter)
       .sort((a, b) => (a.curator - b.curator) || (PL[a.ex.p].day - PL[b.ex.p].day));
-    const top3 = Object.keys(starCount).filter(k => starCount[k] > 0).sort((a, b) => starCount[b] - starCount[a]).slice(0, 3);
+    const top3 = FMT_ON ? [] : Object.keys(starCount).filter(k => starCount[k] > 0).sort((a, b) => starCount[b] - starCount[a]).slice(0, 3);
+    const lead = {};   // format -> leading classmate exhibit
+    if (FMT_ON) { live.concat(st.hung ? [{ key: mine, ex: st.ex }] : []).forEach(e => { const n = starCount[e.key] || 0, f = fmtIdOf(e.ex); if (n > 0 && (!lead[f] || n > lead[f].n)) lead[f] = { key: e.key, n }; });
+      const pc = $("pcBoard"); if (pc) pc.innerHTML = `<b>🏆 People's Choice:</b> ` + (Object.keys(lead).length ? FORMATS.filter(f => lead[f.id]).map(f => `<span class="pc-chip">${f.icon} ${esc(BEST[f.id])}: ${lead[f.id].key === mine ? "yours!" : "#" + numOf(lead[f.id].key)} · ${lead[f.id].n} vote${lead[f.id].n === 1 ? "" : "s"}</span>`).join("") : `<span class="pc-none">No votes yet. Open a classmate's ${esc(T.thing)} and vote for the best one in each format. One vote per format.</span>`); }
+    const winOf = k => FMT_ON ? Object.keys(lead).find(f => lead[f].key === k) : null;
     $("wall").innerHTML = shown.map(e => {
       const P = PL[e.ex.p], v = st.visits[e.ex.p], seen = v && v.key === e.key;
       return `<button type="button" class="hang" data-k="${esc(e.key)}"><span class="spot"></span>${boardHTML(e.ex, { mini: true })}
-        ${top3.includes(e.key) ? `<span class="ribbon-pc">🏅 People's Choice</span>` : ""}<span class="plaque">${e.curator ? "Curator's pick · ready now" : esc(T.Thing) + " #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? " · ⭐" + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
+        ${top3.includes(e.key) ? `<span class="ribbon-pc">🏅 People's Choice</span>` : winOf(e.key) ? `<span class="ribbon-pc">🏆 ${esc(BEST[winOf(e.key)])}</span>` : ""}<span class="plaque">${e.curator ? "Curator's pick · ready now" : esc(T.Thing) + " #" + numOf(e.key)} · ${esc(P.name)}${starCount[e.key] ? (FMT_ON ? " · 🏆" : " · ⭐") + starCount[e.key] : ""}${seen ? " · ✓ visited" : ""}</span></button>`; }).join("");
     $("wall").querySelectorAll(".hang").forEach(b => b.onclick = () => { const e = all.find(x => x.key === b.dataset.k); if (e) zoom(e); });
-    const ms = starCount[mine]; $("myStars").textContent = ms ? "⭐ Yours has " + ms + " star" + (ms === 1 ? "" : "s") : "";
+    const ms = starCount[mine]; $("myStars").textContent = ms ? (FMT_ON ? "🏆 Yours has " + ms + " vote" + (ms === 1 ? "" : "s") + " for " + BEST[fmtIdOf(st.ex)] : "⭐ Yours has " + ms + " star" + (ms === 1 ? "" : "s")) : "";
     drawFinish();
   }
   // ---------------- Class gallery (all week, from the saver's "Gallery" tab; numbers only, no names) ----------------
@@ -719,11 +747,15 @@
         <div class="zoom-bar"><b>${esc(label)}</b><button type="button" class="btn ghost" id="closeZoom">✕ Back to the wall</button></div>
         <div class="zoom-grid">
           <div>${boardHTML(e.ex)}
-            <div class="row" style="margin-top:10px"><button type="button" class="star${starred ? " on" : ""}" id="starBtn">${starred ? "⭐ Starred" : "☆ Star this " + esc(T.thing)}</button></div>
+            <div class="row" style="margin-top:10px">${!FMT_ON ? `<button type="button" class="star${starred ? " on" : ""}" id="starBtn">${starred ? "⭐ Starred" : "☆ Star this " + esc(T.thing)}</button>`
+              : e.curator ? `<span class="muted">🏆 Curator's picks can't win People's Choice. Vote for a classmate's.</span>`
+              : (() => { const f = fmtIdOf(e.ex), vk = st.votes[f]; return vk === e.key ? `<button type="button" class="star on" id="starBtn" disabled>🏆 Your vote for ${esc(BEST[f])}</button>`
+                  : vk ? `<span class="muted">🏆 You already used your ${esc(BEST[f])} vote. One vote per format.</span>`
+                  : `<button type="button" class="star" id="starBtn">🏆 Vote: ${esc(BEST[f])}</button><small class="muted" style="margin-left:6px">One vote per format, so pick your favorite.</small>`; })()}</div>
             ${missed ? `<details class="label-card" open><summary>📋 Case file unlocked: the facts on ${esc(P.name)}</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol></details>` : `<p class="muted locknote">🔒 The case file opens if you miss a question.</p>`}
           </div>
           <div>${own ? `<div class="check"><p class="q">This is your own topic. You already answered its questions. Pick a different one to stamp your passport.</p></div>`
-            : v && v.done && v.key !== e.key ? `<div class="check done"><p class="ok">✓ You already stamped ${esc(P.name)} with ${esc(v.label)}. You can still look and give stars.</p></div>`
+            : v && v.done && v.key !== e.key ? `<div class="check done"><p class="ok">✓ You already stamped ${esc(P.name)} with ${esc(v.label)}. You can still look and ${FMT_ON ? "vote" : "give stars"}.</p></div>`
             : `<p class="muted">Use what this ${esc(T.thing)} teaches. These are new situations, so think about what would happen.</p>${QS.map((q, i) => checkHTML(pre + i, q, done(i), i + 1)).join("")}
                ${allDone ? `<p class="msg good">✓ ${esc(P.name)} stamped on your passport!</p>${(() => { const all = toVisit(), n = all.filter(p => st.visits[p] && st.visits[p].done).length; return n === Math.ceil(all.length / 2) ? `<p class="halfway">🎉 <b>Halfway there.</b> Your work is saved on this Chromebook. Stretch, then keep going. ${all.length - n} to go.</p>` : ""; })()}<div class="row">${nextUp() ? `<button type="button" class="btn gold" id="goNext">Next: ${esc(PL[nextUp()].name)} ▶</button>` : ""}<button type="button" class="btn ${nextUp() ? "ghost" : "gold"}" id="nextBtn">Back to the wall</button></div>` : ""}`}
           </div>
@@ -731,7 +763,7 @@
       $("closeZoom").onclick = close;
       if ($("nextBtn")) $("nextBtn").onclick = close;
       if ($("goNext")) $("goNext").onclick = () => { const np = nextUp(); const live = liveExhibits().filter(x => x.ex.p === np && x.key !== keyOf(short(st.name))); zoom(live.length ? live[Math.floor(Math.random() * live.length)] : curator(np)); };
-      $("starBtn").onclick = () => { if (st.starred.includes(e.key)) return; st.starred.push(e.key); starCount[e.key] = (starCount[e.key] || 0) + 1; save(); sendStar(e.key); draw(); };
+      if ($("starBtn")) $("starBtn").onclick = () => { if (st.starred.includes(e.key)) return; if (FMT_ON) { const f = fmtIdOf(e.ex); if (e.curator || st.votes[f]) return; st.votes[f] = e.key; } st.starred.push(e.key); starCount[e.key] = (starCount[e.key] || 0) + 1; save(); sendStar(e.key); draw(); };
       wireChecks(ov, cid => {
         const i = +cid.slice(pre.length);
         const rec = st.visits[pk] || { place: pk, key: e.key, label, right: {} };
