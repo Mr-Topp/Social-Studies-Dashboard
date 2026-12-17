@@ -144,6 +144,14 @@
              { day: 5, title: "Jack's Tribe", std: "SOC.11", slide: "p47" },
              { day: 6, title: "Rescue", std: "SOC.9, 11", slide: "p58" },
              { day: 7, title: "Unit Project: Lord of the Flies, Remade Today", std: "SOC.9-11", slide: "p68" }] },
+    { course: "sociology-next", unit: 4, title: "Social Inequality: Life Chances", url: g("1pnTITrDwpO0jhmzKpn-ygl9CCoe-NUtOx3aYzLMn0aQ"),
+      days: [{ day: 1, title: "Who Gets a Lifeboat?", std: "SOC.12", slide: "p2" },
+             { day: 2, title: "The Storm", std: "SOC.13", slide: "p15" },
+             { day: 3, title: "The Blind Side", std: "SOC.14", slide: "p27" },
+             { day: 4, title: "The Price Tag", std: "SOC.14", slide: "p40" },
+             { day: 5, title: "Both at Once", std: "SOC.13", slide: "p52" },
+             { day: 6, title: "Good Trouble", std: "SOC.15", slide: "p63" },
+             { day: 7, title: "Unit Project: Life Chances, the Board Game", std: "SOC.12-15", slide: "p74" }] },
 
     // ---- government ----
     { course: "government", unit: 1, title: "Foundations", url: g("16kOZNiGGwIK4CfQXlpSoumBXYRtuYIaL1zjc3IiWJus"), pub: "2PACX-1vRD0AQT47rhk_tccJw-EKPnNBUusxbD76uAgohgkFyfzRP_A-MZGsP5YIUWyAcUIcG0DDK0LklGrDL6", summativeSlide: "g1d1s01summ",

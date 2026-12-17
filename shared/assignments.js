@@ -35,7 +35,8 @@ window.CLASS_UNITS = {
   "sociology-next": {
     1: "Foundations: Kid Nation & Three Identical Strangers",   // next quarter (plan: "Next Quarter Plan" Google Doc, 12-10)
     2: "Culture & Institutions: Mean Girls & The Pursuit of Happyness",   // built 12-16 (Fynn: "finish the rest of next semester sociology")
-    3: "Socialization, the Self & Groups: The Butter Battle Book & Lord of the Flies"   // built 12-16
+    3: "Socialization, the Self & Groups: The Butter Battle Book & Lord of the Flies",   // built 12-16
+    4: "Social Inequality: Life Chances (Titanic, Katrina, The Blind Side, John Lewis)"   // built 12-16
   },
   "sociology": {
     1: "Foundations, Perspectives & Methods",
@@ -331,6 +332,13 @@ window.CLASS_ASSIGNMENTS = {
   "socnext-u3-d5-jacks-tribe": { course: "sociology-next", unit: 3, day: 5, title: "Day 5 · Jack's Tribe (Lord of the Flies, Chapters 7-9)", path: "sociology/next/u3-d5-jacks-tribe/", std: ["SS.9-12.Soc.11"] },
   "socnext-u3-d6-rescue": { course: "sociology-next", unit: 3, day: 6, title: "Day 6 · Rescue (Lord of the Flies, Chapters 10-12)", path: "sociology/next/u3-d6-rescue/", std: ["SS.9-12.Soc.9", "SS.9-12.Soc.11"] },
   "socnext-u3-d7-project": { course: "sociology-next", unit: 3, day: 7, turnIn: false, std: [], title: "Day 7 · Unit Project: Lord of the Flies, Remade Today (Build Kit, print)", path: "https://drive.google.com/file/d/1sisSbJmpzQ5EzjeyJtgjE3o8cM5z3pnn/view" },
+  "socnext-u4-d1-who-gets-a-lifeboat": { course: "sociology-next", unit: 4, day: 1, title: "Day 1 · Who Gets a Lifeboat? (Titanic + the 1,082-to-1 pay gap)", path: "sociology/next/u4-d1-who-gets-a-lifeboat/", std: ["SS.9-12.Soc.12"] },
+  "socnext-u4-d2-the-storm": { course: "sociology-next", unit: 4, day: 2, title: "Day 2 · The Storm (I Survived Hurricane Katrina + the 15-year health gap)", path: "sociology/next/u4-d2-the-storm/", std: ["SS.9-12.Soc.13"] },
+  "socnext-u4-d3-the-blind-side": { course: "sociology-next", unit: 4, day: 3, title: "Day 3 · The Blind Side (individual vs. institutional racism, redlining)", path: "sociology/next/u4-d3-the-blind-side/", std: ["SS.9-12.Soc.14"] },
+  "socnext-u4-d4-the-price-tag": { course: "sociology-next", unit: 4, day: 4, title: "Day 4 · The Price Tag (The Social Network, the pay gap, the pink tax)", path: "sociology/next/u4-d4-the-price-tag/", std: ["SS.9-12.Soc.14"] },
+  "socnext-u4-d5-both-at-once": { course: "sociology-next", unit: 4, day: 5, title: "Day 5 · Both at Once (Kimberlé Crenshaw + DeGraffenreid v. GM)", path: "sociology/next/u4-d5-both-at-once/", std: ["SS.9-12.Soc.13"] },
+  "socnext-u4-d6-good-trouble": { course: "sociology-next", unit: 4, day: 6, title: "Day 6 · Good Trouble (John Lewis: Run + Good Trouble)", path: "sociology/next/u4-d6-good-trouble/", std: ["SS.9-12.Soc.15"] },
+  "socnext-u4-d7-project": { course: "sociology-next", unit: 4, day: 7, turnIn: false, std: [], title: "Day 7 · Unit Project: Life Chances, the Board Game (Build Kit, print)", path: "https://drive.google.com/file/d/1waB1dMxDDNjQhzgAEMYd9YUMSjG997OP/view" },
   "sociology-day-1-reading":                  { course: "sociology", unit: 1, day: 1, title: "Day 1 · What Is Sociology? (Reading)", path: "sociology/day-1-reading/", std: ["SS.9-12.Soc.2"] },
   "sociology-day-2-sociological-imagination": { course: "sociology", unit: 1, day: 2, title: "Day 2 · The Sociological Imagination (Reading + Writing Prompt)", path: "sociology/u1-d2-imagination-day/", std: ["SS.9-12.Soc.2"] },  // Fynn 12-01: one site per day (past day, keeps both grade columns): sociology/u1-d2-imagination-day/
   "sociology-day-3-founders":                 { course: "sociology", unit: 1, day: 3, title: "Day 3 · Origins and Founders (Reading)", path: "sociology/day-3-founders/", std: ["SS.9-12.Soc.4"] },
