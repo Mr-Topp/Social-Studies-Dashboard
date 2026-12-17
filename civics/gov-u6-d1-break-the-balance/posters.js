@@ -28,7 +28,7 @@
       movie: ["Three Branch Pictures", "Gavel & Dome Pictures", "Balance Studios", "Gavel Pictures"]
     },
     formatLabels: {
-      mag: ["Cover story", "The real case", "The debate"], protest: ["If this check were gone", "The proof", "They say / we say"],
+      mag: ["Cover story", "The real case", "The debate"], protest: ["If this check were gone", "Real-case proof", "They say / we say"],
       insta: ["🧵 What breaks", "📊 Receipts", "💬 The other side"], movie: ["The plot", "Based on a true case", "The twist"],
       news: ["The story", "The case", "Opinion"]
     },

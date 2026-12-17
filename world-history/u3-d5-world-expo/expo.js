@@ -28,7 +28,7 @@
     },
     formatHints: {
       mag: ["Cover line: what happened, and what caused it?", "Grade it like a magazine review: A–F, with one fact.", "The debate page: someone disagrees with your grade. Answer them."],
-      protest: ["Tell the crowd what happened and what caused it.", "Signs grade leaders all the time (like \"FEMA: F\"). Put your A–F grade on the sign, with one fact why.", "Someone disagrees. Answer them like you're on the mic."],
+      protest: ["Tell the crowd what happened and what caused it.", "Signs grade leaders all the time (like \"Trade war: D\"). Put your A–F grade on the sign, with one fact why.", "Someone disagrees. Answer them like you're on the mic."],
       insta: ["Explain what happened like you're telling a friend.", "Rate it A–F and drop one fact as proof.", "Answer the comment that disagrees with your grade."],
       movie: ["Pitch the true story: what happened, and why?", "Final grade: A–F, with one fact why.", "The twist: what would someone who disagrees say? Answer them."],
       news: ["Write the first line of the news story: what happened and why.", "The report card: A–F, backed by one fact.", "Opinion column: answer the other side."]

@@ -770,6 +770,7 @@
     const miss = checks.filter(c => st.wrong[c.id]).map(c => nameOfCheck(c.id)).filter(Boolean);
     answers["Topics to review"] = miss.length ? Array.from(new Set(miss)).join(", ") : "None";
     answers[T.Thing + " · title"] = st.ex.t.trim();
+    if (FMT_ON && !fmtOf(st.ex) && isTestT() && CUR[st.place] && CUR[st.place].fm) st.ex.fm = CUR[st.place].fm;   // Test T. jumps skip the studio
     if (FMT_ON && fmtOf(st.ex)) { const F = fmtOf(st.ex), N = FMT_NAMES[F.id]; answers[T.Thing + " · format"] = F.name + (N ? " (" + N[Math.min(+st.ex.mh || 0, N.length - 1)] + ")" : ""); }
     if (CASES[st.ex.cs]) { answers["Case picked"] = CASES[st.ex.cs].name + " (" + CASES[st.ex.cs].year + ")"; answers["Case picks that didn't fit"] = st.caseMiss ? st.caseMiss + ": " + st.caseMissList.join(", ") : "None"; }
     FIELDS.forEach(f => { const sd = /your/i.test(f.std) && PL[st.place] ? [...new Set((PL[st.place].q || []).map(q => q.std))].join(", ") : f.std; answers["Writing: " + f.head + " (" + sd + ")"] = String(st.ex.fx[f.k] || "").trim(); });
