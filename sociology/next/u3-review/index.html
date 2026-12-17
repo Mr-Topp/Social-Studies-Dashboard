@@ -39,7 +39,7 @@ input,textarea{width:100%;font:inherit;border:3px solid var(--ink);border-radius
 <script src="../../../shared/turnin.js?v=20261217a1"></script>
 <script src="../../../shared/unit-game.js?v=20261217a1"></script>
 </head><body>
-<header><p class="k">Next Semester Sociology · Unit 3 · Project day</p><h1>Unit 3 Review Run</h1><p class="std"><b>SS.9-12.Soc.9</b> Describe the process of socialization across the life course.</p><p class="std"><b>SS.9-12.Soc.10</b> Explain the process of the social construction of the self.</p><p class="std"><b>SS.9-12.Soc.11</b> Explain the social construction of groups and their impact on the life chances of individuals.</p></header>
+<header><p class="k">Next Semester Sociology · Unit 3 · Project day</p><h1>Unit 3 Review Run</h1><details class="std"><summary>Iowa standards: Soc.9, Soc.10, Soc.11</summary><p class="std"><b>SS.9-12.Soc.9</b> Describe the process of socialization across the life course.</p><p class="std"><b>SS.9-12.Soc.10</b> Explain the process of the social construction of the self.</p><p class="std"><b>SS.9-12.Soc.11</b> Explain the social construction of groups and their impact on the life chances of individuals.</p></details></header>
 <div class="hud"><span id="progressText">0 checks done</span><div class="bar" aria-hidden="true"><span id="progressFill"></span></div></div>
 <main id="app"></main>
 <script>
@@ -51,7 +51,7 @@ UnitGame.start({
  "standard": "SS.9-12.Soc.9, SS.9-12.Soc.10, SS.9-12.Soc.11",
  "oldApi": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
  "startLabel": "Start the review",
- "introHtml": "<p class=\"kicker\">Before the trial · Unit 3</p><h2>Review Run: Who Taught You That?</h2><p>One stop for each day of the unit. Every word comes back once. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 6 days</span><span>✅ 33 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 15 min</span></div><p class=\"src\">Next: the unit trial, <b>The Island v. Jack Merridew</b>.</p>",
+ "introHtml": "<p class=\"kicker\">Before the trial · Unit 3</p><h2>Review Run: Who Taught You That?</h2><p>One stop for each day of the unit. Two quick checks per day. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 6 days</span><span>✅ 12 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 10 min</span></div><p class=\"src\">Next: the unit trial, <b>The Island v. Jack Merridew</b>.</p>",
  "scenes": [
   {
    "kicker": "Day 1 · In Yookland",
@@ -65,85 +65,21 @@ UnitGame.start({
      "type": "q",
      "id": "w1",
      "std": "Soc.9",
-     "short": "Socialization",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>You learned to say &quot;please,&quot; to drive, and what to wear to a job interview. All _____.</i>",
-     "options": [
-      "Socialization",
-      "Agent of socialization",
-      "School",
-      "Social group"
-     ],
-     "hint": "It means: the lifelong process of learning how to think and act from the people and groups around you.",
-     "why": "The boy isn't born hating Zooks. Grandpa teaches him, one story at a time."
-    },
-    {
-     "type": "q",
-     "id": "w2",
-     "std": "Soc.9",
      "short": "Agent of socialization",
      "label": "Word check",
-     "prompt": "Which word means this? <i>a person, group, or institution that teaches you how to think and act, like family, school, friends, media, or religion.</i>",
+     "prompt": "Which word fits this real-life example? <i>Your family, your teachers, your friends, your phone, and your church (if you go) are all agents.</i>",
      "options": [
       "Agent of socialization",
+      "Socialization",
       "Family",
-      "Mass media",
-      "Peer group"
+      "School"
      ],
-     "hint": "Think back: Grandpa is the boy's biggest agent of socialization. The government's films and parades are another.",
+     "hint": "It means: a person, group, or institution that teaches you how to think and act, like family, school, friends, media, or religion.",
      "why": "Grandpa is the boy's biggest agent of socialization. The government's films and parades are another."
     },
     {
      "type": "q",
-     "id": "w3",
-     "std": "Soc.9",
-     "short": "Family",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your _____ taught you your first words, your first rules, and maybe which team to cheer for.</i>",
-     "options": [
-      "Family",
-      "School",
-      "Social group",
-      "In-group"
-     ],
-     "hint": "It means: the first and usually strongest agent of socialization: the people who raise you.",
-     "why": "Grandpa takes the boy to the Wall and teaches him that Zooks are dangerous because they butter their bread down."
-    },
-    {
-     "type": "q",
-     "id": "w4",
-     "std": "Soc.9",
-     "short": "School",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>_____ teaches you to raise your hand, show up on time, and wait your turn.</i>",
-     "options": [
-      "School",
-      "Mass media",
-      "Peer group",
-      "Out-group"
-     ],
-     "hint": "It means: an agent of socialization that teaches skills, rules, and how to act in a group.",
-     "why": "In Duck and Cover, teachers drilled kids to dive under their desks. School taught them to fear an attack."
-    },
-    {
-     "type": "q",
-     "id": "w5",
-     "std": "Soc.9",
-     "short": "Mass media",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>TV, movies, the internet, and social media that reach huge numbers of people at once.</i>",
-     "options": [
-      "Mass media",
-      "Social group",
-      "In-group",
-      "Conformity"
-     ],
-     "hint": "Think back: Duck and Cover was a movie with a cartoon turtle and a catchy song. Millions of kids saw it.",
-     "why": "Duck and Cover was a movie with a cartoon turtle and a catchy song. Millions of kids saw it."
-    },
-    {
-     "type": "q",
-     "id": "r6",
+     "id": "r2",
      "std": "Soc.9",
      "short": "Day 1 card: Family",
      "label": "🧈 In the story",
@@ -169,71 +105,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w7",
-     "std": "Soc.11",
-     "short": "Social group",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your team, your friend group, and your work crew are all _____.</i>",
-     "options": [
-      "Social group",
-      "Peer group",
-      "Out-group",
-      "Deviance"
-     ],
-     "hint": "It means: two or more people who interact, share something, and see themselves as a group.",
-     "why": "The Yooks are a group. So are the Zooks. The Wall made it obvious who's in which."
-    },
-    {
-     "type": "q",
-     "id": "w8",
-     "std": "Soc.11",
-     "short": "Peer group",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your friends decide what&#x27;s cool to wear, say, and listen to. That&#x27;s your _____.</i>",
-     "options": [
-      "Peer group",
-      "In-group",
-      "Conformity",
-      "Sanction"
-     ],
-     "hint": "It means: people around your own age and status who influence you. It's an agent of socialization too.",
-     "why": "The boy has no friends his age in the story. Everything he learns comes from adults, so nobody pushes back."
-    },
-    {
-     "type": "q",
-     "id": "w9",
+     "id": "w3",
      "std": "Soc.11",
      "short": "In-group",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>Your school&#x27;s student section at a game is your _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>Your school&#x27;s student section at a game is your _____.</i>",
      "options": [
       "In-group",
-      "Out-group",
-      "Deviance",
-      "Social control"
+      "Social group",
+      "Peer group",
+      "Out-group"
      ],
      "hint": "It means: a group you belong to and feel loyal to. \"Us.\"",
      "why": "For the boy, the Yooks are the in-group. They're the \"right\" side."
     },
     {
      "type": "q",
-     "id": "w10",
-     "std": "Soc.11",
-     "short": "Out-group",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>The rival school&#x27;s fans are the _____ on game night.</i>",
-     "options": [
-      "Out-group",
-      "Conformity",
-      "Sanction",
-      "Self"
-     ],
-     "hint": "It means: a group you don't belong to and may compete with or look down on. \"Them.\"",
-     "why": "For the boy, the Zooks are the out-group, even though he's never met one."
-    },
-    {
-     "type": "q",
-     "id": "r11",
+     "id": "r4",
      "std": "Soc.11",
      "short": "Day 2 card: In-group",
      "label": "🧈 In the story",
@@ -257,71 +145,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w12",
+     "id": "w5",
      "std": "Soc.9",
      "short": "Conformity",
      "label": "Word check",
-     "prompt": "Which word means this? <i>following the norms and rules of your group.</i>",
+     "prompt": "Which word fits this real-life example? <i>Everyone at your job wears the uniform and clocks in on time.</i>",
      "options": [
       "Conformity",
       "Deviance",
-      "Social control",
-      "Looking-glass self"
+      "Sanction",
+      "Social control"
      ],
-     "hint": "Think back: When Ralph blows the conch, the boys come running and sit for the meeting.",
+     "hint": "It means: following the norms and rules of your group.",
      "why": "When Ralph blows the conch, the boys come running and sit for the meeting."
     },
     {
      "type": "q",
-     "id": "w13",
-     "std": "Soc.9",
-     "short": "Deviance",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>breaking a group&#x27;s norms or rules. It can be small or serious.</i>",
-     "options": [
-      "Deviance",
-      "Sanction",
-      "Self",
-      "Role-taking"
-     ],
-     "hint": "Think back: Jack's hunters leave the hut-building to go hunting, even though they agreed to help.",
-     "why": "Jack's hunters leave the hut-building to go hunting, even though they agreed to help."
-    },
-    {
-     "type": "q",
-     "id": "w14",
-     "std": "Soc.9",
-     "short": "Sanction",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>A raise for working hard is a positive _____. A speeding ticket is a negative one.</i>",
-     "options": [
-      "Sanction",
-      "Social control",
-      "Looking-glass self",
-      "Generalized other"
-     ],
-     "hint": "It means: a reward or punishment for following or breaking a norm.",
-     "why": "When Ralph tells everyone Piggy's nickname, the boys laugh at him. Laughter is a negative sanction for being different."
-    },
-    {
-     "type": "q",
-     "id": "w15",
-     "std": "Soc.9",
-     "short": "Social control",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Cameras in a store, dress codes, and a parent&#x27;s &quot;look&quot; are all _____.</i>",
-     "options": [
-      "Social control",
-      "Self",
-      "Role-taking",
-      "The I and the Me"
-     ],
-     "hint": "It means: all the ways a group keeps people following the rules, from rules and laws to stares and gossip.",
-     "why": "The conch is social control: only the person holding it gets to talk."
-    },
-    {
-     "type": "q",
-     "id": "r16",
+     "id": "r6",
      "std": "Soc.9",
      "short": "Day 3 card: Conformity",
      "label": "🏝️ On the island",
@@ -345,87 +185,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w17",
-     "std": "Soc.10",
-     "short": "Self",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>your sense of who you are. Sociologists say it&#x27;s built through contact with other people.</i>",
-     "options": [
-      "Self",
-      "Looking-glass self",
-      "Generalized other",
-      "Primary group"
-     ],
-     "hint": "Think back: Piggy's self is shaped by being laughed at. Jack's self changes once he's a hunter instead of a choir boy.",
-     "why": "Piggy's self is shaped by being laughed at. Jack's self changes once he's a hunter instead of a choir boy."
-    },
-    {
-     "type": "q",
-     "id": "w18",
-     "std": "Soc.10",
-     "short": "Looking-glass self",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>you see yourself the way you think other people see you. (Charles Horton Cooley, 1902)</i>",
-     "options": [
-      "Looking-glass self",
-      "Role-taking",
-      "The I and the Me",
-      "Secondary group"
-     ],
-     "hint": "Think back: Everyone calls him Piggy and laughs. He starts to see himself as the kid nobody listens to.",
-     "why": "Everyone calls him Piggy and laughs. He starts to see himself as the kid nobody listens to."
-    },
-    {
-     "type": "q",
-     "id": "w19",
-     "std": "Soc.10",
-     "short": "Role-taking",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>imagining yourself in someone else&#x27;s shoes to figure out how they see things. (George Herbert Mead)</i>",
-     "options": [
-      "Role-taking",
-      "Generalized other",
-      "Primary group",
-      "Reference group"
-     ],
-     "hint": "Think back: Ralph tries to think like a grown-up: \"What would a grown-up do?\"",
-     "why": "Ralph tries to think like a grown-up: \"What would a grown-up do?\""
-    },
-    {
-     "type": "q",
-     "id": "w20",
-     "std": "Soc.10",
-     "short": "Generalized other",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>your sense of what society as a whole expects of you. (Mead)</i>",
-     "options": [
-      "Generalized other",
-      "The I and the Me",
-      "Secondary group",
-      "Groupthink"
-     ],
-     "hint": "Think back: When Roger throws stones at a little kid, he aims to miss. The rules from \"parents and school and policemen\" still hold him back.",
-     "why": "When Roger throws stones at a little kid, he aims to miss. The rules from \"parents and school and policemen\" still hold him back."
-    },
-    {
-     "type": "q",
-     "id": "w21",
+     "id": "w7",
      "std": "Soc.10",
      "short": "The I and the Me",
      "label": "Word check",
-     "prompt": "Which word means this? <i>the I is the part of you that acts on impulse. The Me is the part that thinks about what others expect. (Mead)</i>",
+     "prompt": "Which word fits this real-life example? <i>Your I wants to yell at a rude customer. Your Me remembers you need the job.</i>",
      "options": [
       "The I and the Me",
-      "Primary group",
-      "Reference group",
-      "Life chances"
+      "Self",
+      "Looking-glass self",
+      "Role-taking"
      ],
-     "hint": "Think back: Behind his mask, Jack's I takes over. Ralph and Piggy keep listening to their Me.",
+     "hint": "It means: the I is the part of you that acts on impulse. The Me is the part that thinks about what others expect. (Mead)",
      "why": "Behind his mask, Jack's I takes over. Ralph and Piggy keep listening to their Me."
     },
     {
      "type": "q",
-     "id": "r22",
+     "id": "r8",
      "std": "Soc.10",
      "short": "Day 4 card: The I",
      "label": "🏝️ On the island",
@@ -445,91 +221,27 @@ UnitGame.start({
    "blocks": [
     {
      "type": "note",
-     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=900\" alt=\"A jungle coastline on a Pacific island.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>A jungle coastline on a Pacific island. <span class=\"credit\">Photo: NOAA (public domain)</span></figcaption></figure><p class=\"kicker\">Remember Day 5?</p><p><b>The group splits. Meat or rules? And the group that wins decides who&#x27;s safe.</b></p><p>William Golding fought in <b>World War II</b> in the British navy, including on <b>D-Day</b>. Then he became a <b>teacher at a boys' school</b>.</p>"
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=900\" alt=\"A jungle coastline on a Pacific island.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>A jungle coastline on a Pacific island. <span class=\"credit\">Photo: NOAA (public domain)</span></figcaption></figure><p class=\"kicker\">Remember Day 5?</p><p><b>The group splits. Meat or rules? And the group that wins decides who&#x27;s safe.</b></p><p>William Golding fought in <b>World War II</b> in the British navy, including on <b>D-Day</b>. Then he went back to <b>teaching at a boys' school</b>.</p>"
     },
     {
      "type": "q",
-     "id": "w23",
+     "id": "w9",
      "std": "Soc.11",
      "short": "Primary group",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>Your family and your two best friends are your _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>Your family and your two best friends are your _____.</i>",
      "options": [
       "Primary group",
       "Secondary group",
-      "Groupthink",
-      "Life course"
+      "Reference group",
+      "Groupthink"
      ],
      "hint": "It means: a small, close group with deep, long-lasting relationships, like family or best friends.",
      "why": "Sam and Eric, the twins, do everything together and look out for each other."
     },
     {
      "type": "q",
-     "id": "w24",
-     "std": "Soc.11",
-     "short": "Secondary group",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your class, your job, and a sports league are _____.</i>",
-     "options": [
-      "Secondary group",
-      "Reference group",
-      "Life chances",
-      "Resocialization"
-     ],
-     "hint": "It means: a bigger, less personal group that forms to get a job or goal done.",
-     "why": "Jack's hunters are a secondary group: they come together to hunt, and they take orders."
-    },
-    {
-     "type": "q",
-     "id": "w25",
-     "std": "Soc.11",
-     "short": "Reference group",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Influencers, the varsity team, or older kids you look up to can be _____.</i>",
-     "options": [
-      "Reference group",
-      "Groupthink",
-      "Life course",
-      "Total institution"
-     ],
-     "hint": "It means: a group you compare yourself to, even if you're not in it.",
-     "why": "The littluns watch the hunters with their paint and spears and want to be like them."
-    },
-    {
-     "type": "q",
-     "id": "w26",
-     "std": "Soc.11",
-     "short": "Groupthink",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>when a group cares so much about agreeing that nobody stops to question a bad idea.</i>",
-     "options": [
-      "Groupthink",
-      "Life chances",
-      "Resocialization",
-      "Rite of passage"
-     ],
-     "hint": "Think back: During the storm, the boys dance and chant together. Nobody stops to think, and they attack Simon.",
-     "why": "During the storm, the boys dance and chant together. Nobody stops to think, and they attack Simon."
-    },
-    {
-     "type": "q",
-     "id": "w27",
-     "std": "Soc.11",
-     "short": "Life chances",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>your odds of getting good things in life (safety, health, money, school) based on the groups you&#x27;re part of.</i>",
-     "options": [
-      "Life chances",
-      "Life course",
-      "Total institution",
-      "Socialization"
-     ],
-     "hint": "Think back: Once Piggy is outside the strongest group, his life chances drop. Nobody protects him.",
-     "why": "Once Piggy is outside the strongest group, his life chances drop. Nobody protects him."
-    },
-    {
-     "type": "q",
-     "id": "r28",
+     "id": "r10",
      "std": "Soc.11",
      "short": "Day 5 card: Primary group",
      "label": "🏝️ On the island",
@@ -553,71 +265,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w29",
-     "std": "Soc.9",
-     "short": "Life course",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>the stages of life (childhood, teen years, adulthood, old age), and the way socialization keeps going in each one.</i>",
-     "options": [
-      "Life course",
-      "Resocialization",
-      "Rite of passage",
-      "Agent of socialization"
-     ],
-     "hint": "Think back: The boys are only around 6 to 12. The island cut their childhood short.",
-     "why": "The boys are only around 6 to 12. The island cut their childhood short."
-    },
-    {
-     "type": "q",
-     "id": "w30",
+     "id": "w11",
      "std": "Soc.9",
      "short": "Resocialization",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>Army boot camp, starting at a new country&#x27;s school, or coming home from prison all involve _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>Army boot camp, starting at a new country&#x27;s school, or coming home from prison all involve _____.</i>",
      "options": [
       "Resocialization",
+      "Life course",
       "Total institution",
-      "Socialization",
-      "Family"
+      "Rite of passage"
      ],
      "hint": "It means: unlearning old norms and learning new ones, often in a big, sudden way.",
      "why": "The choir boys gave up their school manners and learned the tribe's rules: face paint, chants, and obeying the Chief."
     },
     {
      "type": "q",
-     "id": "w31",
-     "std": "Soc.9",
-     "short": "Total institution",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a place that controls every part of a person&#x27;s life, cut off from the outside world, like a prison, the military, or a boarding school.</i>",
-     "options": [
-      "Total institution",
-      "Rite of passage",
-      "Agent of socialization",
-      "School"
-     ],
-     "hint": "Think back: The island became a total institution: no way out, and by the end, Jack controls everything.",
-     "why": "The island became a total institution: no way out, and by the end, Jack controls everything."
-    },
-    {
-     "type": "q",
-     "id": "w32",
-     "std": "Soc.9",
-     "short": "Rite of passage",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a ceremony or event that marks moving from one stage of life to the next.</i>",
-     "options": [
-      "Rite of passage",
-      "Socialization",
-      "Family",
-      "Mass media"
-     ],
-     "hint": "Think back: For Jack's tribe, your first kill and your first face paint mark you as a hunter.",
-     "why": "For Jack's tribe, your first kill and your first face paint mark you as a hunter."
-    },
-    {
-     "type": "q",
-     "id": "r33",
+     "id": "r12",
      "std": "Soc.9",
      "short": "Day 6 card: Socialization",
      "label": "🏝️ On the island",

@@ -2008,21 +2008,23 @@ const CASE_PROJECT = { 1: "Remake a Classic project", 2: "The New Kid and the Sy
 function printCaseFiles() {
   const unit = +(window.prompt("Print case files for which unit? Type 1, 2, 3, or 4.", String(gridUnitPick[tab] || 1)) || 0), course = tab;
   if (!unit) return;
-  const ids = sortIds(Object.keys(REG).filter(id => REG[id].course === course && +REG[id].unit === unit && REG[id].turnIn !== false && !REG[id].video && id.startsWith("socnext-u" + unit + "-d")));
+  const ids = sortIds(Object.keys(REG).filter(id => REG[id].course === course && +REG[id].unit === unit && REG[id].turnIn !== false && !REG[id].video && !REG[id].alt && id.startsWith("socnext-u" + unit + "-d")));  // alternates skipped (Deputy 12-17)
   const list = tabRows(course).filter(r => ids.includes(r.assignmentId) && r.kind !== "mark");
   const names = [...new Set(rosterOf(course).concat(list.map(r => r.studentName)))].filter(n => n && !isTestStudent(n)).sort((a, b) => a.localeCompare(b));
   if (!names.length) { alertChip("No Unit " + unit + " turn-ins or class list yet."); return; }
   const dayOf = id => +((id.match(/-d(\d+)-/) || [])[1] || 0);
   const pages = names.map(n => {
     const blocks = ids.map(id => {
-      const hits = list.filter(r => r.studentName === n && r.assignmentId === id), r = bestTry(hits), a = (r && r.answers) || {};
+      const hits = list.filter(r => r.studentName === n && r.assignmentId === id), r = bestTry(hits), a0 = (r && r.answers) || {};
+      // combined days save as "Part 2 · Side before", "Part 2 · Writing: …" (shared/day-bundle.js): read them like a single page
+      const a = {}; Object.keys(a0).forEach(k => { const k2 = k.replace(/^Part \d+ · /, ""); if (!(k2 in a) || k !== k2) a[k2] = a0[k]; });
       const wKey = Object.keys(a).find(k => /^Writing: /.test(k) && !/What changed your mind/.test(k));
       const pick = a["Their pick for Your call"] || a["Their pick for Your turn"] || "";
       const before = a["Side before"] || a["Side before the episode"] || "", after = a["Side after"] || a["Side after the episode"] || "";
       return `<div class="cf-day"><div class="cf-h">Day ${dayOf(id)} · ${safe((REG[id].title || "").replace(/^Day \d+ · /, ""))}</div>` +
         (r ? `<div class="cf-row"><b>Your side:</b> ${safe(before)}${after && after !== before ? " → switched to " + safe(after) : ""}</div>` +
              (wKey ? `<div class="cf-row"><b>You were asked:</b> ${safe(wKey.replace(/^Writing: /, ""))}${pick ? " <i>(you picked " + safe(pick) + ")</i>" : ""}</div><div class="cf-ans">${safe(a[wKey] || "")}</div>` : "")
-           : `<div class="cf-miss">Missed this day. Use the slides and your Build Kit instead.</div>`) + `</div>`;
+           : `<div class="cf-miss">Missed this day. Use the slides and the witness cards instead.</div>`) + `</div>`;
     }).join("");
     return `<section class="cf-page"><div class="cf-top"><b>📂 CASE FILE</b> · ${safe(n)} · Sociology Unit ${unit}<span>Bring this to the ${CASE_PROJECT[unit] || "unit project"}. It's your evidence.</span></div>${blocks}</section>`;
   }).join("");

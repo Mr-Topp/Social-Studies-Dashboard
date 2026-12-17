@@ -39,7 +39,7 @@ input,textarea{width:100%;font:inherit;border:3px solid var(--ink);border-radius
 <script src="../../../shared/turnin.js?v=20261217a1"></script>
 <script src="../../../shared/unit-game.js?v=20261217a1"></script>
 </head><body>
-<header><p class="k">Next Semester Sociology · Unit 2 · Project day</p><h1>Unit 2 Review Run</h1><p class="std"><b>SS.9-12.Soc.5</b> Describe the components of culture.</p><p class="std"><b>SS.9-12.Soc.6</b> Analyze how culture influences individuals, including themselves.</p><p class="std"><b>SS.9-12.Soc.7</b> Evaluate important social institutions and how they respond to social needs.</p><p class="std"><b>SS.9-12.Soc.8</b> Assess how social institutions and cultures change and evolve.</p></header>
+<header><p class="k">Next Semester Sociology · Unit 2 · Project day</p><h1>Unit 2 Review Run</h1><details class="std"><summary>Iowa standards: Soc.5, Soc.6, Soc.7, Soc.8</summary><p class="std"><b>SS.9-12.Soc.5</b> Describe the components of culture.</p><p class="std"><b>SS.9-12.Soc.6</b> Analyze how culture influences individuals, including themselves.</p><p class="std"><b>SS.9-12.Soc.7</b> Evaluate important social institutions and how they respond to social needs.</p><p class="std"><b>SS.9-12.Soc.8</b> Assess how social institutions and cultures change and evolve.</p></details></header>
 <div class="hud"><span id="progressText">0 checks done</span><div class="bar" aria-hidden="true"><span id="progressFill"></span></div></div>
 <main id="app"></main>
 <script>
@@ -51,7 +51,7 @@ UnitGame.start({
  "standard": "SS.9-12.Soc.5, SS.9-12.Soc.6, SS.9-12.Soc.7, SS.9-12.Soc.8",
  "oldApi": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
  "startLabel": "Start the review",
- "introHtml": "<p class=\"kicker\">Before the trial · Unit 2</p><h2>Review Run: Who Makes the Rules?</h2><p>One stop for each day of the unit. Every word comes back once. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 5 days</span><span>✅ 30 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 15 min</span></div><p class=\"src\">Next: the unit trial, <b>The New Kid and the System</b>.</p>",
+ "introHtml": "<p class=\"kicker\">Before the trial · Unit 2</p><h2>Review Run: Who Makes the Rules?</h2><p>One stop for each day of the unit. Two quick checks per day. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 5 days</span><span>✅ 10 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 10 min</span></div><p class=\"src\">Next: the unit trial, <b>The New Kid and the System</b>.</p>",
  "scenes": [
   {
    "kicker": "Day 1 · In Beijing",
@@ -65,94 +65,30 @@ UnitGame.start({
      "type": "q",
      "id": "w1",
      "std": "Soc.5",
-     "short": "Culture",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your job, your family, and your friend group each have their own _____.</i>",
-     "options": [
-      "Culture",
-      "Norm",
-      "More",
-      "Material culture"
-     ],
-     "hint": "It means: everything a group shares: its things, ideas, rules, and ways of life.",
-     "why": "Beijing has its own culture: the language, the food, how kids act in school, and how people treat their elders."
-    },
-    {
-     "type": "q",
-     "id": "w2",
-     "std": "Soc.5",
      "short": "Norm",
      "label": "Word check",
-     "prompt": "Which word means this? <i>an unwritten rule about how people are supposed to act.</i>",
+     "prompt": "Which word fits this real-life example? <i>You face the front of the elevator. Nobody wrote that rule down, but everybody follows it.</i>",
      "options": [
       "Norm",
+      "Culture",
       "Folkway",
-      "Subculture",
-      "Nonmaterial culture"
+      "More"
      ],
-     "hint": "Think back: Nobody tells Dre how to act around Meiying's family. He learns the norms by breaking them.",
+     "hint": "It means: an unwritten rule about how people are supposed to act.",
      "why": "Nobody tells Dre how to act around Meiying's family. He learns the norms by breaking them."
     },
     {
      "type": "q",
-     "id": "w3",
-     "std": "Soc.5",
-     "short": "Folkway",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a small, everyday norm. Breaking it gets you a weird look, not real trouble.</i>",
-     "options": [
-      "Folkway",
-      "More",
-      "Material culture",
-      "Symbol"
-     ],
-     "hint": "Think back: In China, you take a gift with both hands. Grab it with one hand and you just get a look.",
-     "why": "In China, you take a gift with both hands. Grab it with one hand and you just get a look."
-    },
-    {
-     "type": "q",
-     "id": "w4",
-     "std": "Soc.5",
-     "short": "More",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a serious norm about right and wrong. Breaking it makes people really upset. (Say it &quot;MOR-ay.&quot;)</i>",
-     "options": [
-      "More",
-      "Subculture",
-      "Nonmaterial culture",
-      "Value"
-     ],
-     "hint": "Think back: Dumping dirty water on Cheng in front of everyone breaks a more. To them it's a serious insult, and they want revenge.",
-     "why": "Dumping dirty water on Cheng in front of everyone breaks a more. To them it's a serious insult, and they want revenge."
-    },
-    {
-     "type": "q",
-     "id": "w5",
-     "std": "Soc.5",
-     "short": "Subculture",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a smaller group inside a culture with its own style and rules, but it still fits in with the bigger culture.</i>",
-     "options": [
-      "Subculture",
-      "Material culture",
-      "Symbol",
-      "Counterculture"
-     ],
-     "hint": "Think back: Master Li's Fighting Dragons kung fu studio has its own uniforms, rules, and way of fighting. It's a subculture inside Beijing.",
-     "why": "Master Li's Fighting Dragons kung fu studio has its own uniforms, rules, and way of fighting. It's a subculture inside Beijing."
-    },
-    {
-     "type": "q",
-     "id": "r6",
+     "id": "r2",
      "std": "Soc.5",
      "short": "Day 1 card: Folkway",
      "label": "🥋 In Beijing",
-     "prompt": "In China, you take a gift or a business card with both hands. Using one hand just looks a little rude.<br><br><b>Is it a folkway or a more?</b>",
+     "prompt": "In China, you take a gift or a business card with both hands. Use one hand and it just seems a little careless.<br><br><b>Is it a folkway or a more?</b>",
      "options": [
       "Folkway",
       "More"
      ],
-     "hint": "If someone breaks it, would people just give a weird look? Folkway. Would people be really upset because it's wrong? More.",
+     "hint": "If someone breaks it, do people just shrug, tease, or fix it for you? Folkway. Do people see it as truly bad, get hurt, or come after you? More.",
      "why": "It is a small everyday rule. Breaking it just gets a look."
     }
    ]
@@ -167,87 +103,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w7",
+     "id": "w3",
      "std": "Soc.5",
      "short": "Material culture",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>Your phone, your school&#x27;s mascot jersey, and a Stanley cup are _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>Your phone, your school&#x27;s mascot jersey, and a Stanley cup are _____.</i>",
      "options": [
       "Material culture",
       "Nonmaterial culture",
-      "Value",
-      "Culture shock"
+      "Symbol",
+      "Value"
      ],
      "hint": "It means: the things a culture makes and uses that you can touch.",
      "why": "Han's jacket, the glass cups, the Fighting Dragons' uniforms, and the old car Han rebuilds are material culture."
     },
     {
      "type": "q",
-     "id": "w8",
-     "std": "Soc.5",
-     "short": "Nonmaterial culture",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Saying &quot;bless you&quot; after a sneeze and believing that family comes first are _____.</i>",
-     "options": [
-      "Nonmaterial culture",
-      "Symbol",
-      "Counterculture",
-      "Ethnocentrism"
-     ],
-     "hint": "It means: the ideas, words, beliefs, and rules a culture shares. You can't touch them.",
-     "why": "Han's lesson that kung fu is in everything you do is nonmaterial culture."
-    },
-    {
-     "type": "q",
-     "id": "w9",
-     "std": "Soc.5",
-     "short": "Symbol",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>an object, word, or sign that stands for something bigger.</i>",
-     "options": [
-      "Symbol",
-      "Value",
-      "Culture shock",
-      "Cultural relativism"
-     ],
-     "hint": "Think back: The car Han rebuilds every year stands for the family he lost.",
-     "why": "The car Han rebuilds every year stands for the family he lost."
-    },
-    {
-     "type": "q",
-     "id": "w10",
-     "std": "Soc.5",
-     "short": "Value",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>A family that _____ hard work expects everyone to pitch in.</i>",
-     "options": [
-      "Value",
-      "Counterculture",
-      "Ethnocentrism",
-      "Assimilation"
-     ],
-     "hint": "It means: an idea a culture thinks is important or good, like honesty or respect.",
-     "why": "Han values calm and respect. Master Li values winning at any cost."
-    },
-    {
-     "type": "q",
-     "id": "w11",
-     "std": "Soc.5",
-     "short": "Counterculture",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>A subculture fits in with the big culture. A _____ fights against it.</i>",
-     "options": [
-      "Counterculture",
-      "Culture shock",
-      "Cultural relativism",
-      "Cultural diffusion"
-     ],
-     "hint": "It means: a group that rejects the big culture's values and fights against them.",
-     "why": "Master Li teaches no mercy, which goes against the respect kung fu is supposed to teach. His studio pushes against the values around it."
-    },
-    {
-     "type": "q",
-     "id": "r12",
+     "id": "r4",
      "std": "Soc.5",
      "short": "Day 2 card: Material",
      "label": "🥋 In Beijing",
@@ -267,95 +139,31 @@ UnitGame.start({
    "blocks": [
     {
      "type": "note",
-     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Shibuya_Crossing_2015_%2820641063821%29.jpg?width=900\" alt=\"Shibuya Crossing, Tokyo. Imagine your first day here: culture shock.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Shibuya Crossing, Tokyo. Imagine your first day here: culture shock. <span class=\"credit\">Photo: mcgarrett88, Wikimedia Commons (CC BY)</span></figcaption></figure><p class=\"kicker\">Remember Day 3?</p><p><b>Dre came to Beijing hating it. By the end, he apologizes in Mandarin and bows to his teacher. What changed him?</b></p><p>In <b>1793</b>, Britain sent gifts and an ambassador to China's emperor, hoping to trade.</p>"
+     "html": "<figure class=\"pic\"><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Shibuya_Crossing_2015_%2820641063821%29.jpg?width=900\" alt=\"Shibuya Crossing, Tokyo. Imagine your first day here: culture shock.\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.remove()\"><figcaption>Shibuya Crossing, Tokyo. Imagine your first day here: culture shock. <span class=\"credit\">Photo: mcgarrett88, Wikimedia Commons (CC BY)</span></figcaption></figure><p class=\"kicker\">Remember Day 3?</p><p><b>Dre came to Beijing hating it. By the end, he apologizes in Mandarin to Meiying&#x27;s father. What changed him?</b></p><p>In <b>1793</b>, Britain sent gifts and an ambassador to China's emperor, hoping to trade.</p>"
     },
     {
      "type": "q",
-     "id": "w13",
+     "id": "w5",
      "std": "Soc.6",
      "short": "Culture shock",
      "label": "Word check",
-     "prompt": "Which word means this? <i>feeling lost and confused when you&#x27;re dropped into a culture you don&#x27;t know.</i>",
+     "prompt": "Which word fits this real-life example? <i>Starting a new job where everyone talks in words you don&#x27;t know.</i>",
      "options": [
       "Culture shock",
       "Ethnocentrism",
-      "Assimilation",
-      "Social institution"
+      "Cultural relativism",
+      "Assimilation"
      ],
-     "hint": "Think back: Dre can't read the signs, doesn't speak the language, and doesn't know the rules. That's culture shock.",
+     "hint": "It means: feeling lost and confused when you're dropped into a culture you don't know.",
      "why": "Dre can't read the signs, doesn't speak the language, and doesn't know the rules. That's culture shock."
     },
     {
      "type": "q",
-     "id": "w14",
-     "std": "Soc.6",
-     "short": "Ethnocentrism",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>judging other groups by your own group&#x27;s rules and deciding yours is the best.</i>",
-     "options": [
-      "Ethnocentrism",
-      "Cultural relativism",
-      "Cultural diffusion",
-      "Family"
-     ],
-     "hint": "Think back: When Dre says everything about Beijing is wrong and Detroit is better, he's being ethnocentric.",
-     "why": "When Dre says everything about Beijing is wrong and Detroit is better, he's being ethnocentric."
-    },
-    {
-     "type": "q",
-     "id": "w15",
-     "std": "Soc.6",
-     "short": "Cultural relativism",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>trying to understand a culture by ITS rules, not yours.</i>",
-     "options": [
-      "Cultural relativism",
-      "Assimilation",
-      "Social institution",
-      "Economy"
-     ],
-     "hint": "Think back: Fire cupping looks weird to Dre at first. When he learns why Han does it, he starts to understand it on its own terms.",
-     "why": "Fire cupping looks weird to Dre at first. When he learns why Han does it, he starts to understand it on its own terms."
-    },
-    {
-     "type": "q",
-     "id": "w16",
-     "std": "Soc.6",
-     "short": "Assimilation",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>when someone takes on the culture of a new group until they fit in, and loses some of their old ways.</i>",
-     "options": [
-      "Assimilation",
-      "Cultural diffusion",
-      "Family",
-      "Education"
-     ],
-     "hint": "Think back: By the end, Dre bows, speaks Mandarin, and trains like a kung fu student.",
-     "why": "By the end, Dre bows, speaks Mandarin, and trains like a kung fu student."
-    },
-    {
-     "type": "q",
-     "id": "w17",
-     "std": "Soc.6",
-     "short": "Cultural diffusion",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Tacos in Iowa, K-pop in your headphones, and sushi at Hy-Vee are all _____.</i>",
-     "options": [
-      "Cultural diffusion",
-      "Social institution",
-      "Economy",
-      "Government"
-     ],
-     "hint": "It means: when ideas, things, or habits spread from one culture to another.",
-     "why": "Kung fu movies spread from China to the whole world, and now an American kid is learning it in Beijing."
-    },
-    {
-     "type": "q",
-     "id": "r18",
+     "id": "r6",
      "std": "Soc.6",
      "short": "Day 3 card: Culture shock",
      "label": "🥋 In Beijing",
-     "prompt": "In his first week, Dre can&#x27;t read the signs, can&#x27;t speak the language, and doesn&#x27;t know a single rule.<br><br><b>Culture shock, ethnocentrism, or assimilation?</b>",
+     "prompt": "In his first week, Dre can&#x27;t read the signs, can&#x27;t order food, and gets lost on the way to school.<br><br><b>Culture shock, ethnocentrism, or assimilation?</b>",
      "options": [
       "Culture shock",
       "Ethnocentrism",
@@ -376,87 +184,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w19",
-     "std": "Soc.7",
-     "short": "Social institution",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a big system a society builds to meet people&#x27;s needs, like family, school, the economy, government, and religion.</i>",
-     "options": [
-      "Social institution",
-      "Family",
-      "Education",
-      "Religion"
-     ],
-     "hint": "Think back: Chris needs money, a home, and someone to watch his son. Each need connects to a different institution.",
-     "why": "Chris needs money, a home, and someone to watch his son. Each need connects to a different institution."
-    },
-    {
-     "type": "q",
-     "id": "w20",
+     "id": "w7",
      "std": "Soc.7",
      "short": "Family",
      "label": "Word check",
-     "prompt": "Which word means this? <i>the institution that raises kids, gives care, and passes on a group&#x27;s culture.</i>",
+     "prompt": "Which word fits this real-life example? <i>The people who feed you, raise you, and teach you right from wrong.</i>",
      "options": [
       "Family",
+      "Social institution",
       "Economy",
-      "Government",
-      "Achieved status"
+      "Education"
      ],
-     "hint": "Think back: Chris and Linda are raising Christopher together, until the stress of money pulls them apart.",
+     "hint": "It means: the institution that raises kids, gives care, and passes on a group's culture.",
      "why": "Chris and Linda are raising Christopher together, until the stress of money pulls them apart."
     },
     {
      "type": "q",
-     "id": "w21",
-     "std": "Soc.7",
-     "short": "Economy",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your job, the stores you shop at, and the price of gas are all part of the _____.</i>",
-     "options": [
-      "Economy",
-      "Education",
-      "Religion",
-      "Ascribed status"
-     ],
-     "hint": "It means: the institution that makes, sells, and pays for goods and jobs.",
-     "why": "Chris spent his savings on bone-density scanners. If he can't sell them, he can't pay rent."
-    },
-    {
-     "type": "q",
-     "id": "w22",
-     "std": "Soc.7",
-     "short": "Education",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>School, trade programs, and on-the-job training are all _____.</i>",
-     "options": [
-      "Education",
-      "Government",
-      "Achieved status",
-      "Role conflict"
-     ],
-     "hint": "It means: the institution that teaches skills and knowledge, from daycare to college to job training.",
-     "why": "Christopher goes to a cheap daycare where \"happiness\" is spelled wrong on the wall. Chris wants him to have better."
-    },
-    {
-     "type": "q",
-     "id": "w23",
-     "std": "Soc.7",
-     "short": "Government",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Police, taxes, public schools, and the roads you drive on all come from the _____.</i>",
-     "options": [
-      "Government",
-      "Religion",
-      "Ascribed status",
-      "Social change"
-     ],
-     "hint": "It means: the institution that makes and enforces laws, collects taxes, and provides public services.",
-     "why": "Chris gets arrested for unpaid parking tickets and spends a night in jail, right before his big interview."
-    },
-    {
-     "type": "q",
-     "id": "r24",
+     "id": "r8",
      "std": "Soc.7",
      "short": "Day 4 card: Economy",
      "label": "🌉 In Chris's San Francisco",
@@ -482,87 +226,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w25",
+     "id": "w9",
      "std": "Soc.7",
      "short": "Religion",
      "label": "Word check",
-     "prompt": "Which word means this? <i>the institution of shared beliefs about faith and meaning, along with the groups that practice them.</i>",
+     "prompt": "Which word fits this real-life example? <i>Churches, mosques, and temples often run food pantries and shelters.</i>",
      "options": [
       "Religion",
       "Achieved status",
-      "Role conflict",
-      "Culture"
+      "Ascribed status",
+      "Role conflict"
      ],
-     "hint": "Think back: Glide Memorial Church gives Chris and his son a bed when no one else will.",
+     "hint": "It means: the institution of shared beliefs about faith and meaning, along with the groups that practice them.",
      "why": "Glide Memorial Church gives Chris and his son a bed when no one else will."
     },
     {
      "type": "q",
-     "id": "w26",
-     "std": "Soc.7",
-     "short": "Achieved status",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a position you earn by what you do.</i>",
-     "options": [
-      "Achieved status",
-      "Ascribed status",
-      "Social change",
-      "Norm"
-     ],
-     "hint": "Think back: \"Stockbroker\" is an achieved status. Chris earns it by beating 19 other interns.",
-     "why": "\"Stockbroker\" is an achieved status. Chris earns it by beating 19 other interns."
-    },
-    {
-     "type": "q",
-     "id": "w27",
-     "std": "Soc.7",
-     "short": "Ascribed status",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a position you&#x27;re born with or didn&#x27;t choose.</i>",
-     "options": [
-      "Ascribed status",
-      "Role conflict",
-      "Culture",
-      "Folkway"
-     ],
-     "hint": "Think back: Christopher is Chris's son. He didn't earn that. He was born into it.",
-     "why": "Christopher is Chris's son. He didn't earn that. He was born into it."
-    },
-    {
-     "type": "q",
-     "id": "w28",
-     "std": "Soc.7",
-     "short": "Role conflict",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>when two of your roles pull you in different directions at the same time.</i>",
-     "options": [
-      "Role conflict",
-      "Social change",
-      "Norm",
-      "More"
-     ],
-     "hint": "Think back: Chris has to be a top intern AND get his son to the shelter line by 5:00. He can't fully do both.",
-     "why": "Chris has to be a top intern AND get his son to the shelter line by 5:00. He can't fully do both."
-    },
-    {
-     "type": "q",
-     "id": "w29",
-     "std": "Soc.7",
-     "short": "Social change",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Self-checkout lanes, online school, and phones in every pocket are all _____.</i>",
-     "options": [
-      "Social change",
-      "Culture",
-      "Folkway",
-      "Subculture"
-     ],
-     "hint": "It means: big shifts over time in how a society's culture and institutions work.",
-     "why": "In 1981, Chris sold stocks by phone. Today computers make most trades."
-    },
-    {
-     "type": "q",
-     "id": "r30",
+     "id": "r10",
      "std": "Soc.7",
      "short": "Day 5 card: Met the need",
      "label": "🌉 In Chris's San Francisco",

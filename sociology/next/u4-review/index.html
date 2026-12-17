@@ -39,7 +39,7 @@ input,textarea{width:100%;font:inherit;border:3px solid var(--ink);border-radius
 <script src="../../../shared/turnin.js?v=20261217a1"></script>
 <script src="../../../shared/unit-game.js?v=20261217a1"></script>
 </head><body>
-<header><p class="k">Next Semester Sociology · Unit 4 · Project day</p><h1>Unit 4 Review Run</h1><p class="std"><b>SS.9-12.Soc.12</b> Explain the concept of social stratification and its influence on societal structures and individual opportunities.</p><p class="std"><b>SS.9-12.Soc.13</b> Analyze the effects of social inequality on groups and individuals.</p><p class="std"><b>SS.9-12.Soc.14</b> Explain the relationship between social institutions and inequality.</p><p class="std"><b>SS.9-12.Soc.15</b> Evaluate how people and groups have responded to social inequality.</p></header>
+<header><p class="k">Next Semester Sociology · Unit 4 · Project day</p><h1>Unit 4 Review Run</h1><details class="std"><summary>Iowa standards: Soc.12, Soc.13, Soc.14, Soc.15</summary><p class="std"><b>SS.9-12.Soc.12</b> Explain the concept of social stratification and its influence on societal structures and individual opportunities.</p><p class="std"><b>SS.9-12.Soc.13</b> Analyze the effects of social inequality on groups and individuals.</p><p class="std"><b>SS.9-12.Soc.14</b> Explain the relationship between social institutions and inequality.</p><p class="std"><b>SS.9-12.Soc.15</b> Evaluate how people and groups have responded to social inequality.</p></details></header>
 <div class="hud"><span id="progressText">0 checks done</span><div class="bar" aria-hidden="true"><span id="progressFill"></span></div></div>
 <main id="app"></main>
 <script>
@@ -51,7 +51,7 @@ UnitGame.start({
  "standard": "SS.9-12.Soc.12, SS.9-12.Soc.13, SS.9-12.Soc.14, SS.9-12.Soc.15",
  "oldApi": "https://fynn-class-assignment-submissions-20261024.neotboy.chatgpt.site/api/submit",
  "startLabel": "Start the review",
- "introHtml": "<p class=\"kicker\">Before the trial · Unit 4</p><h2>Review Run: Who Gets a Lifeboat?</h2><p>One stop for each day of the unit. Every word comes back once. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 6 days</span><span>✅ 34 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 15 min</span></div><p class=\"src\">Next: the unit trial, <b>Third Class v. the White Star Line</b>.</p>",
+ "introHtml": "<p class=\"kicker\">Before the trial · Unit 4</p><h2>Review Run: Who Gets a Lifeboat?</h2><p>One stop for each day of the unit. Two quick checks per day. Wrong answers lock for a few seconds, so read, don't guess.</p><div class=\"facts\"><span>📅 6 days</span><span>✅ 12 checks</span><span>✍️ 1 warm-up</span><span>⏱️ about 10 min</span></div><p class=\"src\">Next: the unit trial, <b>Third Class v. the White Star Line</b>.</p>",
  "scenes": [
   {
    "kicker": "Day 1 · On the Titanic",
@@ -65,85 +65,21 @@ UnitGame.start({
      "type": "q",
      "id": "w1",
      "std": "Soc.12",
-     "short": "Social stratification",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>the way a society ranks people into layers, with more money, power, and respect at the top.</i>",
-     "options": [
-      "Social stratification",
-      "Social class",
-      "Wealth",
-      "Poverty"
-     ],
-     "hint": "Think back: The Titanic is stratified: first class on top, third class at the bottom of the ship.",
-     "why": "The Titanic is stratified: first class on top, third class at the bottom of the ship."
-    },
-    {
-     "type": "q",
-     "id": "w2",
-     "std": "Soc.12",
      "short": "Social class",
      "label": "Word check",
-     "prompt": "Which word means this? <i>a group of people with about the same money, education, and kind of job: upper, middle, or working class.</i>",
+     "prompt": "Which word fits this real-life example? <i>A surgeon, a teacher, and a cashier are usually in different social classes.</i>",
      "options": [
       "Social class",
+      "Social stratification",
       "Income",
-      "Social mobility",
-      "Life chances"
+      "Wealth"
      ],
-     "hint": "Think back: Rose and Cal are upper class. Jack and Fabrizio ride in third class.",
+     "hint": "It means: a group of people with about the same money, education, and kind of job: upper, middle, or working class.",
      "why": "Rose and Cal are upper class. Jack and Fabrizio ride in third class."
     },
     {
      "type": "q",
-     "id": "w3",
-     "std": "Soc.12",
-     "short": "Income",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your paycheck from a part-time job is _____.</i>",
-     "options": [
-      "Income",
-      "Wealth",
-      "Poverty",
-      "Life expectancy"
-     ],
-     "hint": "It means: money you get from a job or other payments, like a paycheck.",
-     "why": "Jack has almost no income. He draws pictures for a few coins."
-    },
-    {
-     "type": "q",
-     "id": "w4",
-     "std": "Soc.12",
-     "short": "Wealth",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>A family farm passed down for 100 years is _____.</i>",
-     "options": [
-      "Wealth",
-      "Social mobility",
-      "Life chances",
-      "Food desert"
-     ],
-     "hint": "It means: everything you OWN (houses, land, savings, stocks) minus what you owe. Wealth can be passed down.",
-     "why": "Rose's family has a famous name but their money is gone. That's why her mom wants her to marry rich Cal."
-    },
-    {
-     "type": "q",
-     "id": "w5",
-     "std": "Soc.12",
-     "short": "Social mobility",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>moving up or down between social classes.</i>",
-     "options": [
-      "Social mobility",
-      "Poverty",
-      "Life expectancy",
-      "Safety net"
-     ],
-     "hint": "Think back: Jack moves up for one night when Molly Brown lends him a tuxedo for the first-class dinner.",
-     "why": "Jack moves up for one night when Molly Brown lends him a tuxedo for the first-class dinner."
-    },
-    {
-     "type": "q",
-     "id": "r6",
+     "id": "r2",
      "std": "Soc.12",
      "short": "Day 1 card: Upper class",
      "label": "🚢 On the Titanic",
@@ -168,87 +104,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w7",
+     "id": "w3",
      "std": "Soc.13",
      "short": "Poverty",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>A family choosing between paying rent and buying groceries is living in _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>A family choosing between paying rent and buying groceries is living in _____.</i>",
      "options": [
       "Poverty",
       "Life chances",
-      "Food desert",
-      "Prejudice"
+      "Life expectancy",
+      "Food desert"
      ],
      "hint": "It means: not having enough money for basic needs like food, housing, and health care.",
      "why": "Many families in New Orleans couldn't leave because they had no car and no money for a hotel."
     },
     {
      "type": "q",
-     "id": "w8",
-     "std": "Soc.13",
-     "short": "Life chances",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>A kid near a great school and a doctor&#x27;s office has better _____.</i>",
-     "options": [
-      "Life chances",
-      "Life expectancy",
-      "Safety net",
-      "Discrimination"
-     ],
-     "hint": "It means: your odds of getting good things in life: health, education, a safe home, a long life.",
-     "why": "The lifeboats on the Titanic and the cars in New Orleans: both decided who lived."
-    },
-    {
-     "type": "q",
-     "id": "w9",
-     "std": "Soc.13",
-     "short": "Life expectancy",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>how long a person is expected to live, on average.</i>",
-     "options": [
-      "Life expectancy",
-      "Food desert",
-      "Prejudice",
-      "Individual racism"
-     ],
-     "hint": "Think back: After the storm, sick and elderly people without help were the most likely to die.",
-     "why": "After the storm, sick and elderly people without help were the most likely to die."
-    },
-    {
-     "type": "q",
-     "id": "w10",
-     "std": "Soc.13",
-     "short": "Food desert",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>If the closest store sells chips but no fresh fruit, you might live in a _____.</i>",
-     "options": [
-      "Food desert",
-      "Safety net",
-      "Discrimination",
-      "Institutional racism"
-     ],
-     "hint": "It means: a neighborhood with no grocery store nearby, only gas stations and fast food.",
-     "why": "Many poor New Orleans neighborhoods had more corner stores than real grocery stores."
-    },
-    {
-     "type": "q",
-     "id": "w11",
-     "std": "Soc.13",
-     "short": "Safety net",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Free school lunch and food stamps are part of the _____.</i>",
-     "options": [
-      "Safety net",
-      "Prejudice",
-      "Individual racism",
-      "Wealth gap"
-     ],
-     "hint": "It means: programs that catch people when they fall: shelters, food help, health insurance for the poor.",
-     "why": "The Superdome became the city's last safety net, and it wasn't ready."
-    },
-    {
-     "type": "q",
-     "id": "r12",
+     "id": "r4",
      "std": "Soc.13",
      "short": "Day 2 card: Housing & safety",
      "label": "🌀 In New Orleans",
@@ -273,87 +145,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w13",
+     "id": "w5",
      "std": "Soc.14",
      "short": "Prejudice",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>Thinking a kid is a troublemaker because of how he dresses is _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>Thinking a kid is a troublemaker because of how he dresses is _____.</i>",
      "options": [
       "Prejudice",
       "Discrimination",
-      "Institutional racism",
-      "Gender"
+      "Individual racism",
+      "Institutional racism"
      ],
      "hint": "It means: a judgment about a person or group made BEFORE you know them. It's a thought or feeling.",
      "why": "Leigh Anne's friends decide Michael is dangerous without knowing him."
     },
     {
      "type": "q",
-     "id": "w14",
-     "std": "Soc.14",
-     "short": "Discrimination",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Not hiring someone because of their accent is _____.</i>",
-     "options": [
-      "Discrimination",
-      "Individual racism",
-      "Wealth gap",
-      "Gender roles"
-     ],
-     "hint": "It means: treating people unfairly because of their group. It's an action.",
-     "why": "People treat Michael differently in stores, at school, and on the field because he's a big Black teenager."
-    },
-    {
-     "type": "q",
-     "id": "w15",
-     "std": "Soc.14",
-     "short": "Individual racism",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>A cashier following only the Black teens around the store is _____.</i>",
-     "options": [
-      "Individual racism",
-      "Institutional racism",
-      "Gender",
-      "Sexism"
-     ],
-     "hint": "It means: racism from one person: their words, jokes, or actions.",
-     "why": "A player on the other team calls Michael names during a game."
-    },
-    {
-     "type": "q",
-     "id": "w16",
-     "std": "Soc.14",
-     "short": "Institutional racism",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>racism built into the rules and systems of institutions, like schools, banks, courts, and housing. It can happen even if no one means it.</i>",
-     "options": [
-      "Institutional racism",
-      "Wealth gap",
-      "Gender roles",
-      "Pay gap"
-     ],
-     "hint": "Think back: Michael grew up in Hurt Village, a public housing project, in a school system that kept passing him without teaching him.",
-     "why": "Michael grew up in Hurt Village, a public housing project, in a school system that kept passing him without teaching him."
-    },
-    {
-     "type": "q",
-     "id": "w17",
-     "std": "Soc.14",
-     "short": "Wealth gap",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>the difference in wealth between groups.</i>",
-     "options": [
-      "Wealth gap",
-      "Gender",
-      "Sexism",
-      "Pink tax"
-     ],
-     "hint": "Think back: The Tuohys own restaurants and a big house. Michael owned almost nothing.",
-     "why": "The Tuohys own restaurants and a big house. Michael owned almost nothing."
-    },
-    {
-     "type": "q",
-     "id": "r18",
+     "id": "r6",
      "std": "Soc.14",
      "short": "Day 3 card: Individual racism",
      "label": "🔎 The case file",
@@ -377,87 +185,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w19",
-     "std": "Soc.14",
-     "short": "Gender",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Pink for girls and blue for boys is a _____ expectation, not biology.</i>",
-     "options": [
-      "Gender",
-      "Gender roles",
-      "Pay gap",
-      "Intersectionality"
-     ],
-     "hint": "It means: the roles, behaviors, and expectations a society connects with being a man or a woman.",
-     "why": "In the film, the guys run the code and the clubs. The women mostly show up as party guests or as pictures on Facemash."
-    },
-    {
-     "type": "q",
-     "id": "w20",
+     "id": "w7",
      "std": "Soc.14",
      "short": "Gender roles",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>&quot;Boys don&#x27;t cry&quot; and &quot;girls should help in the kitchen&quot; are _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>&quot;Boys don&#x27;t cry&quot; and &quot;girls should help in the kitchen&quot; are _____.</i>",
      "options": [
       "Gender roles",
+      "Gender",
       "Sexism",
-      "Pink tax",
-      "Identity"
+      "Pay gap"
      ],
      "hint": "It means: the jobs and behaviors a society expects from men or from women.",
      "why": "In the film, Harvard's top clubs are men-only. Women are brought in by bus as party guests."
     },
     {
      "type": "q",
-     "id": "w21",
-     "std": "Soc.14",
-     "short": "Sexism",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Telling a girl she can&#x27;t play on the boys&#x27; team because &quot;girls are weaker&quot; is _____.</i>",
-     "options": [
-      "Sexism",
-      "Pay gap",
-      "Intersectionality",
-      "Privilege"
-     ],
-     "hint": "It means: prejudice or discrimination because of someone's sex or gender.",
-     "why": "Facemash ranks female students by their looks, without asking them."
-    },
-    {
-     "type": "q",
-     "id": "w22",
-     "std": "Soc.14",
-     "short": "Pay gap",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>the difference between what men and women earn.</i>",
-     "options": [
-      "Pay gap",
-      "Pink tax",
-      "Identity",
-      "Civil Rights Act of 1964"
-     ],
-     "hint": "Think back: In real life, women working full time earn about 82 cents for each dollar men earn.",
-     "why": "In real life, women working full time earn about 82 cents for each dollar men earn."
-    },
-    {
-     "type": "q",
-     "id": "w23",
-     "std": "Soc.14",
-     "short": "Pink tax",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>when products for women cost more than the same products for men.</i>",
-     "options": [
-      "Pink tax",
-      "Intersectionality",
-      "Privilege",
-      "Social movement"
-     ],
-     "hint": "Think back: A 2015 New York City study found women's products cost about 7% more on average.",
-     "why": "A 2015 New York City study found women's products cost about 7% more on average."
-    },
-    {
-     "type": "q",
-     "id": "r24",
+     "id": "r8",
      "std": "Soc.14",
      "short": "Day 4 card: Hurts women more",
      "label": "📊 In the real world",
@@ -481,71 +225,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w25",
+     "id": "w9",
      "std": "Soc.13",
      "short": "Intersectionality",
      "label": "Word check",
-     "prompt": "Which word means this? <i>the way different parts of who you are (race, gender, class, and more) overlap, so the barriers can add up or create new ones.</i>",
+     "prompt": "Which word fits this real-life example? <i>A girl who is also an immigrant and poor may face barriers none of her friends see.</i>",
      "options": [
       "Intersectionality",
       "Identity",
-      "Civil Rights Act of 1964",
-      "Civil disobedience"
+      "Privilege",
+      "Civil Rights Act of 1964"
      ],
-     "hint": "Think back: Emma DeGraffenreid was hurt as a Black woman: not just as Black, and not just as a woman.",
+     "hint": "It means: the way different parts of who you are (race, gender, class, and more) overlap, so the barriers can add up or create new ones.",
      "why": "Emma DeGraffenreid was hurt as a Black woman: not just as Black, and not just as a woman."
     },
     {
      "type": "q",
-     "id": "w26",
-     "std": "Soc.13",
-     "short": "Identity",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>the groups you belong to and how you see yourself: race, gender, class, religion, and more.</i>",
-     "options": [
-      "Identity",
-      "Privilege",
-      "Social movement",
-      "Nonviolence"
-     ],
-     "hint": "Think back: Crenshaw says the law only looked at one part of Emma's identity at a time.",
-     "why": "Crenshaw says the law only looked at one part of Emma's identity at a time."
-    },
-    {
-     "type": "q",
-     "id": "w27",
-     "std": "Soc.13",
-     "short": "Privilege",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Never being followed in a store is a _____ some people don&#x27;t notice they have.</i>",
-     "options": [
-      "Privilege",
-      "Civil Rights Act of 1964",
-      "Civil disobedience",
-      "Policy"
-     ],
-     "hint": "It means: an advantage you get because of a group you belong to, often without noticing it.",
-     "why": "GM's hiring gave Black men and white women a path in. Black women didn't get that advantage."
-    },
-    {
-     "type": "q",
-     "id": "w28",
-     "std": "Soc.13",
-     "short": "Civil Rights Act of 1964",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>a federal law that banned discrimination by race, color, religion, sex, or national origin in jobs and public places.</i>",
-     "options": [
-      "Civil Rights Act of 1964",
-      "Social movement",
-      "Nonviolence",
-      "Social stratification"
-     ],
-     "hint": "Think back: Emma sued under this law. It protected race and sex, but the court wouldn't combine them.",
-     "why": "Emma sued under this law. It protected race and sex, but the court wouldn't combine them."
-    },
-    {
-     "type": "q",
-     "id": "r29",
+     "id": "r10",
      "std": "Soc.13",
      "short": "Day 5 card: Both at once",
      "label": "⚖️ In the real world",
@@ -570,71 +266,23 @@ UnitGame.start({
     },
     {
      "type": "q",
-     "id": "w30",
+     "id": "w11",
      "std": "Soc.15",
      "short": "Social movement",
      "label": "Word check",
-     "prompt": "Fill the blank: <i>Students walking out of school to protest gun violence is part of a _____.</i>",
+     "prompt": "Which word fits this real-life example? <i>Students walking out of school to protest gun violence is part of a _____.</i>",
      "options": [
       "Social movement",
       "Civil disobedience",
-      "Policy",
-      "Social class"
+      "Nonviolence",
+      "Policy"
      ],
      "hint": "It means: a large group of people working together over time to change society.",
      "why": "The civil rights movement: sit-ins, Freedom Rides, and marches across the South."
     },
     {
      "type": "q",
-     "id": "w31",
-     "std": "Soc.15",
-     "short": "Civil disobedience",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Refusing to give up a bus seat, like Rosa Parks did in 1955, was _____.</i>",
-     "options": [
-      "Civil disobedience",
-      "Nonviolence",
-      "Social stratification",
-      "Income"
-     ],
-     "hint": "It means: breaking an unfair law on purpose, peacefully, and accepting the punishment to show the law is wrong.",
-     "why": "John Lewis sat at whites-only lunch counters and was arrested again and again."
-    },
-    {
-     "type": "q",
-     "id": "w32",
-     "std": "Soc.15",
-     "short": "Nonviolence",
-     "label": "Word check",
-     "prompt": "Which word means this? <i>fighting for change without hurting anyone, even when you get hurt.</i>",
-     "options": [
-      "Nonviolence",
-      "Policy",
-      "Social class",
-      "Wealth"
-     ],
-     "hint": "Think back: The marchers on the bridge didn't fight back when troopers attacked.",
-     "why": "The marchers on the bridge didn't fight back when troopers attacked."
-    },
-    {
-     "type": "q",
-     "id": "w33",
-     "std": "Soc.15",
-     "short": "Policy",
-     "label": "Word check",
-     "prompt": "Fill the blank: <i>Your school&#x27;s phone rule is a _____. So is the minimum wage.</i>",
-     "options": [
-      "Policy",
-      "Social stratification",
-      "Income",
-      "Social mobility"
-     ],
-     "hint": "It means: an official rule or law made by a government or institution.",
-     "why": "The Voting Rights Act of 1965 was the policy the Selma march fought for."
-    },
-    {
-     "type": "q",
-     "id": "r34",
+     "id": "r12",
      "std": "Soc.15",
      "short": "Day 6 card: Social movement",
      "label": "✊ In John Lewis's life",
