@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "✊ In John Lewis's life",
  "showShort": "John Lewis's life",
  "watchLine": "Watch parts of <b>John Lewis: Good Trouble</b> and read from <b>Run</b> with the class.",
- "missed": "Read <a href=\"../u4-alt-run/\">Run: After the Law Passed</a> (pages from Run: Book One). Then come back here.",
+ "missed": "Ask your teacher for the Good Trouble clips. Part 1 (the Run reading) is on this site.",
  "hotQ": "What changes things more: protests in the street, or votes in Congress?",
  "sides": {
   "a": {
@@ -250,5 +250,6 @@ window.DAY = {
  },
  "key": "socnext-u4-d6-good-trouble-v1",
  "id": "socnext-u4-d6-good-trouble",
- "standard": "SS.9-12.Soc.15"
+ "standard": "SS.9-12.Soc.15",
+ "noWatch": true
 };

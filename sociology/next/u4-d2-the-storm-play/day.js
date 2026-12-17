@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🌀 In New Orleans",
  "showShort": "New Orleans",
  "watchLine": "Read <b>I Survived Hurricane Katrina, 2005</b> with the class.",
- "missed": "Read it yourself: <a href=\"../u4-alt-katrina/\">I Survived Hurricane Katrina, 2005</a>. Then come back here.",
+ "missed": "Part 1 is the reading. Finish it first, then come back here.",
  "hotQ": "Was Katrina a natural disaster or a social disaster?",
  "sides": {
   "a": {
@@ -257,5 +257,6 @@ window.DAY = {
  },
  "key": "socnext-u4-d2-the-storm-v1",
  "id": "socnext-u4-d2-the-storm",
- "standard": "SS.9-12.Soc.13"
+ "standard": "SS.9-12.Soc.13",
+ "noWatch": true
 };

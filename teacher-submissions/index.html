@@ -2004,7 +2004,7 @@ function renderGrid(list) {
 // The Unit 1 project builds on each kid's own Day 1-8 work: one printed page per student with the side they picked and
 // their "Your call" writing for every day (best try). Printed from the teacher view only; nothing is saved anywhere.
 // 12-16: works for every Next Semester Sociology unit (asks which unit), not just Unit 1.
-const CASE_PROJECT = { 1: "Remake a Classic", 2: "New in Town", 3: "Lord of the Flies, Remade Today", 4: "Life Chances" };
+const CASE_PROJECT = { 1: "Remake a Classic project", 2: "The New Kid and the System trial", 3: "The Island v. Jack Merridew trial", 4: "Third Class v. the White Star Line trial" };  // 12-17: Units 2-4 end in live trials; the case file is the evidence
 function printCaseFiles() {
   const unit = +(window.prompt("Print case files for which unit? Type 1, 2, 3, or 4.", String(gridUnitPick[tab] || 1)) || 0), course = tab;
   if (!unit) return;
@@ -2024,7 +2024,7 @@ function printCaseFiles() {
              (wKey ? `<div class="cf-row"><b>You were asked:</b> ${safe(wKey.replace(/^Writing: /, ""))}${pick ? " <i>(you picked " + safe(pick) + ")</i>" : ""}</div><div class="cf-ans">${safe(a[wKey] || "")}</div>` : "")
            : `<div class="cf-miss">Missed this day. Use the slides and your Build Kit instead.</div>`) + `</div>`;
     }).join("");
-    return `<section class="cf-page"><div class="cf-top"><b>📂 CASE FILE</b> · ${safe(n)} · Sociology Unit ${unit}<span>Use this for your ${CASE_PROJECT[unit] || "unit"} project.</span></div>${blocks}</section>`;
+    return `<section class="cf-page"><div class="cf-top"><b>📂 CASE FILE</b> · ${safe(n)} · Sociology Unit ${unit}<span>Bring this to the ${CASE_PROJECT[unit] || "unit project"}. It's your evidence.</span></div>${blocks}</section>`;
   }).join("");
   const w = window.open("", "_blank");
   if (!w) { alertChip("Pop-up blocked. Allow pop-ups for this page, then try again."); return; }

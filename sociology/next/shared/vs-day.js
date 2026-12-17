@@ -132,13 +132,15 @@
 
   const sideBtns = sel => Object.keys(SIDES).map(k => `<button class="side${sel === k ? " sel" : ""}" data-k="${k}" type="button">${esc(SIDES[k].t)}<small>${esc(SIDES[k].d)}</small></button>`).join("");
   function pickScreen() {
-    app().innerHTML = `<div class="card"><p class="kicker">Before you watch</p><h2>Pick a side</h2>
+    app().innerHTML = `<div class="card"><p class="kicker">${D.noWatch ? "You read Part 1" : "Before you watch"}</p><h2>Pick a side</h2>
       <p class="q">${esc(D.hotQ)}</p>
       <div class="sides">${sideBtns("")}</div>
-      <p class="muted">No wrong answer. Your pick <b>locks in</b> before you watch.</p></div>`;
+      <p class="muted">No wrong answer. Your pick <b>locks in</b>${D.noWatch ? "." : " before you watch."}</p></div>`;
     app().querySelectorAll(".side").forEach(b => b.onclick = () => {
       st.side1 = b.dataset.k; st.side1At = Date.now(); save();
       try { if (window.classProgress) { window.classProgress.total(NEED_RIGHT); window.classProgress.poke(); } } catch (e) {}
+      // D.noWatch (Fynn 12-17): the day's reading is Part 1 of a combined day, so there's no clock wait or second pick.
+      if (D.noWatch) { st.side2 = st.side1; st.partTwoBy = "after the Part 1 reading"; save(); next(S.ZOOM); return; }
       leavingOnPurpose = !!document.fullscreenElement; leaveFull(); next(S.WATCH);
     });
   }
