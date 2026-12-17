@@ -16,6 +16,10 @@
     formats: true,
     formatEdition: "Unit 4 special issue",
     formatTag: "#Sociology",
+    formatRelease: "in theaters January 4",
+    formatTags: { layers: "#Titanic #ClassMatters", lifechances: "#LifeChances #HealthGap", global: "#GlobalGap #Cobalt", schools: "#SchoolMoney #FairFunding",
+      katrina: "#Katrina #NewOrleans", wealthgap: "#WealthGap #Redlining", paygap: "#PayGap #EqualPay", conflict: "#DeereStrike #Iowa",
+      movements: "#CivilRights #SpeakUp", policy: "#Policy #CloseTheGap" },
     formatNames: {
       mag: ["LAYERS", "THE GAP", "WHO GETS WHAT", "MIND THE GAP"],
       news: ["The Daily Divide", "The Gap Gazette", "The Layer Times", "The Weekly Ladder"],
@@ -65,7 +69,7 @@
       thing: "report", things: "reports", Thing: "Report", room: "Wall",
       samples: ["katrina", "layers", "paygap", "movements"],
       startH2: "Today you're a sociologist. You're publishing a Gap Report.",
-      startP: "All unit you studied how society sorts people into layers, how gaps hurt people, how institutions make gaps bigger or smaller, and how people fight back. You make one poster-style <b>Gap Report</b>: name a gap, prove it with data, and pitch a fix (and its limit). Then you read the class wall. <b>This project is your Unit 4 test.</b>",
+      startP: "All unit you studied how society sorts people into layers, how gaps hurt people, how institutions make gaps bigger or smaller, and how people fight back. You make one <b>Gap Report</b>, and you pick how it looks: a poster, magazine cover, protest sign, social post, movie poster, or front page. Name a gap, prove it with data, and pitch a fix (and its limit). Then you read the class wall. <b>This project is your Unit 4 test.</b>",
       three: [["1. Know it", "4 cards: what each standard says you need to know. One quick check each.", "8 min"],
               ["2. Choose + research", "Pick a gap. Read its notes. Answer 2 \"why\" questions.", "8 min"],
               ["3. Build your report", "Make it a magazine cover, protest sign, social post, movie poster, or front page. Then 3 short boxes: the gap, the proof, the fix.", "19 min"],
@@ -73,7 +77,7 @@
       startBtn: "Start my report", time: "About 60–75 minutes · finish by Wed 1/6",
       chooseH2: "Choose your gap",
       chooseP: "Which gap do you want to report on? You'll get its research file.",
-      studioP: "First pick what you're making. Whatever you pick, a good Gap Report <b>proves</b> something: who's on each side of the gap, a number that shows it's real, what causes it, and a fix with an honest limit. Classmates see a number, not your name, and they answer questions from it.",
+      studioP: "Whatever you pick, a good Gap Report <b>proves</b> something: who's on each side of the gap, a number that shows it's real, what causes it, and a fix with an honest limit. Classmates see a number, not your name, and they answer questions from it.",
       titleHint: "Make people stop and read. 3–10 words.",
       titlePh: "Like: Same Ship, Different Odds",
       hangBtn: "Post it on the wall",
@@ -124,7 +128,7 @@
         fix: "One response is organizing, like a union strike. But striking means losing paychecks, and workers even argued among themselves." } },
       movements: { fm: "insta", mh: 0, l: "split", c: "sky", f: "headline", t: "Power Concedes Nothing", ph: [0, 1], fx: {
         gap: "The gap was between Black and white riders in Montgomery, who were treated unequally on city buses.",
-        proof: "Black riders boycotted the buses for 381 days until they were desegregated (no longer split by race) in 1956. In 1948 Edna Griffin led sit-ins in Des Moines.",
+        proof: "Black riders boycotted the buses for 381 days until they were desegregated (no longer split by race) in 1956. In 1948 Edna Griffin helped organize sit-ins in Des Moines.",
         fix: "One response is a social movement, which worked in Montgomery. But it took over a year of walking and carpools, and many people risked their jobs." } },
       policy: { fm: "classic", mh: 1, l: "split", c: "mint", f: "round", t: "A Law Opens the Door", ph: [0, 1], fx: {
         gap: "The gap was between Black and white Americans' right to vote, even where most adults were Black, like Lowndes County, Alabama.",
@@ -347,7 +351,7 @@
         facts: [
           "A social movement is a large group working together over time to change society, using marches, boycotts, lawsuits, and voting.",
           "In Montgomery, Alabama, Black riders boycotted city buses for 381 days until the buses were desegregated (no longer split by race) in 1956.",
-          "In 1948, Edna Griffin was refused service at a Des Moines drug store, so she led sit-ins and pickets.",
+          "In 1948, Edna Griffin was refused service at Katz Drug Store in Des Moines, so she helped organize sit-ins, pickets, and a boycott.",
           "Carrie Chapman Catt grew up near Charles City, Iowa, and led the biggest women's suffrage (right to vote) group. In 1919 Iowa ratified (approved) the 19th Amendment; it became law in 1920. Many women of color still faced barriers.",
           "In 1977, disability activists stayed in a federal building for almost a month to win enforcement of Section 504. The ADA was signed July 26, 1990."
         ],

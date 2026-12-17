@@ -164,7 +164,7 @@ details.more-style[open]>summary::after{content:" ▴"}
 .fmt-insta::after{display:none}
 .fmt-insta .i-head{display:flex;align-items:center;gap:8px;padding:10px 12px;font:700 .92rem system-ui}
 .fmt-insta .i-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ac);font-size:1.1rem;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}
-.fmt-insta .i-fol{color:#1877f2;font-weight:800;margin-left:4px}.fmt-insta .i-dots{margin-left:auto;opacity:.6}
+.fmt-insta .i-fol{color:var(--ac);font-weight:800;margin-left:4px}.fmt-insta .i-dots{margin-left:auto;opacity:.6}
 .fmt-insta .fr.f-ph img{height:auto;aspect-ratio:1/1}
 .fmt-insta .i-act{display:flex;gap:16px;padding:8px 12px 2px;font-size:1.35rem}.fmt-insta .i-sv{margin-left:auto}
 .fmt-insta .i-cap{padding:4px 12px 12px;font-family:system-ui,Segoe UI,Arial,sans-serif}
@@ -172,7 +172,7 @@ details.more-style[open]>summary::after{content:" ▴"}
 .fmt-insta .i-cap .b-title{font:800 1rem/1.35 system-ui,Segoe UI,Arial,sans-serif!important;text-transform:none!important;color:var(--fg)}
 .fmt-insta .b-sec{display:flex;gap:8px;margin:0 0 6px}
 .fmt-insta .b-sec .b-h{color:inherit;font-size:1rem;letter-spacing:0;flex:none}
-.fmt-insta .i-tags{color:#1d5fbf;font-weight:700;margin:6px 0 0;font-size:.9rem}
+.fmt-insta .i-tags{color:var(--ac);font-weight:700;margin:6px 0 0;font-size:.9rem}
 
 /* Movie poster */
 .fmt-movie{padding:14px 16px 12px!important;text-align:center}
@@ -210,3 +210,8 @@ details.more-style[open]>summary::after{content:" ▴"}
 .board.fmt.mini .b-sec{font-size:.72rem}
 .board.fmt.mini .v-art .b-title{padding-top:24px}
 .board.fmt.mini .fmt-insta .i-act{font-size:1rem}
+
+.studio>.fmt-tool{margin:10px 0 14px}
+.fmt-next{margin-top:12px}
+.fmt-was{font-weight:600;color:#5b6570;font-size:.82em}
+.fmt-hint{background:#fff6dc;border-left:4px solid #e0b84f;padding:6px 10px;border-radius:6px;color:#3d3420}
