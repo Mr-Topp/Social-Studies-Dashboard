@@ -38,7 +38,11 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-  const isTestT = () => !!(window.classIsTestT && window.classIsTestT());
+  // Fynn 12-16 ("they can't be able to cheat at all"): test mode on these graded projects needs BOTH the test device/name check
+  // AND the name on this page to be "Test T.". A student on a test-flagged Chromebook who types their own name gets no skips.
+  const TEST_NAME = /^test\s*t\.?$/i;
+  const pageName = () => { try { return st && st.name; } catch (e) { return ""; } };
+  const isTestT = () => !!(window.classIsTestT && window.classIsTestT()) && (!pageName() || TEST_NAME.test(String(pageName()).trim()));
   const short = n => (window.classShortName ? window.classShortName(n || "") : String(n || "").trim());
   const dayOf = d => DAYS.find(x => x.day === d);
   const words = s => String(s || "").trim().split(/\s+/).filter(Boolean).length;
@@ -293,12 +297,12 @@
       <span class="tag${q.backup ? " bk" : ""}">${q.backup ? "Backup question · you missed one, so prove it here" : "Question " + n + " · " + esc(q.kind || "Think it through")} · ${esc(q.std.replace(/SS\.9-12\./g, ""))}</span>
       <p class="q">${esc(q.t)}</p>
       ${done ? `<p class="ok">✓ ${esc(q.o[0])}${q.why ? `<small>${esc(q.why)}</small>` : ""}</p>` :
-        `<div class="opts">${order[cid].map(i => `<button type="button" class="opt" data-c="${cid}" data-i="${i}"${locked ? " disabled" : ""}>${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}"${locked ? "" : " hidden"}>${locked ? "Not quite. Read it again and think it through. Try again in a few seconds." : ""}</p>`}
+        `<div class="opts">${order[cid].map((i, pos) => `<button type="button" class="opt" data-c="${cid}" data-i="${pos}"${locked ? " disabled" : ""}>${esc(q.o[i])}</button>`).join("")}</div><p class="try" id="tr-${cid}"${locked ? "" : " hidden"}>${locked ? "Not quite. Read it again and think it through. Try again in a few seconds." : ""}</p>`}
     </div>`;
   }
   function wireChecks(root, onRight, redraw) {
     root.querySelectorAll(".opt[data-c]").forEach(b => b.onclick = () => {
-      const cid = b.dataset.c, i = +b.dataset.i;
+      const cid = b.dataset.c, i = order[cid][+b.dataset.i];
       if (i === 0) {
         try { window.classFirstTry && window.classFirstTry.right(cid); } catch (e) {}
         onRight(cid); save(); redraw();
@@ -555,8 +559,10 @@
   const GLUE = new Set("a an the is are was were be been being am because so but and or to of in on at for from it its they them their this that these those he she his her we our you your i with by had has have can could would will should not no than then if when who what why how which more less got get did do does there over up out all after before about into per one every while until since nearly just also only very much many most some any each couldn't didn't wasn't weren't don't doesn't can't won't isn't aren't they're it's that's".split(" "));
   const sentenceOk = v => { const w = String(v).toLowerCase().match(/[a-z']+/g) || []; if (w.length < 8) return true; return w.filter(x => GLUE.has(x)).length / w.length >= 0.10; };   // real samples score 0.15+, keyword lists 0.00–0.07
   const sourceText = () => { const P = PL[st.place] || {}, h = P.help || {}, C = CASES[st.ex.cs] || {};
-    return [].concat(P.facts || [], Object.values(h).map(helpText), C.notes || [], C.sum || []).join(" \n ").toLowerCase(); };
-  const copiedRun = v => { const src = sourceText().replace(/[^a-z0-9\n ]+/g, " ").replace(/ +/g, " "), w = String(v).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
+    const boards = Object.values(CUR).map(c => Object.values(c.fx || {}).join(" \n ")).concat(W.on ? liveExhibits().map(e => Object.values(e.ex.fx || {}).join(" \n ")) : []);
+    return [].concat(P.facts || [], Object.values(h).map(helpText), C.notes || [], C.sum || [], boards).join(" \n ").toLowerCase(); };
+  const allText = () => [].concat(...Object.values(PL).map(P => [].concat(P.facts || [], Object.values(P.help || {}).map(helpText))), Object.values(CUR).map(c => Object.values(c.fx || {}).join(" \n ")), W.on ? liveExhibits().map(e => Object.values(e.ex.fx || {}).join(" \n ")) : []).join(" \n ").toLowerCase();
+  const copiedRun = (v, wide) => { const src = (wide ? allText() : sourceText()).replace(/[^a-z0-9\n ]+/g, " ").replace(/ +/g, " "), w = String(v).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
     for (let i = 0; i + 10 <= w.length; i++) if (src.includes(" " + w.slice(i, i + 10).join(" ") + " ")) return true; return false; };
   function hang() {
     const msg = $("buildMsg"), ex = st.ex;
@@ -701,6 +707,8 @@
     const x = st.explain || {}, v = String(x.text || "").trim();
     if (!x.pick) return "Pick ONE question to answer.";
     if (words(v) < 25) return "Write at least 3 sentences (25+ words).";
+    if (!isTestT() && !sentenceOk(v)) return "Write real sentences, not a list of words. Try the sentence starter.";
+    if (!isTestT() && copiedRun(v, true)) return "Put it in your own words. Don't copy a report or the notes word for word.";
     if (/_{2,}/.test(v)) return "Fill in the blanks (____) with your own words.";
     if (!isTestT() && Math.max(0, ...Object.keys(PL).map(k => topicHits(k, v))) < 4) return "Use facts from the wall: name the topic and give a fact, a name, a date, or a number you saw.";
     return "";
@@ -854,8 +862,8 @@
   // ---------------- Start over / welcome back ----------------
   $("restartBtn").onclick = () => {
     if (!confirm("Start over? This clears your work on this Chromebook.")) return;
-    const name = st.name; st = fresh(); st.name = name;
-    try { window.classFirstTry && window.classFirstTry.reset(); } catch (e) {}
+    // Fynn 12-16 ("can't cheat at all"): Start over keeps every wrong try, so restarting can't wipe misses and fake a perfect first try.
+    const name = st.name, wrong = st.wrong || {}; st = fresh(); st.name = name; st.wrong = wrong;
     save(); render();
   };
   if (st.screen > 0 && st.name) {
@@ -877,6 +885,7 @@
       index: () => Math.max(0, SCREENS.findIndex(x => x[1] === st.screen)),
       label: i => SCREENS[i][0],
       go: i => {
+        if (st.name && !TEST_NAME.test(String(st.name).trim())) { toast("Skipping is only for the test student."); return; }
         const scr = SCREENS[i][1];
         if (!st.name) st.name = "Test T.";
         if (scr >= 3 && !st.place) st.place = ORDER[0];
@@ -885,7 +894,7 @@
         if ($("zoom")) { $("zoom").remove(); document.body.classList.remove("zoomed"); }
         st.screen = scr; save(); render();
       },
-      solve: () => { const b = document.querySelector('.opt[data-i="0"]:not([disabled])'); if (b) b.click(); }
+      solve: () => { if (!isTestT()) return; const b = [...document.querySelectorAll(".opt[data-c]:not([disabled])")].find(x => order[x.dataset.c] && order[x.dataset.c][+x.dataset.i] === 0); if (b) b.click(); }
     });
     if (window.classTestSkip) window.classTestSkip.refresh();
   } catch (e) {}
