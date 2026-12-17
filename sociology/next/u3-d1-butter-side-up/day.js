@@ -93,7 +93,9 @@ window.DAY = {
      "the Hawkeyes",
      "boo the Cyclones"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
+   "imgAlt": "Duck and Cover (1951), the government film shown in schools."
   },
   {
    "id": "patrol",
@@ -117,7 +119,9 @@ window.DAY = {
      "a mechanic",
      "since you were 10"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
   },
   {
    "id": "desks",
@@ -141,7 +145,9 @@ window.DAY = {
      "lockdown drills",
      "where to hide"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
+   "imgAlt": "Duck and Cover (1951), the government film shown in schools."
   },
   {
    "id": "walk",
@@ -165,7 +171,9 @@ window.DAY = {
      "raise your hand",
      "in a group"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
   },
   {
    "id": "bert",
@@ -189,7 +197,9 @@ window.DAY = {
      "half your school",
      "the same dance"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
+   "imgAlt": "Duck and Cover (1951), the government film shown in schools."
   },
   {
    "id": "parade",
@@ -213,7 +223,9 @@ window.DAY = {
      "Every ad during the game",
      "the newest phone"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
   }
  ],
  "write": {
@@ -237,6 +249,18 @@ window.DAY = {
     "msg": "Say HOW they taught you (by ___)."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=900",
+  "alt": "Duck and Cover (1951), the government film shown in schools.",
+  "cap": "Duck and Cover (1951), the government film shown in schools.",
+  "credit": "Image: U.S. Federal Civil Defense Administration (public domain)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=900",
+  "alt": "Workers make the Berlin Wall taller, October 1961.",
+  "cap": "Workers make the Berlin Wall taller, October 1961.",
+  "credit": "Photo: CIA (public domain)"
  },
  "key": "socnext-u3-d1-butter-side-up-v1",
  "id": "socnext-u3-d1-butter-side-up",

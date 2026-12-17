@@ -79,7 +79,9 @@ window.DAY = {
      "The bell rings",
      "next"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=600",
+   "imgAlt": "A real conch shell, the kind Ralph blows."
   },
   {
    "id": "vote",
@@ -103,7 +105,9 @@ window.DAY = {
      "Your class votes",
      "a field trip"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "swim",
@@ -127,7 +131,9 @@ window.DAY = {
      "Half the crew",
      "the trucks"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   },
   {
    "id": "hunt",
@@ -151,7 +157,9 @@ window.DAY = {
      "the dishes",
      "your mom"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=600",
+   "imgAlt": "A real conch shell, the kind Ralph blows."
   },
   {
    "id": "shutup",
@@ -175,7 +183,9 @@ window.DAY = {
      "talks over the teacher",
      "during a test"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "rules",
@@ -199,7 +209,9 @@ window.DAY = {
      "New players",
      "the team's rules"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   }
  ],
  "write": {
@@ -228,6 +240,18 @@ window.DAY = {
     "msg": "After \"because,\" say why it works or doesn't."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=900",
+  "alt": "A real conch shell, the kind Ralph blows.",
+  "cap": "A real conch shell, the kind Ralph blows.",
+  "credit": "Photo: Daniel Neal, Wikimedia Commons (CC BY)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=900",
+  "alt": "An empty beach on a Pacific island.",
+  "cap": "An empty beach on a Pacific island.",
+  "credit": "Photo: NOAA (public domain)"
  },
  "key": "socnext-u3-d3-the-conch-v1",
  "id": "socnext-u3-d3-the-conch",

@@ -79,7 +79,9 @@ window.DAY = {
      "As a little kid",
      "the bus driver"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=600",
+   "imgAlt": "Marine Corps boot camp, Parris Island: total resocialization."
   },
   {
    "id": "tribe",
@@ -103,7 +105,9 @@ window.DAY = {
      "boot camp",
      "his head shaved"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "auntie",
@@ -127,7 +131,9 @@ window.DAY = {
      "when you were 8",
      "her recipe"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   },
   {
    "id": "samneric",
@@ -151,7 +157,9 @@ window.DAY = {
      "moves to Japan",
      "A teen"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=600",
+   "imgAlt": "Marine Corps boot camp, Parris Island: total resocialization."
   },
   {
    "id": "fair",
@@ -175,7 +183,9 @@ window.DAY = {
      "clean up after yourself",
      "at work"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "officer",
@@ -199,7 +209,9 @@ window.DAY = {
      "after 5 years in prison",
      "comes home"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   }
  ],
  "write": {
@@ -223,6 +235,18 @@ window.DAY = {
     "msg": "After \"because,\" explain what happened on the island."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=900",
+  "alt": "Marine Corps boot camp, Parris Island: total resocialization.",
+  "cap": "Marine Corps boot camp, Parris Island: total resocialization.",
+  "credit": "Photo: U.S. Marine Corps (public domain)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=900",
+  "alt": "An empty beach on a Pacific island.",
+  "cap": "An empty beach on a Pacific island.",
+  "credit": "Photo: NOAA (public domain)"
  },
  "key": "socnext-u3-d6-rescue-v1",
  "id": "socnext-u3-d6-rescue",

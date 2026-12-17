@@ -80,7 +80,9 @@ window.DAY = {
      "A church food pantry",
      "for the week"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Glide_Memorial_Church.jpg?width=600",
+   "imgAlt": "Glide Memorial Church, San Francisco. It still runs a shelter and free meals."
   },
   {
    "id": "irs",
@@ -104,7 +106,9 @@ window.DAY = {
      "A factory closes",
      "200 workers"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/FEMA_-_40319_-_Red_Cross_shelter_with_empty_cots_in_North_Dakota.jpg?width=600",
+   "imgAlt": "Cots in an emergency shelter. When they fill up, people get turned away."
   },
   {
    "id": "full",
@@ -128,7 +132,9 @@ window.DAY = {
      "The only clinic",
      "a sick kid"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
+   "imgAlt": "A real stock exchange floor in the 1980s: phones, paper, and people."
   },
   {
    "id": "daycare2",
@@ -152,7 +158,9 @@ window.DAY = {
      "The school bus",
      "get to work on time"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_San_Francisco_From_Twin_Peaks.jpg?width=600",
+   "imgAlt": "Market Street, San Francisco, from Twin Peaks."
   },
   {
    "id": "unpaid",
@@ -176,7 +184,9 @@ window.DAY = {
      "hours get cut in half",
      "A worker"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Glide_Memorial_Church.jpg?width=600",
+   "imgAlt": "Glide Memorial Church, San Francisco. It still runs a shelter and free meals."
   },
   {
    "id": "hired",
@@ -200,7 +210,9 @@ window.DAY = {
      "A union plant",
      "a 19-year-old"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/FEMA_-_40319_-_Red_Cross_shelter_with_empty_cots_in_North_Dakota.jpg?width=600",
+   "imgAlt": "Cots in an emergency shelter. When they fill up, people get turned away."
   }
  ],
  "write": {
@@ -224,6 +236,18 @@ window.DAY = {
     "msg": "After \"because,\" say what happened in the movie."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Glide_Memorial_Church.jpg?width=900",
+  "alt": "Glide Memorial Church, San Francisco. It still runs a shelter and free meals.",
+  "cap": "Glide Memorial Church, San Francisco. It still runs a shelter and free meals.",
+  "credit": "Photo: Figlinus, Wikimedia Commons (CC BY-SA)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/FEMA_-_40319_-_Red_Cross_shelter_with_empty_cots_in_North_Dakota.jpg?width=900",
+  "alt": "Cots in an emergency shelter. When they fill up, people get turned away.",
+  "cap": "Cots in an emergency shelter. When they fill up, people get turned away.",
+  "credit": "Photo: FEMA (public domain)"
  },
  "key": "socnext-u2-d5-bathroom-night-v1",
  "id": "socnext-u2-d5-bathroom-night",

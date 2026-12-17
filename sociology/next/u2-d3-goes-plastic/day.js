@@ -86,7 +86,9 @@ window.DAY = {
      "starts school in Iowa",
      "A student from Mexico"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=600",
+   "imgAlt": "Teens on their phones. Gossip moves at the speed of a post now."
   },
   {
    "id": "mathletes",
@@ -110,7 +112,9 @@ window.DAY = {
      "calls it gross",
      "a classmate's lunch"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Teenager_using_mobile_phone.jpg?width=600",
+   "imgAlt": "A teenager on a phone."
   },
   {
    "id": "plastic",
@@ -134,7 +138,9 @@ window.DAY = {
      "a few months",
      "a new school"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
+   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
   },
   {
    "id": "sit",
@@ -158,7 +164,9 @@ window.DAY = {
      "small towns",
      "a big city"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
+   "imgAlt": "A real high school hallway in Minnesota."
   },
   {
    "id": "rules",
@@ -182,7 +190,9 @@ window.DAY = {
      "his first shift",
      "a factory"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=600",
+   "imgAlt": "Teens on their phones. Gossip moves at the speed of a post now."
   },
   {
    "id": "fetch2",
@@ -206,7 +216,9 @@ window.DAY = {
      "a summer",
      "his cousins"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Teenager_using_mobile_phone.jpg?width=600",
+   "imgAlt": "A teenager on a phone."
   }
  ],
  "write": {
@@ -235,6 +247,18 @@ window.DAY = {
     "msg": "After \"so,\" say how it shows up in you now."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=900",
+  "alt": "Teens on their phones. Gossip moves at the speed of a post now.",
+  "cap": "Teens on their phones. Gossip moves at the speed of a post now.",
+  "credit": "Photo: GHCassel, Wikimedia Commons"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Teenager_using_mobile_phone.jpg?width=900",
+  "alt": "A teenager on a phone.",
+  "cap": "A teenager on a phone.",
+  "credit": "Photo: TheEgdeLord, Wikimedia Commons (CC BY-SA)"
  },
  "key": "socnext-u2-d3-goes-plastic-v1",
  "id": "socnext-u2-d3-goes-plastic",

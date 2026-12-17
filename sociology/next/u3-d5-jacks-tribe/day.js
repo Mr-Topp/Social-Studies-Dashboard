@@ -80,7 +80,9 @@ window.DAY = {
      "Your family",
      "you get hurt"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   },
   {
    "id": "hunters",
@@ -104,7 +106,9 @@ window.DAY = {
      "a big store",
      "a manager"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "friends",
@@ -128,7 +132,9 @@ window.DAY = {
      "Your best friend since 3rd grade",
      "big news"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=600",
+   "imgAlt": "A real conch shell, the kind Ralph blows."
   },
   {
    "id": "assembly",
@@ -152,7 +158,9 @@ window.DAY = {
      "The city council",
      "road repairs"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   },
   {
    "id": "choir",
@@ -176,7 +184,9 @@ window.DAY = {
      "The school band",
      "a director"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=600",
+   "imgAlt": "An empty beach on a Pacific island."
   },
   {
    "id": "simon",
@@ -200,7 +210,9 @@ window.DAY = {
      "Your older cousin",
      "every day"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Queen_Conch_%28Lobatus_gigas%29.jpg?width=600",
+   "imgAlt": "A real conch shell, the kind Ralph blows."
   }
  ],
  "write": {
@@ -229,6 +241,18 @@ window.DAY = {
     "msg": "Say what groupthink means."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=900",
+  "alt": "A jungle coastline on a Pacific island.",
+  "cap": "A jungle coastline on a Pacific island.",
+  "credit": "Photo: NOAA (public domain)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/An_arcuate_deserted_beach_on_Guam_with_calm_warm_inviting_waters_%28line378933800%29.jpg?width=900",
+  "alt": "An empty beach on a Pacific island.",
+  "cap": "An empty beach on a Pacific island.",
+  "credit": "Photo: NOAA (public domain)"
  },
  "key": "socnext-u3-d5-jacks-tribe-v1",
  "id": "socnext-u3-d5-jacks-tribe",

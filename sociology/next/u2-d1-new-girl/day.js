@@ -80,7 +80,9 @@ window.DAY = {
      "the elevator",
      "faces the back wall"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
+   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
   },
   {
    "id": "pink",
@@ -104,7 +106,9 @@ window.DAY = {
      "in January",
      "His friends"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pink_lockers_at_Canton_Central_Catholic_High_School.jpg?width=600",
+   "imgAlt": "Pink lockers at a real high school in Ohio."
   },
   {
    "id": "map",
@@ -128,7 +132,9 @@ window.DAY = {
      "the back seat",
      "A freshman"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Lunch_in_the_cafeteria_of_the_Armstrong_Technical_High_School8d20368v.jpg?width=600",
+   "imgAlt": "Lunch at a Washington, D.C., high school, 1940s."
   },
   {
    "id": "burn",
@@ -152,7 +158,9 @@ window.DAY = {
      "a fake rumor",
      "a classmate"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
+   "imgAlt": "A real high school hallway in Minnesota."
   },
   {
    "id": "ex",
@@ -176,7 +184,9 @@ window.DAY = {
      "a friend's secret",
      "the whole group"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=600",
+   "imgAlt": "A real high school cafeteria. Where you sit says a lot."
   },
   {
    "id": "call",
@@ -200,7 +210,9 @@ window.DAY = {
      "the tip jar",
      "A coworker"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pink_lockers_at_Canton_Central_Catholic_High_School.jpg?width=600",
+   "imgAlt": "Pink lockers at a real high school in Ohio."
   }
  ],
  "write": {
@@ -224,6 +236,18 @@ window.DAY = {
     "msg": "After \"because,\" say what happens when someone breaks it."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Calhan_Colorado_High_School_Cafeteria_by_David_Shankbone.jpg?width=900",
+  "alt": "A real high school cafeteria. Where you sit says a lot.",
+  "cap": "A real high school cafeteria. Where you sit says a lot.",
+  "credit": "Photo: David Shankbone, Wikimedia Commons (CC BY-SA)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pink_lockers_at_Canton_Central_Catholic_High_School.jpg?width=900",
+  "alt": "Pink lockers at a real high school in Ohio.",
+  "cap": "Pink lockers at a real high school in Ohio.",
+  "credit": "Photo: Jimrickshaw, Wikimedia Commons (CC BY-SA)"
  },
  "key": "socnext-u2-d1-new-girl-v1",
  "id": "socnext-u2-d1-new-girl",

@@ -80,7 +80,9 @@ window.DAY = {
      "a fake account",
      "your face"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Trick_or_Treater.jpg?width=600",
+   "imgAlt": "A trick-or-treater in Michigan, 1979, three years after the Halloween study."
   },
   {
    "id": "stones",
@@ -104,7 +106,9 @@ window.DAY = {
      "3 a.m.",
      "the red light"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Children_in_Halloween_costumes_at_High_Point%2C_Seattle%2C_1943.jpg?width=600",
+   "imgAlt": "Kids in Halloween masks, Seattle, 1943."
   },
   {
    "id": "fire",
@@ -128,7 +132,9 @@ window.DAY = {
      "on sale",
      "rent is due"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   },
   {
    "id": "grownup",
@@ -152,7 +158,9 @@ window.DAY = {
      "a job interview",
      "practice"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Trick_or_Treater.jpg?width=600",
+   "imgAlt": "A trick-or-treater in Michigan, 1979, three years after the Halloween study."
   },
   {
    "id": "chant",
@@ -176,7 +184,9 @@ window.DAY = {
      "a concert",
      "scream"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Children_in_Halloween_costumes_at_High_Point%2C_Seattle%2C_1943.jpg?width=600",
+   "imgAlt": "Kids in Halloween masks, Seattle, 1943."
   },
   {
    "id": "piggy",
@@ -200,7 +210,9 @@ window.DAY = {
      "text in class",
      "put it away"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_palm-lined_jungle_coastline_on_Guam_%28line378676781%29.jpg?width=600",
+   "imgAlt": "A jungle coastline on a Pacific island."
   }
  ],
  "write": {
@@ -224,6 +236,18 @@ window.DAY = {
     "msg": "After \"because,\" say what they do or say that shows it."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Trick_or_Treater.jpg?width=900",
+  "alt": "A trick-or-treater in Michigan, 1979, three years after the Halloween study.",
+  "cap": "A trick-or-treater in Michigan, 1979, three years after the Halloween study.",
+  "credit": "Photo: Don Scarborough, Wikimedia Commons (CC BY-SA)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Children_in_Halloween_costumes_at_High_Point%2C_Seattle%2C_1943.jpg?width=900",
+  "alt": "Kids in Halloween masks, Seattle, 1943.",
+  "cap": "Kids in Halloween masks, Seattle, 1943.",
+  "credit": "Photo: Seattle Post-Intelligencer / IMLS (Wikimedia Commons)"
  },
  "key": "socnext-u3-d4-the-mask-v1",
  "id": "socnext-u3-d4-the-mask",

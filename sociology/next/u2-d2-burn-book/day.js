@@ -80,7 +80,9 @@ window.DAY = {
      "game day",
      "Every senior"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Letterman_jacket.jpg?width=600",
+   "imgAlt": "A letterman jacket: a symbol you can wear."
   },
   {
    "id": "fetch",
@@ -104,7 +106,9 @@ window.DAY = {
      "only you guys",
      "Your friend group"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
+   "imgAlt": "A real high school hallway in Minnesota."
   },
   {
    "id": "costume",
@@ -128,7 +132,9 @@ window.DAY = {
      "Everyone at school",
      "this year"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pink_lockers_at_Canton_Central_Catholic_High_School.jpg?width=600",
+   "imgAlt": "Pink lockers at a real high school in Ohio."
   },
   {
    "id": "popular",
@@ -152,7 +158,9 @@ window.DAY = {
      "Sunday dinner",
      "Your grandma"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Distracted_by_Phones.jpg?width=600",
+   "imgAlt": "Teens on their phones. Gossip moves at the speed of a post now."
   },
   {
    "id": "math",
@@ -176,7 +184,9 @@ window.DAY = {
      "in front of friends",
      "hold it in"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Letterman_jacket.jpg?width=600",
+   "imgAlt": "A letterman jacket: a symbol you can wear."
   },
   {
    "id": "bars",
@@ -200,7 +210,9 @@ window.DAY = {
      "in the halls",
      "everyone carries"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
+   "imgAlt": "A real high school hallway in Minnesota."
   }
  ],
  "write": {
@@ -224,6 +236,18 @@ window.DAY = {
     "msg": "Say what it stands for."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Letterman_jacket.jpg?width=900",
+  "alt": "A letterman jacket: a symbol you can wear.",
+  "cap": "A letterman jacket: a symbol you can wear.",
+  "credit": "Photo: Calvin Webster, Wikimedia Commons (CC BY)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=900",
+  "alt": "A real high school hallway in Minnesota.",
+  "cap": "A real high school hallway in Minnesota.",
+  "credit": "Photo: Wikimedia Commons"
  },
  "key": "socnext-u2-d2-burn-book-v1",
  "id": "socnext-u2-d2-burn-book",

@@ -107,7 +107,7 @@
   }
   const app = () => $("app");
   function next(step) { st.step = step; save(); render(); window.scrollTo(0, 0); }
-  const figure = f => f ? `<figure class="shot"><img src="${esc(f.src)}" alt="${esc(f.alt)}"><figcaption>${esc(f.cap)}</figcaption></figure>`
+  const figure = f => f ? `<figure class="shot"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'bigIcon',textContent:'${D.icon || "🎬"}'}))"><figcaption>${esc(f.cap)}${f.credit ? ` <span class="credit">${esc(f.credit)}</span>` : ""}</figcaption></figure>`
     : `<figure class="shot"><div class="bigIcon" style="font-size:6rem;text-align:center;padding:30px 0">${D.icon || "🎬"}</div></figure>`;
 
   // ---------------- Screens ----------------
@@ -215,7 +215,7 @@
     const meter = Array.from({ length: NEED_RIGHT }, (_, i) => `<span class="${i < st.right.length ? "on" : ""}"></span>`).join("");
     const chips = side => (side === "show" ? st.opts[m.id].show.map(i => m.clue[i]) : st.opts[m.id].life.map(i => m.life.clue[i]))
       .map(c => `<button class="chip" type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-    const showPic = m.img ? `<img src="${esc(m.img)}" alt="${esc(m.cap)}">` : `<div class="bigIcon" aria-hidden="true">${m.icon || "🎬"}</div>`;
+    const showPic = m.img ? `<img src="${esc(m.img)}" alt="${esc(m.imgAlt || m.cap)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'bigIcon',textContent:'${m.icon || "🎬"}'}))">` : `<div class="bigIcon" aria-hidden="true">${m.icon || "🎬"}</div>`;
     const at = m.at ? ` <span class="muted">(${esc(m.at)})</span>` : "";
     app().innerHTML = `<div class="card vs">
       <div class="vsHead"><p class="kicker">Round ${Math.min(st.right.length + 1, NEED_RIGHT)} of ${NEED_RIGHT}</p><div class="meter" aria-label="${st.right.length} of ${NEED_RIGHT} done">${meter}</div>

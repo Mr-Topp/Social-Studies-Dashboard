@@ -79,7 +79,9 @@ window.DAY = {
      "the whole game",
      "chants"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
   },
   {
    "id": "vanitch",
@@ -103,7 +105,9 @@ window.DAY = {
      "across the gym",
      "boo"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "A new wall goes up at the Brandenburg Gate, November 1961."
   },
   {
    "id": "backroom",
@@ -127,7 +131,9 @@ window.DAY = {
      "covers for each other",
      "the manager"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
   },
   {
    "id": "down",
@@ -151,7 +157,9 @@ window.DAY = {
      "called \"weird\"",
      "from there"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "A new wall goes up at the Brandenburg Gate, November 1961."
   },
   {
    "id": "boomeroo",
@@ -175,7 +183,9 @@ window.DAY = {
      "an online game",
      "your base"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "Workers make the Berlin Wall taller, October 1961."
   },
   {
    "id": "chief",
@@ -199,7 +209,9 @@ window.DAY = {
      "Your coach",
      "your jersey"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
+   "imgAlt": "A new wall goes up at the Brandenburg Gate, November 1961."
   }
  ],
  "write": {
@@ -228,6 +240,18 @@ window.DAY = {
     "msg": "After \"really,\" say what's actually true."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/East_German_Construction_Workers_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=900",
+  "alt": "Workers make the Berlin Wall taller, October 1961.",
+  "cap": "Workers make the Berlin Wall taller, October 1961.",
+  "credit": "Photo: CIA (public domain)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=900",
+  "alt": "A new wall goes up at the Brandenburg Gate, November 1961.",
+  "cap": "A new wall goes up at the Brandenburg Gate, November 1961.",
+  "credit": "Photo: CIA (public domain)"
  },
  "key": "socnext-u3-d2-the-wall-v1",
  "id": "socnext-u3-d2-the-wall",

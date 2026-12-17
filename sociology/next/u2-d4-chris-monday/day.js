@@ -93,7 +93,9 @@ window.DAY = {
      "Gas prices",
      "a delivery driver"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_San_Francisco_From_Twin_Peaks.jpg?width=600",
+   "imgAlt": "Market Street, San Francisco, from Twin Peaks."
   },
   {
    "id": "linda",
@@ -117,7 +119,9 @@ window.DAY = {
      "Your aunt",
      "get to school"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chinatown%2C_Grant_Ave._San_Francisco.jpg?width=600",
+   "imgAlt": "Grant Avenue in San Francisco's Chinatown, near where Christopher's daycare was."
   },
   {
    "id": "daycare",
@@ -141,7 +145,9 @@ window.DAY = {
      "earn a certificate",
      "A high school"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
+   "imgAlt": "A real stock exchange floor in the 1980s: phones, paper, and people."
   },
   {
    "id": "tickets",
@@ -165,7 +171,9 @@ window.DAY = {
      "every paycheck",
      "roads and schools"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_San_Francisco_From_Twin_Peaks.jpg?width=600",
+   "imgAlt": "Market Street, San Francisco, from Twin Peaks."
   },
   {
    "id": "interview",
@@ -189,7 +197,9 @@ window.DAY = {
      "three restaurants",
      "A 16-year-old"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chinatown%2C_Grant_Ave._San_Francisco.jpg?width=600",
+   "imgAlt": "Grant Avenue in San Francisco's Chinatown, near where Christopher's daycare was."
   },
   {
    "id": "promise",
@@ -213,7 +223,9 @@ window.DAY = {
      "Your grandpa",
      "shake their hand"
     ]
-   }
+   },
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
+   "imgAlt": "A real stock exchange floor in the 1980s: phones, paper, and people."
   }
  ],
  "write": {
@@ -237,6 +249,18 @@ window.DAY = {
     "msg": "After \"because,\" say what happens in the movie that shows it."
    }
   ]
+ },
+ "startImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_San_Francisco_From_Twin_Peaks.jpg?width=900",
+  "alt": "Market Street, San Francisco, from Twin Peaks.",
+  "cap": "Market Street, San Francisco, from Twin Peaks.",
+  "credit": "Photo: Vincent Bloch, Wikimedia Commons (public domain)"
+ },
+ "watchImg": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chinatown%2C_Grant_Ave._San_Francisco.jpg?width=900",
+  "alt": "Grant Avenue in San Francisco's Chinatown, near where Christopher's daycare was.",
+  "cap": "Grant Avenue in San Francisco's Chinatown, near where Christopher's daycare was.",
+  "credit": "Photo: Juan Manuel Andrade, Wikimedia Commons (CC BY-SA)"
  },
  "key": "socnext-u2-d4-chris-monday-v1",
  "id": "socnext-u2-d4-chris-monday",
