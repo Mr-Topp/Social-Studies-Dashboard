@@ -256,8 +256,7 @@
     const capT = cap ? esc(cap) : opts.edit ? `<i>Your photo label</i>` : "";
     const title = ex.t ? esc(ex.t) : opts.edit ? `<i>${esc(FMT_TPH[FM.id] || FM.titlePh || "Your title")}</i>` : "";
     const sec = (i, tag) => { const f = FIELDS[i]; if (!f) return ""; const v = fx[f.k]; if (!v && !opts.edit) return "";
-      const cn = f.pickCase && CASES[ex.cs] ? " · " + CASES[ex.cs].name : "";
-      return `<${tag || "div"} class="b-sec f-sec s${i}"><b class="b-h">${esc(fmtLabel(FM, i, f) + cn)}</b> ${v ? esc(v) : `<i>${esc(f.ph)}</i>`}</${tag || "div"}>`; };
+      return `<${tag || "div"} class="b-sec f-sec s${i}"><b class="b-h">${esc(fmtLabel(FM, i, f))}</b> ${v ? esc(v) : `<i>${esc(f.ph)}</i>`}</${tag || "div"}>`; };
     const secs = FIELDS.map((_, i) => sec(i)).join("");
     const sk = STICKERS.includes(ex.sk) && ex.sk ? `<span class="b-stick">${ex.sk}</span>` : "";
     const cls = ["board", "fmt", "fmt-" + FM.id, "font-" + pick(FONTS, ex.f, FM.font || "serif"), "sz-" + (ex.z === "l" ? "l" : "m"), "pf-" + pick(FILTERS, ex.pf, "none"), "pt-" + pick(PATTERNS, ex.pt, "plain")].join(" ");
@@ -269,8 +268,8 @@
         <div class="m-cover">${photo}<h2 class="b-title">${title}</h2></div>
         <div class="m-lines">${secs}</div><p class="f-cap">📷 ${capT}</p>`;
     else if (FM.id === "protest") body = `<div class="p-sign"><h2 class="b-title">${title}</h2><div class="p-row">${photo}<div class="p-secs">${secs}</div></div><p class="f-cap">${capT}</p></div><div class="p-stick" aria-hidden="true"></div>`;
-    else if (FM.id === "insta") body = `<div class="i-head"><span class="i-av">${esc(P.icon)}</span><b>${esc(nm)}</b><span class="i-fol">Follow</span><span class="i-dots">•••</span></div>
-        ${photo}<div class="i-act"><span>♡</span><span>💬</span><span>➤</span><span class="i-sv">🔖</span></div>
+    else if (FM.id === "insta") body = `<div class="i-head"><span class="i-av">${esc(P.icon)}</span><b>${esc(nm)}</b>${SERIOUS.has(ex.p) ? "" : `<span class="i-fol">Follow</span>`}<span class="i-dots">•••</span></div>
+        ${photo}${SERIOUS.has(ex.p) ? `<div class="i-act i-mem">🕯️ In memory</div>` : `<div class="i-act"><span>♡</span><span>💬</span><span>➤</span><span class="i-sv">🔖</span></div>`}
         <div class="i-cap"><p><b>${esc(nm)}</b> <span class="b-title">${title}</span></p>${secs}<p class="i-tags">${tags}</p><p class="f-cap">📷 ${capT}</p></div>`;
     else if (FM.id === "movie") body = `<div class="v-tag">${sec(0)}</div><div class="v-art">${photo}<h2 class="b-title">${title}</h2></div>
         <div class="v-low">${sec(1)}${sec(2)}</div><p class="f-cap">${capT}</p>
@@ -468,7 +467,7 @@
           <div class="tool"><h3>3 · ${fmtOf(ex) && fmtOf(ex).labels ? esc({ mag: "Cover headline", protest: "Slogan", insta: "First line of your post", movie: "Movie title", news: "Headline" }[ex.fm]) : "Title"}</h3><p class="hint">${esc((fmtOf(ex) && fmtOf(ex).titleHint) || T.titleHint)}</p>
             <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc((fmtOf(ex) && (FMT_TPH[ex.fm] || fmtOf(ex).titlePh)) || T.titlePh)}"></div>
           <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
-          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? (() => { const lb = fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+\s*/, ""); return esc(lb) + (f.head.toLowerCase().startsWith(lb.toLowerCase()) ? ((r => r ? ` <small class="fmt-was">(${esc(r)})</small>` : "")(f.head.toLowerCase().slice(lb.length).replace(/^[,:\s]+/, ""))) : ` <small class="fmt-was">(${esc(f.head.toLowerCase())})</small>`); })() : esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>${fmtOf(ex) && FMT_HINTS[ex.fm] ? `<p class="hint fmt-hint">${fmtOf(ex).icon} ${esc(FMT_HINTS[ex.fm][i] || "")}</p>` : ""}
+          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? (() => { const lb = fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+\s*/, ""); return esc(lb) + (f.head.toLowerCase().startsWith(lb.toLowerCase()) ? ((r => r.split(/\s+/).filter(w => /[a-z]/.test(w)).length >= 2 ? ` <small class="fmt-was">(${esc(r)})</small>` : "")(f.head.toLowerCase().slice(lb.length).replace(/^[,:\s]+/, ""))) : ` <small class="fmt-was">(${esc(f.head.toLowerCase())})</small>`); })() : esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>${fmtOf(ex) && FMT_HINTS[ex.fm] ? `<p class="hint fmt-hint">${fmtOf(ex).icon} ${esc(FMT_HINTS[ex.fm][i] || "")}</p>` : ""}
             ${f.pickCase ? casePicker() : ""}
             ${f.pickCase && CASES[ex.cs] ? notesHTML("📒 Research notes: " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")", CASES[ex.cs].notes ? { know: CASES[ex.cs].notes, ask: CASES[ex.cs].ask } : CASES[ex.cs].sum)
               : f.pickCase ? `<div class="usethis"><p class="ut-h">📒 Research notes</p><p>Pick a case above. Its notes will show up here.</p></div>`

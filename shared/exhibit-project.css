@@ -221,3 +221,4 @@ details.more-style[open]>summary::after{content:" ▴"}
 #app,#writeStart,.studio h2{scroll-margin-top:96px}
 .gr-main{padding-bottom:84px}
 .zoom-in{padding-bottom:70px}
+.fmt-insta .i-mem{font:700 .95rem system-ui;opacity:.85}

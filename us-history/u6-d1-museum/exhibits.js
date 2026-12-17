@@ -502,31 +502,31 @@
       what: "In 1993 terrorists bombed the World Trade Center, and in 1998 al-Qaeda bombed two U.S. embassies. Bin Laden was angry about U.S. troops in Saudi Arabia.",
       judge: "I give the U.S. response a C. Clinton fired missiles at camps in Afghanistan, but the Taliban kept hiding bin Laden.",
       other: "Some say a bigger attack back then would have started a war too soon. But al-Qaeda struck again in 2001." } },
-    sept11: { fm: "classic", mh: 1, l: "split", c: "navy", f: "serif", t: "The Morning Everything Changed", ph: [0, 1], fx: {
+    sept11: { fm: "classic", mh: 0, l: "split", c: "navy", f: "serif", t: "The Morning Everything Changed", ph: [0, 1], fx: {
       what: "On September 11, 2001, al-Qaeda terrorists took over four planes and killed nearly 3,000 people. Flight 93 passengers fought back.",
       judge: "I give the first responders an A. 343 firefighters died rushing into the towers to save others. That is civic virtue.",
       other: "Some Americans blamed all Muslims and Sikhs. But Bush said the face of terror is not the true faith of Islam." } },
-    wars: { fm: "mag", mh: 2, l: "split", c: "forest", f: "bold", t: "Twenty Years of War", ph: [0, 1], fx: {
+    wars: { fm: "mag", mh: 0, l: "split", c: "forest", f: "bold", t: "Twenty Years of War", ph: [0, 1], fx: {
       what: "After 9/11 the U.S. invaded Afghanistan because the Taliban hid al-Qaeda. In 2003 it invaded Iraq over weapons of mass destruction.",
       judge: "I give the Iraq War a D. The weapons were never found in large supplies, and Americans argued it wasn't worth it.",
       other: "Supporters say removing Saddam and the Taliban made the U.S. safer. But the Taliban took over again in 2021." } },
-    patriot: { fm: "insta", mh: 3, l: "split", c: "paper", f: "serif", t: "With Us or With the Terrorists", ph: [0, 1], fx: {
+    patriot: { fm: "insta", mh: 0, l: "split", c: "paper", f: "serif", t: "With Us or With the Terrorists", ph: [0, 1], fx: {
       what: "After 9/11, Bush told Congress every nation had to pick a side. Congress passed the Patriot Act to collect phone and internet records.",
       judge: "I give the Patriot Act a B-. Homeland Security helped the FBI and CIA share warnings, but records collection went far.",
       other: "Critics said it went too far into privacy and the 4th Amendment. Supporters said it helped stop attacks." } },
-    katrina: { fm: "news", mh: 0, l: "hero", c: "navy", f: "bold", t: "Waiting on the Rooftops", ph: [0], fx: {
+    katrina: { fm: "news", mh: 1, l: "hero", c: "navy", f: "bold", t: "Waiting on the Rooftops", ph: [0], fx: {
       what: "In 2005 Hurricane Katrina broke the levees and flooded about 80 percent of New Orleans. About 1,800 people died.",
       judge: "I give FEMA an F. Thousands waited days on rooftops and at the Superdome, and FEMA's leader resigned.",
       other: "Some say the city and state should have moved people out before the storm. But many poor families had no car to leave." } },
-    flood: { fm: "movie", mh: 1, l: "split", c: "forest", f: "serif", t: "When the Cedar River Took Downtown", ph: [0, 1], fx: {
+    flood: { fm: "movie", mh: 0, l: "split", c: "forest", f: "serif", t: "When the Cedar River Took Downtown", ph: [0, 1], fx: {
       what: "In June 2008, after weeks of rain, the Cedar River rose to 31 feet and flooded over 5,000 Cedar Rapids homes.",
       judge: "I give the rebuild a B. The city, the state, and FEMA spent years rebuilding, and the flood walls still aren't done.",
       other: "Some say rebuilding took too long. But the river beat its record by 11 feet, so nobody had planned for it." } },
-    recession: { fm: "mag", mh: 2, l: "split", c: "oxblood", f: "type", t: "The Loans That Broke the Economy", ph: [0, 1], fx: {
+    recession: { fm: "mag", mh: 1, l: "split", c: "oxblood", f: "type", t: "The Loans That Broke the Economy", ph: [0, 1], fx: {
       what: "Banks gave risky home loans. When home prices fell, people couldn't pay, banks lost huge amounts, and millions lost jobs.",
       judge: "I give the bailout a C+. Supporters say TARP stopped a second Great Depression, and Dodd-Frank added rules for banks.",
       other: "Critics said the bailout rewarded risky banks and added to the debt. Angry voters started the Tea Party." } },
-    covid: { fm: "insta", mh: 3, l: "split", c: "charcoal", f: "bold", t: "The Year Everything Closed", ph: [0, 1], fx: {
+    covid: { fm: "news", mh: 2, l: "split", c: "charcoal", f: "bold", t: "The Year Everything Closed", ph: [0, 1], fx: {
       what: "In 2020, COVID-19 became a pandemic. Schools and businesses closed, and more than 1 million Americans died.",
       judge: "I give the vaccine work a B+. The government sent relief checks and helped speed up vaccines.",
       other: "Some say closings hurt jobs, school, and freedom. Others say the rules saved lives." } },
@@ -534,7 +534,7 @@
       what: "People with disabilities were shut out of buildings, buses, and jobs. In 1990 activists crawled up the Capitol steps to push for the ADA.",
       judge: "I give the activists an A. Their protests worked: Bush signed the ADA in July 1990, led in Congress by Iowa's Tom Harkin.",
       other: "Some businesses said changing buildings cost too much. But the ADA banned discrimination at work and in public places." } },
-    marriage: { fm: "protest", mh: 1, l: "split", c: "navy", f: "serif", t: "Iowa Ruled First", ph: [0, 1], fx: {
+    marriage: { fm: "protest", mh: 1, l: "split", c: "navy", f: "serif", t: "First in the Midwest", ph: [0, 1], fx: {
       what: "In 2009 the Iowa Supreme Court ruled 7–0 in Varnum v. Brien that same-sex couples could marry. Iowa was the third state.",
       judge: "I give the Iowa court a B. It ruled first, but voters removed three justices in 2010.",
       other: "Critics said voters, not judges, should decide. In 2015, Obergefell made every state allow same-sex marriage." } }
@@ -684,15 +684,15 @@
     formatSerious: ["warnings", "sept11", "wars", "katrina", "covid"],
     formatNames: {"mag": ["MODERN AMERICA", "THE DECADE", "NOW & THEN", "AMERICA TODAY"], "news": ["The Modern Record", "The Heartland Herald", "The American Desk", "The Daily Timeline"], "insta": ["@modern.america", "@history.now", "@since.2001", "@usa.timeline"], "movie": ["Heartland Pictures", "Timeline Films", "Modern Era Studios", "True Story Pictures"]},
     formatLabels: {
-      mag: ["Cover story", "The report card", "The debate"], protest: ["What happened", "Our grade", "They say / we say"],
-      insta: ["🧵 What happened", "📊 My grade", "💬 The other side"], movie: ["The story", "The verdict", "The twist"],
+      mag: ["Cover story", "The report card", "The debate"], protest: ["What happened", "Our grade for it", "They say / we say"],
+      insta: ["🧵 What happened", "📊 My grade", "💬 The other side"], movie: ["The story", "Final grade", "The twist"],
       news: ["The story", "Report card", "Opinion"]
     },
     formatHints: {
       mag: ["Cover line: what happened, and what caused it?", "Grade it like a magazine review: A–F, with one fact.", "The debate page: someone disagrees with your grade. Answer them."],
-      protest: ["Tell the crowd what happened and what caused it.", "Give it a grade the crowd can see, A–F, with one fact.", "Someone disagrees. Answer them like you're on the mic."],
+      protest: ["Tell the crowd what happened and what caused it.", "Signs grade leaders all the time (like \"FEMA: F\"). Put your A–F grade on the sign, with one fact why.", "Someone disagrees. Answer them like you're on the mic."],
       insta: ["Explain what happened like you're telling a friend.", "Rate it A–F and drop one fact as proof.", "Answer the comment that disagrees with your grade."],
-      movie: ["Pitch the true story: what happened, and why?", "The verdict: grade it A–F, with one fact.", "The twist: what would someone who disagrees say? Answer them."],
+      movie: ["Pitch the true story: what happened, and why?", "Final grade: A–F, with one fact why.", "The twist: what would someone who disagrees say? Answer them."],
       news: ["Write the first line of the news story: what happened and why.", "The report card: A–F, backed by one fact.", "Opinion column: answer the other side."]
     },
     formatTitlePh: {"mag": "Like: The Morning Everything Changed", "protest": "Like: Rebuild Cedar Rapids Now", "insta": "Like: The day the Cedar River won", "movie": "Like: Waiting on the Rooftops", "news": "Like: River Floods Downtown Cedar Rapids"},

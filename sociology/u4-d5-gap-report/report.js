@@ -100,19 +100,19 @@
         gap: "The gap is between first-class and third-class passengers on the Titanic. First class had suites and lifeboat access; third class slept near the bottom.",
         proof: "About 6 in 10 first-class passengers lived, but only about 1 in 4 in third class. Your layer, not just luck, shaped who lived.",
         fix: "One response is fair rules, like lifeboats for everyone. But stratification is a trait of society, so a rule on one ship doesn't fix the layers." } },
-      lifechances: { fm: "insta", mh: 1, l: "split", c: "teal", f: "modern", t: "Money Buys Years", ph: [0, 1], fx: {
+      lifechances: { fm: "insta", mh: 0, l: "split", c: "teal", f: "modern", t: "Money Buys Years", ph: [0, 1], fx: {
         gap: "The gap is between the richest and poorest Americans. Rich families can pay for doctors, safe housing, and time off when sick.",
         proof: "Chetty found the richest 1% of men lived about 15 years longer than the poorest 1%. In 2025, 26.7 million Americans had no health insurance.",
         fix: "One response is health centers that charge what people can afford, like Davenport's. But they can't fix pollution or risky jobs." } },
-      global: { fm: "mag", mh: 2, l: "hero", c: "brick", f: "block", t: "Rich in Cobalt, Still Poor", ph: [0], fx: {
+      global: { fm: "mag", mh: 0, l: "hero", c: "brick", f: "block", t: "Rich in Cobalt, Still Poor", ph: [0], fx: {
         gap: "The gap is between rich core countries and poor periphery countries. DR Congo digs cobalt for phone batteries but stays low income.",
         proof: "About 3 of every 4 tons of cobalt come from Congo, but most leaves to be refined. About 824 million people live on under $3 a day.",
         fix: "One response is charity, like MrBeast's 100 wells. But critics like Boniface Mwangi asked why leaders hadn't done it; charity doesn't change the system." } },
-      schools: { fm: "news", mh: 3, l: "split", c: "gold", f: "headline", t: "Follow the School Money", ph: [0, 1], fx: {
+      schools: { fm: "news", mh: 0, l: "split", c: "gold", f: "headline", t: "Follow the School Money", ph: [0, 1], fx: {
         gap: "The gap is between schools in wealthy areas and schools in poor areas. Rich areas can pay for more teachers and AP classes.",
         proof: "About 44% of school money came from local sources, mostly property tax. Areas with pricey homes raise more at the same tax rate.",
         fix: "One response is state aid, like Iowa's, which shrinks the gap. But fundraisers can widen it again, since richer families give more." } },
-      katrina: { fm: "news", mh: 0, l: "split", c: "charcoal", f: "news", t: "Same Storm, Different Damage", ph: [0, 1], fx: {
+      katrina: { fm: "news", mh: 1, l: "split", c: "charcoal", f: "news", t: "Same Storm, Different Damage", ph: [0, 1], fx: {
         gap: "The gap is between families who could leave New Orleans and families who couldn't. Poor families had no car to escape.",
         proof: "About 1 in 4 households had no car. The government's levees broke, more than 1,800 people died, and thousands waited days at the Superdome.",
         fix: "One response is buses for anyone without a car. But that only works if institutions plan and act fast, which they didn't in 2005." } },
@@ -120,19 +120,19 @@
         gap: "The gap is between White and Black families' wealth. Homes are how most families build wealth and pass it down.",
         proof: "In 2022 the typical White family had about $285,000; the typical Black family about $44,900. Redlining in the 1930s blocked home loans.",
         fix: "One response was the Fair Housing Act of 1968, which banned this bias. But decades of lost home wealth still get passed down." } },
-      paygap: { fm: "protest", mh: 2, l: "hero", c: "plum", f: "poster", t: "82 Cents on the Dollar", ph: [0], fx: {
+      paygap: { fm: "protest", mh: 0, l: "hero", c: "plum", f: "poster", t: "82 Cents on the Dollar", ph: [0], fx: {
         gap: "The gap is between women's and men's typical pay. Intersectionality means race and gender together can raise the risk.",
         proof: "In 2025 women working full time earned a median $1,089 a week; men earned $1,326. That's about 82 cents per man's dollar.",
         fix: "One response is equal-pay laws. But the gap also comes from job choices, caregiving time, and expectations, which laws can't fully change." } },
-      conflict: { fm: "protest", mh: 3, l: "hero", c: "forest", f: "stencil", t: "10,000 Workers Walk Out", ph: [0], fx: {
+      conflict: { fm: "protest", mh: 1, l: "hero", c: "forest", f: "stencil", t: "10,000 Workers Walk Out", ph: [0], fx: {
         gap: "The gap is between Deere workers and the company over how to split record profits. Conflict theory says groups compete for scarce resources.",
         proof: "In 2021 about 10,000 Deere workers went on strike. They voted down two offers before approving a third, ending a five-week strike.",
         fix: "One response is organizing, like a union strike. But striking means losing paychecks, and workers even argued among themselves." } },
-      movements: { fm: "insta", mh: 0, l: "split", c: "sky", f: "headline", t: "People Pushed, Rules Changed", ph: [0, 1], fx: {
+      movements: { fm: "insta", mh: 1, l: "split", c: "sky", f: "headline", t: "People Pushed, Rules Changed", ph: [0, 1], fx: {
         gap: "The gap was between Black and white riders in Montgomery, who were treated unequally on city buses.",
         proof: "Black riders boycotted the buses for 381 days until they were desegregated (no longer split by race) in 1956. In 1948 Edna Griffin helped organize sit-ins in Des Moines.",
         fix: "One response is a social movement, which worked in Montgomery. But it took over a year of walking and carpools, and many people risked their jobs." } },
-      policy: { fm: "classic", mh: 1, l: "split", c: "mint", f: "round", t: "A Law Opens the Door", ph: [0, 1], fx: {
+      policy: { fm: "classic", mh: 0, l: "split", c: "mint", f: "round", t: "A Law Opens the Door", ph: [0, 1], fx: {
         gap: "The gap was between Black and white Americans' right to vote, even where most adults were Black, like Lowndes County, Alabama.",
         proof: "In Lowndes County, not one Black adult was registered to vote in early 1965. After the Voting Rights Act (Aug. 6, 1965), SNCC still had to go door to door.",
         fix: "One response is a policy, like a new law. But John Lewis shows the law didn't end the fight; SNCC still had to register voters." } }

@@ -23,12 +23,12 @@
     formatBoxes: "what breaks, your real case, the other side",
     formatNames: {
       mag: ["CHECKS", "THE BALANCE", "POWER WATCH", "CAPITOL"],
-      news: ["The Daily Balance", "The Capitol Record", "The Power Watch", "The Checks Times"],
+      news: ["The Daily Balance", "The Capitol Ledger", "The Branch Report", "The Checks Times"],
       insta: ["@check.the.power", "@balance.watch", "@three.branches", "@power.check"],
-      movie: ["Three Branch Pictures", "Capitol Films", "Balance Studios", "Gavel Pictures"]
+      movie: ["Three Branch Pictures", "Gavel & Dome Pictures", "Balance Studios", "Gavel Pictures"]
     },
     formatLabels: {
-      mag: ["Cover story", "The real case", "The debate"], protest: ["Without this check", "The proof", "They say / we say"],
+      mag: ["Cover story", "The real case", "The debate"], protest: ["If this check were gone", "The proof", "They say / we say"],
       insta: ["🧵 What breaks", "📊 Receipts", "💬 The other side"], movie: ["The plot", "Based on a true case", "The twist"],
       news: ["The story", "The case", "Opinion"]
     },
@@ -39,7 +39,7 @@
       movie: ["The plot: one branch gets power nobody can stop. What happens?", "Based on a true case: which one, and what happened?", "The twist: someone wants the check gone. Answer them."],
       news: ["Breaking news: what happens the day this check disappears?", "Report the real case like a reporter.", "Opinion column: answer the other side."]
     },
-    formatTitlePh: { mag: "Like: No One Can Stop the President", protest: "Like: Keep the Override!", insta: "Like: Imagine a president nobody can stop", movie: "Like: The Last Word", news: "Like: Veto Can't Be Beaten" },
+    formatTitlePh: { mag: "Like: No One Can Stop the President", protest: "Like: Keep the Override!", insta: "Like: Imagine a president nobody can stop", movie: "Like: The Last Word", news: "Like: Override Fails; Veto Stands" },
     formatTags: { override: "#VetoOverride #Congress", purse: "#PowerOfThePurse #Shutdown", impeach: "#Impeachment #Congress", confirm: "#Senate #SupremeCourt",
       nixon: "#Watergate #USvNixon", review: "#JudicialReview #Courts", retention: "#IowaCourts #RetentionVote", itemveto: "#ItemVeto #IowaGov", supremacy: "#Federalism #SupremacyClause" },
     // Case bank (Fynn 12-04: "give them the option to pick their own case we learned about that fits").
@@ -255,31 +255,31 @@
         brk: "Without the override, a veto would be final. A President could kill any bill, even one almost all of Congress wanted, and become a one-person lawmaker.",
         proof: "Of about 2,600 vetoes, only 112 were overridden. Overrides are rare, but they let two-thirds of Congress beat one President.",
         other: "Some say overrides are pointless since they almost never happen. But even the threat of one makes Presidents bargain." } },
-      purse: { fm: "protest", mh: 1, l: "hero", c: "forest", f: "serif", t: "A President With a Blank Check", ph: [0], cs: "shut25", fx: {
+      purse: { fm: "protest", mh: 0, l: "hero", c: "forest", f: "serif", t: "A President With a Blank Check", ph: [0], cs: "shut25", fx: {
         brk: "Without the power of the purse, a President could spend tax money on anything with no vote. Congress would lose its strongest weapon.",
         proof: "In the 43-day shutdown of 2025, Congress and the President fought over money. Only Congress can approve spending, so it had a real say.",
         other: "Some say shutdowns hurt workers, so Congress should lose this power. But a blank check would hurt the country more." } },
-      impeach: { fm: "news", mh: 2, l: "split", c: "oxblood", f: "type", t: "No One Can Fire a President", ph: [0, 1], cs: "johnson", fx: {
+      impeach: { fm: "news", mh: 0, l: "split", c: "oxblood", f: "type", t: "No One Can Fire a President", ph: [0, 1], cs: "johnson", fx: {
         brk: "Without impeachment, a President who broke the law could stay in office until the next election, no matter what.",
         proof: "In 1868, Andrew Johnson stayed in office by one Senate vote. The House can charge, but removal needs two-thirds of the Senate.",
         other: "Some say impeachment is just politics since no President was ever removed. But the trial still makes the facts public." } },
-      confirm: { fm: "mag", mh: 3, l: "split", c: "charcoal", f: "serif", t: "Judges Picked by One Person", ph: [0, 1], cs: "bork", fx: {
+      confirm: { fm: "mag", mh: 0, l: "split", c: "charcoal", f: "serif", t: "Judges Picked by One Person", ph: [0, 1], cs: "bork", fx: {
         brk: "Without Senate confirmation, a President could put anyone on the Supreme Court for life, with no one able to say no.",
         proof: "In 1987, the Senate voted 58–42 to reject Robert Bork, Reagan's pick. Then the Senate confirmed Anthony Kennedy 97–0.",
         other: "Some say confirmation fights are too political and slow. But judges serve for life, so a check before they start matters." } },
-      nixon: { fm: "news", mh: 0, l: "split", c: "navy", f: "type", t: "The Tapes That Stayed Hidden", ph: [0, 1], cs: "nixon", fx: {
+      nixon: { fm: "news", mh: 1, l: "split", c: "navy", f: "type", t: "The Tapes That Stayed Hidden", ph: [0, 1], cs: "nixon", fx: {
         brk: "If courts couldn't give orders to a President, a President could hide evidence of a crime and nobody could make him hand it over.",
         proof: "In 1974, the Supreme Court ruled 8–0 that Nixon had to give up the Watergate tapes. One tape showed the cover-up. He resigned.",
         other: "Some say the President needs secrets to do the job. The Court agreed some privacy is real, but not in a criminal case." } },
-      review: { fm: "insta", mh: 1, l: "split", c: "paper", f: "serif", t: "Laws Nobody Can Stop", ph: [0, 1], cs: "lopez", fx: {
+      review: { fm: "insta", mh: 0, l: "split", c: "paper", f: "serif", t: "Laws Nobody Can Stop", ph: [0, 1], cs: "lopez", fx: {
         brk: "Without judicial review, Congress could pass laws that break the Constitution and no court could throw them out.",
         proof: "In Lopez (1995), the Court ruled 5–4 that a gun at school isn't trade, so Congress's law went too far. Marbury (1803) started this power.",
         other: "Some say unelected judges shouldn't overrule elected lawmakers. But someone has to make sure laws follow the Constitution." } },
-      retention: { fm: "mag", mh: 2, l: "split", c: "forest", f: "bold", t: "Judges Voters Can't Touch", ph: [0, 1], cs: "varnum", fx: {
+      retention: { fm: "mag", mh: 1, l: "split", c: "forest", f: "bold", t: "Judges Voters Can't Touch", ph: [0, 1], cs: "varnum", fx: {
         brk: "Without retention votes, Iowa voters would have no direct way to remove an Iowa Supreme Court justice they think went too far.",
         proof: "After Varnum v. Brien (2009), about 54% of Iowa voters said no in 2010, and three justices lost their seats.",
         other: "Some say judges shouldn't lose jobs over one ruling, or they'll rule by what's popular. But voters say judges must answer to someone." } },
-      itemveto: { fm: "protest", mh: 3, l: "hero", c: "oxblood", f: "bold", t: "All or Nothing at the Statehouse", ph: [0], cs: "iowaveto", fx: {
+      itemveto: { fm: "protest", mh: 1, l: "hero", c: "oxblood", f: "bold", t: "All or Nothing at the Statehouse", ph: [0], cs: "iowaveto", fx: {
         brk: "Without the item veto, Iowa's governor would have to sign a whole spending bill or veto all of it, even to stop one bad item.",
         proof: "Iowans added the item veto in 1968. The President doesn't have one: the Supreme Court struck down the line-item veto in 1998.",
         other: "Lawmakers worry the item veto gives the governor too much power over their budget. But they can still override with two-thirds." } },

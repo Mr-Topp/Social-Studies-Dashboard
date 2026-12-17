@@ -22,19 +22,19 @@
     formatSerious: ["ranaplaza", "rise", "fight"],
     formatNames: {"mag": ["GLOBAL", "ONE WORLD", "CONNECTED", "THE MAP"], "news": ["The World Desk", "The Global Daily", "The Connected Times", "The Morning World"], "insta": ["@world.connected", "@global.desk", "@one.small.world", "@map.it.out"], "movie": ["Globe Pictures", "Border Films", "Container Studios", "World Desk Films"]},
     formatLabels: {
-      mag: ["Cover story", "The report card", "The debate"], protest: ["What happened", "Our grade", "They say / we say"],
-      insta: ["🧵 What happened", "📊 My grade", "💬 The other side"], movie: ["The story", "The verdict", "The twist"],
+      mag: ["Cover story", "The report card", "The debate"], protest: ["What happened", "Our grade for it", "They say / we say"],
+      insta: ["🧵 What happened", "📊 My grade", "💬 The other side"], movie: ["The story", "Final grade", "The twist"],
       news: ["The story", "Report card", "Opinion"]
     },
     formatHints: {
       mag: ["Cover line: what happened, and what caused it?", "Grade it like a magazine review: A–F, with one fact.", "The debate page: someone disagrees with your grade. Answer them."],
-      protest: ["Tell the crowd what happened and what caused it.", "Give it a grade the crowd can see, A–F, with one fact.", "Someone disagrees. Answer them like you're on the mic."],
+      protest: ["Tell the crowd what happened and what caused it.", "Signs grade leaders all the time (like \"FEMA: F\"). Put your A–F grade on the sign, with one fact why.", "Someone disagrees. Answer them like you're on the mic."],
       insta: ["Explain what happened like you're telling a friend.", "Rate it A–F and drop one fact as proof.", "Answer the comment that disagrees with your grade."],
-      movie: ["Pitch the true story: what happened, and why?", "The verdict: grade it A–F, with one fact.", "The twist: what would someone who disagrees say? Answer them."],
+      movie: ["Pitch the true story: what happened, and why?", "Final grade: A–F, with one fact why.", "The twist: what would someone who disagrees say? Answer them."],
       news: ["Write the first line of the news story: what happened and why.", "The report card: A–F, backed by one fact.", "Opinion column: answer the other side."]
     },
-    formatTitlePh: {"mag": "Like: The Box That Shrank the World", "protest": "Like: Our Lives Are Not Cheap", "insta": "Like: Your shoes traveled farther than you", "movie": "Like: The Box", "news": "Like: Factory Closes; Jobs Move Overseas"},
-    formatTags: {"container": "#ShippingContainer #Globalization", "chinashock": "#MadeInChina #Maytag", "ranaplaza": "#RanaPlaza #WhoMadeMyClothes", "un": "#UnitedNations #UN", "euexit": "#Brexit #EU", "tradewar": "#TradeWar #IowaSoybeans", "rise": "#AlQaeda #ISIS", "fight": "#NATO #WarOnTerror"},
+    formatTitlePh: {"mag": "Like: The Box That Shrank the World", "protest": "Like: Our Lives Are Not Cheap", "insta": "Like: Your shoes traveled farther than you", "movie": "Like: The Box That Changed Everything", "news": "Like: Factory Closes; Jobs Move Overseas"},
+    formatTags: {"container": "#ShippingContainer #Globalization", "chinashock": "#MadeInChina #Maytag", "ranaplaza": "#RanaPlaza #WhoMadeMyClothes", "un": "#UnitedNations #UN", "euexit": "#Brexit #EU", "tradewar": "#TradeWar #IowaSoybeans", "rise": "#Terrorism #911", "fight": "#NATO #WarOnTerror"},
     know: [
       { std: "SS.9-12.WH.39", title: "Globalization since the 1990s", ican: "evaluate who won and who lost as the world got connected.",
         points: ["Globalization = goods, money, jobs, people, and ideas crossing borders faster. It sped up after the Cold War ended in 1991.", "Shipping containers (1956) and the internet (1990s) made distance matter less.", "Winners: about 800 million people in China escaped extreme poverty; extreme poverty worldwide fell to about 1 in 10.", "Losers: U.S. factory towns (Maytag in Newton, Iowa, 2007) and garment workers (Rana Plaza, 2013)."],
@@ -104,15 +104,15 @@
         what: "In 1956 Malcom McLean shipped 58 metal boxes on the Ideal-X. Containers cut loading costs from $5.83 a ton to under 16 cents, so trade exploded.",
         judge: "Shipping containers get an A-. Shoppers won cheap goods from everywhere, but one blocked ship like the Ever Given can empty shelves worldwide.",
         other: "Some say cheap shipping sent factory jobs overseas. But it also lets Iowa sell $16.2 billion in goods to the world." } },
-      chinashock: { fm: "news", mh: 1, l: "split", c: "brick", f: "block", t: "The World's Factory", ph: [0, 1], fx: {
+      chinashock: { fm: "news", mh: 0, l: "split", c: "brick", f: "block", t: "The World's Factory", ph: [0, 1], fx: {
         what: "China opened up in 1978 and joined the WTO in 2001. Companies moved factories there, and by 2023 it made about 29% of the world's manufacturing.",
         judge: "I give the China shock a C. About 800 million people escaped extreme poverty, but the U.S. lost 2 to 2.4 million jobs and Newton lost Maytag.",
         other: "Some say cheap imports help every shopper. But a town like Newton paid the price when 1,800 jobs left in 2007." } },
-      ranaplaza: { fm: "protest", mh: 2, l: "split", c: "charcoal", f: "news", t: "The Cost of Cheap Clothes", ph: [0, 1], fx: {
+      ranaplaza: { fm: "protest", mh: 0, l: "split", c: "charcoal", f: "news", t: "The Cost of Cheap Clothes", ph: [0, 1], fx: {
         what: "On April 24, 2013, the Rana Plaza building in Bangladesh collapsed. It held five clothing factories, and 1,134 people died.",
         judge: "I give global clothing makers an F. Workers saw cracks the day before but were told to come back. After, 200+ brands signed a safety accord.",
         other: "Some say factory jobs still help poor countries grow. But workers should not die so clothes can be cheap." } },
-      un: { fm: "mag", mh: 3, l: "split", c: "sky", f: "serif", t: "One Country, One Vote?", ph: [0, 1], fx: {
+      un: { fm: "mag", mh: 0, l: "split", c: "sky", f: "serif", t: "One Country, One Vote?", ph: [0, 1], fx: {
         what: "The UN began in 1945 to stop another world war. Today 193 countries each get one vote, but 5 Security Council members can veto anything.",
         judge: "I give the UN a C+. It got 193 countries to agree on Global Goals, but fewer than 1 in 5 targets were on track in 2024.",
         other: "Some say the veto keeps big powers in the UN. But one veto can freeze the UN when it's needed most." } },
@@ -124,11 +124,11 @@
         what: "In 2018 the U.S. put tariffs on Chinese goods, and China hit back with a 25% tariff on U.S. soybeans. China had bought 57% of them.",
         judge: "I give the trade war a D for Iowa farmers. They lost their biggest buyer, and the government had to send aid like $1.65 a bushel.",
         other: "Supporters say tariffs protect U.S. jobs and push better deals. Critics say shoppers pay more and farmers lose sales." } },
-      rise: { fm: "classic", mh: 2, l: "split", c: "black", f: "stencil", t: "How Terror Groups Grew", ph: [0, 1], fx: {
+      rise: { fm: "classic", mh: 0, l: "split", c: "black", f: "stencil", t: "How Terror Groups Grew", ph: [0, 1], fx: {
         what: "Bin Laden fought the Soviets in Afghanistan, then built al-Qaeda; the Taliban gave it a safe home. Later, ISIS used social media to pull in 25,000+ fighters.",
         judge: "I give the world's early response a D. Al-Qaeda bombed two U.S. embassies in 1998, killing 224, and was still able to plan 9/11.",
         other: "Terrorists come from many backgrounds, like the 1995 Oklahoma City bomber. No whole religion or group is to blame." } },
-      fight: { fm: "mag", mh: 3, l: "split", c: "navy", f: "headline", t: "An Attack on One Is an Attack on All", ph: [0, 1], fx: {
+      fight: { fm: "mag", mh: 1, l: "split", c: "navy", f: "headline", t: "An Attack on One Is an Attack on All", ph: [0, 1], fx: {
         what: "After 9/11 killed 2,977 people, NATO used Article 5 for the first time ever. The U.S. and allies invaded Afghanistan in 2001.",
         judge: "I give the fight a C. ISIS lost all its land by 2019, but Iraq had no WMD and the Taliban took back Afghanistan in 2021.",
         other: "Supporters say the Patriot Act helped stop plots. Critics say it invaded privacy, and in 2015 Congress ended the phone-records program." } }
