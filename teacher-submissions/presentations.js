@@ -135,6 +135,15 @@
              { day: 4, title: "Chris Gardner's San Francisco", std: "SOC.7", slide: "p37" },
              { day: 5, title: "The Night in the Station", std: "SOC.7, 8", slide: "p49" },
              { day: 6, title: "Unit Project: New in Town", std: "SOC.5-8", slide: "p61" }] },
+    // Unit 3 deck (built 12-16). Pear Deck plans are in the speaker notes. No "pub" link yet.
+    { course: "sociology-next", unit: 3, title: "Socialization, the Self & Groups: The Butter Battle Book & Lord of the Flies", url: g("1VAlN53Ao3jtXXr7gt6ihoxnWBzCohp64UQvahutSyac"),
+      days: [{ day: 1, title: "Butter Side Up", std: "SOC.9", slide: "p2" },
+             { day: 2, title: "The Wall", std: "SOC.11", slide: "p15" },
+             { day: 3, title: "The Conch", std: "SOC.9", slide: "p25" },
+             { day: 4, title: "The Mask", std: "SOC.10", slide: "p36" },
+             { day: 5, title: "Jack's Tribe", std: "SOC.11", slide: "p47" },
+             { day: 6, title: "Rescue", std: "SOC.9, 11", slide: "p58" },
+             { day: 7, title: "Unit Project: Lord of the Flies, Remade Today", std: "SOC.9-11", slide: "p68" }] },
 
     // ---- government ----
     { course: "government", unit: 1, title: "Foundations", url: g("16kOZNiGGwIK4CfQXlpSoumBXYRtuYIaL1zjc3IiWJus"), pub: "2PACX-1vRD0AQT47rhk_tccJw-EKPnNBUusxbD76uAgohgkFyfzRP_A-MZGsP5YIUWyAcUIcG0DDK0LklGrDL6", summativeSlide: "g1d1s01summ",

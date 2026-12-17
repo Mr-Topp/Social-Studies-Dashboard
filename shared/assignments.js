@@ -34,7 +34,8 @@ window.CLASS_UNITS = {
   },
   "sociology-next": {
     1: "Foundations: Kid Nation & Three Identical Strangers",   // next quarter (plan: "Next Quarter Plan" Google Doc, 12-10)
-    2: "Culture & Institutions: Mean Girls & The Pursuit of Happyness"   // built 12-16 (Fynn: "finish the rest of next semester sociology")
+    2: "Culture & Institutions: Mean Girls & The Pursuit of Happyness",   // built 12-16 (Fynn: "finish the rest of next semester sociology")
+    3: "Socialization, the Self & Groups: The Butter Battle Book & Lord of the Flies"   // built 12-16
   },
   "sociology": {
     1: "Foundations, Perspectives & Methods",
@@ -322,6 +323,14 @@ window.CLASS_ASSIGNMENTS = {
   "socnext-u2-d5-bathroom-night": { course: "sociology-next", unit: 2, day: 5, title: "Day 5 · The Night in the Station (The Pursuit of Happyness, Part 2)", path: "sociology/next/u2-d5-bathroom-night/", std: ["SS.9-12.Soc.7", "SS.9-12.Soc.8"] },
   // Unit 2 ends with a project, not a test (same as Unit 1). Test Forms A/B + key are in Drive as backups, unlinked.
   "socnext-u2-d6-project": { course: "sociology-next", unit: 2, day: 6, turnIn: false, std: [], title: "Day 6 · Unit Project: New in Town (Build Kit, print)", path: "https://drive.google.com/file/d/1q24QgCuKTJlhxfnfk25ZYD_khEyx3dvP/view" },
+  // Next Semester Sociology Unit 3 (built 12-16, draft). Butter Battle Book Days 1-2, Lord of the Flies Days 3-6, project Day 7.
+  "socnext-u3-d1-butter-side-up": { course: "sociology-next", unit: 3, day: 1, title: "Day 1 · Butter Side Up (The Butter Battle Book + Duck and Cover)", path: "sociology/next/u3-d1-butter-side-up/", std: ["SS.9-12.Soc.9"] },
+  "socnext-u3-d2-the-wall": { course: "sociology-next", unit: 3, day: 2, title: "Day 2 · The Wall (The Butter Battle Book, Part 2)", path: "sociology/next/u3-d2-the-wall/", std: ["SS.9-12.Soc.11"] },
+  "socnext-u3-d3-the-conch": { course: "sociology-next", unit: 3, day: 3, title: "Day 3 · The Conch (Lord of the Flies, Chapters 1-3)", path: "sociology/next/u3-d3-the-conch/", std: ["SS.9-12.Soc.9"] },
+  "socnext-u3-d4-the-mask": { course: "sociology-next", unit: 3, day: 4, title: "Day 4 · The Mask (Lord of the Flies, Chapters 4-6)", path: "sociology/next/u3-d4-the-mask/", std: ["SS.9-12.Soc.10"] },
+  "socnext-u3-d5-jacks-tribe": { course: "sociology-next", unit: 3, day: 5, title: "Day 5 · Jack's Tribe (Lord of the Flies, Chapters 7-9)", path: "sociology/next/u3-d5-jacks-tribe/", std: ["SS.9-12.Soc.11"] },
+  "socnext-u3-d6-rescue": { course: "sociology-next", unit: 3, day: 6, title: "Day 6 · Rescue (Lord of the Flies, Chapters 10-12)", path: "sociology/next/u3-d6-rescue/", std: ["SS.9-12.Soc.9", "SS.9-12.Soc.11"] },
+  "socnext-u3-d7-project": { course: "sociology-next", unit: 3, day: 7, turnIn: false, std: [], title: "Day 7 · Unit Project: Lord of the Flies, Remade Today (Build Kit, print)", path: "https://drive.google.com/file/d/1sisSbJmpzQ5EzjeyJtgjE3o8cM5z3pnn/view" },
   "sociology-day-1-reading":                  { course: "sociology", unit: 1, day: 1, title: "Day 1 · What Is Sociology? (Reading)", path: "sociology/day-1-reading/", std: ["SS.9-12.Soc.2"] },
   "sociology-day-2-sociological-imagination": { course: "sociology", unit: 1, day: 2, title: "Day 2 · The Sociological Imagination (Reading + Writing Prompt)", path: "sociology/u1-d2-imagination-day/", std: ["SS.9-12.Soc.2"] },  // Fynn 12-01: one site per day (past day, keeps both grade columns): sociology/u1-d2-imagination-day/
   "sociology-day-3-founders":                 { course: "sociology", unit: 1, day: 3, title: "Day 3 · Origins and Founders (Reading)", path: "sociology/day-3-founders/", std: ["SS.9-12.Soc.4"] },
