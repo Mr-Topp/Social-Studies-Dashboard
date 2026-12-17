@@ -273,7 +273,7 @@ window.CLASS_ASSIGNMENTS = {
   "pacific-case-files":          { course: "world-history", unit: 1, day: 3, title: "Day 3 · Pacific Case Files", path: "pacific-case-files/", std: ["SS.9-12.WH.27", "SS.9-12.WH.25"] },
   "wwi-alliance-chain-reaction": { course: "world-history", unit: 1, day: 4, title: "Day 4 · WWI Alliance Chain Reaction", path: "wwi-alliance-chain-reaction/", std: ["SS.9-12.WH.29"] },
   "write-the-peace-treaty":      { course: "world-history", unit: 1, day: 5, title: "Day 5 · Treaty of Versailles: Did They Get to Choose?", path: "write-the-peace-treaty/", std: ["SS.9-12.WH.31", "SS.9-12.WH.29"] },
-  "day6-world-in-crisis":        { course: "world-history", unit: 1, day: 6, title: "Day 6 · A World in Crisis", path: "day6-world-in-crisis/", std: ["SS.9-12.WH.31", "SS.9-12.WH.30"] },
+  "day6-world-in-crisis":        { course: "world-history", unit: 1, day: 6, title: "Day 6 · A World in Crisis (Reading)", path: "day6-world-in-crisis/", std: ["SS.9-12.WH.31", "SS.9-12.WH.30"] },
   "day7-maus-reading-checks":    { course: "world-history", unit: 1, day: 7, title: "Day 7 · Maus I (Reading)", path: "day7-maus/", std: ["SS.9-12.WH.30", "SS.9-12.WH.33"] },
   "day7-warning-signs":          { course: "world-history", unit: 1, day: 7, title: "Day 7 · Spot the Warning Signs (now in Day 8)" },
   "day8-road-to-war":            { course: "world-history", unit: 1, day: 8, title: "Day 8 · When Should Someone Step In? 1930s Comics (Reading)", path: "day8-road-to-war/", std: ["SS.9-12.WH.29", "SS.9-12.WH.30"] },

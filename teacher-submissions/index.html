@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Teacher Dashboard · All Classes</title>
-<script src="../shared/assignments.js?v=20261216sb1"></script>
+<script src="../shared/assignments.js?v=20261217wh1"></script>
    <script src="part1-schoology.js?v=20261129aud5"></script>
 <script src="videos.js?v=20261216wh5"></script>
 <script src="video-channels.js?v=20261216hv"></script>
@@ -1067,7 +1067,7 @@ function linksHtml() {
     const body = list.map(r => {
       // Summative row: just the green-sheet date, no "Day N · Summative" (Fynn, 2026-11-02).
       const label = r.single ? "" : r.summ && cal && cal.summative ? `<span class="sumdate">📅 ${safe(niceDate(cal.summative))}</span>` : r.day ? `<b>${r.span ? `Days ${r.day}–${r.span}` : `Day ${r.day}`}</b>${rowDate(r)}` : `<b>Other</b>`;
-      const t = r.title || (r.summ || r.ids.some(id => /summative/i.test(REG[id].title)) ? "Summative" : r.ids.length ? chipText(r.ids[0]).replace(/\s*\([^)]*\)\s*$/, "") : "");
+      const t = r.title || (r.summ || r.ids.some(id => /summative/i.test(REG[id].title) && !/review/i.test(REG[id].title)) ? "Summative" : r.ids.length ? chipText(r.ids[0]).replace(/\s*\([^)]*\)\s*$/, "") : "");
       const slides = r.slides.map(s => `<a class="chip slides" href="${safe(s.url)}${s.slide ? "#slide=id." + safe(s.slide) : ""}" target="_blank" rel="noopener">▶ ${safe(s.label)}</a>`).join("");
       const todo = (r.todo || []).map(x => `<span class="chip todo">⚠ ${safe(x)}</span>`).join("");
       const isNext = NEXT && !isP1 && unitNo === NEXT.unit && r.day && (r.day === NEXT.day || (r.span && r.day <= NEXT.day && NEXT.day <= r.span));
