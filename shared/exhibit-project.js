@@ -464,7 +464,7 @@
           <div class="tool"><h3>3 · ${fmtOf(ex) && fmtOf(ex).labels ? esc({ mag: "Cover headline", protest: "Slogan", insta: "First line of your post", movie: "Movie title", news: "Headline" }[ex.fm]) : "Title"}</h3><p class="hint">${esc((fmtOf(ex) && fmtOf(ex).titleHint) || T.titleHint)}</p>
             <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc((fmtOf(ex) && fmtOf(ex).titlePh) || T.titlePh)}"></div>
           <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
-          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? esc(fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+\s*/, "")) + ` <small class="fmt-was">(${esc(f.head.toLowerCase())})</small>` : esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>${fmtOf(ex) && FMT_HINTS[ex.fm] ? `<p class="hint fmt-hint">${fmtOf(ex).icon} ${esc(FMT_HINTS[ex.fm][i] || "")}</p>` : ""}
+          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? (() => { const lb = fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+\s*/, ""); return esc(lb) + (f.head.toLowerCase().startsWith(lb.toLowerCase()) ? ` <small class="fmt-was">(${esc(f.head.toLowerCase().slice(lb.length).replace(/^[:\s]+/, ""))})</small>` : ` <small class="fmt-was">(${esc(f.head.toLowerCase())})</small>`); })() : esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>${fmtOf(ex) && FMT_HINTS[ex.fm] ? `<p class="hint fmt-hint">${fmtOf(ex).icon} ${esc(FMT_HINTS[ex.fm][i] || "")}</p>` : ""}
             ${f.pickCase ? casePicker() : ""}
             ${f.pickCase && CASES[ex.cs] ? notesHTML("📒 Research notes: " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")", CASES[ex.cs].notes ? { know: CASES[ex.cs].notes, ask: CASES[ex.cs].ask } : CASES[ex.cs].sum)
               : f.pickCase ? `<div class="usethis"><p class="ut-h">📒 Research notes</p><p>Pick a case above. Its notes will show up here.</p></div>`
@@ -505,7 +505,7 @@
       const was = ex.fm; ex.fm = F.id; if (was !== F.id) { ex.mh = 0; if (F.font) ex.f = F.font; if (F.theme) { ex.c = F.theme; ex.cb = ""; ex.ca = ""; } }
       fixSlots(); save(); keepScroll(() => studioScreen(app));
     });
-    if ($("fmtNext")) $("fmtNext").onclick = () => { const w = $("writeStart"); if (w) w.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    if ($("fmtNext")) $("fmtNext").onclick = () => { const w = $("writeStart"); if (w) window.scrollTo({ top: w.getBoundingClientRect().top + window.scrollY - 95, behavior: "smooth" }); };
     app.querySelectorAll("#mhSeg [data-mh]").forEach(b => b.onclick = () => { ex.mh = +b.dataset.mh; app.querySelectorAll("#mhSeg button").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
     app.querySelectorAll("#laySeg [data-l]").forEach(b => b.onclick = () => { ex.l = b.dataset.l; fixSlots(); save(); keepScroll(() => studioScreen(app)); });
     app.querySelectorAll(".sw[data-c]").forEach(b => b.onclick = () => { ex.c = b.dataset.c; ex.cb = ""; ex.ca = ""; app.querySelectorAll(".sw").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
@@ -540,7 +540,7 @@
     const msg = $("buildMsg"), ex = st.ex;
     const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; const old = document.getElementById("gateNear"); if (old) old.remove(); if (el) { const near = document.createElement("p"); near.id = "gateNear"; near.className = "msg bad"; near.textContent = t; (el.closest(".tool") || el.parentNode).appendChild(near); el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } };
     const plainOk = s => { const w = String(s).toLowerCase().match(/[a-z']+/g) || []; return !(w.some(x => JUNK.test(x)) || /(.)\1{3,}/.test(s) || new Set(w).size < Math.ceil(w.length / 2)); };
-    if (FMT_ON && !isTestT() && !fmtOf(ex)) return bad("Pick what you're making first: tap a magazine, sign, post, movie, or front page at the top.", $("fmtPick"));
+    if (FMT_ON && !isTestT() && !fmtOf(ex)) return bad("Pick what you're making first: tap a poster, magazine, sign, post, movie, or front page at the top.", $("fmtPick"));
     if (!isTestT()) {
       const placed = ex.ph.filter(n => n != null);
       if (placed.length < 1) return bad("Step 2: put a photo in the frame.");
@@ -767,6 +767,7 @@
     const miss = checks.filter(c => st.wrong[c.id]).map(c => nameOfCheck(c.id)).filter(Boolean);
     answers["Topics to review"] = miss.length ? Array.from(new Set(miss)).join(", ") : "None";
     answers[T.Thing + " · title"] = st.ex.t.trim();
+    if (FMT_ON && fmtOf(st.ex)) { const F = fmtOf(st.ex), N = FMT_NAMES[F.id]; answers[T.Thing + " · format"] = F.name + (N ? " (" + N[Math.min(+st.ex.mh || 0, N.length - 1)] + ")" : ""); }
     if (CASES[st.ex.cs]) { answers["Case picked"] = CASES[st.ex.cs].name + " (" + CASES[st.ex.cs].year + ")"; answers["Case picks that didn't fit"] = st.caseMiss ? st.caseMiss + ": " + st.caseMissList.join(", ") : "None"; }
     FIELDS.forEach(f => { const sd = /your/i.test(f.std) && PL[st.place] ? [...new Set((PL[st.place].q || []).map(q => q.std))].join(", ") : f.std; answers["Writing: " + f.head + " (" + sd + ")"] = String(st.ex.fx[f.k] || "").trim(); });
     st.ex.ph.forEach((r, n) => { const ph = photoOf(st.place, r); if (ph) answers["Writing: Photo label " + (n + 1)] = (st.ex.cp[n] || "").trim() + "  [photo: " + ph.cap + "]"; });
