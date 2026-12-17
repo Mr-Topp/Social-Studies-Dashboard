@@ -4,7 +4,7 @@ window.DAY = {
  "slug": "u4-d6-good-trouble",
  "std": "SS.9-12.Soc.15",
  "pageTitle": "Good Trouble",
- "title": "Next Sociology · Unit 4 · Day 6 · Good Trouble (John Lewis: Good Trouble (2020) + Run: Book One)",
+ "title": "Next Sociology · Unit 4 · Day 6 · Good Trouble (Run: Book One)",
  "kicker": "John Lewis · Run + Good Trouble",
  "icon": "✊",
  "hook": "Inequality isn't the end of the story. How do people push back, and what actually works?",
@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "✊ In John Lewis's life",
  "showShort": "John Lewis's life",
  "watchLine": "Watch parts of <b>John Lewis: Good Trouble</b> and read from <b>Run</b> with the class.",
- "missed": "Ask your teacher for the Good Trouble clips. Part 1 (the Run reading) is on this site.",
+ "missed": "<b>Missed the clips?</b> In 1960, college students like John Lewis sat at whites-only lunch counters. In 1961, the Freedom Riders rode buses across the South. In 1965, marchers crossed the Edmund Pettus Bridge in Selma for the right to vote. Laws followed: the Civil Rights Act (1964) and the Voting Rights Act (1965). Part 1 (the Run reading) is on this site.",
  "hotQ": "What changes things more: protests in the street, or votes in Congress?",
  "sides": {
   "a": {
@@ -67,8 +67,8 @@ window.DAY = {
    "who": "They're arrested, then more students take their seats.",
    "clue": [
     "sit at whites-only lunch counters",
-    "Nashville",
-    "arrested"
+    "Nashville and refuse to leave",
+    "They're arrested, then more"
    ],
    "life": {
     "icon": "🚶",
@@ -77,7 +77,7 @@ window.DAY = {
     "clue": [
      "walk out of class together to protest",
      "Hundreds of students",
-     "music program"
+     "cuts to the school's music program"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Greensboro_Lunch_Counter_at_American_History_Museum_%284848853380%29.jpg?width=600",
@@ -89,21 +89,21 @@ window.DAY = {
    "icon": "🖊️",
    "at": "August 1965",
    "k": "pol",
-   "cap": "In August 1965, the president signs the Voting Rights Act, ending the literacy tests used to block Black voters.",
+   "cap": "In August 1965, the president signs the Voting Rights Act, banning the literacy tests (reading tests used to stop Black people from voting) in the South.",
    "who": "Now it's the law of the land.",
    "clue": [
-    "signs the Voting Rights Act, ending the literacy tests",
-    "August 1965",
-    "the law of the land"
+    "signs the Voting Rights Act",
+    "In August 1965",
+    "Now it's the law of the land"
    ],
    "life": {
     "icon": "⏰",
     "t": "The school board votes to move the start time to 8:30 for every high school in the district.",
     "k": "pol",
     "clue": [
-     "The school board votes to move the start time",
-     "8:30",
-     "every high school"
+     "The school board votes",
+     "start time to 8:30",
+     "every high school in the district"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/US_Capitol_west_side.JPG?width=600",
@@ -118,18 +118,18 @@ window.DAY = {
    "cap": "Black and white riders board buses together across the South to test whether the bus stations will obey the law.",
    "who": "One bus is firebombed in Alabama. They keep riding.",
    "clue": [
-    "board buses together across the South",
-    "firebombed",
-    "keep riding"
+    "board buses together",
+    "firebombed in Alabama",
+    "They keep riding"
    ],
    "life": {
     "icon": "📲",
     "t": "Teens start a petition and a TikTok campaign asking the city for a skate park.",
     "k": "move",
     "clue": [
-     "start a petition and a TikTok campaign",
+     "start a petition",
      "Teens",
-     "skate park"
+     "city for a skate park"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Recreation_of_Greyhound_Bus_Firebombed_in_Freedom_Rider_Campaign_-_National_Civil_Rights_Museum_-_Downtown_Memphis_-_Tennessee_-_USA.jpg?width=600",
@@ -141,25 +141,25 @@ window.DAY = {
    "icon": "🚏",
    "at": "fall 1961",
    "k": "pol",
-   "cap": "In fall 1961, a federal agency orders that bus stations can no longer have separate \"white\" and \"colored\" areas.",
+   "cap": "In fall 1961, the U.S. government orders bus stations to stop having separate \"white\" and \"colored\" areas.",
    "who": "The signs have to come down.",
    "clue": [
-    "a federal agency orders that bus stations can no longer",
-    "fall 1961",
-    "The signs"
+    "the U.S. government orders",
+    "In fall 1961",
+    "The signs have to come down"
    ],
    "life": {
-    "icon": "🚭",
-    "t": "The city council passes a rule raising the age to buy vapes to 21.",
+    "icon": "📵",
+    "t": "The school board votes on a new rule: phones stay in lockers during class at every high school.",
     "k": "pol",
     "clue": [
-     "The city council passes a rule",
-     "vapes",
-     "21"
+     "votes on a new rule",
+     "phones stay in lockers",
+     "at every high school"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Freedom_Ride%27s_historical_marker.jpg?width=600",
-   "imgAlt": "A Freedom Rides marker in Fredericksburg, Virginia, where the 1961 ride began."
+   "imgAlt": "A Freedom Rides marker in Fredericksburg, Virginia, the Freedom Riders' first stop in 1961."
   },
   {
    "id": "bridge",
@@ -170,18 +170,18 @@ window.DAY = {
    "cap": "About 600 people march across the Edmund Pettus Bridge to demand the right to vote.",
    "who": "Troopers beat them, and the whole country watches on TV.",
    "clue": [
-    "march across the Edmund Pettus Bridge to demand",
-    "Troopers",
-    "on TV"
+    "About 600 people march",
+    "Troopers beat them",
+    "country watches on TV"
    ],
    "life": {
     "icon": "🪧",
     "t": "Workers at a warehouse go on strike together and stand outside with signs until they get safer conditions.",
     "k": "move",
     "clue": [
-     "go on strike together and stand outside with signs",
-     "a warehouse",
-     "safer conditions"
+     "go on strike together",
+     "Workers at a warehouse",
+     "get safer conditions"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Edmund_Pettus_Bridge_07326v.jpg?width=600",
@@ -196,22 +196,22 @@ window.DAY = {
    "cap": "In July 1964, Congress passes the Civil Rights Act, banning segregation in restaurants, hotels, and other public places.",
    "who": "\"Whites only\" becomes illegal.",
    "clue": [
-    "Congress passes the Civil Rights Act, banning segregation",
+    "Congress passes the Civil Rights Act",
     "July 1964",
-    "illegal"
+    "\"Whites only\" becomes illegal"
    ],
    "life": {
     "icon": "🍎",
     "t": "The state passes a law giving free breakfast and lunch to every public school student.",
     "k": "pol",
     "clue": [
-     "The state passes a law giving free breakfast and lunch",
+     "The state passes a law",
      "every public school student",
-     "free"
+     "giving free breakfast"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2013_Woolworths_Sit_In_sign_Jackson_Mississippi_8928308321.jpg?width=600",
-   "imgAlt": "A marker for the 1963 sit-in in Jackson, Mississippi."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Segregation_1938b.jpg?width=600",
+   "imgAlt": "Before 1964, signs like this were legal in much of the South."
   }
  ],
  "write": {
@@ -251,5 +251,6 @@ window.DAY = {
  "key": "socnext-u4-d6-good-trouble-v1",
  "id": "socnext-u4-d6-good-trouble",
  "standard": "SS.9-12.Soc.15",
- "noWatch": true
+ "noWatch": true,
+ "needRight": 3
 };

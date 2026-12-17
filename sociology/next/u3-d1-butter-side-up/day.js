@@ -90,7 +90,7 @@ window.DAY = {
     "k": "fam",
     "clue": [
      "Your dad raised you",
-     "the Hawkeyes",
+     "cheer for the Hawkeyes",
      "boo the Cyclones"
     ]
    },
@@ -108,7 +108,7 @@ window.DAY = {
    "clue": [
     "be just like his grandpa",
     "Zook-Watching Border Patrol",
-    "his days"
+    "the boy about his days"
    ],
    "life": {
     "icon": "🔧",
@@ -143,7 +143,7 @@ window.DAY = {
     "clue": [
      "Your teachers run",
      "lockdown drills",
-     "where to hide"
+     "exactly where to hide"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/STUDENTS_AND_TEACHER_IN_A_CLASSROOM_AT_CATHEDRAL_HIGH_SCHOOL_IN_NEW_ULM%2C_MINNESOTA._THE_TOWN_IS_A_COUNTY_SEAT_TRADING..._-_NARA_-_558214.jpg?width=600",
@@ -159,8 +159,8 @@ window.DAY = {
    "who": "The lesson followed them out of the building.",
    "clue": [
     "just like they learned in class",
-    "cover their heads",
-    "Outside"
+    "ground and cover their heads",
+    "Outside, two kids drop"
    ],
    "life": {
     "icon": "✋",
@@ -168,8 +168,8 @@ window.DAY = {
     "k": "sch",
     "clue": [
      "years of class taught you",
-     "raise your hand",
-     "in a group"
+     "still raise your hand",
+     "talk in a group"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kindergarten.jpg?width=600",
@@ -185,7 +185,7 @@ window.DAY = {
    "who": "A movie, not a person, taught them what to do.",
    "clue": [
     "Millions of kids saw it",
-    "Bert the Turtle",
+    "Bert the Turtle, a cartoon",
     "a catchy song"
    ],
    "life": {
@@ -194,8 +194,8 @@ window.DAY = {
     "k": "media",
     "clue": [
      "A TikTok trend goes viral",
-     "half your school",
-     "the same dance"
+     "suddenly half your school",
+     "doing the same dance"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
@@ -211,8 +211,8 @@ window.DAY = {
    "who": "One film taught a whole country the same fear.",
    "clue": [
     "The same message reaches the whole country",
-    "The film's narrator",
-    "every kid watching"
+    "The film's narrator tells",
+    "every kid watching what to do when they"
    ],
    "life": {
     "icon": "📺",
@@ -221,7 +221,7 @@ window.DAY = {
     "clue": [
      "Millions of people see it",
      "Every ad during the game",
-     "the newest phone"
+     "need the newest phone"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Family_watching_television_1958.jpg?width=600",

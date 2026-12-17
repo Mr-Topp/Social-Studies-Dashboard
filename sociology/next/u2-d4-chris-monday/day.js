@@ -82,7 +82,7 @@ window.DAY = {
    "clue": [
     "trying to sell it",
     "a heavy bone-density scanner",
-    "San Francisco"
+    "across San Francisco"
    ],
    "life": {
     "icon": "⛽",
@@ -90,7 +90,7 @@ window.DAY = {
     "k": "eco",
     "clue": [
      "earns less after paying",
-     "Gas prices",
+     "Gas prices jump",
      "a delivery driver"
     ]
    },
@@ -107,8 +107,8 @@ window.DAY = {
    "who": "Chris promises his son he'll always be there.",
    "clue": [
     "has to raise Christopher alone",
-    "double shifts",
-    "always be there"
+    "double shifts and leaves",
+    "son he'll always be there"
    ],
    "life": {
     "icon": "🍳",
@@ -117,7 +117,7 @@ window.DAY = {
     "clue": [
      "takes you in and makes sure you eat",
      "Your aunt",
-     "get to school"
+     "dinner and get to school"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Women_working_at_Philips_%289717149792%29.jpg?width=600",
@@ -133,8 +133,8 @@ window.DAY = {
    "who": "Chris tells his son it should be spelled with an i, not a y.",
    "clue": [
     "teaches little kids",
-    "the mural",
-    "an i, not a y"
+    "the mural outside",
+    "spelled with an i, not a y"
    ],
    "life": {
     "icon": "🔧",
@@ -159,8 +159,8 @@ window.DAY = {
    "who": "The city wants its money, and the police enforce it.",
    "clue": [
     "arrested for unpaid parking tickets",
-    "the night in jail",
-    "The city"
+    "spends the night in jail",
+    "The city wants its money, and the police"
    ],
    "life": {
     "icon": "📄",
@@ -186,7 +186,7 @@ window.DAY = {
    "clue": [
     "hoping to get hired",
     "paint-covered clothes",
-    "A job there"
+    "A job there could"
    ],
    "life": {
     "icon": "🍔",
@@ -194,7 +194,7 @@ window.DAY = {
     "k": "eco",
     "clue": [
      "to earn money for a car",
-     "three restaurants",
+     "applies at three restaurants",
      "A 16-year-old"
     ]
    },
@@ -211,8 +211,8 @@ window.DAY = {
    "who": "He's teaching his son how to think and act.",
    "clue": [
     "teaching his son how to think",
-    "the basketball court",
-    "never to let anyone"
+    "the basketball court, Chris",
+    "Christopher never to let anyone say"
    ],
    "life": {
     "icon": "🙏",
@@ -221,7 +221,7 @@ window.DAY = {
     "clue": [
      "teaches you to look people in the eye",
      "Your grandpa",
-     "shake their hand"
+     "you shake their hand"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_court.jpg?width=600",

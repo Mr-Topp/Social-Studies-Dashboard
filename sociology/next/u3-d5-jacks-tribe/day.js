@@ -69,7 +69,7 @@ window.DAY = {
    "clue": [
     "always look out for each other",
     "finish each other's sentences",
-    "Nobody can split them"
+    "Nobody can split them up"
    ],
    "life": {
     "icon": "👨‍👩‍👧",
@@ -104,7 +104,7 @@ window.DAY = {
     "clue": [
      "80 workers each have a job",
      "a big store",
-     "a manager"
+     "schedule, and a manager"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild_boar.jpg?width=600",
@@ -120,8 +120,8 @@ window.DAY = {
    "who": "They trust each other more than anyone else on the island.",
    "clue": [
     "stay loyal and keep each other going",
-    "Jack's tribe",
-    "trust each other"
+    "leave for Jack's tribe, Ralph",
+    "They trust each other more than anyone"
    ],
    "life": {
     "icon": "📞",
@@ -147,7 +147,7 @@ window.DAY = {
    "clue": [
     "meets by the rules to make decisions",
     "The assembly",
-    "barely know each other"
+    "the boys barely know each other"
    ],
    "life": {
     "icon": "🏛️",
@@ -173,7 +173,7 @@ window.DAY = {
    "clue": [
     "a group built around a job",
     "matching black cloaks",
-    "behind their leader"
+    "behind their leader, Jack"
    ],
    "life": {
     "icon": "🎺",
@@ -181,7 +181,7 @@ window.DAY = {
     "k": "sec",
     "clue": [
      "practices to get ready for concerts",
-     "The school band",
+     "The school band has uniforms",
      "a director"
     ]
    },
@@ -198,8 +198,8 @@ window.DAY = {
    "who": "He cares for them in a close, personal way.",
    "clue": [
     "in a close, personal way",
-    "picks fruit",
-    "like a big brother"
+    "Simon picks fruit for the littluns",
+    "him like a big brother"
    ],
    "life": {
     "icon": "🧸",
@@ -208,7 +208,7 @@ window.DAY = {
     "clue": [
      "always has your back",
      "Your older cousin",
-     "every day"
+     "school every day"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahuwa_fruits_in_a_basket%2C_India%2C_2021.jpg?width=600",

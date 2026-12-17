@@ -67,7 +67,7 @@ window.DAY = {
    "who": "They brought their school's rules with them.",
    "clue": [
     "just like their school taught them",
-    "two straight lines",
+    "marches in two straight lines",
     "On the first day"
    ],
    "life": {
@@ -77,7 +77,7 @@ window.DAY = {
     "clue": [
      "your mom taught you",
      "As a little kid",
-     "the bus driver"
+     "you to the bus driver"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Buck.palace.soldiers.arp.jpg?width=600",
@@ -93,7 +93,7 @@ window.DAY = {
    "who": "They're not the same boys who landed.",
    "clue": [
     "thrown out the school rules for the tribe's rules",
-    "paint their faces",
+    "answer to \"the Chief,\" paint their faces",
     "chant"
    ],
    "life": {
@@ -102,7 +102,7 @@ window.DAY = {
     "k": "re",
     "clue": [
      "learns a whole new way to talk, eat, and sleep",
-     "boot camp",
+     "boot camp, a new recruit gets",
      "his head shaved"
     ]
    },
@@ -120,7 +120,7 @@ window.DAY = {
    "clue": [
     "what his auntie taught him back home",
     "Piggy keeps saying",
-    "from childhood"
+    "lessons from childhood still guide"
    ],
    "life": {
     "icon": "🍳",
@@ -129,7 +129,7 @@ window.DAY = {
     "clue": [
      "Your grandma taught you to cook",
      "when you were 8",
-     "her recipe"
+     "you still make her recipe"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Family_eating_a_meal_%281%29.jpg?width=600",
@@ -145,8 +145,8 @@ window.DAY = {
    "who": "They have to unlearn being Ralph's friends.",
    "clue": [
     "forced to join Jack's tribe and obey its new rules",
-    "captured",
-    "unlearn"
+    "The twins are captured",
+    "They have to unlearn being Ralph's friends"
    ],
    "life": {
     "icon": "✈️",
@@ -154,7 +154,7 @@ window.DAY = {
     "k": "re",
     "clue": [
      "drop her old habits and learn every school rule from scratch",
-     "moves to Japan",
+     "moves to Japan and has",
      "A teen"
     ]
    },
@@ -171,8 +171,8 @@ window.DAY = {
    "who": "He learned it as a kid and never let it go.",
    "clue": [
     "the way he was raised in England",
-    "voting and fairness",
-    "learned it as a kid"
+    "believes in voting and fairness",
+    "He learned it as a kid and never"
    ],
    "life": {
     "icon": "🧹",
@@ -181,7 +181,7 @@ window.DAY = {
     "clue": [
      "Your parents taught you",
      "clean up after yourself",
-     "at work"
+     "still do it at work"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Show_of_hands.jpg?width=600",
@@ -197,8 +197,8 @@ window.DAY = {
    "who": "They'll have to relearn the old rules.",
    "clue": [
     "have to drop the tribe and act like British schoolboys again",
-    "the naval officer",
-    "relearn"
+    "the naval officer arrives, the painted hunters suddenly",
+    "They'll have to relearn the old rules"
    ],
    "life": {
     "icon": "🏠",
@@ -207,7 +207,7 @@ window.DAY = {
     "clue": [
      "has to relearn phones, jobs, and everyday life",
      "after 5 years in prison",
-     "comes home"
+     "Someone comes home"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Scream_%27Aye_Sir%27_%2815976433145%29.jpg?width=600",

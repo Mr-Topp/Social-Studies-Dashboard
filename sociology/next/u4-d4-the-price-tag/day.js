@@ -68,8 +68,8 @@ window.DAY = {
    "who": "The women never agreed to be on it.",
    "clue": [
     "vote on which female classmate is hotter",
-    "Mark builds",
-    "never agreed"
+    "the film, Mark builds Facemash, a site",
+    "The women never agreed to be"
    ],
    "life": {
     "icon": "📸",
@@ -77,7 +77,7 @@ window.DAY = {
     "k": "w",
     "clue": [
      "rank the girls in their grade by looks",
-     "group chat",
+     "Boys in a group chat",
      "share the list"
     ]
    },
@@ -94,8 +94,8 @@ window.DAY = {
    "who": "Same product, different color.",
    "clue": [
     "cost about 7% more than the men's",
-    "shampoo, razors, and toys",
-    "different color"
+    "women's shampoo, razors, and toys",
+    "Same product, different color"
    ],
    "life": {
     "icon": "✂️",
@@ -104,7 +104,7 @@ window.DAY = {
     "clue": [
      "A girl's haircut costs $40",
      "her brother's costs $18",
-     "both are short"
+     "though both are short"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Womens_shaving_razors.jpeg?width=600",
@@ -120,8 +120,8 @@ window.DAY = {
    "who": "Men are pushed toward the riskiest work.",
    "clue": [
     "About 9 in 10 people killed on the job",
-    "roofing, trucking, and logging",
-    "riskiest"
+    "like roofing, trucking, and logging",
+    "pushed toward the riskiest work"
    ],
    "life": {
     "icon": "🏗️",
@@ -146,8 +146,8 @@ window.DAY = {
    "who": "Over a whole career, that adds up to hundreds of thousands of dollars.",
    "clue": [
     "earn about 82 cents for every dollar men earn",
-    "full time",
-    "a whole career"
+    "Women working full time",
+    "Over a whole career, that adds up to hundreds"
    ],
    "life": {
     "icon": "🧾",
@@ -155,7 +155,7 @@ window.DAY = {
     "k": "w",
     "clue": [
      "is hired at $1 an hour more than she makes",
-     "your sister's job",
+     "your sister's job, the new guy",
      "after two years"
     ]
    },
@@ -172,8 +172,8 @@ window.DAY = {
    "who": "\"Tough it out\" can cost years of life.",
    "clue": [
     "men live about 5 years less than women",
-    "the doctor",
-    "Tough it out"
+    "less likely to go to the doctor",
+    "\"Tough it out\" can cost years of life"
    ],
    "life": {
     "icon": "😶",
@@ -181,7 +181,7 @@ window.DAY = {
     "k": "m",
     "clue": [
      "real men don't talk about feelings",
-     "A boy hides",
+     "A boy hides that he's struggling",
      "his dad says"
     ]
    },
@@ -198,8 +198,8 @@ window.DAY = {
    "who": "Boys are more likely to be suspended in school, too.",
    "clue": [
     "About 93% of people in federal prison are men",
-    "suspended",
-    "Boys"
+    "likely to be suspended in school, too",
+    "Boys are more"
    ],
    "life": {
     "icon": "🚪",

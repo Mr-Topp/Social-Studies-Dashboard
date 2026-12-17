@@ -42,7 +42,8 @@
     catch (e) { return ""; }
   }
 
-  const STEPS = ["Start", "Pick a side", "Watch", "Pick again", D.roundsName, "Your call", "Turn in"];
+  const STEPS = D.noWatch ? ["Start", "Pick a side", "Part 1 ✓", "Locked in", D.roundsName, "Your call", "Turn in"]
+    : ["Start", "Pick a side", "Watch", "Pick again", D.roundsName, "Your call", "Turn in"];
   const S = { START: 0, PICK: 1, WATCH: 2, REPICK: 3, ZOOM: 4, WRITE: 5, DONE: 6 };
   const LOCKED_SCREENS = [S.PICK, S.REPICK, S.ZOOM, S.WRITE, S.DONE];
 
@@ -116,7 +117,7 @@
       ${figure(D.startImg)}
       <div><p class="kicker">${esc(D.kicker)}</p><h1>${esc(D.pageTitle)}</h1>
         <p class="hook">${esc(D.hook)}</p>
-        <ul class="plan"><li><b>1.</b> Pick a side</li><li><b>2.</b> Watch</li><li><b>3.</b> ${esc(D.roundsName)}: ${NEED_RIGHT} rounds. Pick the word, then prove it.</li></ul>
+        <ul class="plan"><li><b>1.</b> Pick a side</li><li><b>2.</b> ${D.noWatch ? "Use what you read in Part 1" : "Watch"}</li><li><b>3.</b> ${esc(D.roundsName)}: ${NEED_RIGHT} rounds. Pick the word, then prove it.</li></ul>
         <p><b>Heads up:</b> this page goes full screen. If you leave it, it locks until your teacher unlocks it.</p>
         <div class="namebox"><label for="studentName"><b>Your name:</b></label><input id="studentName" data-student-name="1" placeholder="First name + last initial (Jordan M.)" autocomplete="off" value="${esc(st.name)}"></div>
         <p class="msg bad" id="startMsg"></p>
@@ -338,7 +339,7 @@
     if (v.split(/\s+/).filter(Boolean).length < (W.minWords || 9)) return W.shortMsg || "Finish the starter in your own words.";
     if (copiesExample(v)) return "That's too close to an example. Use your own idea and your own words.";
     for (const need of (W.need || [])) {
-      const parts = low.split(new RegExp("\\b" + need.word + "\\b"));
+      const parts = low.split(new RegExp("\\b(?:" + need.word + ")\\b"));   // need.word may list options: "folkway|more"
       if (parts.length < 2) return need.msg;
       const after = parts.slice(1).join(" ");
       const own = (after.match(/[a-z']{3,}/g) || []).filter(w => !["the", "and", "that", "was", "were", "they", "it's", "its", "then", "because"].includes(w));
@@ -412,6 +413,8 @@
   // ---------------- Start over (shared/turnin.js moves this button to the very bottom of the page) ----------------
   $("startOverBtn").onclick = () => {
     if (st.lockOpen && armed()) return;
+    // Student panel 12-17: Start over can't be used to get around the 3-miss "See your teacher" screen.
+    if (st.stuckOpen && !isTest()) { alert("Raise your hand first. Your teacher will help, then type the code."); return; }
     pauseLock = true;
     const ok = confirm("Start over? This erases your work on this Chromebook and starts Day " + D.day + " from the beginning.");
     setTimeout(() => { pauseLock = false; }, 800);

@@ -95,7 +95,7 @@ window.DAY = {
    "clue": [
     "left with almost nothing",
     "for back taxes",
-    "bank account"
+    "Chris's bank account"
    ],
    "life": {
     "icon": "📉",
@@ -121,7 +121,7 @@ window.DAY = {
    "clue": [
     "they're turned away",
     "the shelter fills up",
-    "get in line"
+    "runs to get in line"
    ],
    "life": {
     "icon": "🏥",
@@ -129,7 +129,7 @@ window.DAY = {
     "k": "fail",
     "clue": [
      "sent home without seeing a doctor",
-     "The only clinic",
+     "The only clinic in town is full",
      "a sick kid"
     ]
    },
@@ -147,7 +147,7 @@ window.DAY = {
    "clue": [
     "watches him every day",
     "Christopher's daycare",
-    "the internship"
+    "focus on the internship"
    ],
    "life": {
     "icon": "🚌",
@@ -156,7 +156,7 @@ window.DAY = {
     "clue": [
      "picks you up every morning",
      "The school bus",
-     "get to work on time"
+     "can get to work on time"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kindergarten.jpg?width=600",
@@ -173,7 +173,7 @@ window.DAY = {
    "clue": [
     "pays nothing for six months",
     "The internship",
-    "just to eat"
+    "scanners on the side just to eat"
    ],
    "life": {
     "icon": "🧾",
@@ -181,8 +181,8 @@ window.DAY = {
     "k": "fail",
     "clue": [
      "can't pay her electric bill",
-     "hours get cut in half",
-     "A worker"
+     "hours get cut in half, so she",
+     "A worker's"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718424839%29.jpg?width=600",
@@ -198,8 +198,8 @@ window.DAY = {
    "who": "He walks out into the crowd, crying with joy.",
    "clue": [
     "He finally has a paycheck",
-    "hires Chris",
-    "crying with joy"
+    "Dean Witter hires Chris",
+    "crowd, crying with joy"
    ],
    "life": {
     "icon": "🧑‍🏭",
@@ -207,7 +207,7 @@ window.DAY = {
     "k": "met",
     "clue": [
      "good pay and health insurance",
-     "A union plant",
+     "A union plant hires",
      "a 19-year-old"
     ]
    },

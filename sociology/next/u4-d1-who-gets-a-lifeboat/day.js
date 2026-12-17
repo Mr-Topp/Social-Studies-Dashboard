@@ -74,8 +74,8 @@ window.DAY = {
    "who": "Every detail shows how much her group has.",
    "clue": [
     "waiters in white jackets serve her",
-    "fancy dinner",
-    "Every detail"
+    "eats a fancy dinner in the first-class",
+    "Every detail shows how much her group"
    ],
    "life": {
     "icon": "🏖️",
@@ -83,7 +83,7 @@ window.DAY = {
     "k": "up",
     "clue": [
      "has a cook and a housekeeper at home",
-     "Your cousin's family",
+     "Your cousin's family owns",
      "three restaurants"
     ]
    },
@@ -100,8 +100,8 @@ window.DAY = {
    "who": "Many of them spent nearly everything they had on the ticket.",
    "clue": [
     "spent nearly everything they had on the ticket",
-    "dance",
-    "crowded room"
+    "third-class passengers dance and drink",
+    "cheap beer in a crowded room"
    ],
    "life": {
     "icon": "⛽",
@@ -110,7 +110,7 @@ window.DAY = {
     "clue": [
      "works nights at a gas station and days at a car wash",
      "Your neighbor",
-     "his car"
+     "still can't fix his car"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crowd.jpg?width=600",
@@ -126,8 +126,8 @@ window.DAY = {
    "who": "They weren't rich, but their tickets cost more than a worker made in a month.",
    "clue": [
     "teachers, shop owners, and ministers with steady jobs",
-    "real Titanic",
-    "a month"
+    "the real Titanic, second class was full",
+    "tickets cost more than a worker made in a month"
    ],
    "life": {
     "icon": "🏡",
@@ -135,7 +135,7 @@ window.DAY = {
     "k": "mid",
     "clue": [
      "is a nurse and her dad is a mail carrier",
-     "one trip a year",
+     "small house and take one trip a year",
      "Your friend's mom"
     ]
    },
@@ -161,8 +161,8 @@ window.DAY = {
     "k": "work",
     "clue": [
      "has no basement and no car",
-     "a tornado warning",
-     "trailer park"
+     "a tornado warning hits",
+     "family in a trailer park"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/RMS_Titanic_3.jpg?width=600",
@@ -179,7 +179,7 @@ window.DAY = {
    "clue": [
     "pay a crew member with cash to get a seat",
     "Cal tries",
-    "out of anything"
+    "money can buy his way out of anything"
    ],
    "life": {
     "icon": "⚖️",
@@ -188,7 +188,7 @@ window.DAY = {
     "clue": [
      "hires the best lawyers in the state the same night",
      "A rich man's son",
-     "gets arrested"
+     "gets arrested, and his family"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg?width=600",
@@ -204,8 +204,8 @@ window.DAY = {
    "who": "He has talent, but almost no income.",
    "clue": [
     "sells his drawings on the street for a few coins",
-    "talent",
-    "no home"
+    "He has talent, but almost no income",
+    "has no home to go back"
    ],
    "life": {
     "icon": "🎤",

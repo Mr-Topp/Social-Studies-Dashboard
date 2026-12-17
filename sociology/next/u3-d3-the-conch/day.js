@@ -67,8 +67,8 @@ window.DAY = {
    "who": "They do what the signal tells them to do.",
    "clue": [
     "do what the signal tells them",
-    "Ralph blows the conch",
-    "out of the jungle"
+    "Ralph blows the conch, and boys",
+    "come out of the jungle and sit"
    ],
    "life": {
     "icon": "🔔",
@@ -93,7 +93,7 @@ window.DAY = {
    "who": "They follow the rules of a fair vote, like at home.",
    "clue": [
     "follow the rules of a fair vote",
-    "raise their hands",
+    "boys raise their hands to vote",
     "Ralph becomes chief"
    ],
    "life": {
@@ -119,8 +119,8 @@ window.DAY = {
    "who": "Only Ralph and Simon keep working.",
    "clue": [
     "agreed to build shelters, but most of them wander off",
-    "swim and play",
-    "Only Ralph and Simon"
+    "swim and play instead",
+    "Only Ralph and Simon keep working"
    ],
    "life": {
     "icon": "📦",
@@ -129,7 +129,7 @@ window.DAY = {
     "clue": [
      "takes a long break while",
      "Half the crew",
-     "the trucks"
+     "the trucks still need"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Lagoon.jpg?width=600",
@@ -145,7 +145,7 @@ window.DAY = {
    "who": "Ralph is furious.",
    "clue": [
     "even though they promised to help",
-    "Jack and his hunters",
+    "Jack and his hunters leave the hut",
     "Ralph is furious"
    ],
    "life": {
@@ -154,8 +154,8 @@ window.DAY = {
     "k": "dev",
     "clue": [
      "then play video games until midnight instead",
-     "the dishes",
-     "your mom"
+     "you'll do the dishes",
+     "You tell your mom"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild_boar.jpg?width=600",
@@ -171,8 +171,8 @@ window.DAY = {
    "who": "The rule says whoever holds the conch gets to talk.",
    "clue": [
     "Jack tells him to shut up anyway",
-    "holding the conch",
-    "The rule says"
+    "Piggy is holding the conch",
+    "The rule says whoever holds"
    ],
    "life": {
     "icon": "🎙️",
@@ -180,7 +180,7 @@ window.DAY = {
     "k": "dev",
     "clue": [
      "after being told to stay silent",
-     "talks over the teacher",
+     "Someone talks over the teacher",
      "during a test"
     ]
    },
@@ -198,7 +198,7 @@ window.DAY = {
    "clue": [
     "everyone wants to live like they did back home",
     "Lots of rules",
-    "the boys cheer"
+    "\" and the boys cheer"
    ],
    "life": {
     "icon": "🏀",
@@ -206,7 +206,7 @@ window.DAY = {
     "k": "conf",
     "clue": [
      "follow them so they fit in",
-     "New players",
+     "New players learn",
      "the team's rules"
     ]
    },

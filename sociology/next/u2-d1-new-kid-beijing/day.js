@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🥋 In Beijing",
  "showShort": "Beijing",
  "watchLine": "Watch <b>The Karate Kid</b> with the class, from the start.",
- "missed": "Watch <b>The Karate Kid</b> (2010) from the start through the Forbidden City field trip (about 45 minutes). Ask your teacher how to watch it. Then come back here.",
+ "missed": "<b>Missed it?</b> Dre (12) and his mom move from Detroit to Beijing. He doesn't speak the language or know the rules. He likes Meiying, a girl who plays violin, and that makes Cheng, a kid who takes kung fu, jealous. Cheng's gang beats Dre up. After a class field trip, Dre dumps dirty water on them for revenge. They catch him again, until Mr. Han, the quiet maintenance man, fights them all off. You don't need the movie for the rounds: every card tells you what happened.",
  "hotQ": "Is Cheng's kung fu gang just bullies, or a group with its own culture and rules?",
  "sides": {
   "a": {
@@ -42,7 +42,7 @@ window.DAY = {
  ],
  "roundQ": "Is it a folkway or a more?",
  "proofQ": "Prove it: which words show <b>it</b>?",
- "stuckTip": "If someone breaks it, would people just give a weird look? Folkway. Would people be really upset because it's wrong? More.",
+ "stuckTip": "If someone breaks it, do people just shrug, tease, or fix it for you? Folkway. Do people see it as truly bad, get hurt, or come after you? More.",
  "labels": {
   "folk": {
    "t": "Folkway",
@@ -64,25 +64,25 @@ window.DAY = {
    "icon": "🎁",
    "at": "real Beijing",
    "k": "folk",
-   "cap": "In China, you take a gift or a business card with both hands. Using one hand just looks a little rude.",
-   "who": "Nobody gets in trouble. People just notice.",
+   "cap": "In China, you take a gift or a business card with both hands. Use one hand and it just seems a little careless.",
+   "who": "Nobody gets in trouble over it.",
    "clue": [
-    "Using one hand just looks a little rude",
-    "a business card",
-    "People just notice"
+    "it just seems a little careless",
+    "a gift or a business card",
+    "Nobody gets in trouble over it"
    ],
    "life": {
     "icon": "🛗",
-    "t": "Someone gets in the elevator and faces the back wall. People give each other a look.",
+    "t": "Someone gets in the elevator and faces the back wall. People shift around awkwardly.",
     "k": "folk",
     "clue": [
-     "People give each other a look",
-     "the elevator",
+     "People shift around awkwardly",
+     "Someone gets in the elevator",
      "faces the back wall"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shake_hand.jpg?width=600",
-   "imgAlt": "A handshake: an everyday custom. Skip it and you're just rude."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Forbidden_City_Beijing_Shenwumen_Gate.JPG?width=600",
+   "imgAlt": "Beijing, where Dre has to learn the everyday rules fast."
   },
   {
    "id": "chopsticks",
@@ -90,12 +90,12 @@ window.DAY = {
    "icon": "🥢",
    "at": "real Beijing",
    "k": "folk",
-   "cap": "Sticking your chopsticks straight up in a bowl of rice gets you a look, because it reminds people of a funeral.",
-   "who": "It's a small table rule that everyone grows up knowing.",
+   "cap": "Sticking your chopsticks straight up in a bowl of rice reminds people of a funeral, so someone will quietly fix them for you.",
+   "who": "It's a small table habit kids grow up with.",
    "clue": [
-    "gets you a look",
-    "a bowl of rice",
-    "everyone grows up knowing"
+    "someone will quietly fix them for you",
+    "Sticking your chopsticks straight up",
+    "a small table habit kids grow up with"
    ],
    "life": {
     "icon": "🩳",
@@ -103,12 +103,12 @@ window.DAY = {
     "k": "folk",
     "clue": [
      "roast him for it",
-     "in January",
+     "school in January",
      "His friends"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Sushi_platter.jpg?width=600",
-   "imgAlt": "Sushi came from Japan. Now you can buy it at Hy-Vee: cultural diffusion."
+   "imgAlt": "Chopsticks come with their own table rules."
   },
   {
    "id": "bow",
@@ -116,38 +116,38 @@ window.DAY = {
    "icon": "🙇",
    "at": "the kung fu studio",
    "k": "folk",
-   "cap": "At the kung fu studio, students bow to their teacher before they start. A kid who forgets just gets a sharp look.",
-   "who": "It's an everyday habit of respect.",
+   "cap": "At the kung fu studio, students bow to their teacher before they start. Forget, and the teacher just nods at you to do it.",
+   "who": "It's how every class starts.",
    "clue": [
-    "A kid who forgets just gets a sharp look",
-    "bow to their teacher",
-    "everyday habit"
+    "the teacher just nods at you to do it",
+    "students bow to their teacher before",
+    "It's how every class starts"
    ],
    "life": {
     "icon": "🚌",
-    "t": "A freshman sits in the back seat that the seniors always take. The seniors just glare.",
+    "t": "A freshman sits in the back seat that the seniors always take. The seniors just shake their heads.",
     "k": "folk",
     "clue": [
-     "The seniors just glare",
-     "the back seat",
+     "The seniors just shake their heads",
+     "sits in the back seat that the seniors",
      "A freshman"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kung_fu.jpg?width=600",
-   "imgAlt": "Kung fu students learn the moves AND the rules of respect."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shake_hand.jpg?width=600",
+   "imgAlt": "Greetings like a handshake or a bow are everyday customs."
   },
   {
    "id": "water",
    "theme": "🪣 The field trip",
    "icon": "🪣",
-   "at": "the Forbidden City",
+   "at": "after the Forbidden City field trip",
    "k": "more",
-   "cap": "On a field trip, Dre dumps a bucket of dirty water on Cheng and his friends in front of everyone.",
-   "who": "To them it's a serious insult, and they chase him down for revenge.",
+   "cap": "After the class field trip, Dre dumps a bucket of dirty water on Cheng and his friends.",
+   "who": "To them it's an attack on their honor, and they come after him for revenge.",
    "clue": [
-    "a serious insult",
-    "a bucket of dirty water",
-    "in front of everyone"
+    "they come after him for revenge",
+    "a bucket of dirty water on Cheng",
+    "After the class field trip"
    ],
    "life": {
     "icon": "📲",
@@ -155,12 +155,12 @@ window.DAY = {
     "k": "more",
     "clue": [
      "call it bullying",
-     "a fake rumor",
+     "a fake rumor about",
      "a classmate"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Forbidden_City_Beijing_Shenwumen_Gate.JPG?width=600",
-   "imgAlt": "The Forbidden City, Beijing, where Dre's school field trip goes wrong."
+   "imgAlt": "The Forbidden City, Beijing. Dre's class takes a field trip here."
   },
   {
    "id": "gang",
@@ -169,11 +169,11 @@ window.DAY = {
    "at": "after the field trip",
    "k": "more",
    "cap": "Cheng and his older friends corner Dre, a 12-year-old, and beat him up.",
-   "who": "Mr. Han can't stand by. Ganging up on a little kid is wrong.",
+   "who": "Mr. Han, the maintenance man, steps in. Six teens on one little kid crosses a line.",
    "clue": [
-    "Ganging up on a little kid is wrong",
-    "Cheng and his older friends",
-    "Mr. Han"
+    "Six teens on one little kid crosses a line",
+    "Cheng and his older friends corner Dre",
+    "Mr. Han, the maintenance man, steps"
    ],
    "life": {
     "icon": "🤝",
@@ -185,8 +185,8 @@ window.DAY = {
      "the whole group"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Middle_school_students_skateboarding_%286309750190%29.jpg?width=600",
-   "imgAlt": "Friends your age: your peer group."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kung_fu.jpg?width=600",
+   "imgAlt": "Kung fu is supposed to come with rules of respect."
   },
   {
    "id": "elders",
@@ -194,12 +194,12 @@ window.DAY = {
    "icon": "👵",
    "at": "real China",
    "k": "more",
-   "cap": "In China, leaving your old parents alone is seen as truly wrong. In 2013 it even became part of the law.",
-   "who": "Caring for elders is a serious duty, not a small habit.",
+   "cap": "In China, leaving your old parents alone brings real shame on a family. In 2013 it even became part of the law.",
+   "who": "Caring for elders is a duty, not a habit.",
    "clue": [
-    "is seen as truly wrong",
-    "In 2013",
-    "a small habit"
+    "brings real shame on a family",
+    "leaving your old parents alone",
+    "Caring for elders is a duty"
    ],
    "life": {
     "icon": "💸",
@@ -207,8 +207,8 @@ window.DAY = {
     "k": "more",
     "clue": [
      "it's stealing from the team",
-     "the tip jar",
-     "A coworker"
+     "money from the tip jar",
+     "A coworker takes"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Four_Generations.jpg?width=600",
@@ -230,6 +230,11 @@ window.DAY = {
   "minWords": 16,
   "shortMsg": "Finish every part: At ___, the rule is ___. It's a ___ because when someone breaks it, ___.",
   "need": [
+   {
+    "word": "folkways?|mores?",
+    "after": 0,
+    "msg": "Say if it's a folkway or a more."
+   },
    {
     "word": "because",
     "after": 3,

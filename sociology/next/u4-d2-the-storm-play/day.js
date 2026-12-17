@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🌀 In New Orleans",
  "showShort": "New Orleans",
  "watchLine": "Read <b>I Survived Hurricane Katrina, 2005</b> with the class.",
- "missed": "Part 1 is the reading. Finish it first, then come back here.",
+ "missed": "Part 1 (the Katrina reading) is on this site. The rounds tell you everything else you need.",
  "hotQ": "Was Katrina a natural disaster or a social disaster?",
  "sides": {
   "a": {
@@ -74,8 +74,8 @@ window.DAY = {
    "who": "Staying home wasn't a choice for them.",
    "clue": [
     "have no car and no way to get out",
-    "The mayor",
-    "thousands of families"
+    "The mayor tells everyone to leave",
+    "city, but thousands of families"
    ],
    "life": {
     "icon": "🏚️",
@@ -100,7 +100,7 @@ window.DAY = {
    "who": "Sick and elderly people suffer the most.",
    "clue": [
     "too little food, water, or medicine",
-    "the Superdome",
+    "the Superdome, thousands of people",
     "wait for days"
    ],
    "life": {
@@ -114,7 +114,7 @@ window.DAY = {
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Superdome_shelter.jpg?width=600",
-   "imgAlt": "People line up for the Superdome, August 28, 2005. Most who stayed had no car."
+   "imgAlt": "People line up for the Superdome, August 28, 2005. Many who stayed had no car."
   },
   {
    "id": "schools",
@@ -127,7 +127,7 @@ window.DAY = {
    "clue": [
     "many fall behind",
     "New Orleans schools close for months",
-    "Texas"
+    "Texas and other"
    ],
    "life": {
     "icon": "📦",
@@ -136,7 +136,7 @@ window.DAY = {
     "clue": [
      "misses whole units of math",
      "moves four times in one year",
-     "changes schools"
+     "changes schools each time"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Students_and_teacher_in_a_high_school_classroom_in_North_Carolina_07.jpg?width=600",
@@ -148,12 +148,12 @@ window.DAY = {
    "icon": "🌊",
    "at": "the flood",
    "k": "home",
-   "cap": "In the Lower Ninth Ward, a low-lying, mostly Black, working-class neighborhood, the floodwater rises to the rooftops.",
+   "cap": "In the Lower Ninth Ward, a low neighborhood where mostly Black working families lived, the floodwater rises to the rooftops.",
    "who": "Whole streets of houses are washed off their foundations.",
    "clue": [
     "the floodwater rises to the rooftops",
-    "mostly Black, working-class",
-    "Lower Ninth Ward"
+    "where mostly Black working families lived",
+    "In the Lower Ninth Ward"
    ],
    "life": {
     "icon": "🔥",
@@ -178,7 +178,7 @@ window.DAY = {
    "who": "The patients who couldn't leave on their own were in the most danger.",
    "clue": [
     "patients wait days to be carried out",
-    "lose power",
+    "Hospitals lose power",
     "the heat"
    ],
    "life": {
@@ -187,12 +187,12 @@ window.DAY = {
     "k": "health",
     "clue": [
      "waits six months for a free dentist",
-     "a bad toothache",
-     "no insurance"
+     "A boy with a bad toothache",
+     "his family has no insurance"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Old_couple.jpg?width=600",
-   "imgAlt": "Who gets to grow old? Life expectancy follows money."
+   "imgAlt": "Older and sick patients had the hardest time getting out."
   },
   {
    "id": "books",
@@ -205,16 +205,16 @@ window.DAY = {
    "clue": [
     "missed months of school",
     "had to leave New Orleans",
-    "a whole grade"
+    "a whole grade behind"
    ],
    "life": {
     "icon": "💻",
     "t": "During online school, a girl with no Wi-Fi at home does her work on her phone in a fast-food parking lot.",
     "k": "edu",
     "clue": [
-     "does her work on her phone in a fast-food parking lot",
-     "no Wi-Fi",
-     "online school"
+     "does her work on her phone",
+     "During online school",
+     "a girl with no Wi-Fi at home"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaska_High_School%27s_main_hallway%3B_taken_from_purple_house%2C_looking_towards_green_house.jpg?width=600",
@@ -237,6 +237,11 @@ window.DAY = {
   "shortMsg": "Finish every part: A ___ family would ___ because ___. That hurts their life chances in ___.",
   "need": [
    {
+    "word": "rich|poor|wealthy|money|car|storm|flood",
+    "after": 0,
+    "msg": "Write about a rich or poor family in the storm."
+   },
+   {
     "word": "because",
     "after": 3,
     "msg": "After \"because,\" explain WHY (money, a car, a house…)."
@@ -251,12 +256,13 @@ window.DAY = {
  },
  "watchImg": {
   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Superdome_shelter.jpg?width=900",
-  "alt": "People line up for the Superdome, August 28, 2005. Most who stayed had no car.",
-  "cap": "People line up for the Superdome, August 28, 2005. Most who stayed had no car.",
+  "alt": "People line up for the Superdome, August 28, 2005. Many who stayed had no car.",
+  "cap": "People line up for the Superdome, August 28, 2005. Many who stayed had no car.",
   "credit": "Photo: Marty Bahamonde, FEMA (public domain)"
  },
  "key": "socnext-u4-d2-the-storm-v1",
  "id": "socnext-u4-d2-the-storm",
  "standard": "SS.9-12.Soc.13",
- "noWatch": true
+ "noWatch": true,
+ "needRight": 3
 };

@@ -16,7 +16,7 @@ window.DAY = {
  "showTag": "🥋 In Beijing",
  "showShort": "Beijing",
  "watchLine": "Watch <b>The Karate Kid</b> with the class.",
- "missed": "Watch <b>The Karate Kid</b> from the fire cupping scene through Han smashing the car (about 45 minutes). Ask your teacher how to watch it. Then come back here.",
+ "missed": "<b>Missed it?</b> Mr. Han heals Dre's bruises with fire cupping and agrees to teach him kung fu. First he makes Dre take off his jacket, drop it, pick it up, and hang it, over and over. Dre gets mad, until Han shows him those moves are kung fu blocks. Han takes Dre into the mountains to train. Master Li, Cheng's kung fu teacher, tells his students to show \"no mercy.\" Dre learns Han lost his wife and son in a car crash. Han fixes the old car all year, then smashes it on the night of the crash. You don't need the movie for the rounds: every card tells you what happened.",
  "hotQ": "What matters more in a culture: the things or the ideas?",
  "sides": {
   "a": {
@@ -68,7 +68,7 @@ window.DAY = {
    "who": "The cups are tools people in China have used for centuries.",
    "clue": [
     "glass cups",
-    "a flame",
+    "over a flame",
     "for centuries"
    ],
    "life": {
@@ -77,12 +77,12 @@ window.DAY = {
     "k": "mat",
     "clue": [
      "a letterman jacket",
-     "game day",
-     "Every senior"
+     "wear on game day",
+     "Every senior on the team"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Forbidden_City_Beijing_Shenwumen_Gate.JPG?width=600",
-   "imgAlt": "The Forbidden City, Beijing, where Dre's school field trip goes wrong."
+   "imgAlt": "Beijing, where Mr. Han keeps old Chinese ways alive."
   },
   {
    "id": "jacket",
@@ -94,8 +94,8 @@ window.DAY = {
    "who": "The lesson isn't the jacket. It's the respect behind it.",
    "clue": [
     "kung fu is in everything you do",
-    "hang up a jacket",
-    "the respect"
+    "even how you hang up a jacket",
+    "the respect behind"
    ],
    "life": {
     "icon": "💬",
@@ -103,7 +103,7 @@ window.DAY = {
     "k": "non",
     "clue": [
      "a word that means",
-     "only you guys",
+     "only you guys get",
      "Your friend group"
     ]
    },
@@ -116,12 +116,12 @@ window.DAY = {
    "icon": "🐉",
    "at": "Master Li's studio",
    "k": "mat",
-   "cap": "Master Li's students all wear matching studio uniforms when they train and fight.",
+   "cap": "Master Li (Cheng's kung fu teacher) has his students wear matching studio uniforms when they train and fight.",
    "who": "You can spot a Fighting Dragon from across the room.",
    "clue": [
     "matching studio uniforms",
-    "from across the room",
-    "train and fight"
+    "Dragon from across the room",
+    "they train and fight"
    ],
    "life": {
     "icon": "👟",
@@ -129,7 +129,7 @@ window.DAY = {
     "k": "mat",
     "clue": [
      "the same pair of sneakers",
-     "Everyone at school",
+     "Everyone at school wants",
      "this year"
     ]
    },
@@ -142,7 +142,7 @@ window.DAY = {
    "icon": "⚔️",
    "at": "Master Li's studio",
    "k": "non",
-   "cap": "Master Li teaches his students to show their enemy no mercy.",
+   "cap": "Master Li, Cheng's kung fu teacher, teaches his students to show their enemy no mercy.",
    "who": "That belief shapes how every one of them fights.",
    "clue": [
     "to show their enemy no mercy",
@@ -155,12 +155,12 @@ window.DAY = {
     "k": "non",
     "clue": [
      "believes family should",
-     "Sunday dinner",
+     "Sunday dinner together",
      "Your grandma"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Buck.palace.soldiers.arp.jpg?width=600",
-   "imgAlt": "Guards in London march in perfect step: conformity."
+   "imgAlt": "Soldiers march in perfect step. A group's beliefs shape how every member acts."
   },
   {
    "id": "well",
@@ -168,12 +168,12 @@ window.DAY = {
    "icon": "⛰️",
    "at": "the mountain temple",
    "k": "non",
-   "cap": "Han takes Dre to a mountain temple, where people believe the water in an old well is sacred.",
+   "cap": "Han takes Dre to a mountain temple to drink from an old well that people believe is special.",
    "who": "The water is just water. What people believe about it is the culture.",
    "clue": [
-    "people believe the water in an old well is sacred",
-    "a mountain temple",
-    "just water"
+    "people believe is special",
+    "Han takes Dre to a mountain temple",
+    "drink from an old well"
    ],
    "life": {
     "icon": "🙊",
@@ -186,7 +186,7 @@ window.DAY = {
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Wall_of_China_July_2006.JPG?width=600",
-   "imgAlt": "The Great Wall of China."
+   "imgAlt": "Han takes Dre into the mountains outside Beijing to train."
   },
   {
    "id": "car",
@@ -198,8 +198,8 @@ window.DAY = {
    "who": "It's a real thing he can touch, and it means everything to him.",
    "clue": [
     "rebuilding an old car",
-    "all year",
-    "means everything"
+    "Han spends all year",
+    "means everything to him"
    ],
    "life": {
     "icon": "🥤",
@@ -208,7 +208,7 @@ window.DAY = {
     "clue": [
      "A new energy drink brand",
      "in the halls",
-     "everyone carries"
+     "thing everyone carries"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Detroit_skyline.jpg?width=600",

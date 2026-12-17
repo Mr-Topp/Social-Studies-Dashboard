@@ -7,7 +7,7 @@ window.DAY = {
  "title": "Next Sociology · Unit 2 · Day 3 · The Apology (The Karate Kid, Part 3)",
  "kicker": "The Karate Kid · Part 3",
  "icon": "🏆",
- "hook": "Dre came to Beijing hating it. By the end, he apologizes in Mandarin and bows to his teacher. What changed him?",
+ "hook": "Dre came to Beijing hating it. By the end, he apologizes in Mandarin to Meiying's father. What changed him?",
  "open": [
   10,
   15
@@ -70,25 +70,25 @@ window.DAY = {
    "icon": "😵",
    "at": "Dre's first days",
    "k": "shock",
-   "cap": "In his first week, Dre can't read the signs, can't speak the language, and doesn't know a single rule.",
-   "who": "Everything is new at once.",
+   "cap": "In his first week, Dre can't read the signs, can't order food, and gets lost on the way to school.",
+   "who": "He just wants to go back to Detroit.",
    "clue": [
-    "can't read the signs",
-    "first week",
-    "Everything is new"
+    "He just wants to go back to Detroit",
+    "gets lost on the way to school",
+    "In his first week"
    ],
    "life": {
     "icon": "✈️",
-    "t": "A student from Mexico starts school in Iowa and is confused by how everyone acts in class.",
+    "t": "A student from Mexico starts school in Iowa and can't figure out why everyone acts the way they do in class.",
     "k": "shock",
     "clue": [
-     "is confused by how everyone acts",
+     "can't figure out why everyone acts",
      "starts school in Iowa",
      "A student from Mexico"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shibuya_Crossing_2015_%2820641063821%29.jpg?width=600",
-   "imgAlt": "Shibuya Crossing, Tokyo. Imagine your first day here: culture shock."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Detroit_skyline.jpg?width=600",
+   "imgAlt": "Detroit, the city Dre left for the other side of the world."
   },
   {
    "id": "emperor",
@@ -96,12 +96,12 @@ window.DAY = {
    "icon": "📜",
    "at": "real history, 1793",
    "k": "ethno",
-   "cap": "In 1793, China's emperor wrote to Britain that China already had everything and had no need for British goods.",
-   "who": "He judged Britain's culture as less than his own.",
+   "cap": "In 1793, Britain sent gifts to China's emperor, hoping to trade. He wrote back that China already had everything.",
+   "who": "To him, Britain had nothing worth having.",
    "clue": [
-    "had no need for British goods",
-    "1793",
-    "everything"
+    "Britain had nothing worth having",
+    "Britain sent gifts to China's emperor",
+    "In 1793"
    ],
    "life": {
     "icon": "🍜",
@@ -109,12 +109,12 @@ window.DAY = {
     "k": "ethno",
     "clue": [
      "not what his family eats",
-     "calls it gross",
-     "a classmate's lunch"
+     "home and calls it gross",
+     "sees a classmate's lunch"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_reception_of_the_diplomatique_and_his_suite%2C_at_the_Court_of_Pekin_by_James_Gillray.jpg?width=600",
-   "imgAlt": "A British cartoon of Britain's visit to China's emperor, 1792."
+   "imgAlt": "A British cartoon from 1792, imagining the visit to China's emperor before it even happened."
   },
   {
    "id": "mandarin",
@@ -122,21 +122,21 @@ window.DAY = {
    "icon": "🗣️",
    "at": "Meiying's house",
    "k": "assim",
-   "cap": "Dre learns a whole apology in Mandarin and says it to Meiying's father, the way her family expects.",
-   "who": "He's learning to live by his new culture's rules.",
+   "cap": "Dre memorizes a whole apology in Mandarin and says it to Meiying's father, the polite way her family expects.",
+   "who": "He's starting to live by Beijing's ways instead of Detroit's.",
    "clue": [
-    "learns a whole apology in Mandarin",
-    "Meiying's father",
-    "rules"
+    "live by Beijing's ways instead of Detroit's",
+    "Dre memorizes a whole apology in Mandarin",
+    "says it to Meiying's father, the polite"
    ],
    "life": {
     "icon": "🧢",
-    "t": "After a few months at a new school, a kid dresses and talks exactly like his new friends.",
+    "t": "After a few months at a new school, a kid has picked up his new friends' slang and style and stopped using his old ones.",
     "k": "assim",
     "clue": [
-     "dresses and talks exactly like his new friends",
-     "a few months",
-     "a new school"
+     "picked up his new friends' slang and style",
+     "After a few months",
+     "at a new school"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Violin.jpg?width=600",
@@ -149,11 +149,11 @@ window.DAY = {
    "at": "real life, 2018",
    "k": "ethno",
    "cap": "In 2018, a fashion brand ran ads in China showing a Chinese model clumsily eating pizza with chopsticks, as if it were a joke.",
-   "who": "People in China were angry, and the brand had to cancel its big show in Shanghai.",
+   "who": "Many people in China saw it as mocking their culture, and the brand had to cancel its big show in Shanghai.",
    "clue": [
-    "clumsily eating pizza with chopsticks, as if it were a joke",
-    "2018",
-    "Shanghai"
+    "as if it were a joke",
+    "a fashion brand ran ads",
+    "its big show in Shanghai"
    ],
    "life": {
     "icon": "🏙️",
@@ -161,51 +161,51 @@ window.DAY = {
     "k": "ethno",
     "clue": [
      "they don't have the stuff his city has",
-     "small towns",
-     "a big city"
+     "says small towns are backwards",
+     "Someone from a big city"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Fried_bugs.JPG?width=600",
    "imgAlt": "Fried insects at a market in Thailand. \"Gross\" is a judgment from your own culture."
   },
   {
-   "id": "school",
-   "theme": "🏫 A new school",
-   "icon": "🏫",
-   "at": "Dre's school",
+   "id": "subway",
+   "theme": "🚇 Rush hour",
+   "icon": "🚇",
+   "at": "a new student in Beijing",
    "k": "shock",
-   "cap": "At his new school, Dre has no idea how class works, what the kids are saying, or who to trust.",
-   "who": "He feels totally out of place.",
+   "cap": "A new exchange student rides Beijing's subway at rush hour for the first time. The signs are in Chinese, and the crowd pushes her along.",
+   "who": "She gets off at the wrong stop and ends the day exhausted and homesick.",
    "clue": [
-    "has no idea how class works",
-    "new school",
-    "who to trust"
+    "ends the day exhausted and homesick",
+    "rides Beijing's subway at rush hour",
+    "A new exchange student"
    ],
    "life": {
     "icon": "🏭",
-    "t": "On his first shift at a factory, a new worker can't figure out the unwritten rules and feels totally lost.",
+    "t": "On his first shift at a factory, a new worker can't figure out the unwritten rules and goes home wanting to quit.",
     "k": "shock",
     "clue": [
-     "feels totally lost",
+     "goes home wanting to quit",
      "his first shift",
-     "a factory"
+     "a factory, a new worker"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/STUDENTS_AND_TEACHER_IN_A_CLASSROOM_AT_CATHEDRAL_HIGH_SCHOOL_IN_NEW_ULM%2C_MINNESOTA._THE_TOWN_IS_A_COUNTY_SEAT_TRADING..._-_NARA_-_558214.jpg?width=600",
-   "imgAlt": "A classroom in New Ulm, Minnesota, 1970s. School teaches rules, not just facts."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shibuya_Crossing_2015_%2820641063821%29.jpg?width=600",
+   "imgAlt": "A crowded crossing in Tokyo. Imagine your first day in a city like this."
   },
   {
    "id": "bowing",
-   "theme": "🙇 The bow",
+   "theme": "🏆 The tournament",
    "icon": "🙇",
    "at": "the tournament",
    "k": "assim",
-   "cap": "By the tournament, Dre bows to his teacher and fights the way Han's kung fu taught him.",
-   "who": "The kid from Detroit acts like he grew up in Beijing.",
+   "cap": "By the tournament, Dre fights calm and respectful, the way Han's kung fu taught him.",
+   "who": "The kid from Detroit now lives by Han's ways.",
    "clue": [
-    "bows to his teacher and fights the way Han's kung fu taught him",
-    "the tournament",
-    "Detroit"
+    "the way Han's kung fu taught him",
+    "By the tournament, Dre fights",
+    "The kid from Detroit now lives"
    ],
    "life": {
     "icon": "🎮",
@@ -213,12 +213,12 @@ window.DAY = {
     "k": "assim",
     "clue": [
      "saying \"y'all\" without thinking",
-     "a summer",
-     "his cousins"
+     "After a summer",
+     "his cousins in Texas, a kid"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Forbidden_City_Beijing_Shenwumen_Gate.JPG?width=600",
-   "imgAlt": "The Forbidden City, Beijing, where Dre's school field trip goes wrong."
+   "imgAlt": "Beijing: by the end, Dre lives by its ways."
   }
  ],
  "write": {
@@ -236,6 +236,11 @@ window.DAY = {
   "minWords": 16,
   "shortMsg": "Finish every part: Growing up in ___ shaped me because ___, so now I ___.",
   "need": [
+   {
+    "word": "shaped|taught|made",
+    "after": 1,
+    "msg": "Say how that culture shaped you (Growing up in ___ shaped me because…)."
+   },
    {
     "word": "because",
     "after": 3,
@@ -256,8 +261,8 @@ window.DAY = {
  },
  "watchImg": {
   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_reception_of_the_diplomatique_and_his_suite%2C_at_the_Court_of_Pekin_by_James_Gillray.jpg?width=900",
-  "alt": "A British cartoon of Britain's visit to China's emperor, 1792.",
-  "cap": "A British cartoon of Britain's visit to China's emperor, 1792.",
+  "alt": "A British cartoon from 1792, imagining the visit to China's emperor before it even happened.",
+  "cap": "A British cartoon from 1792, imagining the visit to China's emperor before it even happened.",
   "credit": "Cartoon: James Gillray, 1792 (public domain)"
  },
  "key": "socnext-u2-d3-the-apology-v1",

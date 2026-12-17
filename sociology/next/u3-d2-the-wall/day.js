@@ -68,7 +68,7 @@ window.DAY = {
    "clue": [
     "loyal to their own side",
     "The Right-Side-Up Song Girls",
-    "sing about"
+    "sing about how great"
    ],
    "life": {
     "icon": "🏟️",
@@ -76,8 +76,8 @@ window.DAY = {
     "k": "in",
     "clue": [
      "Your student section",
-     "the whole game",
-     "chants"
+     "name the whole game",
+     "chants your school's"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cheerleaders.jpg?width=600",
@@ -93,8 +93,8 @@ window.DAY = {
    "who": "To the Yooks, he's the enemy, the other side.",
    "clue": [
     "the enemy, the other side",
-    "a Zook guard",
-    "stares back"
+    "VanItch, a Zook guard",
+    "stares back at Grandpa"
    ],
    "life": {
     "icon": "🏀",
@@ -103,7 +103,7 @@ window.DAY = {
     "clue": [
      "The rival school's fans",
      "across the gym",
-     "boo"
+     "boo every time your team"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Germans_Build_New_Wall_-_Flickr_-_The_Central_Intelligence_Agency.jpg?width=600",
@@ -120,7 +120,7 @@ window.DAY = {
    "clue": [
     "working for their own side",
     "The Boys in the Back Room",
-    "a bigger weapon"
+    "build a bigger weapon"
    ],
    "life": {
     "icon": "🤝",
@@ -145,7 +145,7 @@ window.DAY = {
    "who": "He describes them as strange and dangerous.",
    "clue": [
     "you can't trust a Zook",
-    "butter side down",
+    "the butter side down",
     "strange and dangerous"
    ],
    "life": {
@@ -154,8 +154,8 @@ window.DAY = {
     "k": "out",
     "clue": [
      "Kids from the next town over",
-     "called \"weird\"",
-     "from there"
+     "get called \"weird\" just",
+     "they're from there"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bread_and_butter.jpg?width=600",
@@ -181,7 +181,7 @@ window.DAY = {
     "clue": [
      "the enemy team",
      "an online game",
-     "your base"
+     "your base waiting"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/D_and_c.jpg?width=600",
@@ -197,8 +197,8 @@ window.DAY = {
    "who": "Grandpa feels proud to serve his own people.",
    "clue": [
     "proud to serve his own people",
-    "The Chief Yookeroo",
-    "the newest weapon"
+    "The Chief Yookeroo sends",
+    "the newest weapon to protect"
    ],
    "life": {
     "icon": "⚽",
@@ -206,8 +206,8 @@ window.DAY = {
     "k": "in",
     "clue": [
      "proud to play for your town",
-     "Your coach",
-     "your jersey"
+     "Your coach hands you",
+     "your jersey and you feel"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Buck.palace.soldiers.arp.jpg?width=600",

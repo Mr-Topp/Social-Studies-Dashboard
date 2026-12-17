@@ -73,8 +73,8 @@ window.DAY = {
    "who": "Each rule looked fair alone. Together they shut out one group.",
    "clue": [
     "so Black women got no jobs at all",
-    "the factory",
-    "the office"
+    "men for the factory and white",
+    "women for the office"
    ],
    "life": {
     "icon": "💇🏾‍♀️",
@@ -82,7 +82,7 @@ window.DAY = {
     "k": "both",
     "clue": [
      "A Black girl is told her natural hair is \"not professional\"",
-     "the guys",
+     "the guys can wear anything",
      "at a job"
     ]
    },
@@ -99,8 +99,8 @@ window.DAY = {
    "who": "Race decided the loan.",
    "clue": [
     "for every family there, men and women alike",
-    "Redlining",
-    "the loan"
+    "Redlining blocked home loans in Black",
+    "Race decided the loan"
    ],
    "life": {
     "icon": "🏪",
@@ -109,7 +109,7 @@ window.DAY = {
     "clue": [
      "watches every Black customer in the store",
      "Security",
-     "grandpas"
+     "boys, girls, moms, and grandpas"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Holc_redlining_1937.jpeg?width=600",
@@ -126,7 +126,7 @@ window.DAY = {
    "clue": [
     "banks could turn down any woman for a credit card",
     "Before 1974",
-    "husband or father"
+    "unless a husband or father signed"
    ],
    "life": {
     "icon": "🏀",
@@ -134,7 +134,7 @@ window.DAY = {
     "k": "gen",
     "clue": [
      "The girls' basketball team, every girl on it",
-     "old gym",
+     "gets the old gym and the bad",
      "practice times"
     ]
    },
@@ -152,7 +152,7 @@ window.DAY = {
    "clue": [
     "Black mothers die from pregnancy causes about 3 times as often",
     "the overlap",
-    "give birth"
+    "Black men don't give birth, and white women die far"
    ],
    "life": {
     "icon": "🗣️",
@@ -160,8 +160,8 @@ window.DAY = {
     "k": "both",
     "clue": [
      "while loud boys and loud white girls don't",
-     "A Latina student",
-     "sent out"
+     "A Latina student gets called \"too loud\"",
+     "sent out more than anyone"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mother_and_child.jpg?width=600",
@@ -177,7 +177,7 @@ window.DAY = {
    "who": "Same gender, different race, different pay.",
    "clue": [
     "Black men earn about 78 cents for every dollar white men earn",
-    "Same gender",
+    "Same gender, different race",
     "different pay"
    ],
    "life": {
@@ -186,7 +186,7 @@ window.DAY = {
     "k": "race",
     "clue": [
      "with \"Black-sounding\" names get fewer callbacks",
-     "the same résumé",
+     "the same résumé with a white-sounding name",
      "Job applications"
     ]
    },
@@ -203,8 +203,8 @@ window.DAY = {
    "who": "Gender decides the ceiling.",
    "clue": [
     "Women of every race hold fewer top jobs than men",
-    "CEOs",
-    "the ceiling"
+    "about 1 in 10 big-company CEOs is a woman",
+    "Gender decides the ceiling"
    ],
    "life": {
     "icon": "🎤",
@@ -212,8 +212,8 @@ window.DAY = {
     "k": "gen",
     "clue": [
      "Every girl who runs for class president gets called",
-     "the boys",
-     "leaders"
+     "\"bossy,\" but the boys get called",
+     "\"leaders"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Known_Restrictions_Trading_Floor%2C_New_York_Stock_Exchange_%28Highsmith_LOC%29_%286718386525%29.jpg?width=600",

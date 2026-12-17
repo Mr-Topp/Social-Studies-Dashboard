@@ -68,7 +68,7 @@ window.DAY = {
    "who": "He laughs and dances like a different person.",
    "clue": [
     "does whatever he wants",
-    "paints his face",
+    "Jack paints his face",
     "a different person"
    ],
    "life": {
@@ -77,7 +77,7 @@ window.DAY = {
     "k": "i",
     "clue": [
      "posts things they'd never say",
-     "a fake account",
+     "Behind a fake account, someone",
      "your face"
     ]
    },
@@ -95,7 +95,7 @@ window.DAY = {
    "clue": [
     "The old rules from parents, school, and police still hold him back",
     "aims to miss",
-    "a little kid"
+    "Roger throws stones at a little kid"
    ],
    "life": {
     "icon": "🚦",
@@ -103,8 +103,8 @@ window.DAY = {
     "k": "me",
     "clue": [
      "because that's what you're supposed to do",
-     "3 a.m.",
-     "the red light"
+     "3 a.m. and nobody's around, but you",
+     "still stop at the red light"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Stones_on_beach.jpg?width=600",
@@ -120,7 +120,7 @@ window.DAY = {
    "who": "In the moment, the hunt was all they cared about.",
    "clue": [
     "In the moment, the hunt was all they cared about",
-    "the signal fire",
+    "pig and let the signal fire go out, right",
     "a ship passes"
    ],
    "life": {
@@ -129,8 +129,8 @@ window.DAY = {
     "k": "i",
     "clue": [
      "buy them right then",
-     "on sale",
-     "rent is due"
+     "see shoes on sale",
+     "though rent is due"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonfire.jpg?width=600",
@@ -146,8 +146,8 @@ window.DAY = {
    "who": "He wants the boys to act the way they're expected to.",
    "clue": [
     "act the way they're expected to",
-    "calls a meeting",
-    "grown-ups"
+    "Ralph calls a meeting and tries",
+    "about what grown-ups would do"
    ],
    "life": {
     "icon": "👔",
@@ -155,7 +155,7 @@ window.DAY = {
     "k": "me",
     "clue": [
      "what the manager will want to hear",
-     "a job interview",
+     "Before a job interview, you",
      "practice"
     ]
    },
@@ -172,8 +172,8 @@ window.DAY = {
    "who": "Nobody stops to think. They just get swept up.",
    "clue": [
     "They just get swept up",
-    "Kill the pig",
-    "around the fire"
+    "chant \"Kill the pig",
+    "wildly around the fire"
    ],
    "life": {
     "icon": "🎉",
@@ -181,8 +181,8 @@ window.DAY = {
     "k": "i",
     "clue": [
      "without thinking about how you look",
-     "a concert",
-     "scream"
+     "a concert, you",
+     "scream and jump"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crowd.jpg?width=600",
@@ -198,7 +198,7 @@ window.DAY = {
    "who": "He keeps holding on to the rules from home.",
    "clue": [
     "what the grown-ups would think",
-    "the rules from home",
+    "holding on to the rules from home",
     "Piggy asks"
    ],
    "life": {
@@ -207,7 +207,7 @@ window.DAY = {
     "k": "me",
     "clue": [
      "you picture your teacher's face",
-     "text in class",
+     "You want to text in class",
      "put it away"
     ]
    },

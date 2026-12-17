@@ -68,8 +68,8 @@ window.DAY = {
    "who": "They've never even talked to him.",
    "clue": [
     "ask if she's scared to have Michael sleep in her house",
-    "rich friends",
-    "never even talked"
+    "lunch, Leigh Anne's rich friends",
+    "They've never even talked to him"
    ],
    "life": {
     "icon": "🛒",
@@ -78,7 +78,7 @@ window.DAY = {
     "clue": [
      "follows a Black teen down every aisle",
      "A store clerk",
-     "the white kids"
+     "ignores the white kids next to him"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Family_eating_meal.jpg?width=600",
@@ -94,8 +94,8 @@ window.DAY = {
    "who": "Where public housing was built decided who lived near good schools and jobs.",
    "clue": [
     "a public housing project in North Memphis",
-    "cut off",
-    "good schools"
+    "cut off from the rich side of town",
+    "decided who lived near good schools and jobs"
    ],
    "life": {
     "icon": "🚌",
@@ -103,8 +103,8 @@ window.DAY = {
     "k": "inst",
     "clue": [
      "The city's only bus line skips the neighborhood",
-     "two hours",
-     "getting to jobs"
+     "takes two hours",
+     "Black families live, so getting to jobs"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Segregation_1938b.jpg?width=600",
@@ -120,8 +120,8 @@ window.DAY = {
    "who": "Nobody made sure he could read.",
    "clue": [
     "the system kept passing him to the next grade",
-    "school records",
-    "foster homes"
+    "Michael's school records show he moved",
+    "through many schools and foster homes"
    ],
    "life": {
     "icon": "💇🏾",
@@ -129,7 +129,7 @@ window.DAY = {
     "k": "inst",
     "clue": [
      "A school's dress code bans locs and braids",
-     "sent home",
+     "Black students get sent home",
      "more often"
     ]
    },
@@ -146,7 +146,7 @@ window.DAY = {
    "who": "One player, one mouth.",
    "clue": [
     "a player on the other team calls Michael names",
-    "every play",
+    "trash-talks him on every play",
     "During a game"
    ],
    "life": {
@@ -155,7 +155,7 @@ window.DAY = {
     "k": "ind",
     "clue": [
      "Someone in a group chat keeps posting jokes",
-     "about Mexicans",
+     "about Mexicans and says \"it's",
      "just a joke"
     ]
    },
@@ -172,8 +172,8 @@ window.DAY = {
    "who": "Families there couldn't build wealth through a house.",
    "clue": [
     "banks used them to refuse home loans",
-    "1930s",
-    "Families there"
+    "the 1930s, government maps marked",
+    "Families there couldn't build"
    ],
    "life": {
     "icon": "🏦",
@@ -181,7 +181,7 @@ window.DAY = {
     "k": "inst",
     "clue": [
      "A bank's rules charge higher interest in some zip codes",
-     "mostly Black and Latino",
+     "those zip codes are mostly Black and Latino",
      "zip codes"
     ]
    },
@@ -199,7 +199,7 @@ window.DAY = {
    "clue": [
     "a Starbucks manager in Philadelphia called the police",
     "In 2018",
-    "apologized"
+    "The company apologized"
    ],
    "life": {
     "icon": "🎒",
@@ -208,7 +208,7 @@ window.DAY = {
     "clue": [
      "A new kid says he won't sit by the Somali students",
      "at lunch",
-     "they're weird"
+     "\"they're weird"
     ]
    },
    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Waiting_in_line_at_a_food_store.JPG?width=600",
