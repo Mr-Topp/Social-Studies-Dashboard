@@ -943,6 +943,15 @@ else { pill = `<span class="pill p-wait">Coming up</span>`; btn = "Look ahead"; 
 
   // Review focus (Fynn, 12-02): just the plan, the review and this unit's missing work. Everything else comes back once the review is done.
   const rvPlan = ((window.CLASS_UNIT_REVIEW_PLAN || {})[course] || {})[FOCUS && FOCUS.unit];   // custom wording (Fynn 12-10 catch-ups)
+  // One day, one thing (Fynn 12-17, CLASS_ONLY_TODAY in shared/assignments.js): on that date this class's page shows only these activities.
+  const ONLY = (window.CLASS_ONLY_TODAY || {})[course];
+  if (ONLY && ONLY.date === todayIso) {
+    const acts = (ONLY.ids || []).map(id => REG[id] ? Object.assign({ id }, REG[id]) : null).filter(Boolean);
+    const rowsOnly = acts.map(a => { const done = mine[a.id] && !mine[a.id].cleared && !mine[a.id].exempt;
+      return `<div class="qrow"><div><span class="qtitle">${esc(cleanTitle(a.title))}</span>${done ? `<span class="qkind">✓ Turned in. You can keep improving it; your best try counts.</span>` : ""}</div><a class="btn qgo" href="${href(a)}"${ext(a)}>${done ? "Open" : "Start"} →</a></div>`; }).join("");
+    return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Today's plan</h2><p>${esc(ONLY.plan || "")}</p></section>` +
+      `<section class="status done" aria-label="Today's work"><div class="shead"><h2>Today's work</h2></div><p>This is the only thing you need to do today.</p>${rowsOnly}</section>`;
+  }
   if (focusOn && FOCUS.only && rvPlan) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>${esc(rvPlan)}</p></section>` + status;
   if (focusOn && FOCUS.only) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review. The rest of your page comes back when the review is done.</p></section>` + status;
   if (focusOn) return `<section class="goalcard" aria-label="Your plan"><h2>🎯 Your plan</h2><p>Finish the ${esc(unitLabel(course, String(FOCUS.unit)).replace(/ · .*/, ""))} review first, then your missing ${esc(unitLabel(course, nowKey).replace(/ · .*/, ""))} work. The rest of your page comes back when the review is done.</p></section>` + status + testLine + retakeLine;

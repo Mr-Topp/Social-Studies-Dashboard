@@ -93,6 +93,15 @@ window.CLASS_TODAY = {
   "government":    { unit: 1, day: 5, date: "2026-11-04" }
 };
 
+// ONE-DAY "only this today" (Fynn 12-17, sub day: "make sure its the only thing on their dashboard for today").
+// On that date the student home page for that class shows ONLY these activities (no other today's work, no missing
+// work, no test line, no All-my-work list). The next day the page goes back to normal by itself. The Government 2:15
+// lock still applies. Doesn't change the calendar, the teacher dashboard or any grades.
+window.CLASS_ONLY_TODAY = {
+  "government": { date: "2026-12-17", ids: ["gov-u6-d1-break-the-balance"],
+                  plan: "Today you're working on your own on Break the Balance. Go through all 5 steps in order: Know it → Choose + research → Design your poster → the Gallery wall → Explain + turn in. Your work saves on this Chromebook, so if you don't finish today, you can pick up where you left off. Finish by Wed 1/6." }
+};
+
 // Work Fynn counts as DONE for every student on the student home page (shows "✓ Done", never "missing").
 //   unit + throughDay: everything in that unit up to and including that day (and earlier units) is done.
 //   ids: specific activities that are done for everyone.
@@ -479,9 +488,9 @@ window.CLASS_ASSIGNMENTS = {
   "gov-u5-d2-powers-book": { alt: true, course: "government", unit: 5, day: 2, title: "Day 2 · Alternate: What Can the President Really Do? Powers and Checks (Book Reading)", path: "civics/gov-u5-d2-powers-book/", std: ["SS.9-12.Gov.7"] },  // Fynn 12-1: same book, pp. 8-11
   "gov-u5-d3-elect-book": { alt: true, course: "government", unit: 5, day: 3, title: "Day 3 · Alternate: Who Picks the President? Caucuses, Conventions, and the Electoral College (Book Reading)", path: "civics/gov-u5-d3-elect-book/", std: ["SS.9-12.Gov.7"] },  // Fynn 12-1: same book, Electing a President page, pp. 17, 23
   "gov-u5-d4-review": { course: "government", unit: 5, day: 4, turnIn: false, std: [], title: "Day 4 · Summative Review (Blooket)", path: "https://dashboard.blooket.com/set/6ac83efba124fe7811777ef9" },
-  "gov-u5-d4-summative": { course: "government", unit: 5, day: 4, turnIn: false, std: [], title: "Day 4 · Summative (Form A)", path: "https://docs.google.com/document/d/1bTewtv1mo3XVDmLlmCS7zSZB-VR46EdjzjQILEc6sZU/edit" },
+  "gov-u5-d4-summative": { course: "government", unit: 5, day: 4, turnIn: false, std: [], title: "Day 4 · Backup Test (Form A) · not given: Fynn skipped it 12-17, Break the Balance counts", path: "https://docs.google.com/document/d/1bTewtv1mo3XVDmLlmCS7zSZB-VR46EdjzjQILEc6sZU/edit" },
   "gov-u5-d4-summative-key": { course: "government", unit: 5, day: 4, turnIn: false, std: [], title: "Day 4 · Summative Form A Teacher Key", path: "https://docs.google.com/document/d/1hr3ctUT0OXteaDTraKqq65El4OW_v9PGfypgM4gyXLQ/edit" },
-  "gov-u5-d4-summative-b": { course: "government", unit: 5, day: 4, turnIn: false, std: [], title: "Day 4 · Summative (Form B · retake)", path: "https://docs.google.com/document/d/1RujuNZhDqN9DkbH-LXEj4fNodEIt7PNKOR03gHmw5Q4/edit" },
+  "gov-u5-d4-summative-b": { course: "government", unit: 5, day: 4, turnIn: false, std: [], title: "Day 4 · Backup Test (Form B · retake)", path: "https://docs.google.com/document/d/1RujuNZhDqN9DkbH-LXEj4fNodEIt7PNKOR03gHmw5Q4/edit" },
   "gov-u5-d4-summative-b-key": { course: "government", unit: 5, day: 4, turnIn: false, std: [], title: "Day 4 · Summative Form B Teacher Key", path: "https://docs.google.com/document/d/1O0iBXW6RMsXg1szUnjFvJqUIj4d6yLKcbx5KG_XOeOI/edit" },
 
   // ---- Civics (Iowa civics test prep) · Friday 1 ----
