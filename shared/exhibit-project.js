@@ -61,6 +61,23 @@
   const TITLES = [{ id: "plain", name: "Plain" }, { id: "banner", name: "Banner" }, { id: "stamp", name: "Stamp" }, { id: "marker", name: "Highlighter" }, { id: "under", name: "Underline" }];
   const FILTERS = [{ id: "none", name: "Color" }, { id: "bw", name: "Black + white" }, { id: "sepia", name: "Sepia" }, { id: "old", name: "Vintage" }];
   const BOXES = [{ id: "line", name: "Side line" }, { id: "card", name: "Cards" }, { id: "quote", name: "Quote" }];
+  // PICK YOUR FORMAT (Fynn 12-16: "make my projects for the final week more enjoyable… no creativity"; he chose "Pick Your Format").
+  // Only pages with window.EXHIBIT.formats = true get this. Same 3 writing boxes, same checks, same grading: the format only
+  // changes what the student is MAKING and how the board looks. Names (mastheads, handles, studios) are picked from lists, never typed.
+  const FMT_ON = !!X.formats;
+  if (FMT_ON) document.documentElement.classList.add("has-fmt");
+  const FMT_NAMES = Object.assign({ mag: ["THE ISSUE", "NOW", "BIG IDEAS", "THE REPORT"], news: ["The Daily Report", "The Class Times", "The Weekly Record", "The Morning Bell"],
+    insta: ["@the.real.story", "@class.report", "@facts.daily", "@look.closer"], movie: ["Classroom Pictures", "Big Idea Films", "Real Story Studios", "Bell Ringer Films"] }, X.formatNames || {});
+  const FORMATS = [
+    { id: "classic", icon: "🖼️", name: "Classic poster", line: "The museum-style poster.", font: "", theme: "", labels: null },
+    { id: "mag", icon: "📕", name: "Magazine cover", line: "Your topic is the cover story.", font: "elegant", theme: "paper", pick: "Magazine name", labels: ["Cover story", "By the numbers", "Inside: the fix"], titleHint: "Your cover headline. Make people grab the magazine. 3–10 words.", titlePh: "Like: Same Ship, Different Odds" },
+    { id: "protest", icon: "🪧", name: "Protest sign", line: "A big sign you'd carry at a march.", font: "marker", theme: "gold", labels: ["What's wrong", "The proof", "What we want"], titleHint: "Your sign's slogan: short, loud, and true. 3–10 words.", titlePh: "Like: Same Ship? Not the Same Odds" },
+    { id: "insta", icon: "📱", name: "Social media post", line: "A post that teaches people something real.", font: "round", theme: "paper", pick: "Your account", labels: ["🧵", "📊", "🔧"], titleHint: "The first line of your caption: make people stop scrolling. 3–10 words.", titlePh: "Like: Your ticket decided if you lived" },
+    { id: "movie", icon: "🎬", name: "Movie poster", line: "Your topic as a movie based on true events.", font: "poster", theme: "black", pick: "Movie studio", labels: ["The story", "Based on real data", "The ending"], titleHint: "Your movie's title. 3–10 words.", titlePh: "Like: Third Class" },
+    { id: "news", icon: "🗞️", name: "Newspaper front page", line: "Breaking news, with the numbers.", font: "news", theme: "paper", pick: "Newspaper name", labels: ["The story", "By the numbers", "Opinion: the fix"], titleHint: "Your front-page headline. 3–10 words.", titlePh: "Like: Ship Sinks; Third Class Left Behind" }
+  ];
+  const fmtOf = ex => (FMT_ON ? FORMATS.find(f => f.id === ex.fm) : null) || null;
+  const fmtLabel = (fm, i, f) => { const L = Object.assign({}, X.formatLabels || {})[fm.id] || fm.labels; return (L && L[i]) || f.head; };
   const hexOk = h => /^#[0-9a-f]{6}$/i.test(h || "");
   const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
   const THEMES = [
@@ -94,7 +111,7 @@
     if (typeof h === "string") return `<div class="usethis"><p class="ut-h">${title}</p><p>${esc(h)}</p></div>`;
     return `<div class="usethis"><p class="ut-h">${title}</p><ul class="ut-know">${(h.know || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>${(h.ask || []).length ? `<p class="ut-h ask">🤔 Ask yourself (answer these in YOUR words)</p><ul class="ut-ask">${h.ask.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>`;
   };
-  const STYLE_KEYS = ["l", "c", "f", "z", "bd", "sk", "pt", "ts", "pf", "bx", "cb", "ca"];
+  const STYLE_KEYS = ["l", "c", "f", "z", "bd", "sk", "pt", "ts", "pf", "bx", "cb", "ca", "fm", "mh"];
   const styleOf = ex => { const o = {}; STYLE_KEYS.forEach(k => { if (ex[k] != null && ex[k] !== "") o[k] = ex[k]; }); return o; };
   const LINKS = X.links || {};
   const linksHTML = p => (LINKS[p] || []).length ? `<div class="sites"><b>🔎 Dig deeper (opens a new tab):</b> ${(LINKS[p] || []).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}<small>Find one more fact that's not in the packet.</small></div>` : "";
@@ -102,7 +119,7 @@
   const imgTag = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.classList.add('img-miss')">`;
 
   // ---------------- Saved state (this Chromebook) ----------------
-  const blankEx = () => ({ l: "hero", c: "navy", f: "serif", z: "m", bd: "frame", sk: "", pt: "plain", ts: "plain", pf: "none", bx: "line", cb: "", ca: "", t: "", cs: "", fx: {}, ph: [], cp: [] });
+  const blankEx = () => ({ fm: "", mh: 0, l: "hero", c: "navy", f: "serif", z: "m", bd: "frame", sk: "", pt: "plain", ts: "plain", pf: "none", bx: "line", cb: "", ca: "", t: "", cs: "", fx: {}, ph: [], cp: [] });
   const fresh = () => ({ name: "", screen: 0, place: "", research: {}, know: {}, ex: blankEx(), hung: false,
                           visits: {}, starred: [], wrong: {}, explain: { pick: "", text: "" }, turnedIn: false });
   let st;
@@ -112,7 +129,7 @@
   if (!st.know) st.know = {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   if (!st.name) try { st.name = short(localStorage.getItem("site-student-name") || ""); } catch (e) {}
-  const slots = () => ((LAYOUTS.find(l => l.id === st.ex.l) || LAYOUTS[0]).n);
+  const slots = () => { const fm = fmtOf(st.ex); if (fm && fm.id !== "classic") return 1; return (LAYOUTS.find(l => l.id === st.ex.l) || LAYOUTS[0]).n; };
 
   // ---------------- Live wall (3 keys so each part fits the saver's 600-character limit) ----------------
   const saverUrl = () => { try { return typeof GOOGLE_SAVER_URL === "string" ? GOOGLE_SAVER_URL : ""; } catch (e) { return ""; } };
@@ -185,6 +202,8 @@
   function boardHTML(ex, opts) {
     opts = opts || {};
     const P = PL[ex.p]; if (!P) return "";
+    const FM = fmtOf(ex);
+    if (FM && FM.id !== "classic") return formatHTML(ex, FM, opts);
     const th = THEMES.find(t => t.id === ex.c) || THEMES[0];
     const L = LAYOUTS.find(l => l.id === ex.l) || LAYOUTS[0], lay = L.id, n = L.n;
     const fx = ex.fx || {};
@@ -212,6 +231,43 @@
       <h2 class="b-title">${ex.t ? esc(ex.t) : opts.edit ? `<i>Your ${esc(T.thing)} title</i>` : ""}</h2>
       <div class="b-body"><div class="b-frames">${frames.join("")}</div><div class="b-secs">${secs}</div></div>
     </article>`;
+  }
+
+  // ---------------- Format boards (magazine, sign, post, movie, front page) ----------------
+  function formatHTML(ex, FM, opts) {
+    const P = PL[ex.p], fx = ex.fx || {};
+    const th = THEMES.find(t => t.id === ex.c) || THEMES[0];
+    const pick = (list, v, d) => (list.some(o => o.id === v) ? v : d);
+    const bg = hexOk(ex.cb) ? ex.cb : th.bg, fg = hexOk(ex.cb) ? (lum(ex.cb) > .4 ? "#16202a" : "#ffffff") : th.fg, ac = hexOk(ex.ca) ? ex.ca : th.ac;
+    const names = FMT_NAMES[FM.id] || [], nm = names.length ? names[Math.min(Math.max(+ex.mh || 0, 0), names.length - 1)] : "";
+    const ph = photoOf(ex.p, (ex.ph || [])[0]), cap = (ex.cp || [])[0] || "";
+    const photo = ph ? `<figure class="fr f-ph${opts.edit ? " drop" : ""}" data-slot="0">${imgTag(ph.src, ph.cap)}</figure>`
+      : opts.edit ? `<figure class="fr f-ph drop" data-slot="0"><div class="empty-fr">Tap a photo<br>or drag it here</div></figure>` : "";
+    const capT = cap ? esc(cap) : opts.edit ? `<i>Your photo label</i>` : "";
+    const title = ex.t ? esc(ex.t) : opts.edit ? `<i>${esc(FM.titlePh || "Your title")}</i>` : "";
+    const sec = (i, tag) => { const f = FIELDS[i]; if (!f) return ""; const v = fx[f.k]; if (!v && !opts.edit) return "";
+      const cn = f.pickCase && CASES[ex.cs] ? " · " + CASES[ex.cs].name : "";
+      return `<${tag || "div"} class="b-sec f-sec s${i}"><b class="b-h">${esc(fmtLabel(FM, i, f) + cn)}</b> ${v ? esc(v) : `<i>${esc(f.ph)}</i>`}</${tag || "div"}>`; };
+    const secs = FIELDS.map((_, i) => sec(i)).join("");
+    const sk = STICKERS.includes(ex.sk) && ex.sk ? `<span class="b-stick">${ex.sk}</span>` : "";
+    const cls = ["board", "fmt", "fmt-" + FM.id, "font-" + pick(FONTS, ex.f, FM.font || "serif"), "sz-" + (ex.z === "l" ? "l" : "m"), "pf-" + pick(FILTERS, ex.pf, "none"), "pt-" + pick(PATTERNS, ex.pt, "plain")].join(" ");
+    const open = `<article class="${cls}${opts.mini ? " mini" : ""}" style="--bg:${bg};--fg:${fg};--ac:${ac}">${sk}`;
+    const topic = `${esc(P.icon)} ${esc(P.name)}`;
+    const tags = "#" + String(P.name).replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join("") + " " + esc(X.formatTag || "#RealData");
+    let body = "";
+    if (FM.id === "mag") body = `<div class="m-mast">${esc(nm)}</div><div class="m-issue">${esc(X.formatEdition || "Special issue")} · ${topic}</div>
+        <div class="m-cover">${photo}<h2 class="b-title">${title}</h2></div>
+        <div class="m-lines">${secs}</div><p class="f-cap">📷 ${capT}</p>`;
+    else if (FM.id === "protest") body = `<div class="p-sign"><h2 class="b-title">${title}</h2><div class="p-row">${photo}<div class="p-secs">${secs}</div></div><p class="f-cap">${capT}</p></div><div class="p-stick" aria-hidden="true"></div>`;
+    else if (FM.id === "insta") body = `<div class="i-head"><span class="i-av">${esc(P.icon)}</span><b>${esc(nm)}</b><span class="i-fol">Follow</span><span class="i-dots">•••</span></div>
+        ${photo}<div class="i-act"><span>♡</span><span>💬</span><span>➤</span><span class="i-sv">🔖</span></div>
+        <div class="i-cap"><p><b>${esc(nm)}</b> <span class="b-title">${title}</span></p>${secs}<p class="i-tags">${tags}</p><p class="f-cap">📷 ${capT}</p></div>`;
+    else if (FM.id === "movie") body = `<div class="v-tag">${sec(0)}</div><div class="v-art">${photo}<h2 class="b-title">${title}</h2></div>
+        <div class="v-low">${sec(1)}${sec(2)}</div><p class="f-cap">${capT}</p>
+        <p class="v-bill">${esc(nm)} presents · ${topic} · based on true events · coming to a classroom near you</p>`;
+    else body = `<div class="n-mast">${esc(nm)}</div><div class="n-date"><span>${esc(X.formatEdition || "Special edition")}</span><span>${topic}</span><span>Price: one good question</span></div>
+        <h2 class="b-title">${title}</h2><div class="n-cols"><div class="n-main">${photo}<p class="f-cap">${capT}</p>${sec(0)}</div><div class="n-side">${sec(1)}${sec(2)}</div></div>`;
+    return open + body + `</article>`;
   }
 
   // ---------------- Checks (retry until right; first try is what counts) ----------------
@@ -374,7 +430,10 @@
       <p class="muted"><a href="#" id="toWriting">✍️ Jump to the writing boxes ↓</a> · Style it first or after. Your call.</p>
       <div class="studio-grid">
         <div class="tools">
-          <div class="tool"><h3>1 · Layout + style</h3><div class="seg" id="laySeg">${LAYOUTS.map(l => `<button type="button" data-l="${l.id}" class="${ex.l === l.id ? "on" : ""}"><span>${l.icon}</span>${esc(l.name)}</button>`).join("")}</div>
+          ${FMT_ON ? `<div class="tool fmt-tool"><h3>✨ What are you making?</h3><p class="hint">Same facts and the same 3 boxes. You pick what it turns into.</p>
+            <div class="fmt-pick" id="fmtPick">${FORMATS.map(f => `<button type="button" data-fm="${f.id}" class="${ex.fm === f.id ? "on" : ""}"><span class="fi">${f.icon}</span><b>${esc(f.name)}</b><small>${esc(f.line)}</small></button>`).join("")}</div>
+            ${fmtOf(ex) && FMT_NAMES[ex.fm] ? `<p class="hint" style="margin:10px 0 4px">${esc(fmtOf(ex).pick)}:</p><div class="seg small" id="mhSeg">${FMT_NAMES[ex.fm].map((n, i) => `<button type="button" data-mh="${i}" class="${(+ex.mh || 0) === i ? "on" : ""}">${esc(n)}</button>`).join("")}</div>` : ""}</div>` : ""}
+          ${FMT_ON ? `<details class="tool more-style"${fmtOf(ex) && ex.fm !== "classic" ? "" : " open"}><summary><h3>1 · ${fmtOf(ex) && ex.fm !== "classic" ? "Colors + style (optional)" : "Layout + style"}</h3></summary>` : `<div class="tool"><h3>1 · Layout + style</h3>`}<div class="seg" id="laySeg"${fmtOf(ex) && ex.fm !== "classic" ? " hidden" : ""}>${LAYOUTS.map(l => `<button type="button" data-l="${l.id}" class="${ex.l === l.id ? "on" : ""}"><span>${l.icon}</span>${esc(l.name)}</button>`).join("")}</div>
             <div class="swatches">${THEMES.map(t => `<button type="button" data-c="${t.id}" class="sw${ex.c === t.id ? " on" : ""}" style="background:${t.bg}" title="${esc(t.name)}" aria-label="${esc(t.name)}"></button>`).join("")}</div>
             <div class="seg small" id="fontSeg">${FONTS.map(f => `<button type="button" data-f="${f.id}" class="font-${f.id}${ex.f === f.id ? " on" : ""}">${esc(f.name)}</button>`).join("")}</div>
             <div class="seg small" id="sizeSeg">${SIZES.map(z => `<button type="button" data-z="${z.id}" class="${ex.z === z.id ? "on" : ""}">${esc(z.name)}</button>`).join("")}</div>
@@ -385,7 +444,7 @@
             <p class="hint" style="margin:10px 0 4px">Title style:</p><div class="seg small" id="tsSeg">${TITLES.map(o => `<button type="button" data-ts="${o.id}" class="${(ex.ts || "plain") === o.id ? "on" : ""}">${esc(o.name)}</button>`).join("")}</div>
             <p class="hint" style="margin:10px 0 4px">Photo look:</p><div class="seg small" id="pfSeg">${FILTERS.map(o => `<button type="button" data-pf="${o.id}" class="${(ex.pf || "none") === o.id ? "on" : ""}">${esc(o.name)}</button>`).join("")}</div>
             <p class="hint" style="margin:10px 0 4px">Writing boxes:</p><div class="seg small" id="bxSeg">${BOXES.map(o => `<button type="button" data-bx="${o.id}" class="${(ex.bx || "line") === o.id ? "on" : ""}">${esc(o.name)}</button>`).join("")}</div>
-            <p class="hint" style="margin:8px 0 4px">Sticker (optional):</p><div class="stickers">${STICKERS.map(k => `<button type="button" class="stk${(ex.sk || "") === k ? " on" : ""}" data-sk="${k}" aria-label="${k ? "Sticker " + k : "No sticker"}">${k || "✕"}</button>`).join("")}</div></div>
+            <p class="hint" style="margin:8px 0 4px">Sticker (optional):</p><div class="stickers">${STICKERS.map(k => `<button type="button" class="stk${(ex.sk || "") === k ? " on" : ""}" data-sk="${k}" aria-label="${k ? "Sticker " + k : "No sticker"}">${k || "✕"}</button>`).join("")}</div>${FMT_ON ? "</details>" : "</div>"}
           <div class="tool"><h3>2 · Photos + labels</h3><p class="hint">Tap a photo to put it in a frame (your layout has ${slots()}). Then label it in your own words: what it shows and why it matters to YOUR topic.</p>
             <p class="tray-h">Your topic</p><div class="tray">${POOL.filter(x => x.k === st.place).map(x => `<button type="button" class="tr-ph${ex.ph.includes(x.ref) ? " used" : ""}" draggable="true" data-ph="${x.ref}" title="${esc(x.cap)}">${imgTag(x.src, x.cap)}</button>`).join("")}</div>
             <details class="more-ph"><summary>Other topics' photos (${morePhotos().length}) · only use one if it fits YOUR topic</summary><div class="tray">${morePhotos().map(x => `<button type="button" class="tr-ph${ex.ph.includes(x.ref) ? " used" : ""}" draggable="true" data-ph="${x.ref}" title="${esc(x.cap)}">${imgTag(x.src, x.cap)}</button>`).join("")}</div></details>
@@ -393,10 +452,10 @@
               const ph = photoOf(st.place, ex.ph[n]);
               return !ph ? `<p class="lbl-empty">Frame ${n + 1}: empty</p>` : `<div class="lbl"><div class="lbl-top">${imgTag(ph.src, "")}<span><b>Frame ${n + 1} label</b><small>What it shows: ${esc(ph.cap)}</small></span><button type="button" class="x" data-x="${n}" aria-label="Empty frame ${n + 1}">✕</button></div>
                 <input class="txt cp" data-n="${n}" maxlength="${LIM.c}" value="${esc(ex.cp[n] || "")}" placeholder="In your words: what is this, and why does it matter?"><button type="button" class="starter lblStarter" data-n="${n}">Use a starter</button></div>`; }).join("")}</div></div>
-          <div class="tool"><h3>3 · Title</h3><p class="hint">${esc(T.titleHint)}</p>
-            <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc(T.titlePh)}"></div>
+          <div class="tool"><h3>3 · ${fmtOf(ex) && fmtOf(ex).labels ? esc({ mag: "Cover headline", protest: "Slogan", insta: "Caption hook", movie: "Movie title", news: "Headline" }[ex.fm]) : "Title"}</h3><p class="hint">${esc((fmtOf(ex) && fmtOf(ex).titleHint) || T.titleHint)}</p>
+            <input class="txt" id="tBox" maxlength="${LIM.t}" value="${esc(ex.t)}" placeholder="${esc((fmtOf(ex) && fmtOf(ex).titlePh) || T.titlePh)}"></div>
           <details class="packet" open><summary>📁 Your case file (use these facts)</summary><ol>${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>${(P.wait || []).map(w => `<p class="wtr"><b>Wait, that's real?</b> ${esc(w)}</p>`).join("")}${linksHTML(st.place)}</details>
-          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>
+          ${FIELDS.map((f, i) => `<div class="tool"${i === 0 ? ' id="writeStart"' : ""}><h3>${i + 4} · ${fmtOf(ex) && fmtOf(ex).labels ? esc(fmtLabel(fmtOf(ex), i, f).replace(/^[^A-Za-z]+$/, ["Caption, part 1", "Caption, part 2", "Caption, part 3"][i]) + " — ") : ""}${esc(f.head)}</h3><p class="hint">${esc(f.hint)}</p>
             ${f.pickCase ? casePicker() : ""}
             ${f.pickCase && CASES[ex.cs] ? notesHTML("📒 Research notes: " + CASES[ex.cs].name + " (" + CASES[ex.cs].year + ")", CASES[ex.cs].notes ? { know: CASES[ex.cs].notes, ask: CASES[ex.cs].ask } : CASES[ex.cs].sum)
               : f.pickCase ? `<div class="usethis"><p class="ut-h">📒 Research notes</p><p>Pick a case above. Its notes will show up here.</p></div>`
@@ -432,6 +491,12 @@
     wireDrops(); counts();
     app.querySelectorAll(".tr-ph").forEach(b => { b.onclick = () => place(b.dataset.ph, null); b.ondragstart = e => e.dataTransfer.setData("text/plain", b.dataset.ph); });
     app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const n = +b.dataset.x; ex.ph[n] = null; ex.cp[n] = ""; save(); keepScroll(() => studioScreen(app)); });
+    app.querySelectorAll("#fmtPick [data-fm]").forEach(b => b.onclick = () => {
+      const F = FORMATS.find(f => f.id === b.dataset.fm); if (!F) return;
+      const was = ex.fm; ex.fm = F.id; if (was !== F.id) { ex.mh = 0; if (F.font) ex.f = F.font; if (F.theme) { ex.c = F.theme; ex.cb = ""; ex.ca = ""; } }
+      fixSlots(); save(); keepScroll(() => studioScreen(app));
+    });
+    app.querySelectorAll("#mhSeg [data-mh]").forEach(b => b.onclick = () => { ex.mh = +b.dataset.mh; app.querySelectorAll("#mhSeg button").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
     app.querySelectorAll("#laySeg [data-l]").forEach(b => b.onclick = () => { ex.l = b.dataset.l; fixSlots(); save(); keepScroll(() => studioScreen(app)); });
     app.querySelectorAll(".sw[data-c]").forEach(b => b.onclick = () => { ex.c = b.dataset.c; ex.cb = ""; ex.ca = ""; app.querySelectorAll(".sw").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
     app.querySelectorAll("#sizeSeg [data-z]").forEach(b => b.onclick = () => { ex.z = b.dataset.z; app.querySelectorAll("#sizeSeg button").forEach(s => s.classList.toggle("on", s === b)); redrawCanvas(); });
@@ -465,6 +530,7 @@
     const msg = $("buildMsg"), ex = st.ex;
     const bad = (t, el) => { msg.textContent = t; msg.className = "msg bad"; const old = document.getElementById("gateNear"); if (old) old.remove(); if (el) { const near = document.createElement("p"); near.id = "gateNear"; near.className = "msg bad"; near.textContent = t; (el.closest(".tool") || el.parentNode).appendChild(near); el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } };
     const plainOk = s => { const w = String(s).toLowerCase().match(/[a-z']+/g) || []; return !(w.some(x => JUNK.test(x)) || /(.)\1{3,}/.test(s) || new Set(w).size < Math.ceil(w.length / 2)); };
+    if (FMT_ON && !isTestT() && !fmtOf(ex)) return bad("First, pick what you're making (top of the studio).", $("fmtPick"));
     if (!isTestT()) {
       const placed = ex.ph.filter(n => n != null);
       if (placed.length < 1) return bad("Step 2: put a photo in the frame.");
@@ -495,6 +561,7 @@
       const c = CUR[st.place];
       if (ex.ph.filter(n => n != null).length < 1) { ex.ph = c.ph.slice(0, slots()).map(i => st.place + ":" + i); ex.cp = ex.ph.map(r => photoOf(st.place, r).cap); }
       if (!ex.t) ex.t = "Test T. preview: " + c.t;
+      if (FMT_ON && !fmtOf(ex)) ex.fm = c.fm || "classic";
       FIELDS.forEach(f => { if (!ex.fx[f.k]) ex.fx[f.k] = c.fx[f.k]; });
       if (!ex.cs && c.cs) ex.cs = c.cs;
     }
