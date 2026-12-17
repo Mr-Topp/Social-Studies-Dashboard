@@ -81,8 +81,8 @@ window.DAY = {
      "Every senior"
     ]
    },
-   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ba%C5%84ki_dziewczyna_01.JPG?width=600",
-   "imgAlt": "Cupping: warm glass cups on the skin, a practice from China that's about 2,000 years old."
+   "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Forbidden_City_Beijing_Shenwumen_Gate.JPG?width=600",
+   "imgAlt": "The Forbidden City, Beijing, where Dre's school field trip goes wrong."
   },
   {
    "id": "jacket",
