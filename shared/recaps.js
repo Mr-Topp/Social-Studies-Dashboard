@@ -71,7 +71,10 @@ window.CLASS_RECAPS = {
   const d = new Date(CIVICS_PIN.date + "T12:00:00"); let u = CIVICS_PIN.unit;
   for (d.setDate(d.getDate() + 7); d <= now; d.setDate(d.getDate() + 7)) { if (!noSchool(d)) u++; }
   window.CLASS_TODAY = window.CLASS_TODAY || {};
-  window.CLASS_TODAY.civics = { unit: Math.min(u, 7), date: CIVICS_PIN.date };
+  // Fynn 12-18: never move past the last Friday (the Iowa Civics Exam, Friday 6). It used to cap at 7, but Friday 7 was
+  // deleted 12-04, so on Fri 12/18 the page fell back to Friday 5 and the exam link disappeared. Now it stays on the exam.
+  const lastU = Math.max(...Object.keys((window.CLASS_UNITS || {}).civics || { 6: 1 }).map(Number));
+  window.CLASS_TODAY.civics = { unit: Math.min(u, lastU), date: CIVICS_PIN.date };
   // Fynn 11-06: Fridays 2–6 are real to-do work again (they were marked done for everyone in CLASS_CLEARED).
   const clr = (window.CLASS_CLEARED || {}).civics;
   if (clr && clr.ids) clr.ids = clr.ids.filter(id => /^civics-test-s1-/.test(id));
